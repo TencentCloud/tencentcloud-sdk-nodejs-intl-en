@@ -98,6 +98,7 @@ const CreateAliasDomainRequest = models.CreateAliasDomainRequest;
 const InferenceScheduledScalingAction = models.InferenceScheduledScalingAction;
 const CLSTopic = models.CLSTopic;
 const CreatePrefetchTaskRequest = models.CreatePrefetchTaskRequest;
+const ModifyL4ProxyStatusRequest = models.ModifyL4ProxyStatusRequest;
 const DescribeApplicationProxiesResponse = models.DescribeApplicationProxiesResponse;
 const VanityNameServers = models.VanityNameServers;
 const DescribeTopL7AnalysisDataRequest = models.DescribeTopL7AnalysisDataRequest;
@@ -135,7 +136,7 @@ const PostMaxSizeParameters = models.PostMaxSizeParameters;
 const S3 = models.S3;
 const DescribeDDoSAttackEventResponse = models.DescribeDDoSAttackEventResponse;
 const DescribeTimingL7OriginPullDataResponse = models.DescribeTimingL7OriginPullDataResponse;
-const DescribeInferenceServicesRequest = models.DescribeInferenceServicesRequest;
+const DescribeCustomGroupsResponse = models.DescribeCustomGroupsResponse;
 const ForceRedirect = models.ForceRedirect;
 const InferenceServiceMonitorRecord = models.InferenceServiceMonitorRecord;
 const CodeAction = models.CodeAction;
@@ -166,6 +167,7 @@ const StandardDebugParameters = models.StandardDebugParameters;
 const ConfigGroupVersionInfo = models.ConfigGroupVersionInfo;
 const VerifyOwnershipResponse = models.VerifyOwnershipResponse;
 const DescribeSecurityIPGroupContentResponse = models.DescribeSecurityIPGroupContentResponse;
+const DescribeCustomGroupResponse = models.DescribeCustomGroupResponse;
 const Sv = models.Sv;
 const Rule = models.Rule;
 const DownloadL4LogsRequest = models.DownloadL4LogsRequest;
@@ -186,12 +188,13 @@ const DescribeZonesResponse = models.DescribeZonesResponse;
 const DeleteMultiPathGatewayRequest = models.DeleteMultiPathGatewayRequest;
 const DeleteCustomErrorPageRequest = models.DeleteCustomErrorPageRequest;
 const CustomField = models.CustomField;
+const RangeOriginPullParameters = models.RangeOriginPullParameters;
 const ApplyFreeCertificateResponse = models.ApplyFreeCertificateResponse;
 const FloatTimingTypeValue = models.FloatTimingTypeValue;
 const BrowserImpersonationDetectionAction = models.BrowserImpersonationDetectionAction;
 const CacheKeyHeader = models.CacheKeyHeader;
 const DeleteZoneRequest = models.DeleteZoneRequest;
-const RangeOriginPullParameters = models.RangeOriginPullParameters;
+const DeleteFunctionResponse = models.DeleteFunctionResponse;
 const BotManagedRule = models.BotManagedRule;
 const CurrentOriginACL = models.CurrentOriginACL;
 const DescribeIPGroupReferencesResponse = models.DescribeIPGroupReferencesResponse;
@@ -210,7 +213,7 @@ const SmartRoutingParameters = models.SmartRoutingParameters;
 const DisableOriginACLResponse = models.DisableOriginACLResponse;
 const CreateFunctionRuleResponse = models.CreateFunctionRuleResponse;
 const CreateMultiPathGatewaySecretKeyRequest = models.CreateMultiPathGatewaySecretKeyRequest;
-const HTTPUpstreamTimeoutParameters = models.HTTPUpstreamTimeoutParameters;
+const DeleteCustomGroupResponse = models.DeleteCustomGroupResponse;
 const DescribeMultiPathGatewayRequest = models.DescribeMultiPathGatewayRequest;
 const PrivateParameter = models.PrivateParameter;
 const CacheKeyConfigParameters = models.CacheKeyConfigParameters;
@@ -241,7 +244,7 @@ const CreateL4ProxyRulesRequest = models.CreateL4ProxyRulesRequest;
 const DescribeDDoSAttackTopDataResponse = models.DescribeDDoSAttackTopDataResponse;
 const SubRule = models.SubRule;
 const ModifyPrefetchOriginLimitResponse = models.ModifyPrefetchOriginLimitResponse;
-const ModifyMultiPathGatewayRequest = models.ModifyMultiPathGatewayRequest;
+const DescribeCustomGroupRequest = models.DescribeCustomGroupRequest;
 const LoadBalancer = models.LoadBalancer;
 const CustomExpressionField = models.CustomExpressionField;
 const DescribeFunctionReplicasResponse = models.DescribeFunctionReplicasResponse;
@@ -255,7 +258,7 @@ const MaxAge = models.MaxAge;
 const DescribeCustomErrorPagesResponse = models.DescribeCustomErrorPagesResponse;
 const DeleteApplicationProxyResponse = models.DeleteApplicationProxyResponse;
 const AlgDetectRule = models.AlgDetectRule;
-const SecEntryValue = models.SecEntryValue;
+const ModifyOriginACLRequest = models.ModifyOriginACLRequest;
 const DescribeSecurityAPIResourceRequest = models.DescribeSecurityAPIResourceRequest;
 const OriginACLFamilyInfo = models.OriginACLFamilyInfo;
 const DiffIPWhitelist = models.DiffIPWhitelist;
@@ -313,8 +316,8 @@ const ModifyRuleResponse = models.ModifyRuleResponse;
 const ApplicationProxyRule = models.ApplicationProxyRule;
 const UpstreamCertInfo = models.UpstreamCertInfo;
 const Zone = models.Zone;
-const RuleNormalActionParams = models.RuleNormalActionParams;
-const ErrorPageParameters = models.ErrorPageParameters;
+const HTTPUpstreamTimeoutParameters = models.HTTPUpstreamTimeoutParameters;
+const DescribeCustomGroupReferencesRequest = models.DescribeCustomGroupReferencesRequest;
 const DescribeRulesSettingResponse = models.DescribeRulesSettingResponse;
 const BindSecurityTemplateToEntityResponse = models.BindSecurityTemplateToEntityResponse;
 const BasicBotSettings = models.BasicBotSettings;
@@ -409,6 +412,7 @@ const CacheKey = models.CacheKey;
 const DownloadL4LogsResponse = models.DownloadL4LogsResponse;
 const DescribeMultiPathGatewayOriginACLResponse = models.DescribeMultiPathGatewayOriginACLResponse;
 const BindSharedCNAMERequest = models.BindSharedCNAMERequest;
+const CreateCustomGroupResponse = models.CreateCustomGroupResponse;
 const IpTableConfig = models.IpTableConfig;
 const ModifyApplicationProxyStatusRequest = models.ModifyApplicationProxyStatusRequest;
 const DeleteOriginGroupResponse = models.DeleteOriginGroupResponse;
@@ -452,9 +456,11 @@ const AccessURLRedirectParameters = models.AccessURLRedirectParameters;
 const CacheConfigParameters = models.CacheConfigParameters;
 const InferenceServiceDeploymentRecord = models.InferenceServiceDeploymentRecord;
 const FunctionComponentBinding = models.FunctionComponentBinding;
-const CreateL4ProxyResponse = models.CreateL4ProxyResponse;
+const DeleteCustomGroupRequest = models.DeleteCustomGroupRequest;
 const CacheKeyParameters = models.CacheKeyParameters;
 const ModifyFunctionResponse = models.ModifyFunctionResponse;
+const ModifyMultiPathGatewayRequest = models.ModifyMultiPathGatewayRequest;
+const CustomGroupItem = models.CustomGroupItem;
 const CreateL4ProxyRulesResponse = models.CreateL4ProxyRulesResponse;
 const DescribeOriginGroupRequest = models.DescribeOriginGroupRequest;
 const KnownBotCategories = models.KnownBotCategories;
@@ -487,7 +493,7 @@ const UpstreamURLRewriteParameters = models.UpstreamURLRewriteParameters;
 const FailReason = models.FailReason;
 const DescribeL4ProxyResponse = models.DescribeL4ProxyResponse;
 const ModifyHostsCertificateRequest = models.ModifyHostsCertificateRequest;
-const ModifyOriginACLRequest = models.ModifyOriginACLRequest;
+const ModifyCustomGroupResponse = models.ModifyCustomGroupResponse;
 const ModifyOriginGroupResponse = models.ModifyOriginGroupResponse;
 const DeleteAccelerationDomainsRequest = models.DeleteAccelerationDomainsRequest;
 const RenewPlanResponse = models.RenewPlanResponse;
@@ -514,7 +520,7 @@ const UpstreamHTTP2Parameters = models.UpstreamHTTP2Parameters;
 const ModifyAliasDomainRequest = models.ModifyAliasDomainRequest;
 const OriginInfo = models.OriginInfo;
 const CreateDnsRecordRequest = models.CreateDnsRecordRequest;
-const WafRule = models.WafRule;
+const ModifyCustomGroupRequest = models.ModifyCustomGroupRequest;
 const BrowserImpersonationDetection = models.BrowserImpersonationDetection;
 const ModifyApplicationProxyRequest = models.ModifyApplicationProxyRequest;
 const DomainDDoSProtection = models.DomainDDoSProtection;
@@ -539,6 +545,7 @@ const OriginHealthStatus = models.OriginHealthStatus;
 const CustomVariableOperationRuleBranch = models.CustomVariableOperationRuleBranch;
 const Grpc = models.Grpc;
 const CreateAliasDomainResponse = models.CreateAliasDomainResponse;
+const CreateCustomGroupRequest = models.CreateCustomGroupRequest;
 const ClientIpCountry = models.ClientIpCountry;
 const DeleteSecurityClientAttesterRequest = models.DeleteSecurityClientAttesterRequest;
 const DeleteApplicationProxyRuleRequest = models.DeleteApplicationProxyRuleRequest;
@@ -555,6 +562,7 @@ const SetParameters = models.SetParameters;
 const BotManagementCustomRules = models.BotManagementCustomRules;
 const MultiPathGatewayNextOriginACL = models.MultiPathGatewayNextOriginACL;
 const RuleChoicePropertiesItem = models.RuleChoicePropertiesItem;
+const WafRule = models.WafRule;
 const DescribeSecurityTemplateBindingsResponse = models.DescribeSecurityTemplateBindingsResponse;
 const SetContentIdentifierParameters = models.SetContentIdentifierParameters;
 const ModifyAliasDomainStatusResponse = models.ModifyAliasDomainStatusResponse;
@@ -581,14 +589,14 @@ const CreateL4ProxyRequest = models.CreateL4ProxyRequest;
 const InferenceEnvironmentVariable = models.InferenceEnvironmentVariable;
 const CreatePlanResponse = models.CreatePlanResponse;
 const DescribeApplicationProxiesRequest = models.DescribeApplicationProxiesRequest;
-const DescribeIPGroupReferencesRequest = models.DescribeIPGroupReferencesRequest;
+const DescribeContentQuotaRequest = models.DescribeContentQuotaRequest;
 const AllowActionParameters = models.AllowActionParameters;
 const LogItem = models.LogItem;
 const InferenceResourceConfigForModify = models.InferenceResourceConfigForModify;
 const Hsts = models.Hsts;
 const OwnershipVerification = models.OwnershipVerification;
 const CreateRuleRequest = models.CreateRuleRequest;
-const ModifyL4ProxyStatusRequest = models.ModifyL4ProxyStatusRequest;
+const DescribeCustomGroupReferencesResponse = models.DescribeCustomGroupReferencesResponse;
 const DescribeSecurityPolicyResponse = models.DescribeSecurityPolicyResponse;
 const Plan = models.Plan;
 const DescribeInferenceServiceMonitorDataRequest = models.DescribeInferenceServiceMonitorDataRequest;
@@ -631,6 +639,7 @@ const FollowOrigin = models.FollowOrigin;
 const EdgeKVDeleteRequest = models.EdgeKVDeleteRequest;
 const DescribeMultiPathGatewayResponse = models.DescribeMultiPathGatewayResponse;
 const IPRegionInfo = models.IPRegionInfo;
+const CustomGroupReference = models.CustomGroupReference;
 const DestroyPlanResponse = models.DestroyPlanResponse;
 const CreateSecurityAPIResourceRequest = models.CreateSecurityAPIResourceRequest;
 const TLSConfigParameters = models.TLSConfigParameters;
@@ -704,6 +713,7 @@ const ModifyApplicationProxyRuleStatusResponse = models.ModifyApplicationProxyRu
 const DisableOriginACLRequest = models.DisableOriginACLRequest;
 const TCCaptchaOption = models.TCCaptchaOption;
 const ClientIPCountryParameters = models.ClientIPCountryParameters;
+const DescribeInferenceServicesRequest = models.DescribeInferenceServicesRequest;
 const IncreasePlanQuotaResponse = models.IncreasePlanQuotaResponse;
 const DescribeIPRegionResponse = models.DescribeIPRegionResponse;
 const DescribeAvailablePlansRequest = models.DescribeAvailablePlansRequest;
@@ -755,9 +765,11 @@ const TemplateScope = models.TemplateScope;
 const AICrawlerDetection = models.AICrawlerDetection;
 const ErrorPage = models.ErrorPage;
 const APIResource = models.APIResource;
+const SecEntryValue = models.SecEntryValue;
 const HTTP2Parameters = models.HTTP2Parameters;
 const DescribeOverviewL7DataRequest = models.DescribeOverviewL7DataRequest;
 const CreateMultiPathGatewayRequest = models.CreateMultiPathGatewayRequest;
+const RuleNormalActionParams = models.RuleNormalActionParams;
 const DeleteSharedCNAMEResponse = models.DeleteSharedCNAMEResponse;
 const ModifyMultiPathGatewaySecretKeyResponse = models.ModifyMultiPathGatewaySecretKeyResponse;
 const DescribeMultiPathGatewaySecretKeyRequest = models.DescribeMultiPathGatewaySecretKeyRequest;
@@ -765,7 +777,7 @@ const DDoSBlockData = models.DDoSBlockData;
 const IPSSLSetting = models.IPSSLSetting;
 const ModifyFunctionComponentBindingsRequest = models.ModifyFunctionComponentBindingsRequest;
 const ModifyZoneCustomVariablesRequest = models.ModifyZoneCustomVariablesRequest;
-const DescribeContentQuotaRequest = models.DescribeContentQuotaRequest;
+const DescribeIPGroupReferencesRequest = models.DescribeIPGroupReferencesRequest;
 const DescribeAvailableOriginACLFamilyRequest = models.DescribeAvailableOriginACLFamilyRequest;
 const ModifyFunctionReplicaRequest = models.ModifyFunctionReplicaRequest;
 const DescribeMultiPathGatewaysRequest = models.DescribeMultiPathGatewaysRequest;
@@ -781,7 +793,7 @@ const HSTSParameters = models.HSTSParameters;
 const Tag = models.Tag;
 const DeleteSecurityAPIResourceResponse = models.DeleteSecurityAPIResourceResponse;
 const BindZoneToPlanRequest = models.BindZoneToPlanRequest;
-const DeleteFunctionResponse = models.DeleteFunctionResponse;
+const DescribeCustomGroupsRequest = models.DescribeCustomGroupsRequest;
 const BotManagementLite = models.BotManagementLite;
 const IPWhitelist = models.IPWhitelist;
 const DescribeSharedCNAMERequest = models.DescribeSharedCNAMERequest;
@@ -795,12 +807,14 @@ const ModifyApplicationProxyStatusResponse = models.ModifyApplicationProxyStatus
 const DescribeInferenceHardwareSpecificationsRequest = models.DescribeInferenceHardwareSpecificationsRequest;
 const DescribeMultiPathGatewayLineResponse = models.DescribeMultiPathGatewayLineResponse;
 const OriginGroupInLoadBalancer = models.OriginGroupInLoadBalancer;
+const FunctionRuleCondition = models.FunctionRuleCondition;
 const HTTPResponseParameters = models.HTTPResponseParameters;
 const DescribeEdgeKVNamespacesRequest = models.DescribeEdgeKVNamespacesRequest;
 const UpstreamRequestParameters = models.UpstreamRequestParameters;
 const ModifyMultiPathGatewayStatusRequest = models.ModifyMultiPathGatewayStatusRequest;
 const DeleteSecurityClientAttesterResponse = models.DeleteSecurityClientAttesterResponse;
 const TCRCEOption = models.TCRCEOption;
+const ErrorPageParameters = models.ErrorPageParameters;
 const NsVerification = models.NsVerification;
 const AccelerateMainland = models.AccelerateMainland;
 const ChallengeActionParameters = models.ChallengeActionParameters;
@@ -818,7 +832,8 @@ const Filter = models.Filter;
 const CreateAccelerationDomainResponse = models.CreateAccelerationDomainResponse;
 const ModifyAccelerationDomainStatusesRequest = models.ModifyAccelerationDomainStatusesRequest;
 const CreateZoneResponse = models.CreateZoneResponse;
-const FunctionRuleCondition = models.FunctionRuleCondition;
+const CreateL4ProxyResponse = models.CreateL4ProxyResponse;
+const CustomGroup = models.CustomGroup;
 const EdgeKVPutRequest = models.EdgeKVPutRequest;
 const EdgeKVPutResponse = models.EdgeKVPutResponse;
 const DeleteLoadBalancerResponse = models.DeleteLoadBalancerResponse;
@@ -1341,6 +1356,17 @@ You can obtain the designated CNAME domain name assigned by EdgeOne for the inte
     }
 
     /**
+     * This API is used to delete a specified security IP group. Note that the security IP group cannot be deleted if it is referenced in a rule.
+     * @param {DeleteSecurityIPGroupRequest} req
+     * @param {function(string, DeleteSecurityIPGroupResponse):void} cb
+     * @public
+     */
+    DeleteSecurityIPGroup(req, cb) {
+        let resp = new DeleteSecurityIPGroupResponse();
+        this.request("DeleteSecurityIPGroup", req, resp, cb);
+    }
+
+    /**
      * This API is used to query policy configurations that reference a specified IP group.
      * @param {DescribeIPGroupReferencesRequest} req
      * @param {function(string, DescribeIPGroupReferencesResponse):void} cb
@@ -1349,6 +1375,17 @@ You can obtain the designated CNAME domain name assigned by EdgeOne for the inte
     DescribeIPGroupReferences(req, cb) {
         let resp = new DescribeIPGroupReferencesResponse();
         this.request("DescribeIPGroupReferences", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify client authentication options.
+     * @param {ModifySecurityClientAttesterRequest} req
+     * @param {function(string, ModifySecurityClientAttesterResponse):void} cb
+     * @public
+     */
+    ModifySecurityClientAttester(req, cb) {
+        let resp = new ModifySecurityClientAttesterResponse();
+        this.request("ModifySecurityClientAttester", req, resp, cb);
     }
 
     /**
@@ -1432,6 +1469,17 @@ For sites connected via the CNAME, if you have not verified the ownership of the
     }
 
     /**
+     * This API is used to modify the content of a custom group. GroupType cannot be modified after creation. When modifying entries in the group, you can specify replacement, append, or removal operations through GroupItemOperation.
+     * @param {ModifyCustomGroupRequest} req
+     * @param {function(string, ModifyCustomGroupResponse):void} cb
+     * @public
+     */
+    ModifyCustomGroup(req, cb) {
+        let resp = new ModifyCustomGroupResponse();
+        this.request("ModifyCustomGroup", req, resp, cb);
+    }
+
+    /**
      * This API is used to create lines integrated with the multi-channel security acceleration gateway, including EdgeOne Layer-4 proxy and custom lines.
      * @param {CreateMultiPathGatewayLineRequest} req
      * @param {function(string, CreateMultiPathGatewayLineResponse):void} cb
@@ -1488,14 +1536,25 @@ The feature is only supported in the enterprise plan and is currently in closed 
     }
 
     /**
-     * This API is used to obtain detailed information about a version in version management mode. The response includes the version ID, description, status, creation time, configuration group information, and the content of the version configuration file. The version management feature is currently undergoing beta testing and is accessible only to users on the whitelist.
-     * @param {DescribeConfigGroupVersionDetailRequest} req
-     * @param {function(string, DescribeConfigGroupVersionDetailResponse):void} cb
+     * This API is used to query the list of custom groups under a specified site. This API returns only the first 500 entries of each custom group. To query all entries in a group, use the DescribeSecurityCustomGroup API.
+     * @param {DescribeCustomGroupsRequest} req
+     * @param {function(string, DescribeCustomGroupsResponse):void} cb
      * @public
      */
-    DescribeConfigGroupVersionDetail(req, cb) {
-        let resp = new DescribeConfigGroupVersionDetailResponse();
-        this.request("DescribeConfigGroupVersionDetail", req, resp, cb);
+    DescribeCustomGroups(req, cb) {
+        let resp = new DescribeCustomGroupsResponse();
+        this.request("DescribeCustomGroups", req, resp, cb);
+    }
+
+    /**
+     * Create an inference API Token for authenticating access to the inference service. The Token content is returned only once when creating. Each site can create up to 100 tokens.
+     * @param {CreateInferenceAPITokenRequest} req
+     * @param {function(string, CreateInferenceAPITokenResponse):void} cb
+     * @public
+     */
+    CreateInferenceAPIToken(req, cb) {
+        let resp = new CreateInferenceAPITokenResponse();
+        this.request("CreateInferenceAPIToken", req, resp, cb);
     }
 
     /**
@@ -1552,6 +1611,17 @@ The feature is only supported in the enterprise plan and is currently in closed 
     DescribePrefetchTasks(req, cb) {
         let resp = new DescribePrefetchTasksResponse();
         this.request("DescribePrefetchTasks", req, resp, cb);
+    }
+
+    /**
+     * This API is used to obtain the security policy configuration that uses a custom group.
+     * @param {DescribeCustomGroupReferencesRequest} req
+     * @param {function(string, DescribeCustomGroupReferencesResponse):void} cb
+     * @public
+     */
+    DescribeCustomGroupReferences(req, cb) {
+        let resp = new DescribeCustomGroupReferencesResponse();
+        this.request("DescribeCustomGroupReferences", req, resp, cb);
     }
 
     /**
@@ -1875,14 +1945,14 @@ For sites connected via the NS, you can query whether the NS is successfully swi
     }
 
     /**
-     * Create an inference API Token for authenticating access to the inference service. The Token content is returned only once when creating. Each site can create up to 100 tokens.
-     * @param {CreateInferenceAPITokenRequest} req
-     * @param {function(string, CreateInferenceAPITokenResponse):void} cb
+     * This API is used to obtain detailed information about a version in version management mode. The response includes the version ID, description, status, creation time, configuration group information, and the content of the version configuration file. The version management feature is currently undergoing beta testing and is accessible only to users on the whitelist.
+     * @param {DescribeConfigGroupVersionDetailRequest} req
+     * @param {function(string, DescribeConfigGroupVersionDetailResponse):void} cb
      * @public
      */
-    CreateInferenceAPIToken(req, cb) {
-        let resp = new CreateInferenceAPITokenResponse();
-        this.request("CreateInferenceAPIToken", req, resp, cb);
+    DescribeConfigGroupVersionDetail(req, cb) {
+        let resp = new DescribeConfigGroupVersionDetailResponse();
+        this.request("DescribeConfigGroupVersionDetail", req, resp, cb);
     }
 
     /**
@@ -2000,17 +2070,14 @@ The feature is only supported in the enterprise plan and is currently in closed 
     }
 
     /**
-     * This API is used to query the top N data of the L7 domain name business by specified dimension.
-Create and bind policy Query instance Reset instance access password.
-This API is used to query data with a delay of about 10 minutes. It is recommended to pull data from at least 10 minutes before the current time.
-This API is used to return post-protection traffic request data by default. Users can query defended data in `Filters.mitigatedByWebSecurity`.
-     * @param {DescribeTopL7AnalysisDataRequest} req
-     * @param {function(string, DescribeTopL7AnalysisDataResponse):void} cb
+     * This API is used to query the detailed information of a custom group, including all entries in the group (returned with pagination via Limit/Offset). The DescribeCustomGroups list API returns up to the first 500 entries for each group. To obtain all entries, use this API. The GroupId can be obtained from the response of CreateCustomGroup or by querying DescribeCustomGroups.
+     * @param {DescribeCustomGroupRequest} req
+     * @param {function(string, DescribeCustomGroupResponse):void} cb
      * @public
      */
-    DescribeTopL7AnalysisData(req, cb) {
-        let resp = new DescribeTopL7AnalysisDataResponse();
-        this.request("DescribeTopL7AnalysisData", req, resp, cb);
+    DescribeCustomGroup(req, cb) {
+        let resp = new DescribeCustomGroupResponse();
+        this.request("DescribeCustomGroup", req, resp, cb);
     }
 
     /**
@@ -2202,6 +2269,20 @@ Notes:
     DescribeTimingL7AnalysisData(req, cb) {
         let resp = new DescribeTimingL7AnalysisDataResponse();
         this.request("DescribeTimingL7AnalysisData", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the top N data of the L7 domain name business by specified dimension.
+Create and bind policy Query instance Reset instance access password.
+This API is used to query data with a delay of about 10 minutes. It is recommended to pull data from at least 10 minutes before the current time.
+This API is used to return post-protection traffic request data by default. Users can query defended data in `Filters.mitigatedByWebSecurity`.
+     * @param {DescribeTopL7AnalysisDataRequest} req
+     * @param {function(string, DescribeTopL7AnalysisDataResponse):void} cb
+     * @public
+     */
+    DescribeTopL7AnalysisData(req, cb) {
+        let resp = new DescribeTopL7AnalysisDataResponse();
+        this.request("DescribeTopL7AnalysisData", req, resp, cb);
     }
 
     /**
@@ -2684,14 +2765,14 @@ After the environment variables are set, they can be used in the function code. 
     }
 
     /**
-     * This API is used to modify client authentication options.
-     * @param {ModifySecurityClientAttesterRequest} req
-     * @param {function(string, ModifySecurityClientAttesterResponse):void} cb
+     * This API is used to create a custom group. A custom group is used to centrally manage a set of reusable matching entries. For example, you can save multiple JA3/JA4 TLS fingerprints as a TLS fingerprint group and directly reference the group in security rules, avoiding the need to maintain the same fingerprint list in multiple rules.
+     * @param {CreateCustomGroupRequest} req
+     * @param {function(string, CreateCustomGroupResponse):void} cb
      * @public
      */
-    ModifySecurityClientAttester(req, cb) {
-        let resp = new ModifySecurityClientAttesterResponse();
-        this.request("ModifySecurityClientAttester", req, resp, cb);
+    CreateCustomGroup(req, cb) {
+        let resp = new CreateCustomGroupResponse();
+        this.request("CreateCustomGroup", req, resp, cb);
     }
 
     /**
@@ -3192,14 +3273,14 @@ To use an external certificate, upload the certificate to [SSL Certificates Cons
     }
 
     /**
-     * This API is used to delete a specified security IP group. Note that the security IP group cannot be deleted if it is referenced in a rule.
-     * @param {DeleteSecurityIPGroupRequest} req
-     * @param {function(string, DeleteSecurityIPGroupResponse):void} cb
+     * This API is used to delete a specified custom group. If the group is referenced by a rule, deletion is not allowed. Remove the reference first.
+     * @param {DeleteCustomGroupRequest} req
+     * @param {function(string, DeleteCustomGroupResponse):void} cb
      * @public
      */
-    DeleteSecurityIPGroup(req, cb) {
-        let resp = new DeleteSecurityIPGroupResponse();
-        this.request("DeleteSecurityIPGroup", req, resp, cb);
+    DeleteCustomGroup(req, cb) {
+        let resp = new DeleteCustomGroupResponse();
+        this.request("DeleteCustomGroup", req, resp, cb);
     }
 
     /**

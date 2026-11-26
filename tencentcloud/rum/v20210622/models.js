@@ -17,119 +17,6 @@
 const AbstractModel = require("../../common/abstract_model");
 
 /**
- * CreateTawInstance request structure.
- * @class
- */
-class CreateTawInstanceRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Region ID (at least greater than 0)
-         * @type {number || null}
-         */
-        this.AreaId = null;
-
-        /**
-         * Billing type (1: Pay-as-you-go).
-         * @type {number || null}
-         */
-        this.ChargeType = null;
-
-        /**
-         * Data retention period (at least greater than 0)
-         * @type {number || null}
-         */
-        this.DataRetentionDays = null;
-
-        /**
-         * Instance name (up to 255 bytes)
-         * @type {string || null}
-         */
-        this.InstanceName = null;
-
-        /**
-         * Tag list
-         * @type {Array.<Tag> || null}
-         */
-        this.Tags = null;
-
-        /**
-         * Instance description (up to 1,024 bytes)
-         * @type {string || null}
-         */
-        this.InstanceDesc = null;
-
-        /**
-         * Number of data entries reported per day
-         * @type {string || null}
-         */
-        this.CountNum = null;
-
-        /**
-         * Billing for data storage
-         * @type {string || null}
-         */
-        this.PeriodRetain = null;
-
-        /**
-         * Instance purchase channel. Valid value: `cdn`.
-         * @type {string || null}
-         */
-        this.BuyingChannel = null;
-
-        /**
-         * Type of prepaid resource pack (only required for prepaid mode)
-         * @type {number || null}
-         */
-        this.ResourcePackageType = null;
-
-        /**
-         * The number of prepaid resource packs (only required for prepaid mode)
-         * @type {number || null}
-         */
-        this.ResourcePackageNum = null;
-
-        /**
-         * Instance type. `1`: Web; `2`: Application
-         * @type {number || null}
-         */
-        this.InstanceType = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.AreaId = 'AreaId' in params ? params.AreaId : null;
-        this.ChargeType = 'ChargeType' in params ? params.ChargeType : null;
-        this.DataRetentionDays = 'DataRetentionDays' in params ? params.DataRetentionDays : null;
-        this.InstanceName = 'InstanceName' in params ? params.InstanceName : null;
-
-        if (params.Tags) {
-            this.Tags = new Array();
-            for (let z in params.Tags) {
-                let obj = new Tag();
-                obj.deserialize(params.Tags[z]);
-                this.Tags.push(obj);
-            }
-        }
-        this.InstanceDesc = 'InstanceDesc' in params ? params.InstanceDesc : null;
-        this.CountNum = 'CountNum' in params ? params.CountNum : null;
-        this.PeriodRetain = 'PeriodRetain' in params ? params.PeriodRetain : null;
-        this.BuyingChannel = 'BuyingChannel' in params ? params.BuyingChannel : null;
-        this.ResourcePackageType = 'ResourcePackageType' in params ? params.ResourcePackageType : null;
-        this.ResourcePackageNum = 'ResourcePackageNum' in params ? params.ResourcePackageNum : null;
-        this.InstanceType = 'InstanceType' in params ? params.InstanceType : null;
-
-    }
-}
-
-/**
  * DescribeDataFetchProject request structure.
  * @class
  */
@@ -361,49 +248,6 @@ class DescribeDataResponse extends  AbstractModel {
 }
 
 /**
- * CreateTawInstance response structure.
- * @class
- */
-class CreateTawInstanceResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Instance ID
-         * @type {string || null}
-         */
-        this.InstanceId = null;
-
-        /**
-         * ID of prepaid order
-Note: This field may return null, indicating that no valid values can be obtained.
-         * @type {string || null}
-         */
-        this.DealName = null;
-
-        /**
-         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.InstanceId = 'InstanceId' in params ? params.InstanceId : null;
-        this.DealName = 'DealName' in params ? params.DealName : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
  * DeleteProject request structure.
  * @class
  */
@@ -562,41 +406,6 @@ class DescribeTawInstancesRequest extends  AbstractModel {
             }
         }
         this.IsDemo = 'IsDemo' in params ? params.IsDemo : null;
-
-    }
-}
-
-/**
- * DeleteOfflineLogConfig response structure.
- * @class
- */
-class DeleteOfflineLogConfigResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * API call information
-         * @type {string || null}
-         */
-        this.Msg = null;
-
-        /**
-         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.Msg = 'Msg' in params ? params.Msg : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -1141,83 +950,6 @@ class DescribeDataStaticProjectV2Response extends  AbstractModel {
 }
 
 /**
- * DescribeLogList request structure.
- * @class
- */
-class DescribeLogListRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Sorting order (required). Valid values: `desc`, `asc`.
-         * @type {string || null}
-         */
-        this.Sort = null;
-
-        /**
-         * This parameter is required. Valid values: `searchlog`, `histogram`.
-         * @type {string || null}
-         */
-        this.ActionType = null;
-
-        /**
-         * Project ID (required)
-         * @type {number || null}
-         */
-        this.ID = null;
-
-        /**
-         * Start time (required)
-         * @type {string || null}
-         */
-        this.StartTime = null;
-
-        /**
-         * The number of raw logs returned for a single query. This parameter is required. Maximum value: 100.
-         * @type {number || null}
-         */
-        this.Limit = null;
-
-        /**
-         * Context, which is used to load more logs. Pass through the last `Context` value returned to get more log content (up to 10,000 raw logs). It will expire after 1 hour
-         * @type {string || null}
-         */
-        this.Context = null;
-
-        /**
-         * Query statement, which is required and can contain up to 4,096 characters, such as "id:120001 AND type:\"log\"".
-         * @type {string || null}
-         */
-        this.Query = null;
-
-        /**
-         * End time (required)
-         * @type {string || null}
-         */
-        this.EndTime = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.Sort = 'Sort' in params ? params.Sort : null;
-        this.ActionType = 'ActionType' in params ? params.ActionType : null;
-        this.ID = 'ID' in params ? params.ID : null;
-        this.StartTime = 'StartTime' in params ? params.StartTime : null;
-        this.Limit = 'Limit' in params ? params.Limit : null;
-        this.Context = 'Context' in params ? params.Context : null;
-        this.Query = 'Query' in params ? params.Query : null;
-        this.EndTime = 'EndTime' in params ? params.EndTime : null;
-
-    }
-}
-
-/**
  * DescribeError response structure.
  * @class
  */
@@ -1297,76 +1029,6 @@ class DeleteWhitelistResponse extends  AbstractModel {
         }
         this.Msg = 'Msg' in params ? params.Msg : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * CreateLogExport request structure.
- * @class
- */
-class CreateLogExportRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Project ID
-         * @type {number || null}
-         */
-        this.ID = null;
-
-        /**
-         * Log export start time
-         * @type {string || null}
-         */
-        this.StartTime = null;
-
-        /**
-         * Log export end time
-         * @type {string || null}
-         */
-        this.EndTime = null;
-
-        /**
-         * Log export search statement
-         * @type {string || null}
-         */
-        this.Query = null;
-
-        /**
-         * Number of logs to be exported. Maximum value: 10 million
-         * @type {number || null}
-         */
-        this.Count = null;
-
-        /**
-         * Exported log sorting order by time. Valid values: asc: ascending; desc: descending. Default value: desc
-         * @type {string || null}
-         */
-        this.Order = null;
-
-        /**
-         * Exported log data format. Valid values: json, csv. Default value: json
-         * @type {string || null}
-         */
-        this.Format = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ID = 'ID' in params ? params.ID : null;
-        this.StartTime = 'StartTime' in params ? params.StartTime : null;
-        this.EndTime = 'EndTime' in params ? params.EndTime : null;
-        this.Query = 'Query' in params ? params.Query : null;
-        this.Count = 'Count' in params ? params.Count : null;
-        this.Order = 'Order' in params ? params.Order : null;
-        this.Format = 'Format' in params ? params.Format : null;
 
     }
 }
@@ -1453,41 +1115,6 @@ class RumUvInfo extends  AbstractModel {
         this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
         this.Uv = 'Uv' in params ? params.Uv : null;
         this.CreateTime = 'CreateTime' in params ? params.CreateTime : null;
-
-    }
-}
-
-/**
- * DescribeOfflineLogs request structure.
- * @class
- */
-class DescribeOfflineLogsRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Unique project key for reporting
-         * @type {string || null}
-         */
-        this.ProjectKey = null;
-
-        /**
-         * List of offline log file IDs
-         * @type {Array.<string> || null}
-         */
-        this.FileIDs = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ProjectKey = 'ProjectKey' in params ? params.ProjectKey : null;
-        this.FileIDs = 'FileIDs' in params ? params.FileIDs : null;
 
     }
 }
@@ -1775,41 +1402,6 @@ class DescribeDataReportCountRequest extends  AbstractModel {
         this.ID = 'ID' in params ? params.ID : null;
         this.ReportType = 'ReportType' in params ? params.ReportType : null;
         this.InstanceID = 'InstanceID' in params ? params.InstanceID : null;
-
-    }
-}
-
-/**
- * DeleteOfflineLogRecord request structure.
- * @class
- */
-class DeleteOfflineLogRecordRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Unique project key for reporting
-         * @type {string || null}
-         */
-        this.ProjectKey = null;
-
-        /**
-         * Offline log file ID
-         * @type {string || null}
-         */
-        this.FileID = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ProjectKey = 'ProjectKey' in params ? params.ProjectKey : null;
-        this.FileID = 'FileID' in params ? params.FileID : null;
 
     }
 }
@@ -2126,41 +1718,6 @@ class CreateReleaseFileRequest extends  AbstractModel {
                 this.Files.push(obj);
             }
         }
-
-    }
-}
-
-/**
- * DeleteOfflineLogRecord response structure.
- * @class
- */
-class DeleteOfflineLogRecordResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * API call information
-         * @type {string || null}
-         */
-        this.Msg = null;
-
-        /**
-         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.Msg = 'Msg' in params ? params.Msg : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -2736,60 +2293,24 @@ class DescribeDataFetchUrlV2Response extends  AbstractModel {
 }
 
 /**
- * CreateProject request structure.
+ * DescribeRumGroupLog response structure.
  * @class
  */
-class CreateProjectRequest extends  AbstractModel {
+class DescribeRumGroupLogResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Name of the created project (required and up to 200 characters)
+         * Response string
          * @type {string || null}
          */
-        this.Name = null;
+        this.Result = null;
 
         /**
-         * Business system ID
+         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
          * @type {string || null}
          */
-        this.InstanceID = null;
-
-        /**
-         * Project sampling rate (greater than or equal to 0)
-         * @type {string || null}
-         */
-        this.Rate = null;
-
-        /**
-         * Whether to enable aggregation
-         * @type {number || null}
-         */
-        this.EnableURLGroup = null;
-
-        /**
-         * Project type (valid values: "web", "mp", "android", "ios", "node", "hippy", "weex", "viola", "rn")
-         * @type {string || null}
-         */
-        this.Type = null;
-
-        /**
-         * Repository address of the project (optional and up to 256 characters)
-         * @type {string || null}
-         */
-        this.Repo = null;
-
-        /**
-         * Webpage address of the project (optional and up to 256 characters)
-         * @type {string || null}
-         */
-        this.URL = null;
-
-        /**
-         * Description of the created project (optional and up to 1,000 characters)
-         * @type {string || null}
-         */
-        this.Desc = null;
+        this.RequestId = null;
 
     }
 
@@ -2800,14 +2321,8 @@ class CreateProjectRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Name = 'Name' in params ? params.Name : null;
-        this.InstanceID = 'InstanceID' in params ? params.InstanceID : null;
-        this.Rate = 'Rate' in params ? params.Rate : null;
-        this.EnableURLGroup = 'EnableURLGroup' in params ? params.EnableURLGroup : null;
-        this.Type = 'Type' in params ? params.Type : null;
-        this.Repo = 'Repo' in params ? params.Repo : null;
-        this.URL = 'URL' in params ? params.URL : null;
-        this.Desc = 'Desc' in params ? params.Desc : null;
+        this.Result = 'Result' in params ? params.Result : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -3023,48 +2538,6 @@ class ModifyInstanceResponse extends  AbstractModel {
 }
 
 /**
- * DescribeOfflineLogRecords response structure.
- * @class
- */
-class DescribeOfflineLogRecordsResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * API call information
-         * @type {string || null}
-         */
-        this.Msg = null;
-
-        /**
-         * Array of record IDs
-         * @type {Array.<string> || null}
-         */
-        this.RecordSet = null;
-
-        /**
-         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.Msg = 'Msg' in params ? params.Msg : null;
-        this.RecordSet = 'RecordSet' in params ? params.RecordSet : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
  * DeleteStarProject request structure.
  * @class
  */
@@ -3123,49 +2596,6 @@ class DescribeWhitelistsRequest extends  AbstractModel {
             return;
         }
         this.InstanceID = 'InstanceID' in params ? params.InstanceID : null;
-
-    }
-}
-
-/**
- * DescribeLogExports response structure.
- * @class
- */
-class DescribeLogExportsResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * List of log export records
-         * @type {Array.<LogExport> || null}
-         */
-        this.LogExportSet = null;
-
-        /**
-         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-
-        if (params.LogExportSet) {
-            this.LogExportSet = new Array();
-            for (let z in params.LogExportSet) {
-                let obj = new LogExport();
-                obj.deserialize(params.LogExportSet[z]);
-                this.LogExportSet.push(obj);
-            }
-        }
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -3276,24 +2706,24 @@ class DescribeDataReportCountV2Request extends  AbstractModel {
 }
 
 /**
- * CreateStarProject request structure.
+ * DescribeDataPerformancePageV2 response structure.
  * @class
  */
-class CreateStarProjectRequest extends  AbstractModel {
+class DescribeDataPerformancePageV2Response extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Instance ID, such as taw-123
+         * Return value.
          * @type {string || null}
          */
-        this.InstanceID = null;
+        this.Result = null;
 
         /**
-         * Project ID
-         * @type {number || null}
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
          */
-        this.ID = null;
+        this.RequestId = null;
 
     }
 
@@ -3304,8 +2734,8 @@ class CreateStarProjectRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.InstanceID = 'InstanceID' in params ? params.InstanceID : null;
-        this.ID = 'ID' in params ? params.ID : null;
+        this.Result = 'Result' in params ? params.Result : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -3655,24 +3085,18 @@ class DescribeTawAreasResponse extends  AbstractModel {
 }
 
 /**
- * CreateOfflineLogConfig response structure.
+ * ResumeInstance request structure.
  * @class
  */
-class CreateOfflineLogConfigResponse extends  AbstractModel {
+class ResumeInstanceRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * API response information
+         * ID of the instance to be resumed
          * @type {string || null}
          */
-        this.Msg = null;
-
-        /**
-         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
+        this.InstanceId = null;
 
     }
 
@@ -3683,8 +3107,7 @@ class CreateOfflineLogConfigResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Msg = 'Msg' in params ? params.Msg : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+        this.InstanceId = 'InstanceId' in params ? params.InstanceId : null;
 
     }
 }
@@ -3986,34 +3409,6 @@ class DescribeDataWebVitalsPageV2Request extends  AbstractModel {
         this.CostType = 'CostType' in params ? params.CostType : null;
         this.Env = 'Env' in params ? params.Env : null;
         this.Granularity = 'Granularity' in params ? params.Granularity : null;
-
-    }
-}
-
-/**
- * ResumeInstance request structure.
- * @class
- */
-class ResumeInstanceRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * ID of the instance to be resumed
-         * @type {string || null}
-         */
-        this.InstanceId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.InstanceId = 'InstanceId' in params ? params.InstanceId : null;
 
     }
 }
@@ -4586,48 +3981,6 @@ class DescribeDataLogUrlStatisticsResponse extends  AbstractModel {
 }
 
 /**
- * CreateProject response structure.
- * @class
- */
-class CreateProjectResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Project ID
-         * @type {number || null}
-         */
-        this.ID = null;
-
-        /**
-         * Unique project key
-         * @type {string || null}
-         */
-        this.Key = null;
-
-        /**
-         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ID = 'ID' in params ? params.ID : null;
-        this.Key = 'Key' in params ? params.Key : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
  * DescribeDataLogUrlStatisticsV2 response structure.
  * @class
  */
@@ -4663,24 +4016,18 @@ class DescribeDataLogUrlStatisticsV2Response extends  AbstractModel {
 }
 
 /**
- * DescribeDataCustomUrl response structure.
+ * DescribeProjectLimits request structure.
  * @class
  */
-class DescribeDataCustomUrlResponse extends  AbstractModel {
+class DescribeProjectLimitsRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Returned value
-         * @type {string || null}
+         * Project ID
+         * @type {number || null}
          */
-        this.Result = null;
-
-        /**
-         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
+        this.ProjectID = null;
 
     }
 
@@ -4691,8 +4038,7 @@ class DescribeDataCustomUrlResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Result = 'Result' in params ? params.Result : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+        this.ProjectID = 'ProjectID' in params ? params.ProjectID : null;
 
     }
 }
@@ -4763,34 +4109,6 @@ class DeleteProjectResponse extends  AbstractModel {
         }
         this.Msg = 'Msg' in params ? params.Msg : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * DescribeOfflineLogRecords request structure.
- * @class
- */
-class DescribeOfflineLogRecordsRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Unique project key for reporting
-         * @type {string || null}
-         */
-        this.ProjectKey = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ProjectKey = 'ProjectKey' in params ? params.ProjectKey : null;
 
     }
 }
@@ -4930,17 +4248,13 @@ class DescribeDataPvUrlStatisticsRequest extends  AbstractModel {
         this.Env = null;
 
         /**
-         * group by parameter value enumeration: 1:1m
-   2:5m  3:30m 
-   4:1h
- 5:1d
+         * Time aggregation interval. Valid values: 1 (1 minute), 2 (5 minutes), 3 (30 minutes), 4 (1 hour), and 5 (1 day).
          * @type {number || null}
          */
         this.GroupByType = null;
 
         /**
-         * 1: Query Intelligent Research
-0: Use old logic, already offline, do not use
+         * Set to 1 to query the new data source. The legacy query mode (0) has been retired.
          * @type {number || null}
          */
         this.IsNewData = null;
@@ -5287,49 +4601,6 @@ class DescribeDataStaticProjectRequest extends  AbstractModel {
         this.CostType = 'CostType' in params ? params.CostType : null;
         this.Url = 'Url' in params ? params.Url : null;
         this.Env = 'Env' in params ? params.Env : null;
-
-    }
-}
-
-/**
- * DescribeScores response structure.
- * @class
- */
-class DescribeScoresResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Array
-         * @type {Array.<ScoreInfo> || null}
-         */
-        this.ScoreSet = null;
-
-        /**
-         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-
-        if (params.ScoreSet) {
-            this.ScoreSet = new Array();
-            for (let z in params.ScoreSet) {
-                let obj = new ScoreInfo();
-                obj.deserialize(params.ScoreSet[z]);
-                this.ScoreSet.push(obj);
-            }
-        }
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -5734,53 +5005,18 @@ class ProjectLimit extends  AbstractModel {
 }
 
 /**
- * DeleteLogExport request structure.
+ * DescribeWhitelists response structure.
  * @class
  */
-class DeleteLogExportRequest extends  AbstractModel {
+class DescribeWhitelistsResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Project ID
-         * @type {number || null}
+         * Allowlist list
+         * @type {Array.<Whitelist> || null}
          */
-        this.ID = null;
-
-        /**
-         * Log export ID
-         * @type {string || null}
-         */
-        this.ExportID = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ID = 'ID' in params ? params.ID : null;
-        this.ExportID = 'ExportID' in params ? params.ExportID : null;
-
-    }
-}
-
-/**
- * DescribeRumGroupLog response structure.
- * @class
- */
-class DescribeRumGroupLogResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Response string
-         * @type {string || null}
-         */
-        this.Result = null;
+        this.WhitelistSet = null;
 
         /**
          * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
@@ -5797,7 +5033,15 @@ class DescribeRumGroupLogResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Result = 'Result' in params ? params.Result : null;
+
+        if (params.WhitelistSet) {
+            this.WhitelistSet = new Array();
+            for (let z in params.WhitelistSet) {
+                let obj = new Whitelist();
+                obj.deserialize(params.WhitelistSet[z]);
+                this.WhitelistSet.push(obj);
+            }
+        }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -5993,18 +5237,24 @@ class DescribeDataLogUrlInfoRequest extends  AbstractModel {
 }
 
 /**
- * DescribeProjectLimits request structure.
+ * DescribeDataCustomUrl response structure.
  * @class
  */
-class DescribeProjectLimitsRequest extends  AbstractModel {
+class DescribeDataCustomUrlResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Project ID
-         * @type {number || null}
+         * Returned value
+         * @type {string || null}
          */
-        this.ProjectID = null;
+        this.Result = null;
+
+        /**
+         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
 
     }
 
@@ -6015,7 +5265,8 @@ class DescribeProjectLimitsRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.ProjectID = 'ProjectID' in params ? params.ProjectID : null;
+        this.Result = 'Result' in params ? params.Result : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -6308,41 +5559,6 @@ class DescribeDataSetUrlStatisticsRequest extends  AbstractModel {
 }
 
 /**
- * DescribeDataPerformanceProject response structure.
- * @class
- */
-class DescribeDataPerformanceProjectResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Returned value
-         * @type {string || null}
-         */
-        this.Result = null;
-
-        /**
-         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.Result = 'Result' in params ? params.Result : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
  * DescribeDataWebVitalsPageV2 response structure.
  * @class
  */
@@ -6441,24 +5657,24 @@ class DescribeDataStaticProjectResponse extends  AbstractModel {
 }
 
 /**
- * DescribeDataPerformancePageV2 response structure.
+ * CreateStarProject request structure.
  * @class
  */
-class DescribeDataPerformancePageV2Response extends  AbstractModel {
+class CreateStarProjectRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Return value.
+         * Instance ID, such as taw-123
          * @type {string || null}
          */
-        this.Result = null;
+        this.InstanceID = null;
 
         /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
+         * Project ID
+         * @type {number || null}
          */
-        this.RequestId = null;
+        this.ID = null;
 
     }
 
@@ -6469,8 +5685,8 @@ class DescribeDataPerformancePageV2Response extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Result = 'Result' in params ? params.Result : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+        this.InstanceID = 'InstanceID' in params ? params.InstanceID : null;
+        this.ID = 'ID' in params ? params.ID : null;
 
     }
 }
@@ -7135,290 +6351,6 @@ class DescribeDataCustomUrlV2Request extends  AbstractModel {
 }
 
 /**
- * DescribeOfflineLogConfigs response structure.
- * @class
- */
-class DescribeOfflineLogConfigsResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * API call information
-         * @type {string || null}
-         */
-        this.Msg = null;
-
-        /**
-         * Array of unique user identifiers
-         * @type {Array.<string> || null}
-         */
-        this.UniqueIDSet = null;
-
-        /**
-         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.Msg = 'Msg' in params ? params.Msg : null;
-        this.UniqueIDSet = 'UniqueIDSet' in params ? params.UniqueIDSet : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * DeleteLogExport response structure.
- * @class
- */
-class DeleteLogExportResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Whether it is successful. If so, `success` will be returned; otherwise, `Error` rather than this parameter will be returned
-Note: this field may return null, indicating that no valid values can be obtained.
-         * @type {string || null}
-         */
-        this.Msg = null;
-
-        /**
-         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.Msg = 'Msg' in params ? params.Msg : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * DescribeDataBridgeUrlV2 response structure.
- * @class
- */
-class DescribeDataBridgeUrlV2Response extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Return value.
-         * @type {string || null}
-         */
-        this.Result = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.Result = 'Result' in params ? params.Result : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * DescribeOfflineLogs response structure.
- * @class
- */
-class DescribeOfflineLogsResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * API call response
-         * @type {string || null}
-         */
-        this.Msg = null;
-
-        /**
-         * Log list
-         * @type {Array.<string> || null}
-         */
-        this.LogSet = null;
-
-        /**
-         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.Msg = 'Msg' in params ? params.Msg : null;
-        this.LogSet = 'LogSet' in params ? params.LogSet : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * DescribeTawAreas request structure.
- * @class
- */
-class DescribeTawAreasRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Region ID
-         * @type {Array.<number> || null}
-         */
-        this.AreaIds = null;
-
-        /**
-         * Region key
-         * @type {Array.<string> || null}
-         */
-        this.AreaKeys = null;
-
-        /**
-         * Pagination limit
-         * @type {number || null}
-         */
-        this.Limit = null;
-
-        /**
-         * Region status (1: valid; 2: invalid)
-         * @type {Array.<number> || null}
-         */
-        this.AreaStatuses = null;
-
-        /**
-         * Pagination offset
-         * @type {number || null}
-         */
-        this.Offset = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.AreaIds = 'AreaIds' in params ? params.AreaIds : null;
-        this.AreaKeys = 'AreaKeys' in params ? params.AreaKeys : null;
-        this.Limit = 'Limit' in params ? params.Limit : null;
-        this.AreaStatuses = 'AreaStatuses' in params ? params.AreaStatuses : null;
-        this.Offset = 'Offset' in params ? params.Offset : null;
-
-    }
-}
-
-/**
- * DescribeDataCustomUrlV2 response structure.
- * @class
- */
-class DescribeDataCustomUrlV2Response extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Return value.
-         * @type {string || null}
-         */
-        this.Result = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.Result = 'Result' in params ? params.Result : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * Key-Value pair filter for conditional filtering queries, such as filtering ID, name, status, etc.
-
-· If more than one filter exists, the logical relationship between these filters is `AND`.
-· If multiple values exist in one filter, the logical relationship between these values is `OR`.
- * @class
- */
-class Filter extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * One or more filter values.
-         * @type {Array.<string> || null}
-         */
-        this.Values = null;
-
-        /**
-         * Filter name.
-         * @type {string || null}
-         */
-        this.Name = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.Values = 'Values' in params ? params.Values : null;
-        this.Name = 'Name' in params ? params.Name : null;
-
-    }
-}
-
-/**
  * DescribeDataLogUrlStatistics request structure.
  * @class
  */
@@ -7587,6 +6519,213 @@ class DescribeDataLogUrlStatisticsRequest extends  AbstractModel {
 }
 
 /**
+ * DescribeDataBridgeUrlV2 response structure.
+ * @class
+ */
+class DescribeDataBridgeUrlV2Response extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Return value.
+         * @type {string || null}
+         */
+        this.Result = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Result = 'Result' in params ? params.Result : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DescribeScores response structure.
+ * @class
+ */
+class DescribeScoresResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Array
+         * @type {Array.<ScoreInfo> || null}
+         */
+        this.ScoreSet = null;
+
+        /**
+         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.ScoreSet) {
+            this.ScoreSet = new Array();
+            for (let z in params.ScoreSet) {
+                let obj = new ScoreInfo();
+                obj.deserialize(params.ScoreSet[z]);
+                this.ScoreSet.push(obj);
+            }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DescribeTawAreas request structure.
+ * @class
+ */
+class DescribeTawAreasRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Region ID
+         * @type {Array.<number> || null}
+         */
+        this.AreaIds = null;
+
+        /**
+         * Region key
+         * @type {Array.<string> || null}
+         */
+        this.AreaKeys = null;
+
+        /**
+         * Pagination limit
+         * @type {number || null}
+         */
+        this.Limit = null;
+
+        /**
+         * Region status (1: valid; 2: invalid)
+         * @type {Array.<number> || null}
+         */
+        this.AreaStatuses = null;
+
+        /**
+         * Pagination offset
+         * @type {number || null}
+         */
+        this.Offset = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.AreaIds = 'AreaIds' in params ? params.AreaIds : null;
+        this.AreaKeys = 'AreaKeys' in params ? params.AreaKeys : null;
+        this.Limit = 'Limit' in params ? params.Limit : null;
+        this.AreaStatuses = 'AreaStatuses' in params ? params.AreaStatuses : null;
+        this.Offset = 'Offset' in params ? params.Offset : null;
+
+    }
+}
+
+/**
+ * DescribeDataCustomUrlV2 response structure.
+ * @class
+ */
+class DescribeDataCustomUrlV2Response extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Return value.
+         * @type {string || null}
+         */
+        this.Result = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Result = 'Result' in params ? params.Result : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Key-Value pair filter for conditional filtering queries, such as filtering ID, name, status, etc.
+
+· If more than one filter exists, the logical relationship between these filters is `AND`.
+· If multiple values exist in one filter, the logical relationship between these values is `OR`.
+ * @class
+ */
+class Filter extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * One or more filter values.
+         * @type {Array.<string> || null}
+         */
+        this.Values = null;
+
+        /**
+         * Filter name.
+         * @type {string || null}
+         */
+        this.Name = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Values = 'Values' in params ? params.Values : null;
+        this.Name = 'Name' in params ? params.Name : null;
+
+    }
+}
+
+/**
  * DeleteStarProject response structure.
  * @class
  */
@@ -7681,111 +6820,6 @@ class DeleteInstanceRequest extends  AbstractModel {
             return;
         }
         this.InstanceId = 'InstanceId' in params ? params.InstanceId : null;
-
-    }
-}
-
-/**
- * Log export record
- * @class
- */
-class LogExport extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Log export path
-         * @type {string || null}
-         */
-        this.CosPath = null;
-
-        /**
-         * Number of logs to be exported
-         * @type {number || null}
-         */
-        this.Count = null;
-
-        /**
-         * Log export task creation time
-         * @type {string || null}
-         */
-        this.CreateTime = null;
-
-        /**
-         * Log export task ID
-         * @type {string || null}
-         */
-        this.ExportID = null;
-
-        /**
-         * Log export filename
-         * @type {string || null}
-         */
-        this.FileName = null;
-
-        /**
-         * Log file size
-         * @type {number || null}
-         */
-        this.FileSize = null;
-
-        /**
-         * Log export format
-         * @type {string || null}
-         */
-        this.Format = null;
-
-        /**
-         * Log export time sorting
-         * @type {string || null}
-         */
-        this.Order = null;
-
-        /**
-         * Log export query statement
-         * @type {string || null}
-         */
-        this.Query = null;
-
-        /**
-         * Log export start time
-         * @type {string || null}
-         */
-        this.StartTime = null;
-
-        /**
-         * Log export end time
-         * @type {string || null}
-         */
-        this.EndTime = null;
-
-        /**
-         * Log download status. Valid values: Queuing: queuing; Processing: exporting; Complete: completed; Failed: failed; Expired: expired (3-day validity period).
-         * @type {string || null}
-         */
-        this.Status = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.CosPath = 'CosPath' in params ? params.CosPath : null;
-        this.Count = 'Count' in params ? params.Count : null;
-        this.CreateTime = 'CreateTime' in params ? params.CreateTime : null;
-        this.ExportID = 'ExportID' in params ? params.ExportID : null;
-        this.FileName = 'FileName' in params ? params.FileName : null;
-        this.FileSize = 'FileSize' in params ? params.FileSize : null;
-        this.Format = 'Format' in params ? params.Format : null;
-        this.Order = 'Order' in params ? params.Order : null;
-        this.Query = 'Query' in params ? params.Query : null;
-        this.StartTime = 'StartTime' in params ? params.StartTime : null;
-        this.EndTime = 'EndTime' in params ? params.EndTime : null;
-        this.Status = 'Status' in params ? params.Status : null;
 
     }
 }
@@ -8359,41 +7393,6 @@ class DescribeReleaseFilesResponse extends  AbstractModel {
 }
 
 /**
- * CreateOfflineLogConfig request structure.
- * @class
- */
-class CreateOfflineLogConfigRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Unique project key for reporting
-         * @type {string || null}
-         */
-        this.ProjectKey = null;
-
-        /**
-         * Unique identifier of the user to be listened on (`aid` or `uin`)
-         * @type {string || null}
-         */
-        this.UniqueID = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ProjectKey = 'ProjectKey' in params ? params.ProjectKey : null;
-        this.UniqueID = 'UniqueID' in params ? params.UniqueID : null;
-
-    }
-}
-
-/**
  * DescribeDataStaticUrl response structure.
  * @class
  */
@@ -8864,41 +7863,6 @@ class DescribeDataStaticProjectV2Request extends  AbstractModel {
 }
 
 /**
- * DescribeLogList response structure.
- * @class
- */
-class DescribeLogListResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Response string
-         * @type {string || null}
-         */
-        this.Result = null;
-
-        /**
-         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.Result = 'Result' in params ? params.Result : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
  * DescribeProjects request structure.
  * @class
  */
@@ -9166,34 +8130,6 @@ class DescribeDataSetUrlStatisticsV2Response extends  AbstractModel {
 }
 
 /**
- * DescribeOfflineLogConfigs request structure.
- * @class
- */
-class DescribeOfflineLogConfigsRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Unique project key for reporting
-         * @type {string || null}
-         */
-        this.ProjectKey = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ProjectKey = 'ProjectKey' in params ? params.ProjectKey : null;
-
-    }
-}
-
-/**
  * DescribeRumGroupLog request structure.
  * @class
  */
@@ -9266,84 +8202,6 @@ class DescribeRumGroupLogRequest extends  AbstractModel {
         this.EndTime = 'EndTime' in params ? params.EndTime : null;
         this.ID = 'ID' in params ? params.ID : null;
         this.GroupField = 'GroupField' in params ? params.GroupField : null;
-
-    }
-}
-
-/**
- * DeleteOfflineLogConfig request structure.
- * @class
- */
-class DeleteOfflineLogConfigRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Unique project key for reporting
-         * @type {string || null}
-         */
-        this.ProjectKey = null;
-
-        /**
-         * Unique user identifier (uin or aid)
-         * @type {string || null}
-         */
-        this.UniqueID = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ProjectKey = 'ProjectKey' in params ? params.ProjectKey : null;
-        this.UniqueID = 'UniqueID' in params ? params.UniqueID : null;
-
-    }
-}
-
-/**
- * DescribeWhitelists response structure.
- * @class
- */
-class DescribeWhitelistsResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Allowlist list
-         * @type {Array.<Whitelist> || null}
-         */
-        this.WhitelistSet = null;
-
-        /**
-         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-
-        if (params.WhitelistSet) {
-            this.WhitelistSet = new Array();
-            for (let z in params.WhitelistSet) {
-                let obj = new Whitelist();
-                obj.deserialize(params.WhitelistSet[z]);
-                this.WhitelistSet.push(obj);
-            }
-        }
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -9735,34 +8593,6 @@ class ModifyProjectResponse extends  AbstractModel {
 }
 
 /**
- * DescribeLogExports request structure.
- * @class
- */
-class DescribeLogExportsRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Project ID
-         * @type {number || null}
-         */
-        this.ID = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ID = 'ID' in params ? params.ID : null;
-
-    }
-}
-
-/**
  * DescribeDataReportCount response structure.
  * @class
  */
@@ -9793,181 +8623,6 @@ class DescribeDataReportCountResponse extends  AbstractModel {
         }
         this.Result = 'Result' in params ? params.Result : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * DescribeDataPerformanceProject request structure.
- * @class
- */
-class DescribeDataPerformanceProjectRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Start time
-         * @type {number || null}
-         */
-        this.StartTime = null;
-
-        /**
-         * `allcount`; performance view; `falls`: page loading waterfall plot; `samp`: FMP, `day`: 14-day data, `nettype`: network/platform view; `performance`: top underperformed pages view; `condition`: condition list; `area`: request speed distribution; `version`/`platform`/`isp`/`region`/`device`/`browser`/`ext1`/`ext2`/`ext3`/`ret`/`status`/`from`/`url`/`env`: version view; device view; ISP view; region view; browser view, and so on.
-         * @type {string || null}
-         */
-        this.Type = null;
-
-        /**
-         * End time
-         * @type {number || null}
-         */
-        this.EndTime = null;
-
-        /**
-         * Project ID
-         * @type {number || null}
-         */
-        this.ID = null;
-
-        /**
-         * Custom 2
-         * @type {string || null}
-         */
-        this.ExtSecond = null;
-
-        /**
-         * Browser engine
-         * @type {string || null}
-         */
-        this.Engine = null;
-
-        /**
-         * ISP
-         * @type {string || null}
-         */
-        this.Isp = null;
-
-        /**
-         * Source page
-         * @type {string || null}
-         */
-        this.From = null;
-
-        /**
-         * Log level
-         * @type {string || null}
-         */
-        this.Level = null;
-
-        /**
-         * Brand
-         * @type {string || null}
-         */
-        this.Brand = null;
-
-        /**
-         * Region
-         * @type {string || null}
-         */
-        this.Area = null;
-
-        /**
-         * Version
-         * @type {string || null}
-         */
-        this.VersionNum = null;
-
-        /**
-         * Platform
-         * @type {string || null}
-         */
-        this.Platform = null;
-
-        /**
-         * Custom 3
-         * @type {string || null}
-         */
-        this.ExtThird = null;
-
-        /**
-         * Custom 1
-         * @type {string || null}
-         */
-        this.ExtFirst = null;
-
-        /**
-         * Network type
-         * @type {string || null}
-         */
-        this.NetType = null;
-
-        /**
-         * Model
-         * @type {string || null}
-         */
-        this.Device = null;
-
-        /**
-         * Whether it is outside the Chinese mainland
-         * @type {string || null}
-         */
-        this.IsAbroad = null;
-
-        /**
-         * OS
-         * @type {string || null}
-         */
-        this.Os = null;
-
-        /**
-         * Browser
-         * @type {string || null}
-         */
-        this.Browser = null;
-
-        /**
-         * Duration calculation
-         * @type {string || null}
-         */
-        this.CostType = null;
-
-        /**
-         * Environment
-         * @type {string || null}
-         */
-        this.Env = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.StartTime = 'StartTime' in params ? params.StartTime : null;
-        this.Type = 'Type' in params ? params.Type : null;
-        this.EndTime = 'EndTime' in params ? params.EndTime : null;
-        this.ID = 'ID' in params ? params.ID : null;
-        this.ExtSecond = 'ExtSecond' in params ? params.ExtSecond : null;
-        this.Engine = 'Engine' in params ? params.Engine : null;
-        this.Isp = 'Isp' in params ? params.Isp : null;
-        this.From = 'From' in params ? params.From : null;
-        this.Level = 'Level' in params ? params.Level : null;
-        this.Brand = 'Brand' in params ? params.Brand : null;
-        this.Area = 'Area' in params ? params.Area : null;
-        this.VersionNum = 'VersionNum' in params ? params.VersionNum : null;
-        this.Platform = 'Platform' in params ? params.Platform : null;
-        this.ExtThird = 'ExtThird' in params ? params.ExtThird : null;
-        this.ExtFirst = 'ExtFirst' in params ? params.ExtFirst : null;
-        this.NetType = 'NetType' in params ? params.NetType : null;
-        this.Device = 'Device' in params ? params.Device : null;
-        this.IsAbroad = 'IsAbroad' in params ? params.IsAbroad : null;
-        this.Os = 'Os' in params ? params.Os : null;
-        this.Browser = 'Browser' in params ? params.Browser : null;
-        this.CostType = 'CostType' in params ? params.CostType : null;
-        this.Env = 'Env' in params ? params.Env : null;
 
     }
 }
@@ -10933,41 +9588,6 @@ class CreateReleaseFileResponse extends  AbstractModel {
 }
 
 /**
- * CreateLogExport response structure.
- * @class
- */
-class CreateLogExportResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Log export ID
-         * @type {string || null}
-         */
-        this.ExportID = null;
-
-        /**
-         * The unique request ID, which is returned for each request. RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ExportID = 'ExportID' in params ? params.ExportID : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
  * DescribeDataFetchProject response structure.
  * @class
  */
@@ -11690,14 +10310,11 @@ class RumInstanceInfo extends  AbstractModel {
 }
 
 module.exports = {
-    CreateTawInstanceRequest: CreateTawInstanceRequest,
     DescribeDataFetchProjectRequest: DescribeDataFetchProjectRequest,
     DescribeDataResponse: DescribeDataResponse,
-    CreateTawInstanceResponse: CreateTawInstanceResponse,
     DeleteProjectRequest: DeleteProjectRequest,
     DescribeProjectLimitsResponse: DescribeProjectLimitsResponse,
     DescribeTawInstancesRequest: DescribeTawInstancesRequest,
-    DeleteOfflineLogConfigResponse: DeleteOfflineLogConfigResponse,
     ResumeProjectResponse: ResumeProjectResponse,
     DescribeRumLogListResponse: DescribeRumLogListResponse,
     DescribeDataPvUrlInfoResponse: DescribeDataPvUrlInfoResponse,
@@ -11708,85 +10325,72 @@ module.exports = {
     DescribeDataStaticUrlV2Request: DescribeDataStaticUrlV2Request,
     ModifyInstanceRequest: ModifyInstanceRequest,
     DescribeDataStaticProjectV2Response: DescribeDataStaticProjectV2Response,
-    DescribeLogListRequest: DescribeLogListRequest,
     DescribeErrorResponse: DescribeErrorResponse,
     DeleteWhitelistResponse: DeleteWhitelistResponse,
-    CreateLogExportRequest: CreateLogExportRequest,
     DescribePvListResponse: DescribePvListResponse,
     RumUvInfo: RumUvInfo,
-    DescribeOfflineLogsRequest: DescribeOfflineLogsRequest,
     DescribeScoresRequest: DescribeScoresRequest,
     ScoreInfoV2: ScoreInfoV2,
     DescribeDataReportCountRequest: DescribeDataReportCountRequest,
-    DeleteOfflineLogRecordRequest: DeleteOfflineLogRecordRequest,
     DescribeDataStaticResourceV2Request: DescribeDataStaticResourceV2Request,
     DescribeReleaseFilesRequest: DescribeReleaseFilesRequest,
     CreateReleaseFileRequest: CreateReleaseFileRequest,
-    DeleteOfflineLogRecordResponse: DeleteOfflineLogRecordResponse,
     DescribeDataCustomUrlRequest: DescribeDataCustomUrlRequest,
     DescribeUvListResponse: DescribeUvListResponse,
     DescribeDataStaticUrlV2Response: DescribeDataStaticUrlV2Response,
     Tag: Tag,
     DescribeDataPvUrlStatisticsV2Request: DescribeDataPvUrlStatisticsV2Request,
     DescribeDataFetchUrlV2Response: DescribeDataFetchUrlV2Response,
-    CreateProjectRequest: CreateProjectRequest,
+    DescribeRumGroupLogResponse: DescribeRumGroupLogResponse,
     DescribeDataStaticUrlRequest: DescribeDataStaticUrlRequest,
     ModifyInstanceResponse: ModifyInstanceResponse,
-    DescribeOfflineLogRecordsResponse: DescribeOfflineLogRecordsResponse,
     DeleteStarProjectRequest: DeleteStarProjectRequest,
     DescribeWhitelistsRequest: DescribeWhitelistsRequest,
-    DescribeLogExportsResponse: DescribeLogExportsResponse,
     DescribeUvListRequest: DescribeUvListRequest,
     DescribeDataReportCountV2Request: DescribeDataReportCountV2Request,
-    CreateStarProjectRequest: CreateStarProjectRequest,
+    DescribeDataPerformancePageV2Response: DescribeDataPerformancePageV2Response,
     DescribeDataRequest: DescribeDataRequest,
     DescribeDataEventUrlV2Request: DescribeDataEventUrlV2Request,
     StopProjectRequest: StopProjectRequest,
     DescribeTawAreasResponse: DescribeTawAreasResponse,
-    CreateOfflineLogConfigResponse: CreateOfflineLogConfigResponse,
+    ResumeInstanceRequest: ResumeInstanceRequest,
     ModifyProjectLimitRequest: ModifyProjectLimitRequest,
     DescribeDataEventUrlV2Response: DescribeDataEventUrlV2Response,
     DeleteInstanceResponse: DeleteInstanceResponse,
     DescribeDataWebVitalsPageV2Request: DescribeDataWebVitalsPageV2Request,
-    ResumeInstanceRequest: ResumeInstanceRequest,
     DescribeDataPerformancePageRequest: DescribeDataPerformancePageRequest,
     DeleteReleaseFileRequest: DeleteReleaseFileRequest,
     DescribeScoresV2Request: DescribeScoresV2Request,
     DescribeDataFetchUrlRequest: DescribeDataFetchUrlRequest,
     DescribeRumLogExportRequest: DescribeRumLogExportRequest,
     DescribeDataLogUrlStatisticsResponse: DescribeDataLogUrlStatisticsResponse,
-    CreateProjectResponse: CreateProjectResponse,
     DescribeDataLogUrlStatisticsV2Response: DescribeDataLogUrlStatisticsV2Response,
-    DescribeDataCustomUrlResponse: DescribeDataCustomUrlResponse,
+    DescribeProjectLimitsRequest: DescribeProjectLimitsRequest,
     CreateStarProjectResponse: CreateStarProjectResponse,
     DeleteProjectResponse: DeleteProjectResponse,
-    DescribeOfflineLogRecordsRequest: DescribeOfflineLogRecordsRequest,
     DescribeDataPvUrlStatisticsRequest: DescribeDataPvUrlStatisticsRequest,
     ReleaseFile: ReleaseFile,
     ModifyProjectLimitResponse: ModifyProjectLimitResponse,
     DescribeRumLogExportsResponse: DescribeRumLogExportsResponse,
     DescribeDataStaticProjectRequest: DescribeDataStaticProjectRequest,
-    DescribeScoresResponse: DescribeScoresResponse,
     DescribeRumStatsLogListRequest: DescribeRumStatsLogListRequest,
     DescribeDataBridgeUrlV2Request: DescribeDataBridgeUrlV2Request,
     ResumeProjectRequest: ResumeProjectRequest,
     ProjectLimit: ProjectLimit,
-    DeleteLogExportRequest: DeleteLogExportRequest,
-    DescribeRumGroupLogResponse: DescribeRumGroupLogResponse,
+    DescribeWhitelistsResponse: DescribeWhitelistsResponse,
     DescribeRumStatsLogListResponse: DescribeRumStatsLogListResponse,
     CreateWhitelistRequest: CreateWhitelistRequest,
     StopInstanceResponse: StopInstanceResponse,
     DescribeDataPvUrlStatisticsResponse: DescribeDataPvUrlStatisticsResponse,
     DescribeDataLogUrlInfoRequest: DescribeDataLogUrlInfoRequest,
-    DescribeProjectLimitsRequest: DescribeProjectLimitsRequest,
+    DescribeDataCustomUrlResponse: DescribeDataCustomUrlResponse,
     DescribeDataPvUrlStatisticsV2Response: DescribeDataPvUrlStatisticsV2Response,
     RumAreaInfo: RumAreaInfo,
     DescribeDataSetUrlStatisticsRequest: DescribeDataSetUrlStatisticsRequest,
-    DescribeDataPerformanceProjectResponse: DescribeDataPerformanceProjectResponse,
     DescribeDataWebVitalsPageV2Response: DescribeDataWebVitalsPageV2Response,
     ResumeInstanceResponse: ResumeInstanceResponse,
     DescribeDataStaticProjectResponse: DescribeDataStaticProjectResponse,
-    DescribeDataPerformancePageV2Response: DescribeDataPerformancePageV2Response,
+    CreateStarProjectRequest: CreateStarProjectRequest,
     DescribeDataSetUrlStatisticsV2Request: DescribeDataSetUrlStatisticsV2Request,
     DescribeReleaseFileSignRequest: DescribeReleaseFileSignRequest,
     DeleteWhitelistRequest: DeleteWhitelistRequest,
@@ -11794,18 +10398,15 @@ module.exports = {
     RumPvInfo: RumPvInfo,
     DeleteReleaseFileResponse: DeleteReleaseFileResponse,
     DescribeDataCustomUrlV2Request: DescribeDataCustomUrlV2Request,
-    DescribeOfflineLogConfigsResponse: DescribeOfflineLogConfigsResponse,
-    DeleteLogExportResponse: DeleteLogExportResponse,
+    DescribeDataLogUrlStatisticsRequest: DescribeDataLogUrlStatisticsRequest,
     DescribeDataBridgeUrlV2Response: DescribeDataBridgeUrlV2Response,
-    DescribeOfflineLogsResponse: DescribeOfflineLogsResponse,
+    DescribeScoresResponse: DescribeScoresResponse,
     DescribeTawAreasRequest: DescribeTawAreasRequest,
     DescribeDataCustomUrlV2Response: DescribeDataCustomUrlV2Response,
     Filter: Filter,
-    DescribeDataLogUrlStatisticsRequest: DescribeDataLogUrlStatisticsRequest,
     DeleteStarProjectResponse: DeleteStarProjectResponse,
     DescribeDataPerformancePageResponse: DescribeDataPerformancePageResponse,
     DeleteInstanceRequest: DeleteInstanceRequest,
-    LogExport: LogExport,
     DescribeDataStaticResourceResponse: DescribeDataStaticResourceResponse,
     DescribeDataEventUrlResponse: DescribeDataEventUrlResponse,
     DescribeReleaseFileSignResponse: DescribeReleaseFileSignResponse,
@@ -11813,27 +10414,20 @@ module.exports = {
     DescribeDataFetchUrlInfoRequest: DescribeDataFetchUrlInfoRequest,
     DescribeDataFetchUrlInfoResponse: DescribeDataFetchUrlInfoResponse,
     DescribeReleaseFilesResponse: DescribeReleaseFilesResponse,
-    CreateOfflineLogConfigRequest: CreateOfflineLogConfigRequest,
     DescribeDataStaticUrlResponse: DescribeDataStaticUrlResponse,
     CreateWhitelistResponse: CreateWhitelistResponse,
     ScoreInfo: ScoreInfo,
     DescribeDataWebVitalsPageResponse: DescribeDataWebVitalsPageResponse,
     DescribeDataStaticProjectV2Request: DescribeDataStaticProjectV2Request,
-    DescribeLogListResponse: DescribeLogListResponse,
     DescribeProjectsRequest: DescribeProjectsRequest,
     DescribeDataEventUrlRequest: DescribeDataEventUrlRequest,
     DescribeDataSetUrlStatisticsV2Response: DescribeDataSetUrlStatisticsV2Response,
-    DescribeOfflineLogConfigsRequest: DescribeOfflineLogConfigsRequest,
     DescribeRumGroupLogRequest: DescribeRumGroupLogRequest,
-    DeleteOfflineLogConfigRequest: DeleteOfflineLogConfigRequest,
-    DescribeWhitelistsResponse: DescribeWhitelistsResponse,
     DescribeDataFetchUrlV2Request: DescribeDataFetchUrlV2Request,
     DescribeProjectsResponse: DescribeProjectsResponse,
     DescribeDataReportCountV2Response: DescribeDataReportCountV2Response,
     ModifyProjectResponse: ModifyProjectResponse,
-    DescribeLogExportsRequest: DescribeLogExportsRequest,
     DescribeDataReportCountResponse: DescribeDataReportCountResponse,
-    DescribeDataPerformanceProjectRequest: DescribeDataPerformanceProjectRequest,
     DescribeRumLogExportResponse: DescribeRumLogExportResponse,
     DescribeRumLogExportsRequest: DescribeRumLogExportsRequest,
     ModifyProjectRequest: ModifyProjectRequest,
@@ -11844,7 +10438,6 @@ module.exports = {
     DescribePvListRequest: DescribePvListRequest,
     DescribeDataPvUrlInfoRequest: DescribeDataPvUrlInfoRequest,
     CreateReleaseFileResponse: CreateReleaseFileResponse,
-    CreateLogExportResponse: CreateLogExportResponse,
     DescribeDataFetchProjectResponse: DescribeDataFetchProjectResponse,
     DescribeScoresV2Response: DescribeScoresV2Response,
     Whitelist: Whitelist,

@@ -16,14 +16,11 @@
  */
 const models = require("./models");
 const AbstractClient = require('../../common/abstract_client')
-const CreateTawInstanceRequest = models.CreateTawInstanceRequest;
 const DescribeDataFetchProjectRequest = models.DescribeDataFetchProjectRequest;
 const DescribeDataResponse = models.DescribeDataResponse;
-const CreateTawInstanceResponse = models.CreateTawInstanceResponse;
 const DeleteProjectRequest = models.DeleteProjectRequest;
 const DescribeProjectLimitsResponse = models.DescribeProjectLimitsResponse;
 const DescribeTawInstancesRequest = models.DescribeTawInstancesRequest;
-const DeleteOfflineLogConfigResponse = models.DeleteOfflineLogConfigResponse;
 const ResumeProjectResponse = models.ResumeProjectResponse;
 const DescribeRumLogListResponse = models.DescribeRumLogListResponse;
 const DescribeDataPvUrlInfoResponse = models.DescribeDataPvUrlInfoResponse;
@@ -34,85 +31,72 @@ const StopInstanceRequest = models.StopInstanceRequest;
 const DescribeDataStaticUrlV2Request = models.DescribeDataStaticUrlV2Request;
 const ModifyInstanceRequest = models.ModifyInstanceRequest;
 const DescribeDataStaticProjectV2Response = models.DescribeDataStaticProjectV2Response;
-const DescribeLogListRequest = models.DescribeLogListRequest;
 const DescribeErrorResponse = models.DescribeErrorResponse;
 const DeleteWhitelistResponse = models.DeleteWhitelistResponse;
-const CreateLogExportRequest = models.CreateLogExportRequest;
 const DescribePvListResponse = models.DescribePvListResponse;
 const RumUvInfo = models.RumUvInfo;
-const DescribeOfflineLogsRequest = models.DescribeOfflineLogsRequest;
 const DescribeScoresRequest = models.DescribeScoresRequest;
 const ScoreInfoV2 = models.ScoreInfoV2;
 const DescribeDataReportCountRequest = models.DescribeDataReportCountRequest;
-const DeleteOfflineLogRecordRequest = models.DeleteOfflineLogRecordRequest;
 const DescribeDataStaticResourceV2Request = models.DescribeDataStaticResourceV2Request;
 const DescribeReleaseFilesRequest = models.DescribeReleaseFilesRequest;
 const CreateReleaseFileRequest = models.CreateReleaseFileRequest;
-const DeleteOfflineLogRecordResponse = models.DeleteOfflineLogRecordResponse;
 const DescribeDataCustomUrlRequest = models.DescribeDataCustomUrlRequest;
 const DescribeUvListResponse = models.DescribeUvListResponse;
 const DescribeDataStaticUrlV2Response = models.DescribeDataStaticUrlV2Response;
 const Tag = models.Tag;
 const DescribeDataPvUrlStatisticsV2Request = models.DescribeDataPvUrlStatisticsV2Request;
 const DescribeDataFetchUrlV2Response = models.DescribeDataFetchUrlV2Response;
-const CreateProjectRequest = models.CreateProjectRequest;
+const DescribeRumGroupLogResponse = models.DescribeRumGroupLogResponse;
 const DescribeDataStaticUrlRequest = models.DescribeDataStaticUrlRequest;
 const ModifyInstanceResponse = models.ModifyInstanceResponse;
-const DescribeOfflineLogRecordsResponse = models.DescribeOfflineLogRecordsResponse;
 const DeleteStarProjectRequest = models.DeleteStarProjectRequest;
 const DescribeWhitelistsRequest = models.DescribeWhitelistsRequest;
-const DescribeLogExportsResponse = models.DescribeLogExportsResponse;
 const DescribeUvListRequest = models.DescribeUvListRequest;
 const DescribeDataReportCountV2Request = models.DescribeDataReportCountV2Request;
-const CreateStarProjectRequest = models.CreateStarProjectRequest;
+const DescribeDataPerformancePageV2Response = models.DescribeDataPerformancePageV2Response;
 const DescribeDataRequest = models.DescribeDataRequest;
 const DescribeDataEventUrlV2Request = models.DescribeDataEventUrlV2Request;
 const StopProjectRequest = models.StopProjectRequest;
 const DescribeTawAreasResponse = models.DescribeTawAreasResponse;
-const CreateOfflineLogConfigResponse = models.CreateOfflineLogConfigResponse;
+const ResumeInstanceRequest = models.ResumeInstanceRequest;
 const ModifyProjectLimitRequest = models.ModifyProjectLimitRequest;
 const DescribeDataEventUrlV2Response = models.DescribeDataEventUrlV2Response;
 const DeleteInstanceResponse = models.DeleteInstanceResponse;
 const DescribeDataWebVitalsPageV2Request = models.DescribeDataWebVitalsPageV2Request;
-const ResumeInstanceRequest = models.ResumeInstanceRequest;
 const DescribeDataPerformancePageRequest = models.DescribeDataPerformancePageRequest;
 const DeleteReleaseFileRequest = models.DeleteReleaseFileRequest;
 const DescribeScoresV2Request = models.DescribeScoresV2Request;
 const DescribeDataFetchUrlRequest = models.DescribeDataFetchUrlRequest;
 const DescribeRumLogExportRequest = models.DescribeRumLogExportRequest;
 const DescribeDataLogUrlStatisticsResponse = models.DescribeDataLogUrlStatisticsResponse;
-const CreateProjectResponse = models.CreateProjectResponse;
 const DescribeDataLogUrlStatisticsV2Response = models.DescribeDataLogUrlStatisticsV2Response;
-const DescribeDataCustomUrlResponse = models.DescribeDataCustomUrlResponse;
+const DescribeProjectLimitsRequest = models.DescribeProjectLimitsRequest;
 const CreateStarProjectResponse = models.CreateStarProjectResponse;
 const DeleteProjectResponse = models.DeleteProjectResponse;
-const DescribeOfflineLogRecordsRequest = models.DescribeOfflineLogRecordsRequest;
 const DescribeDataPvUrlStatisticsRequest = models.DescribeDataPvUrlStatisticsRequest;
 const ReleaseFile = models.ReleaseFile;
 const ModifyProjectLimitResponse = models.ModifyProjectLimitResponse;
 const DescribeRumLogExportsResponse = models.DescribeRumLogExportsResponse;
 const DescribeDataStaticProjectRequest = models.DescribeDataStaticProjectRequest;
-const DescribeScoresResponse = models.DescribeScoresResponse;
 const DescribeRumStatsLogListRequest = models.DescribeRumStatsLogListRequest;
 const DescribeDataBridgeUrlV2Request = models.DescribeDataBridgeUrlV2Request;
 const ResumeProjectRequest = models.ResumeProjectRequest;
 const ProjectLimit = models.ProjectLimit;
-const DeleteLogExportRequest = models.DeleteLogExportRequest;
-const DescribeRumGroupLogResponse = models.DescribeRumGroupLogResponse;
+const DescribeWhitelistsResponse = models.DescribeWhitelistsResponse;
 const DescribeRumStatsLogListResponse = models.DescribeRumStatsLogListResponse;
 const CreateWhitelistRequest = models.CreateWhitelistRequest;
 const StopInstanceResponse = models.StopInstanceResponse;
 const DescribeDataPvUrlStatisticsResponse = models.DescribeDataPvUrlStatisticsResponse;
 const DescribeDataLogUrlInfoRequest = models.DescribeDataLogUrlInfoRequest;
-const DescribeProjectLimitsRequest = models.DescribeProjectLimitsRequest;
+const DescribeDataCustomUrlResponse = models.DescribeDataCustomUrlResponse;
 const DescribeDataPvUrlStatisticsV2Response = models.DescribeDataPvUrlStatisticsV2Response;
 const RumAreaInfo = models.RumAreaInfo;
 const DescribeDataSetUrlStatisticsRequest = models.DescribeDataSetUrlStatisticsRequest;
-const DescribeDataPerformanceProjectResponse = models.DescribeDataPerformanceProjectResponse;
 const DescribeDataWebVitalsPageV2Response = models.DescribeDataWebVitalsPageV2Response;
 const ResumeInstanceResponse = models.ResumeInstanceResponse;
 const DescribeDataStaticProjectResponse = models.DescribeDataStaticProjectResponse;
-const DescribeDataPerformancePageV2Response = models.DescribeDataPerformancePageV2Response;
+const CreateStarProjectRequest = models.CreateStarProjectRequest;
 const DescribeDataSetUrlStatisticsV2Request = models.DescribeDataSetUrlStatisticsV2Request;
 const DescribeReleaseFileSignRequest = models.DescribeReleaseFileSignRequest;
 const DeleteWhitelistRequest = models.DeleteWhitelistRequest;
@@ -120,18 +104,15 @@ const DescribeDataLogUrlInfoResponse = models.DescribeDataLogUrlInfoResponse;
 const RumPvInfo = models.RumPvInfo;
 const DeleteReleaseFileResponse = models.DeleteReleaseFileResponse;
 const DescribeDataCustomUrlV2Request = models.DescribeDataCustomUrlV2Request;
-const DescribeOfflineLogConfigsResponse = models.DescribeOfflineLogConfigsResponse;
-const DeleteLogExportResponse = models.DeleteLogExportResponse;
+const DescribeDataLogUrlStatisticsRequest = models.DescribeDataLogUrlStatisticsRequest;
 const DescribeDataBridgeUrlV2Response = models.DescribeDataBridgeUrlV2Response;
-const DescribeOfflineLogsResponse = models.DescribeOfflineLogsResponse;
+const DescribeScoresResponse = models.DescribeScoresResponse;
 const DescribeTawAreasRequest = models.DescribeTawAreasRequest;
 const DescribeDataCustomUrlV2Response = models.DescribeDataCustomUrlV2Response;
 const Filter = models.Filter;
-const DescribeDataLogUrlStatisticsRequest = models.DescribeDataLogUrlStatisticsRequest;
 const DeleteStarProjectResponse = models.DeleteStarProjectResponse;
 const DescribeDataPerformancePageResponse = models.DescribeDataPerformancePageResponse;
 const DeleteInstanceRequest = models.DeleteInstanceRequest;
-const LogExport = models.LogExport;
 const DescribeDataStaticResourceResponse = models.DescribeDataStaticResourceResponse;
 const DescribeDataEventUrlResponse = models.DescribeDataEventUrlResponse;
 const DescribeReleaseFileSignResponse = models.DescribeReleaseFileSignResponse;
@@ -139,27 +120,20 @@ const DescribeDataWebVitalsPageRequest = models.DescribeDataWebVitalsPageRequest
 const DescribeDataFetchUrlInfoRequest = models.DescribeDataFetchUrlInfoRequest;
 const DescribeDataFetchUrlInfoResponse = models.DescribeDataFetchUrlInfoResponse;
 const DescribeReleaseFilesResponse = models.DescribeReleaseFilesResponse;
-const CreateOfflineLogConfigRequest = models.CreateOfflineLogConfigRequest;
 const DescribeDataStaticUrlResponse = models.DescribeDataStaticUrlResponse;
 const CreateWhitelistResponse = models.CreateWhitelistResponse;
 const ScoreInfo = models.ScoreInfo;
 const DescribeDataWebVitalsPageResponse = models.DescribeDataWebVitalsPageResponse;
 const DescribeDataStaticProjectV2Request = models.DescribeDataStaticProjectV2Request;
-const DescribeLogListResponse = models.DescribeLogListResponse;
 const DescribeProjectsRequest = models.DescribeProjectsRequest;
 const DescribeDataEventUrlRequest = models.DescribeDataEventUrlRequest;
 const DescribeDataSetUrlStatisticsV2Response = models.DescribeDataSetUrlStatisticsV2Response;
-const DescribeOfflineLogConfigsRequest = models.DescribeOfflineLogConfigsRequest;
 const DescribeRumGroupLogRequest = models.DescribeRumGroupLogRequest;
-const DeleteOfflineLogConfigRequest = models.DeleteOfflineLogConfigRequest;
-const DescribeWhitelistsResponse = models.DescribeWhitelistsResponse;
 const DescribeDataFetchUrlV2Request = models.DescribeDataFetchUrlV2Request;
 const DescribeProjectsResponse = models.DescribeProjectsResponse;
 const DescribeDataReportCountV2Response = models.DescribeDataReportCountV2Response;
 const ModifyProjectResponse = models.ModifyProjectResponse;
-const DescribeLogExportsRequest = models.DescribeLogExportsRequest;
 const DescribeDataReportCountResponse = models.DescribeDataReportCountResponse;
-const DescribeDataPerformanceProjectRequest = models.DescribeDataPerformanceProjectRequest;
 const DescribeRumLogExportResponse = models.DescribeRumLogExportResponse;
 const DescribeRumLogExportsRequest = models.DescribeRumLogExportsRequest;
 const ModifyProjectRequest = models.ModifyProjectRequest;
@@ -170,7 +144,6 @@ const DescribeTawInstancesResponse = models.DescribeTawInstancesResponse;
 const DescribePvListRequest = models.DescribePvListRequest;
 const DescribeDataPvUrlInfoRequest = models.DescribeDataPvUrlInfoRequest;
 const CreateReleaseFileResponse = models.CreateReleaseFileResponse;
-const CreateLogExportResponse = models.CreateLogExportResponse;
 const DescribeDataFetchProjectResponse = models.DescribeDataFetchProjectResponse;
 const DescribeScoresV2Response = models.DescribeScoresV2Response;
 const Whitelist = models.Whitelist;
@@ -379,17 +352,6 @@ class RumClient extends AbstractClient {
     }
 
     /**
-     * This API is used to get the PerformanceProject information.
-     * @param {DescribeDataPerformanceProjectRequest} req
-     * @param {function(string, DescribeDataPerformanceProjectResponse):void} cb
-     * @public
-     */
-    DescribeDataPerformanceProject(req, cb) {
-        let resp = new DescribeDataPerformanceProjectResponse();
-        this.request("DescribeDataPerformanceProject", req, resp, cb);
-    }
-
-    /**
      * This API is used to get the homepage error information.
      * @param {DescribeErrorRequest} req
      * @param {function(string, DescribeErrorResponse):void} cb
@@ -412,14 +374,14 @@ class RumClient extends AbstractClient {
     }
 
     /**
-     * This API is used to get the log list. It has been deprecated. Use `DescribeRumLogList` instead.
-     * @param {DescribeLogListRequest} req
-     * @param {function(string, DescribeLogListResponse):void} cb
+     * This API is used to stop a project from reporting data.
+     * @param {StopProjectRequest} req
+     * @param {function(string, StopProjectResponse):void} cb
      * @public
      */
-    DescribeLogList(req, cb) {
-        let resp = new DescribeLogListResponse();
-        this.request("DescribeLogList", req, resp, cb);
+    StopProject(req, cb) {
+        let resp = new StopProjectResponse();
+        this.request("StopProject", req, resp, cb);
     }
 
     /**
@@ -445,29 +407,25 @@ class RumClient extends AbstractClient {
     }
 
     /**
-     * This API is used to get the DescribeDataFetchUrlInfo information.
-     * @param {DescribeDataFetchUrlInfoRequest} req
-     * @param {function(string, DescribeDataFetchUrlInfoResponse):void} cb
+     * This API is used to add or modify data reporting limit.
+     * @param {ModifyProjectLimitRequest} req
+     * @param {function(string, ModifyProjectLimitResponse):void} cb
      * @public
      */
-    DescribeDataFetchUrlInfo(req, cb) {
-        let resp = new DescribeDataFetchUrlInfoResponse();
-        this.request("DescribeDataFetchUrlInfo", req, resp, cb);
+    ModifyProjectLimit(req, cb) {
+        let resp = new ModifyProjectLimitResponse();
+        this.request("ModifyProjectLimit", req, resp, cb);
     }
 
     /**
-     * API domain name: `rum.tencentcloudapi.com`.
-
-This API is used to get the list of log download tasks.
-
-Default API request rate limit: 20 requests/sec.
-     * @param {DescribeLogExportsRequest} req
-     * @param {function(string, DescribeLogExportsResponse):void} cb
+     * This API is used to get the sampling information of an application’s reporting APIs.
+     * @param {DescribeProjectLimitsRequest} req
+     * @param {function(string, DescribeProjectLimitsResponse):void} cb
      * @public
      */
-    DescribeLogExports(req, cb) {
-        let resp = new DescribeLogExportsResponse();
-        this.request("DescribeLogExports", req, resp, cb);
+    DescribeProjectLimits(req, cb) {
+        let resp = new DescribeProjectLimitsResponse();
+        this.request("DescribeProjectLimits", req, resp, cb);
     }
 
     /**
@@ -502,17 +460,6 @@ It includes the Web Vitals metric for the page loading performance.
     DescribeDataStaticUrl(req, cb) {
         let resp = new DescribeDataStaticUrlResponse();
         this.request("DescribeDataStaticUrl", req, resp, cb);
-    }
-
-    /**
-     * This API is used to add or modify data reporting limit.
-     * @param {ModifyProjectLimitRequest} req
-     * @param {function(string, ModifyProjectLimitResponse):void} cb
-     * @public
-     */
-    ModifyProjectLimit(req, cb) {
-        let resp = new ModifyProjectLimitResponse();
-        this.request("ModifyProjectLimit", req, resp, cb);
     }
 
     /**
@@ -560,21 +507,6 @@ It includes the Web Vitals metric for the page loading performance.
     }
 
     /**
-     * API domain name: `rum.tencentcloudapi.com`.
-
-This API is used to create a log download task.
-
-Default API request rate limit: 20 requests/sec.
-     * @param {CreateLogExportRequest} req
-     * @param {function(string, CreateLogExportResponse):void} cb
-     * @public
-     */
-    CreateLogExport(req, cb) {
-        let resp = new CreateLogExportResponse();
-        this.request("CreateLogExport", req, resp, cb);
-    }
-
-    /**
      * This API is used to get the DescribeDataSetUrlStatistics information.
      * @param {DescribeDataSetUrlStatisticsRequest} req
      * @param {function(string, DescribeDataSetUrlStatisticsResponse):void} cb
@@ -616,17 +548,6 @@ Default API request rate limit: 20 requests/sec.
     DescribeDataStaticResource(req, cb) {
         let resp = new DescribeDataStaticResourceResponse();
         this.request("DescribeDataStaticResource", req, resp, cb);
-    }
-
-    /**
-     * This API is used to get the sampling information of an application’s reporting APIs.
-     * @param {DescribeProjectLimitsRequest} req
-     * @param {function(string, DescribeProjectLimitsResponse):void} cb
-     * @public
-     */
-    DescribeProjectLimits(req, cb) {
-        let resp = new DescribeProjectLimitsResponse();
-        this.request("DescribeProjectLimits", req, resp, cb);
     }
 
     /**
@@ -696,17 +617,6 @@ Default API request rate limit: 20 requests/sec.
     }
 
     /**
-     * This API is used to stop a project from reporting data.
-     * @param {StopProjectRequest} req
-     * @param {function(string, StopProjectResponse):void} cb
-     * @public
-     */
-    StopProject(req, cb) {
-        let resp = new StopProjectResponse();
-        this.request("StopProject", req, resp, cb);
-    }
-
-    /**
      * This API is used to add a starred project.
      * @param {CreateStarProjectRequest} req
      * @param {function(string, CreateStarProjectResponse):void} cb
@@ -729,14 +639,14 @@ Default API request rate limit: 20 requests/sec.
     }
 
     /**
-     * This API is used to create a RUM business system.
-     * @param {CreateTawInstanceRequest} req
-     * @param {function(string, CreateTawInstanceResponse):void} cb
+     * This API is used to get the DescribeDataFetchUrlInfo information.
+     * @param {DescribeDataFetchUrlInfoRequest} req
+     * @param {function(string, DescribeDataFetchUrlInfoResponse):void} cb
      * @public
      */
-    CreateTawInstance(req, cb) {
-        let resp = new CreateTawInstanceResponse();
-        this.request("CreateTawInstance", req, resp, cb);
+    DescribeDataFetchUrlInfo(req, cb) {
+        let resp = new DescribeDataFetchUrlInfoResponse();
+        this.request("DescribeDataFetchUrlInfo", req, resp, cb);
     }
 
     /**
@@ -784,32 +694,6 @@ Default API request rate limit: 20 requests/sec.
     }
 
     /**
-     * API domain name: `rum.tencentcloudapi.com`.
-
-This API is used to delete a log download task.
-
-Default API request rate limit: 20 requests/sec.
-     * @param {DeleteLogExportRequest} req
-     * @param {function(string, DeleteLogExportResponse):void} cb
-     * @public
-     */
-    DeleteLogExport(req, cb) {
-        let resp = new DeleteLogExportResponse();
-        this.request("DeleteLogExport", req, resp, cb);
-    }
-
-    /**
-     * This API is used to get the specified offline log.
-     * @param {DescribeOfflineLogsRequest} req
-     * @param {function(string, DescribeOfflineLogsResponse):void} cb
-     * @public
-     */
-    DescribeOfflineLogs(req, cb) {
-        let resp = new DescribeOfflineLogsResponse();
-        this.request("DescribeOfflineLogs", req, resp, cb);
-    }
-
-    /**
      * This API is used to get the list of allowlists.
      * @param {DescribeWhitelistsRequest} req
      * @param {function(string, DescribeWhitelistsResponse):void} cb
@@ -832,28 +716,6 @@ Default API request rate limit: 20 requests/sec.
     }
 
     /**
-     * This API is used to delete an offline log record.
-     * @param {DeleteOfflineLogRecordRequest} req
-     * @param {function(string, DeleteOfflineLogRecordResponse):void} cb
-     * @public
-     */
-    DeleteOfflineLogRecord(req, cb) {
-        let resp = new DeleteOfflineLogRecordResponse();
-        this.request("DeleteOfflineLogRecord", req, resp, cb);
-    }
-
-    /**
-     * This API is used to get the configuration of the set offline log listener and return the unique user ID.
-     * @param {DescribeOfflineLogConfigsRequest} req
-     * @param {function(string, DescribeOfflineLogConfigsResponse):void} cb
-     * @public
-     */
-    DescribeOfflineLogConfigs(req, cb) {
-        let resp = new DescribeOfflineLogConfigsResponse();
-        this.request("DescribeOfflineLogConfigs", req, resp, cb);
-    }
-
-    /**
      * This API is used to obtain DescribeDataBridgeUrl information.
      * @param {DescribeDataBridgeUrlV2Request} req
      * @param {function(string, DescribeDataBridgeUrlV2Response):void} cb
@@ -865,25 +727,14 @@ Default API request rate limit: 20 requests/sec.
     }
 
     /**
-     * This API is used to create a RUM application which belongs to a specific team.
-     * @param {CreateProjectRequest} req
-     * @param {function(string, CreateProjectResponse):void} cb
+     * This API is used to get the DescribeDataStaticProject information.
+     * @param {DescribeDataStaticProjectRequest} req
+     * @param {function(string, DescribeDataStaticProjectResponse):void} cb
      * @public
      */
-    CreateProject(req, cb) {
-        let resp = new CreateProjectResponse();
-        this.request("CreateProject", req, resp, cb);
-    }
-
-    /**
-     * This API is used to get the number of reported data entries for a project.
-     * @param {DescribeDataReportCountRequest} req
-     * @param {function(string, DescribeDataReportCountResponse):void} cb
-     * @public
-     */
-    DescribeDataReportCount(req, cb) {
-        let resp = new DescribeDataReportCountResponse();
-        this.request("DescribeDataReportCount", req, resp, cb);
+    DescribeDataStaticProject(req, cb) {
+        let resp = new DescribeDataStaticProjectResponse();
+        this.request("DescribeDataStaticProject", req, resp, cb);
     }
 
     /**
@@ -943,28 +794,6 @@ Web Vitals for page loading performance are key performance metrics.
     }
 
     /**
-     * This API is used to get the DescribeDataStaticProject information.
-     * @param {DescribeDataStaticProjectRequest} req
-     * @param {function(string, DescribeDataStaticProjectResponse):void} cb
-     * @public
-     */
-    DescribeDataStaticProject(req, cb) {
-        let resp = new DescribeDataStaticProjectResponse();
-        this.request("DescribeDataStaticProject", req, resp, cb);
-    }
-
-    /**
-     * This API is used to get all (up to 100) offline log records.
-     * @param {DescribeOfflineLogRecordsRequest} req
-     * @param {function(string, DescribeOfflineLogRecordsResponse):void} cb
-     * @public
-     */
-    DescribeOfflineLogRecords(req, cb) {
-        let resp = new DescribeOfflineLogRecordsResponse();
-        this.request("DescribeOfflineLogRecords", req, resp, cb);
-    }
-
-    /**
      * This API is used to get the list of UVs under a project.
      * @param {DescribeUvListRequest} req
      * @param {function(string, DescribeUvListResponse):void} cb
@@ -976,14 +805,14 @@ Web Vitals for page loading performance are key performance metrics.
     }
 
     /**
-     * This API is used to delete an offline RUM log listener. Then, offline logs of particular users will not be reported.
-     * @param {DeleteOfflineLogConfigRequest} req
-     * @param {function(string, DeleteOfflineLogConfigResponse):void} cb
+     * This API is used to get the DescribeDataFetchUrl information.
+     * @param {DescribeDataFetchUrlRequest} req
+     * @param {function(string, DescribeDataFetchUrlResponse):void} cb
      * @public
      */
-    DeleteOfflineLogConfig(req, cb) {
-        let resp = new DeleteOfflineLogConfigResponse();
-        this.request("DeleteOfflineLogConfig", req, resp, cb);
+    DescribeDataFetchUrl(req, cb) {
+        let resp = new DescribeDataFetchUrlResponse();
+        this.request("DescribeDataFetchUrl", req, resp, cb);
     }
 
     /**
@@ -998,25 +827,14 @@ Web Vitals for page loading performance are key performance metrics.
     }
 
     /**
-     * This API is used to create an offline log listener to report offline logs of particular users.
-     * @param {CreateOfflineLogConfigRequest} req
-     * @param {function(string, CreateOfflineLogConfigResponse):void} cb
+     * This API is used to get the number of reported data entries for a project.
+     * @param {DescribeDataReportCountRequest} req
+     * @param {function(string, DescribeDataReportCountResponse):void} cb
      * @public
      */
-    CreateOfflineLogConfig(req, cb) {
-        let resp = new CreateOfflineLogConfigResponse();
-        this.request("CreateOfflineLogConfig", req, resp, cb);
-    }
-
-    /**
-     * This API is used to get the DescribeDataFetchUrl information.
-     * @param {DescribeDataFetchUrlRequest} req
-     * @param {function(string, DescribeDataFetchUrlResponse):void} cb
-     * @public
-     */
-    DescribeDataFetchUrl(req, cb) {
-        let resp = new DescribeDataFetchUrlResponse();
-        this.request("DescribeDataFetchUrl", req, resp, cb);
+    DescribeDataReportCount(req, cb) {
+        let resp = new DescribeDataReportCountResponse();
+        this.request("DescribeDataReportCount", req, resp, cb);
     }
 
     /**

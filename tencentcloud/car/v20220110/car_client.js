@@ -17,83 +17,91 @@
 const models = require("./models");
 const AbstractClient = require('../../common/abstract_client')
 const CreateApplicationVersionResponse = models.CreateApplicationVersionResponse;
-const DeleteApplicationRequest = models.DeleteApplicationRequest;
 const ModifyApplicationProjectRequest = models.ModifyApplicationProjectRequest;
-const BindConcurrentPackagesToProjectRequest = models.BindConcurrentPackagesToProjectRequest;
-const DescribeApplicationListResponse = models.DescribeApplicationListResponse;
-const ModifyConcurrentPackageRequest = models.ModifyConcurrentPackageRequest;
-const ApplicationBaseInfo = models.ApplicationBaseInfo;
-const CreateSessionRequest = models.CreateSessionRequest;
-const DescribeApplicationPathListResponse = models.DescribeApplicationPathListResponse;
-const BindConcurrentPackagesToProjectResponse = models.BindConcurrentPackagesToProjectResponse;
-const StartPublishStreamWithURLResponse = models.StartPublishStreamWithURLResponse;
-const UnbindConcurrentPackagesFromProjectResponse = models.UnbindConcurrentPackagesFromProjectResponse;
-const DeleteApplicationVersionRequest = models.DeleteApplicationVersionRequest;
-const CreateApplicationProjectResponse = models.CreateApplicationProjectResponse;
-const CreateApplicationSnapshotRequest = models.CreateApplicationSnapshotRequest;
-const DescribeApplicationProjectsResponse = models.DescribeApplicationProjectsResponse;
-const UserMobileApplicationInfo = models.UserMobileApplicationInfo;
-const Filter = models.Filter;
-const SetApplicationVersionOnlineRequest = models.SetApplicationVersionOnlineRequest;
-const CreateApplicationSnapshotResponse = models.CreateApplicationSnapshotResponse;
-const DescribeApplicationFileInfoResponse = models.DescribeApplicationFileInfoResponse;
-const VideoEncodeConfig = models.VideoEncodeConfig;
-const ModifyMobileApplicationInfoResponse = models.ModifyMobileApplicationInfoResponse;
-const ModifyApplicationBaseInfoRequest = models.ModifyApplicationBaseInfoRequest;
-const ModifyApplicationBaseInfoResponse = models.ModifyApplicationBaseInfoResponse;
+const ResetConcurrentPackagesResponse = models.ResetConcurrentPackagesResponse;
 const DescribeConcurrentPackagesResponse = models.DescribeConcurrentPackagesResponse;
-const DescribeApplicationVersionRequest = models.DescribeApplicationVersionRequest;
-const DescribeApplicationProjectAdvancedConfigRequest = models.DescribeApplicationProjectAdvancedConfigRequest;
+const DescribeMCPTokensResponse = models.DescribeMCPTokensResponse;
+const CreateSessionRequest = models.CreateSessionRequest;
+const CreateApplicationProjectResponse = models.CreateApplicationProjectResponse;
+const VideoEncodeConfig = models.VideoEncodeConfig;
+const ResetConcurrentPackagesRequest = models.ResetConcurrentPackagesRequest;
 const DeleteApplicationProjectsResponse = models.DeleteApplicationProjectsResponse;
-const DescribeCosCredentialResponse = models.DescribeCosCredentialResponse;
-const DescribeApplicationStatusRequest = models.DescribeApplicationStatusRequest;
-const CreateApplicationRequest = models.CreateApplicationRequest;
-const DescribeConcurrentCountRequest = models.DescribeConcurrentCountRequest;
 const ApplicationProject = models.ApplicationProject;
 const DeleteApplicationVersionResponse = models.DeleteApplicationVersionResponse;
-const DescribeConcurrentSummaryRequest = models.DescribeConcurrentSummaryRequest;
-const ModifyApplicationVersionResponse = models.ModifyApplicationVersionResponse;
-const DescribeCosCredentialRequest = models.DescribeCosCredentialRequest;
-const StopPublishStreamResponse = models.StopPublishStreamResponse;
-const CreateApplicationProjectRequest = models.CreateApplicationProjectRequest;
-const StopPublishStreamRequest = models.StopPublishStreamRequest;
-const CreateApplicationVersionRequest = models.CreateApplicationVersionRequest;
-const DescribeApplicationStatusResponse = models.DescribeApplicationStatusResponse;
-const DestroySessionResponse = models.DestroySessionResponse;
+const RenewMCPTokenResponse = models.RenewMCPTokenResponse;
+const ModifyApplicationBaseInfoResponse = models.ModifyApplicationBaseInfoResponse;
 const DescribeApplicationVersionResponse = models.DescribeApplicationVersionResponse;
-const DescribeApplicationPathListRequest = models.DescribeApplicationPathListRequest;
-const ResetConcurrentPackagesRequest = models.ResetConcurrentPackagesRequest;
-const StartPublishStreamResponse = models.StartPublishStreamResponse;
-const CreateSessionResponse = models.CreateSessionResponse;
-const BackgroundImage = models.BackgroundImage;
-const ModifyApplicationProjectResponse = models.ModifyApplicationProjectResponse;
+const DescribeApplicationStatusResponse = models.DescribeApplicationStatusResponse;
 const DescribeApplicationListRequest = models.DescribeApplicationListRequest;
 const StartPublishStreamRequest = models.StartPublishStreamRequest;
-const ModifyConcurrentPackageResponse = models.ModifyConcurrentPackageResponse;
 const UnbindConcurrentPackagesFromProjectRequest = models.UnbindConcurrentPackagesFromProjectRequest;
-const UserApplicationStatus = models.UserApplicationStatus;
 const UserApplicationInfo = models.UserApplicationInfo;
 const DeleteApplicationResponse = models.DeleteApplicationResponse;
 const DeleteApplicationProjectsRequest = models.DeleteApplicationProjectsRequest;
+const UserApplicationFileInfo = models.UserApplicationFileInfo;
+const DescribeApplicationListResponse = models.DescribeApplicationListResponse;
+const DescribeCosCredentialResponse = models.DescribeCosCredentialResponse;
+const DestroySessionRequest = models.DestroySessionRequest;
+const DescribeMCPTokensRequest = models.DescribeMCPTokensRequest;
+const DescribeApplicationProjectsRequest = models.DescribeApplicationProjectsRequest;
+const BindConcurrentPackagesToProjectRequest = models.BindConcurrentPackagesToProjectRequest;
+const DescribeApplicationPathListResponse = models.DescribeApplicationPathListResponse;
+const BindConcurrentPackagesToProjectResponse = models.BindConcurrentPackagesToProjectResponse;
+const CreateMCPTokenResponse = models.CreateMCPTokenResponse;
+const CreateApplicationSnapshotRequest = models.CreateApplicationSnapshotRequest;
+const UserMobileApplicationInfo = models.UserMobileApplicationInfo;
+const ModifyMobileApplicationInfoResponse = models.ModifyMobileApplicationInfoResponse;
+const ModifyApplicationBaseInfoRequest = models.ModifyApplicationBaseInfoRequest;
+const ModifyConcurrentPackageRequest = models.ModifyConcurrentPackageRequest;
+const DescribeApplicationVersionRequest = models.DescribeApplicationVersionRequest;
+const Tag = models.Tag;
+const StopPublishStreamResponse = models.StopPublishStreamResponse;
+const DescribeApplicationPathListRequest = models.DescribeApplicationPathListRequest;
+const MCPTokenInfo = models.MCPTokenInfo;
+const StopPublishStreamRequest = models.StopPublishStreamRequest;
+const DescribeApplicationFileInfoRequest = models.DescribeApplicationFileInfoRequest;
+const ApplicationConcurrentPackage = models.ApplicationConcurrentPackage;
+const ModifyApplicationVersionRequest = models.ModifyApplicationVersionRequest;
+const DeleteApplicationRequest = models.DeleteApplicationRequest;
+const CreateMCPTokenRequest = models.CreateMCPTokenRequest;
+const ApplicationBaseInfo = models.ApplicationBaseInfo;
+const StartPublishStreamWithURLResponse = models.StartPublishStreamWithURLResponse;
+const CreateApplicationSnapshotResponse = models.CreateApplicationSnapshotResponse;
+const ModifyApplicationVersionResponse = models.ModifyApplicationVersionResponse;
+const DescribeCosCredentialRequest = models.DescribeCosCredentialRequest;
+const DescribeConcurrentCountResponse = models.DescribeConcurrentCountResponse;
+const CreateApplicationVersionRequest = models.CreateApplicationVersionRequest;
+const ModifyConcurrentPackageResponse = models.ModifyConcurrentPackageResponse;
+const Filter = models.Filter;
+const UnbindConcurrentPackagesFromProjectResponse = models.UnbindConcurrentPackagesFromProjectResponse;
+const UserApplicationStatus = models.UserApplicationStatus;
+const UserApplicationVersion = models.UserApplicationVersion;
+const DescribeApplicationProjectAdvancedConfigResponse = models.DescribeApplicationProjectAdvancedConfigResponse;
+const ApplyConcurrentResponse = models.ApplyConcurrentResponse;
+const ApplyConcurrentRequest = models.ApplyConcurrentRequest;
+const RenewMCPTokenRequest = models.RenewMCPTokenRequest;
+const ModifyMobileApplicationInfoRequest = models.ModifyMobileApplicationInfoRequest;
+const DeleteApplicationVersionRequest = models.DeleteApplicationVersionRequest;
+const DescribeApplicationProjectsResponse = models.DescribeApplicationProjectsResponse;
+const UserApplicationStore = models.UserApplicationStore;
+const DescribeApplicationFileInfoResponse = models.DescribeApplicationFileInfoResponse;
+const DestroySessionResponse = models.DestroySessionResponse;
+const DescribeApplicationProjectAdvancedConfigRequest = models.DescribeApplicationProjectAdvancedConfigRequest;
+const DescribeApplicationStatusRequest = models.DescribeApplicationStatusRequest;
+const CreateApplicationRequest = models.CreateApplicationRequest;
+const DescribeConcurrentCountRequest = models.DescribeConcurrentCountRequest;
+const DescribeConcurrentSummaryRequest = models.DescribeConcurrentSummaryRequest;
+const SetApplicationVersionOnlineResponse = models.SetApplicationVersionOnlineResponse;
+const CreateApplicationProjectRequest = models.CreateApplicationProjectRequest;
+const StartPublishStreamResponse = models.StartPublishStreamResponse;
+const BackgroundImage = models.BackgroundImage;
+const ModifyApplicationProjectResponse = models.ModifyApplicationProjectResponse;
+const CreateSessionResponse = models.CreateSessionResponse;
 const DescribeConcurrentPackagesRequest = models.DescribeConcurrentPackagesRequest;
 const DescribeConcurrentSummaryResponse = models.DescribeConcurrentSummaryResponse;
 const CreateApplicationResponse = models.CreateApplicationResponse;
 const StartPublishStreamWithURLRequest = models.StartPublishStreamWithURLRequest;
-const ResetConcurrentPackagesResponse = models.ResetConcurrentPackagesResponse;
-const UserApplicationVersion = models.UserApplicationVersion;
-const DescribeApplicationProjectAdvancedConfigResponse = models.DescribeApplicationProjectAdvancedConfigResponse;
-const ApplyConcurrentResponse = models.ApplyConcurrentResponse;
-const SetApplicationVersionOnlineResponse = models.SetApplicationVersionOnlineResponse;
-const ApplyConcurrentRequest = models.ApplyConcurrentRequest;
-const UserApplicationFileInfo = models.UserApplicationFileInfo;
-const ModifyMobileApplicationInfoRequest = models.ModifyMobileApplicationInfoRequest;
-const DescribeConcurrentCountResponse = models.DescribeConcurrentCountResponse;
-const DestroySessionRequest = models.DestroySessionRequest;
-const DescribeApplicationFileInfoRequest = models.DescribeApplicationFileInfoRequest;
-const ApplicationConcurrentPackage = models.ApplicationConcurrentPackage;
-const UserApplicationStore = models.UserApplicationStore;
-const ModifyApplicationVersionRequest = models.ModifyApplicationVersionRequest;
-const DescribeApplicationProjectsRequest = models.DescribeApplicationProjectsRequest;
+const SetApplicationVersionOnlineRequest = models.SetApplicationVersionOnlineRequest;
 
 
 /**
@@ -327,6 +335,17 @@ class CarClient extends AbstractClient {
     }
 
     /**
+     * This API is used to create an MCP token (issue a token).
+     * @param {CreateMCPTokenRequest} req
+     * @param {function(string, CreateMCPTokenResponse):void} cb
+     * @public
+     */
+    CreateMCPToken(req, cb) {
+        let resp = new CreateMCPTokenResponse();
+        this.request("CreateMCPToken", req, resp, cb);
+    }
+
+    /**
      * This API is used to query the running status of a cloud application and update status information.
      * @param {DescribeApplicationStatusRequest} req
      * @param {function(string, DescribeApplicationStatusResponse):void} cb
@@ -346,6 +365,17 @@ class CarClient extends AbstractClient {
     DescribeConcurrentSummary(req, cb) {
         let resp = new DescribeConcurrentSummaryResponse();
         this.request("DescribeConcurrentSummary", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the MCP Token list.
+     * @param {DescribeMCPTokensRequest} req
+     * @param {function(string, DescribeMCPTokensResponse):void} cb
+     * @public
+     */
+    DescribeMCPTokens(req, cb) {
+        let resp = new DescribeMCPTokensResponse();
+        this.request("DescribeMCPTokens", req, resp, cb);
     }
 
     /**
@@ -423,6 +453,17 @@ class CarClient extends AbstractClient {
     DescribeApplicationList(req, cb) {
         let resp = new DescribeApplicationListResponse();
         this.request("DescribeApplicationList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to renew an MCP Token.
+     * @param {RenewMCPTokenRequest} req
+     * @param {function(string, RenewMCPTokenResponse):void} cb
+     * @public
+     */
+    RenewMCPToken(req, cb) {
+        let resp = new RenewMCPTokenResponse();
+        this.request("RenewMCPToken", req, resp, cb);
     }
 
     /**

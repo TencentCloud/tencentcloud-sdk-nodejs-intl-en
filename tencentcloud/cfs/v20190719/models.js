@@ -25,97 +25,97 @@ class CreateMigrationTaskRequest extends  AbstractModel {
         super();
 
         /**
-         * Migration task name
+         * <p>Migration task name.</p>
          * @type {string || null}
          */
         this.TaskName = null;
 
         /**
-         * Migration method flags, default is 0. 0: bucket migration; 1: inventory migration.
+         * <p>Migration mode flag. Default value: 0. 0: Bucket migration; 1: Inventory migration.</p>
          * @type {number || null}
          */
         this.MigrationType = null;
 
         /**
-         * Migration mode. Default value: `0` (full migration).
+         * <p>Migration mode. Default value: 0. 0: Full migration.</p>
          * @type {number || null}
          */
         this.MigrationMode = null;
 
         /**
-         * SecretId of the data source account.
+         * <p>SecretId of the data source account.</p>
          * @type {string || null}
          */
         this.SrcSecretId = null;
 
         /**
-         * SecretKey of the data source account.
+         * <p>SecretKey of the data source account.</p>
          * @type {string || null}
          */
         this.SrcSecretKey = null;
 
         /**
-         * File system instance ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+         * <p>File system instance ID, which can be obtained through <a href="https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1">DescribeCfsFileSystems</a>.</p>
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * File system path
+         * <p>Directory path in the file system. It does not involve the actual mounted subdirectory or root directory, and does not need to be prefixed with /cfs/.</p>
          * @type {string || null}
          */
         this.FsPath = null;
 
         /**
-         * Overwrite policy for files with the same name. Valid values: `0` (retain the file with the latest modified time), `1` (overwrite); and `2` (not overwrite). Default value: `0`.
+         * <p>Overwrite policy for files with the same name during migration. Default value: 0. 0: The file with the latest modification time takes precedence; 1: Full overwrite; 2: No overwrite.</p>
          * @type {number || null}
          */
         this.CoverType = null;
 
         /**
-         * Data source service providers. COS: tencent cloud COS, OSS: alibaba cloud OSS, OBS: huawei cloud OBS.
+         * <p>Data source service provider.</p><p>Valid values:</p><ul><li>COS: Tencent Cloud COS</li><li>OSS: Alibaba Cloud OSS</li><li>OBS: Huawei Cloud OBS</li><li>BOS: Baidu Cloud BOS</li><li>TOS: Volcano Engine TOS</li></ul>
          * @type {string || null}
          */
         this.SrcService = null;
 
         /**
-         * Data source bucket name. specifies the bucket name for migration. either BucketName or BucketAddress is required for bucket migration. this parameter is not required for inventory migration.
+         * <p>Name of the data source bucket. For bucket migration, either BucketName or BucketAddress is required. For inventory migration, this parameter is not required.</p>
          * @type {string || null}
          */
         this.BucketName = null;
 
         /**
-         * Data source bucket region
+         * <p>Region of the data source bucket.</p>
          * @type {string || null}
          */
         this.BucketRegion = null;
 
         /**
-         * Source bucket address. specifies the bucket address of the data source. for bucket migration, either BucketName or BucketAddress is required. this parameter is not required for inventory migration.
+         * <p>Address of the data source bucket. For bucket migration, either BucketName or BucketAddress is required. For inventory migration, this parameter is not required.</p>
          * @type {string || null}
          */
         this.BucketAddress = null;
 
         /**
-         * List address. This parameter is required if `MigrationType` is set to `1` (list).
+         * <p>Inventory address. Required when the migration mode is inventory migration.</p>
          * @type {string || null}
          */
         this.ListAddress = null;
 
         /**
-         * Target file system name
+         * <p>Name of the destination file system.</p>
          * @type {string || null}
          */
         this.FsName = null;
 
         /**
-         * Source bucket path, defaults to /.
+         * <p>Source bucket path. Default value: /.</p>
          * @type {string || null}
          */
         this.BucketPath = null;
 
         /**
-         * Migration direction. valid values: 0 (cos migration to file system), 1 (file system migration to cos). default is 0.
+         * <p>Migration direction. 0: Migrate from object storage to file system. 1: Migrate from file system to object storage. Default value: 0.</p>
          * @type {number || null}
          */
         this.Direction = null;
@@ -242,40 +242,46 @@ class CreateLifecycleDataTaskRequest extends  AbstractModel {
         super();
 
         /**
-         * File system unique ID.
+         * <p>Unique file system ID.</p>
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * Lifecycle task type; archive: settlement; restore: preheating; release: data release; metaload: metadata loading.
+         * <p>Lifecycle task type. archive: archiving; restore: preheating; release: data release; metaload: metadata loading.</p>
          * @type {string || null}
          */
         this.Type = null;
 
         /**
-         * Task name.
+         * <p>Task name.</p>
          * @type {string || null}
          */
         this.TaskName = null;
 
         /**
-         * The path or file to be settled supports passing only one path and cannot be empty.
+         * <p>Path or file to be archived. Only one path is supported and it cannot be empty.</p>
          * @type {string || null}
          */
         this.TaskPath = null;
 
         /**
-         * Data flow ID. this api can be accessed through DescribeDataFlow.
+         * <p>Data flow ID. It can be queried through DescribeDataFlow.</p>
          * @type {string || null}
          */
         this.DataFlowId = null;
 
         /**
-         * When a file in CFS Turbo and an external storage have the same name, whether to overwrite. true: overwrite. false: not overwrite (at the same time, data storage will not be released). default false when empty.
+         * <p>Whether to overwrite a file in CFSTurbo if it has the same name as a file in the external storage. true: overwrite; false: do not overwrite (and hot storage data will not be released). If this parameter is left empty, the default value is false.</p>
          * @type {boolean || null}
          */
         this.IsOverwrite = null;
+
+        /**
+         * <p>Path of the data manifest file. Each line in the manifest file is the full path of a file to be processed. All paths (including the manifest file path and the paths of files to be processed in each line of the manifest file) must start with /cfs and point to existing files in the CFS file system. Specify either this parameter or TaskPath.<br>Example:</p><ul><li>If the CFS root directory / is mounted and the manifest file is located at lists/archive_list.txt under the mount path, set this parameter to /cfs/lists/archive_list.txt.</li><li>If the CFS subdirectory /subdir is mounted and the manifest file is located at lists/archive_list.txt under the mount path, set this parameter to /cfs/subdir/lists/archive_list.txt.</li></ul>
+         * @type {string || null}
+         */
+        this.ListPath = null;
 
     }
 
@@ -292,6 +298,7 @@ class CreateLifecycleDataTaskRequest extends  AbstractModel {
         this.TaskPath = 'TaskPath' in params ? params.TaskPath : null;
         this.DataFlowId = 'DataFlowId' in params ? params.DataFlowId : null;
         this.IsOverwrite = 'IsOverwrite' in params ? params.IsOverwrite : null;
+        this.ListPath = 'ListPath' in params ? params.ListPath : null;
 
     }
 }
@@ -797,30 +804,66 @@ class FileSystemClient extends  AbstractModel {
 }
 
 /**
- * DescribeCfsFileSystems response structure.
+ * Automatic deletion policy configuration information.
  * @class
  */
-class DescribeCfsFileSystemsResponse extends  AbstractModel {
+class AutoDeletePolicy extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * File system information
-         * @type {Array.<FileSystemInfo> || null}
-         */
-        this.FileSystems = null;
-
-        /**
-         * Total number of file systems
-         * @type {number || null}
-         */
-        this.TotalCount = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * <p>Policy ID.</p>
          * @type {string || null}
          */
-        this.RequestId = null;
+        this.PolicyId = null;
+
+        /**
+         * <p>File system Id.</p>
+         * @type {string || null}
+         */
+        this.FileSystemId = null;
+
+        /**
+         * <p>Automatic cleanup policy name.</p>
+         * @type {string || null}
+         */
+        this.PolicyName = null;
+
+        /**
+         * <p>Path to be cleaned up.</p>
+         * @type {Array.<string> || null}
+         */
+        this.Paths = null;
+
+        /**
+         * <p>Automatic cleanup policy status.</p><p>Enumeration values:</p><ul><li>enabling: Enabling</li><li>enabled: Enabled</li><li>disabling: Disabling</li><li>disabed: Disabled</li><li>deleting: Deleting</li><li>failed: Failed</li><li>creating: Creating</li><li>updating: Updating</li></ul>
+         * @type {string || null}
+         */
+        this.Status = null;
+
+        /**
+         * <p>Cleanup policy creation time.</p><p>Parameter format: YYYY-MM-DD hh:mm:ss</p>
+         * @type {string || null}
+         */
+        this.CreateTime = null;
+
+        /**
+         * <p>Policy update time.</p><p>Parameter format: YYYY-MM-DD hh:mm:ss</p>
+         * @type {string || null}
+         */
+        this.UpdateTime = null;
+
+        /**
+         * <p>Region to which the policy belongs.</p>
+         * @type {string || null}
+         */
+        this.Region = null;
+
+        /**
+         * <p>Error information.</p>
+         * @type {string || null}
+         */
+        this.ErrMsg = null;
 
     }
 
@@ -831,17 +874,15 @@ class DescribeCfsFileSystemsResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-
-        if (params.FileSystems) {
-            this.FileSystems = new Array();
-            for (let z in params.FileSystems) {
-                let obj = new FileSystemInfo();
-                obj.deserialize(params.FileSystems[z]);
-                this.FileSystems.push(obj);
-            }
-        }
-        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+        this.PolicyId = 'PolicyId' in params ? params.PolicyId : null;
+        this.FileSystemId = 'FileSystemId' in params ? params.FileSystemId : null;
+        this.PolicyName = 'PolicyName' in params ? params.PolicyName : null;
+        this.Paths = 'Paths' in params ? params.Paths : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.CreateTime = 'CreateTime' in params ? params.CreateTime : null;
+        this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
+        this.Region = 'Region' in params ? params.Region : null;
+        this.ErrMsg = 'ErrMsg' in params ? params.ErrMsg : null;
 
     }
 }
@@ -855,7 +896,7 @@ class CreateLifecycleDataTaskResponse extends  AbstractModel {
         super();
 
         /**
-         * Task ID.
+         * <p>Task ID.</p>
          * @type {string || null}
          */
         this.TaskId = null;
@@ -890,13 +931,13 @@ class ApplyPathLifecyclePolicyRequest extends  AbstractModel {
         super();
 
         /**
-         * Lifecycle management policy ID.
+         * <p>Lifecycle management policy ID.</p>
          * @type {string || null}
          */
         this.LifecyclePolicyID = null;
 
         /**
-         * List of absolute paths for directories associated with the lifecycle management policy.
+         * <p>List of directory paths associated with the lifecycle management policy. Each path must start with /cfs/, representing a logical path within the file storage instance, not a local mount point path.</p><p>Examples:</p><ul><li>If the CFS root directory / is mounted and you need to associate test1/test2 under the mount path, the input value is /cfs/test1/test2.</li><li>If the CFS subdirectory /subdir is mounted and you need to associate test1/test2 under the mount path, the input value is /cfs/subdir/test1/test2.</li></ul>
          * @type {Array.<PathInfo> || null}
          */
         this.Paths = null;
@@ -925,24 +966,30 @@ class ApplyPathLifecyclePolicyRequest extends  AbstractModel {
 }
 
 /**
- * BindAutoSnapshotPolicy request structure.
+ * CreateAutoDeletePolicy request structure.
  * @class
  */
-class BindAutoSnapshotPolicyRequest extends  AbstractModel {
+class CreateAutoDeletePolicyRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * List of file system ids to be unbound, separated by ",". file system ids can be obtained by querying the file system list through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+         * <p>File system ID.</p>
          * @type {string || null}
          */
-        this.AutoSnapshotPolicyId = null;
+        this.FileSystemId = null;
 
         /**
-         * Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+         * <p>Auto deletion policy name.</p>
          * @type {string || null}
          */
-        this.FileSystemIds = null;
+        this.PolicyName = null;
+
+        /**
+         * <p>List of paths for the auto deletion policy.</p>
+         * @type {Array.<string> || null}
+         */
+        this.Paths = null;
 
     }
 
@@ -953,8 +1000,9 @@ class BindAutoSnapshotPolicyRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.AutoSnapshotPolicyId = 'AutoSnapshotPolicyId' in params ? params.AutoSnapshotPolicyId : null;
-        this.FileSystemIds = 'FileSystemIds' in params ? params.FileSystemIds : null;
+        this.FileSystemId = 'FileSystemId' in params ? params.FileSystemId : null;
+        this.PolicyName = 'PolicyName' in params ? params.PolicyName : null;
+        this.Paths = 'Paths' in params ? params.Paths : null;
 
     }
 }
@@ -1249,6 +1297,41 @@ class DescribeMountTargetsRequest extends  AbstractModel {
 }
 
 /**
+ * CreateDataRetrieval response structure.
+ * @class
+ */
+class CreateDataRetrievalResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Data retrieval ID. Example: dataretrieval-123456</p>
+         * @type {string || null}
+         */
+        this.DataRetrievalId = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.DataRetrievalId = 'DataRetrievalId' in params ? params.DataRetrievalId : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * CreateDataFlow response structure.
  * @class
  */
@@ -1257,7 +1340,7 @@ class CreateDataFlowResponse extends  AbstractModel {
         super();
 
         /**
-         * Data flow manage ID.
+         * <p>Data flow management ID</p>
          * @type {string || null}
          */
         this.DataFlowId = null;
@@ -1300,6 +1383,34 @@ class SignUpCfsServiceRequest extends  AbstractModel {
         if (!params) {
             return;
         }
+
+    }
+}
+
+/**
+ * DeleteDataRetrieval request structure.
+ * @class
+ */
+class DeleteDataRetrievalRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Data retrieval ID, which can be obtained through the DescribeDataRetrieval API.</p>
+         * @type {string || null}
+         */
+        this.DataRetrievalId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.DataRetrievalId = 'DataRetrievalId' in params ? params.DataRetrievalId : null;
 
     }
 }
@@ -1625,18 +1736,24 @@ class DeleteCfsPGroupRequest extends  AbstractModel {
 }
 
 /**
- * DoDirectoryOperation response structure.
+ * DescribeLifecycleDataTask response structure.
  * @class
  */
-class DoDirectoryOperationResponse extends  AbstractModel {
+class DescribeLifecycleDataTaskResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * 1: success 0: failure. for the create directory operation, 1 indicates successful creation, 0 indicates creation failed. for the confirm directory existence operation, 1 indicates the directory exists, 0 indicates the directory does not exist. in addition, if the directory already exists during the create directory operation, it will also return creation succeeded.
+         * Task Array
+         * @type {Array.<LifecycleDataTaskInfo> || null}
+         */
+        this.LifecycleDataTask = null;
+
+        /**
+         * Total Number of Query Results
          * @type {number || null}
          */
-        this.Result = null;
+        this.TotalCount = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1653,7 +1770,16 @@ class DoDirectoryOperationResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Result = 'Result' in params ? params.Result : null;
+
+        if (params.LifecycleDataTask) {
+            this.LifecycleDataTask = new Array();
+            for (let z in params.LifecycleDataTask) {
+                let obj = new LifecycleDataTaskInfo();
+                obj.deserialize(params.LifecycleDataTask[z]);
+                this.LifecycleDataTask.push(obj);
+            }
+        }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -2052,24 +2178,18 @@ class DescribeCfsFileSystemClientsResponse extends  AbstractModel {
 }
 
 /**
- * DescribeLifecycleDataTask response structure.
+ * DoDirectoryOperation response structure.
  * @class
  */
-class DescribeLifecycleDataTaskResponse extends  AbstractModel {
+class DoDirectoryOperationResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Task Array
-         * @type {Array.<LifecycleDataTaskInfo> || null}
-         */
-        this.LifecycleDataTask = null;
-
-        /**
-         * Total Number of Query Results
+         * <p>1: success. 0: failure. For the operation of creating a directory, 1 indicates that the directory is created successfully, and 0 indicates a creation failure. For the operation of checking whether a directory exists, 1 indicates that the directory exists, and 0 indicates that the directory does not exist. In addition, if the directory already exists during the directory creation operation, the creation is also considered successful.</p>
          * @type {number || null}
          */
-        this.TotalCount = null;
+        this.Result = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -2086,16 +2206,7 @@ class DescribeLifecycleDataTaskResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-
-        if (params.LifecycleDataTask) {
-            this.LifecycleDataTask = new Array();
-            for (let z in params.LifecycleDataTask) {
-                let obj = new LifecycleDataTaskInfo();
-                obj.deserialize(params.LifecycleDataTask[z]);
-                this.LifecycleDataTask.push(obj);
-            }
-        }
-        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+        this.Result = 'Result' in params ? params.Result : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -2264,6 +2375,34 @@ class DeleteCfsRuleRequest extends  AbstractModel {
 }
 
 /**
+ * ModifyAutoDeletePolicy response structure.
+ * @class
+ */
+class ModifyAutoDeletePolicyResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * ApplyPathLifecyclePolicy response structure.
  * @class
  */
@@ -2272,8 +2411,7 @@ class ApplyPathLifecyclePolicyResponse extends  AbstractModel {
         super();
 
         /**
-         * Returns existing rule information if there is a rule conflict.
-Note: This field may return null, indicating that no valid values can be obtained.
+         * <p>Information of existing conflicting rules returned when rule conflicts occur.</p>
          * @type {Array.<CheckResult> || null}
          */
         this.CheckResults = null;
@@ -2534,6 +2672,62 @@ class DescribeSnapshotOperationLogsResponse extends  AbstractModel {
 }
 
 /**
+ * ModifyAutoDeletePolicy request structure.
+ * @class
+ */
+class ModifyAutoDeletePolicyRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>File system ID.</p>
+         * @type {string || null}
+         */
+        this.FileSystemId = null;
+
+        /**
+         * <p>Automatic cleanup policy ID.</p>
+         * @type {string || null}
+         */
+        this.PolicyId = null;
+
+        /**
+         * <p>List of automatic cleanup paths.</p>
+         * @type {Array.<string> || null}
+         */
+        this.Paths = null;
+
+        /**
+         * <p>Automatic cleanup policy name.</p>
+         * @type {string || null}
+         */
+        this.PolicyName = null;
+
+        /**
+         * <p>Policy status.</p><p>Valid values:</p><ul><li>enabled: Enabled.</li><li>disabled: Disabled.</li></ul>
+         * @type {string || null}
+         */
+        this.Status = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.FileSystemId = 'FileSystemId' in params ? params.FileSystemId : null;
+        this.PolicyId = 'PolicyId' in params ? params.PolicyId : null;
+        this.Paths = 'Paths' in params ? params.Paths : null;
+        this.PolicyName = 'PolicyName' in params ? params.PolicyName : null;
+        this.Status = 'Status' in params ? params.Status : null;
+
+    }
+}
+
+/**
  * DeleteCfsFileSystem request structure.
  * @class
  */
@@ -2542,7 +2736,7 @@ class DeleteCfsFileSystemRequest extends  AbstractModel {
         super();
 
         /**
-         * File system ID, which can be obtained by [querying the file system interface](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1). note: the DeleteMountTarget api must be called to remove the mount point of this file system before file system deletion, otherwise deletion will fail.
+         * File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1). Note: Before deleting a file system, you need to call the DeleteMountTarget API to delete the mount target of the file system. Otherwise, the deletion will fail.
          * @type {string || null}
          */
         this.FileSystemId = null;
@@ -2733,6 +2927,48 @@ class CheckResult extends  AbstractModel {
             }
         }
         this.TargetPath = 'TargetPath' in params ? params.TargetPath : null;
+
+    }
+}
+
+/**
+ * DescribeAutoDeletePolicies request structure.
+ * @class
+ */
+class DescribeAutoDeletePoliciesRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>File system ID</p>
+         * @type {string || null}
+         */
+        this.FileSystemId = null;
+
+        /**
+         * <p>Page offset.</p>
+         * @type {number || null}
+         */
+        this.Offset = null;
+
+        /**
+         * <p>Page size.</p>
+         * @type {number || null}
+         */
+        this.Limit = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.FileSystemId = 'FileSystemId' in params ? params.FileSystemId : null;
+        this.Offset = 'Offset' in params ? params.Offset : null;
+        this.Limit = 'Limit' in params ? params.Limit : null;
 
     }
 }
@@ -3200,73 +3436,82 @@ class LifecycleRule extends  AbstractModel {
         super();
 
         /**
-         * Storage type after data dump. among them: InfrequentAccess: infrequent medium storage; ColdStorage: cold storage.
+         * <p>Storage type after data dumping. Valid values: InfrequentAccess: Infrequent Access storage. ColdStorage: Cold storage.</p>
          * @type {string || null}
          */
         this.StorageType = null;
 
         /**
-         * Data dump FILE type. among them, BIG_FILE: extra large FILE; STD_FILE: regular FILE; SMALL_FILE: SMALL FILE; ALL: ALL files.
+         * <p>File type for data dumping. Valid values: BIG_FILE: Very large files. STD_FILE: Standard files. SMALL_FILE: Small files. ALL: All files.</p>
          * @type {string || null}
          */
         this.FileType = null;
 
         /**
-         * Data dumping action. among them, Archive: settlement; Noarchive: no settlement.
+         * <p>Data dumping behavior. Valid values: Archive: Archive. Noarchive: Do not archive.</p>
          * @type {string || null}
          */
         this.Action = null;
 
         /**
-         * Data dump trigger time. consists of "DEFAULT_ATIME_" and a number, in days. keep it empty when Action is Noarchive.
-Note: This field may return null, indicating that no valid values can be obtained.
+         * <p>Trigger time for data dumping. It consists of "DEFAULT_ATIME_" and a number, in the unit of days. Leave this parameter empty when Action is Noarchive.</p>
          * @type {string || null}
          */
         this.Interval = null;
 
         /**
-         * Maximum specification for data dump files. the value needs to use the "number+measurement unit" format, and the supported units are K (KiB), M (MiB), and G (GiB).
-Note: This field may return null, indicating that no valid values can be obtained.
+         * <p>Maximum size of a file for data dumping. The value must be in the format of "number + unit". Supported units: K (KiB), M (MiB), and G (GiB).</p>
          * @type {string || null}
          */
         this.FileMaxSize = null;
 
         /**
-         * Minimum specification of the dump file. its numeric value needs to use the "number+measurement unit" format, and the supported units are K (KiB), M (MiB), and G (GiB).
-Note: This field may return null, indicating that no valid values can be obtained.
+         * <p>Minimum size of a file for data dumping. The value must be in the format of "number + unit". Supported units: K (KiB), M (MiB), and G (GiB).</p>
          * @type {string || null}
          */
         this.FileMinSize = null;
 
         /**
-         * Policy type.
+         * <p>Policy type</p>
          * @type {string || null}
          */
         this.PolicyType = null;
 
         /**
-         * Threshold range: 10-90.
+         * <p>Threshold range [10-90]</p>
          * @type {number || null}
          */
         this.ExpireThreshold = null;
 
         /**
-         * Threshold range: 10-90.
+         * <p>Threshold range [10-90]</p>
          * @type {number || null}
          */
         this.TargetThreshold = null;
 
         /**
-         * When a file in CFSTurbo and an external storage have the same name, whether to overwrite.
-
-Override.
-
-false: not overwrite (at the same time will not release hot data storage).
-
-Default false when empty.
+         * <p>Whether to overwrite a file in CFSTurbo if it has the same name as a file in the external storage.</p><p>true: Overwrite.</p><p>false: Do not overwrite (and hot storage data will not be released).</p><p>If this parameter is left empty, the default value is false.</p>
          * @type {boolean || null}
          */
         this.IsOverwrite = null;
+
+        /**
+         * <p>Whether to sync new files to S3 in near real time. true: Near real-time sync (within 30 seconds). false: Sync based on the time configured in the policy. The default value is false. This parameter takes effect only when StorageType=ExternalStorage.</p>
+         * @type {boolean || null}
+         */
+        this.IsCreateRealTimeSync = null;
+
+        /**
+         * <p>Whether to sync modified files to S3 in near real time. true: Near real-time sync (within 30 seconds) / false: Sync based on the time configured in the policy. The default value is false. This parameter takes effect only when StorageType=ExternalStorage. It is independent of IsOverwrite.</p>
+         * @type {boolean || null}
+         */
+        this.IsModifyRealTimeSync = null;
+
+        /**
+         * <p>Whether to sync file deletion to S3. true: Sync deletion (within 30 seconds) / false: Do not sync deletion. The default value is false. If this parameter is set to true, versioning must be enabled for the destination COS Bucket. This parameter takes effect only when StorageType=ExternalStorage.</p>
+         * @type {boolean || null}
+         */
+        this.IsSyncDelete = null;
 
     }
 
@@ -3287,6 +3532,59 @@ Default false when empty.
         this.ExpireThreshold = 'ExpireThreshold' in params ? params.ExpireThreshold : null;
         this.TargetThreshold = 'TargetThreshold' in params ? params.TargetThreshold : null;
         this.IsOverwrite = 'IsOverwrite' in params ? params.IsOverwrite : null;
+        this.IsCreateRealTimeSync = 'IsCreateRealTimeSync' in params ? params.IsCreateRealTimeSync : null;
+        this.IsModifyRealTimeSync = 'IsModifyRealTimeSync' in params ? params.IsModifyRealTimeSync : null;
+        this.IsSyncDelete = 'IsSyncDelete' in params ? params.IsSyncDelete : null;
+
+    }
+}
+
+/**
+ * DescribeCfsFileSystems response structure.
+ * @class
+ */
+class DescribeCfsFileSystemsResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>File system information</p>
+         * @type {Array.<FileSystemInfo> || null}
+         */
+        this.FileSystems = null;
+
+        /**
+         * <p>Total number of file systems</p>
+         * @type {number || null}
+         */
+        this.TotalCount = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.FileSystems) {
+            this.FileSystems = new Array();
+            for (let z in params.FileSystems) {
+                let obj = new FileSystemInfo();
+                obj.deserialize(params.FileSystems[z]);
+                this.FileSystems.push(obj);
+            }
+        }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -3389,49 +3687,49 @@ class CreateCfsFileSystemResponse extends  AbstractModel {
         super();
 
         /**
-         * File system creation time
+         * <p>File system creation time.</p>
          * @type {string || null}
          */
         this.CreationTime = null;
 
         /**
-         * Custom file system name
+         * <p>User-defined file system name.</p>
          * @type {string || null}
          */
         this.CreationToken = null;
 
         /**
-         * File system ID
+         * <p>File system ID.</p>
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * File system status. Valid values: `creating`, `create_failed`, `available`, `unserviced`, `upgrading`, `deleting`
+         * <p>File system status. Possible statuses include: "creating": Creating, "create_failed": Creation failed, "available": Available, "unserviced": Unavailable, "upgrading": Upgrading, and "deleting": Deleting.</p>
          * @type {string || null}
          */
         this.LifeCycleState = null;
 
         /**
-         * Storage used by the file system, in bytes
+         * <p>Used capacity of the file system, in bytes.</p>
          * @type {number || null}
          */
         this.SizeByte = null;
 
         /**
-         * AZ ID
+         * <p>AZ ID.</p>
          * @type {number || null}
          */
         this.ZoneId = null;
 
         /**
-         * Custom file system name
+         * <p>User-defined file system name.</p>
          * @type {string || null}
          */
         this.FsName = null;
 
         /**
-         * Whether a file system is encrypted
+         * <p>Whether the file system is encrypted.</p>
          * @type {boolean || null}
          */
         this.Encrypted = null;
@@ -3601,132 +3899,124 @@ class LifecycleDataTaskInfo extends  AbstractModel {
         super();
 
         /**
-         * Task ID.
+         * <p>Task ID.</p>
          * @type {string || null}
          */
         this.TaskId = null;
 
         /**
-         * Task status.
-init: pending.
-running: executing, finished: completed.
-failed: failure.
-Stopping: stopping, stopped: stopped.
+         * <p>Task status.</p><p>Valid values:</p><ul><li>init: queuing</li><li>running: running</li><li>finished: completed</li><li>failed: failed</li><li>stopping: stopping</li><li>stopped: stopped</li></ul>
          * @type {string || null}
          */
         this.TaskStatus = null;
 
         /**
-         * Task creation time
+         * <p>Task creation time</p>
          * @type {string || null}
          */
         this.CreationTime = null;
 
         /**
-         * Task end time.
+         * <p>Task end time</p>
          * @type {string || null}
          */
         this.FinishTime = null;
 
         /**
-         * Total files.
+         * <p>Total number of files</p>
          * @type {number || null}
          */
         this.FileTotalCount = null;
 
         /**
-         * Number of successfully processed files.
+         * <p>Number of files processed successfully</p>
          * @type {number || null}
          */
         this.FileSuccessedCount = null;
 
         /**
-         * Number of failed files.
+         * <p>Number of files that have failed</p>
          * @type {number || null}
          */
         this.FileFailedCount = null;
 
         /**
-         * File capacity, in Byte.
-
-
+         * <p>File size, in bytes</p>
          * @type {number || null}
          */
         this.FileTotalSize = null;
 
         /**
-         * Processed file capacity, in Byte.
-
-
+         * <p>Size of processed files, in bytes</p>
          * @type {number || null}
          */
         this.FileSuccessedSize = null;
 
         /**
-         * Capacity of processed failed files, in Byte.
-
+         * <p>Size of failed files, in bytes</p>
          * @type {number || null}
          */
         this.FileFailedSize = null;
 
         /**
-         * Total file list.
+         * <p>Total file list.</p>
          * @type {string || null}
          */
         this.FileTotalList = null;
 
         /**
-         * List of successful files.
+         * <p>List of successful files.</p>
          * @type {string || null}
          */
         this.FileSuccessedList = null;
 
         /**
-         * List of failed files.
+         * <p>List of failed files.</p>
          * @type {string || null}
          */
         this.FileFailedList = null;
 
         /**
-         * FileSystemId
+         * <p>FileSystemId</p>
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * Task name.
+         * <p>Task name.</p>
          * @type {string || null}
          */
         this.TaskName = null;
 
         /**
-         * Task path.
+         * <p>Task path.</p>
          * @type {string || null}
          */
         this.TaskPath = null;
 
         /**
-         * Task type, archive: indicates settlement task, restore: indicates pull task.
+         * <p>Task type. archive: an archiving task. restore: a retrieval task.</p>
          * @type {string || null}
          */
         this.Type = null;
 
         /**
-         * Data flow Id.
+         * <p>Data flow Id.</p>
          * @type {string || null}
          */
         this.DataFlowId = null;
 
         /**
-         * When a file in CFSTurbo and an external storage have the same name, whether to overwrite.
-
-Override.
-
-false: not overwrite (at the same time, it does not release hot data storage).
-Default false when empty.
+         * <p>Whether to overwrite files with the same name in CFS Turbo and external storage.</p><p>true: Overwrite.</p><p>false: Do not overwrite (and hot storage data will not be released).<br>If this parameter is left empty, the default value is false.</p>
          * @type {boolean || null}
          */
         this.IsOverwrite = null;
+
+        /**
+         * <p>Path of the data manifest file. Each line in the manifest file is the full path of a file to be processed. All paths (including the manifest file path and the paths of files to be processed in each line of the manifest file) must start with /cfs and point to existing files in the CFS file system. This parameter and TaskPath are alternative. <br>Example:</p><ul><li>If the CFS root directory / is mounted and the manifest file is located at lists/archive_list.txt under the mount path, set this parameter to /cfs/lists/archive_list.txt.</li><li>If the CFS subdirectory /subdir is mounted and the manifest file is located at lists/archive_list.txt under the mount path, set this parameter to /cfs/subdir/lists/archive_list.txt.</li></ul>
+         * @type {string || null}
+         */
+        this.ListPath = null;
 
     }
 
@@ -3756,6 +4046,7 @@ Default false when empty.
         this.Type = 'Type' in params ? params.Type : null;
         this.DataFlowId = 'DataFlowId' in params ? params.DataFlowId : null;
         this.IsOverwrite = 'IsOverwrite' in params ? params.IsOverwrite : null;
+        this.ListPath = 'ListPath' in params ? params.ListPath : null;
 
     }
 }
@@ -3833,183 +4124,196 @@ class FileSystemInfo extends  AbstractModel {
         super();
 
         /**
-         * Creation time
+         * <p>Creation time.</p>
          * @type {string || null}
          */
         this.CreationTime = null;
 
         /**
-         * Custom name
+         * <p>User-defined name.</p>
          * @type {string || null}
          */
         this.CreationToken = null;
 
         /**
-         * File system ID
+         * <p>File system ID.</p>
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * File system status. Valid values:
-- creating
-- mounting
-- create_failed
-- available
-- unserviced
-- upgrading
+         * <p>File system status. Valid values:</p><ul><li>creating: Creating</li><li>mounting: Mounting</li><li>create_failed: Failed to create</li><li>available: Available</li><li>unserviced: Service suspended</li><li>upgrading: Upgrading</li></ul>
          * @type {string || null}
          */
         this.LifeCycleState = null;
 
         /**
-         * Used capacity of the file system, in Byte.
+         * <p>Used capacity of the file system. Unit: Byte.</p>
          * @type {number || null}
          */
         this.SizeByte = null;
 
         /**
-         * File system space limit, in GiB.
+         * <p>File system space limit. Unit: GiB.</p>
          * @type {number || null}
          */
         this.SizeLimit = null;
 
         /**
-         * Region ID
+         * <p>Region ID.</p>
          * @type {number || null}
          */
         this.ZoneId = null;
 
         /**
-         * Region name
+         * <p>Region name.</p>
          * @type {string || null}
          */
         this.Zone = null;
 
         /**
-         * File system protocol type. Valid values: NFS, CIFS, and TURBO.
+         * <p>File system protocol type. Valid values: NFS, CIFS, and TURBO.</p>
          * @type {string || null}
          */
         this.Protocol = null;
 
         /**
-         * Storage type. HP: high-performance; SD: standard; TP: high-performance Turbo; TB: standard Turbo; THP: throughput.
+         * <p>Storage type. Valid values: HP: General performance; SD: General standard; TP: turbo performance; TB: turbo standard; THP: Throughput.</p>
          * @type {string || null}
          */
         this.StorageType = null;
 
         /**
-         * Prepaid storage pack bound with the file system
+         * <p>Prepaid storage pack bound to the file system.</p>
          * @type {string || null}
          */
         this.StorageResourcePkg = null;
 
         /**
-         * Prepaid bandwidth pack bound to a file system (not supported currently)
+         * <p>Prepaid bandwidth pack bound to the file system (not supported yet).</p>
          * @type {string || null}
          */
         this.BandwidthResourcePkg = null;
 
         /**
-         * Information of permission groups bound to a file system
+         * <p>Information of the permission group bound to the file system.</p>
          * @type {PGroup || null}
          */
         this.PGroup = null;
 
         /**
-         * Custom name
+         * <p>User-defined name.</p>
          * @type {string || null}
          */
         this.FsName = null;
 
         /**
-         * Is the file system encrypted. true: encrypted. false: non-encrypted.
+         * <p>Whether the file system is encrypted. true: encrypted; false: not encrypted.</p>
          * @type {boolean || null}
          */
         this.Encrypted = null;
 
         /**
-         * Key used for encryption, which can be the key ID or ARN
+         * <p>Key used for encryption, which can be the key ID or ARN.</p>
          * @type {string || null}
          */
         this.KmsKeyId = null;
 
         /**
-         * Application ID
+         * <p>Application ID.</p>
          * @type {number || null}
          */
         this.AppId = null;
 
         /**
-         * Upper limit of the file system throughput, in MiB/s. The upper limit is determined based on the current storage used of the file system, bound storage resource packages, and throughput resource packages.
+         * <p>Maximum file system throughput, which is determined by the current used storage capacity of the file system, the bound storage pack, and the throughput pack. Unit: MiB/s.</p>
          * @type {number || null}
          */
         this.BandwidthLimit = null;
 
         /**
-         * Snapshot policy associated with the file system.
+         * <p>Snapshot policy associated with the file system.</p>
          * @type {string || null}
          */
         this.AutoSnapshotPolicyId = null;
 
         /**
-         * File system processes snapshot status, snapping: in snapshot, normal: in normal status.
+         * <p>Snapshot processing status of the file system. snapping: snapshot in progress; normal: normal status.</p>
          * @type {string || null}
          */
         this.SnapStatus = null;
 
         /**
-         * Upper limit of file system capacity.
-Unit: GiB.
+         * <p>Maximum capacity specification of the file system.<br>Unit: GiB.</p>
          * @type {number || null}
          */
         this.Capacity = null;
 
         /**
-         * File system tag list
+         * <p>List of file system tags.</p>
          * @type {Array.<TagInfo> || null}
          */
         this.Tags = null;
 
         /**
-         * Status of file system lifecycle management.
-NotAvailable: unavailable.
-Available.
+         * <p>Lifecycle management status of the file system.<br>NotAvailable: Unavailable.<br>Available: Available.</p>
          * @type {string || null}
          */
         this.TieringState = null;
 
         /**
-         * Layered storage detail.
+         * <p>Tiered storage details.</p>
          * @type {TieringDetailInfo || null}
          */
         this.TieringDetail = null;
 
         /**
-         * File system auto scale-out policy.
+         * <p>Automatic scaling policy of the file system.</p>
          * @type {AutoScaleUpRule || null}
          */
         this.AutoScaleUpRule = null;
 
         /**
-         * File System Version
+         * <p>File system version.</p>
          * @type {string || null}
          */
         this.Version = null;
 
         /**
-         * Additional performance info.
-Note: This field may return null, indicating that no valid values can be obtained.
+         * <p>Additional performance information.</p>
          * @type {Array.<ExstraPerformanceInfo> || null}
          */
         this.ExstraPerformanceInfo = null;
 
         /**
-         * basic: standard version metadata type.
-enhanced: additional metadata type.
+         * <p>basic: standard metadata type.<br>enhanced: enhanced metadata type.</p>
          * @type {string || null}
          */
         this.MetaType = null;
+
+        /**
+         * <p>Business scenario.</p><p>Valid values:</p><ul><li>AgentSandbox: Create AgentCFS.</li></ul>
+         * @type {string || null}
+         */
+        this.Scenario = null;
+
+        /**
+         * <p>Overfull deletion capacity ratio. 0.0 indicates disabled.</p><p>Value range: [0.0, 1.0].</p>
+         * @type {number || null}
+         */
+        this.FullDeleteCapacityUsage = null;
+
+        /**
+         * <p>Minimum survival time before overfull deletion, in seconds.</p><p>Unit: seconds.</p>
+         * @type {number || null}
+         */
+        this.FullDeleteMinTtl = null;
+
+        /**
+         * <p>Expiration deletion TTL, in seconds. 0 indicates disabled.</p><p>Unit: seconds.</p>
+         * @type {number || null}
+         */
+        this.ExpireDeleteTtl = null;
 
     }
 
@@ -4079,6 +4383,10 @@ enhanced: additional metadata type.
             }
         }
         this.MetaType = 'MetaType' in params ? params.MetaType : null;
+        this.Scenario = 'Scenario' in params ? params.Scenario : null;
+        this.FullDeleteCapacityUsage = 'FullDeleteCapacityUsage' in params ? params.FullDeleteCapacityUsage : null;
+        this.FullDeleteMinTtl = 'FullDeleteMinTtl' in params ? params.FullDeleteMinTtl : null;
+        this.ExpireDeleteTtl = 'ExpireDeleteTtl' in params ? params.ExpireDeleteTtl : null;
 
     }
 }
@@ -4135,6 +4443,41 @@ class DescribeDataFlowRequest extends  AbstractModel {
         this.Limit = 'Limit' in params ? params.Limit : null;
         this.Offset = 'Offset' in params ? params.Offset : null;
         this.CfsVersion = 'CfsVersion' in params ? params.CfsVersion : null;
+
+    }
+}
+
+/**
+ * BindAutoSnapshotPolicy request structure.
+ * @class
+ */
+class BindAutoSnapshotPolicyRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * List of file system ids to be unbound, separated by ",". file system ids can be obtained by querying the file system list through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+         * @type {string || null}
+         */
+        this.AutoSnapshotPolicyId = null;
+
+        /**
+         * Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+         * @type {string || null}
+         */
+        this.FileSystemIds = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.AutoSnapshotPolicyId = 'AutoSnapshotPolicyId' in params ? params.AutoSnapshotPolicyId : null;
+        this.FileSystemIds = 'FileSystemIds' in params ? params.FileSystemIds : null;
 
     }
 }
@@ -4403,6 +4746,76 @@ class DescribeCfsFileSystemClientsRequest extends  AbstractModel {
 }
 
 /**
+ * CreateDataRetrieval request structure.
+ * @class
+ */
+class CreateDataRetrievalRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>File system instance ID, which can be obtained through the DescribeCfsFileSystems API. Example value: cfs-xxxxxx</p>
+         * @type {string || null}
+         */
+        this.FileSystemId = null;
+
+        /**
+         * <p>Data retrieval name. Example value: DataDive</p>
+         * @type {string || null}
+         */
+        this.DataRetrievalName = null;
+
+        /**
+         * <p>Aggregated retrieval condition. Example value: from entries|where size &gt;4096</p>
+         * @type {string || null}
+         */
+        this.CompoundCondition = null;
+
+        /**
+         * <p>List retrieval condition.</p>
+         * @type {string || null}
+         */
+        this.QueryCondition = null;
+
+        /**
+         * <p>Monthly data retrieval. Valid values: 1–31. The retrieval will be automatically created on the specified day of each month. For example, 1 indicates the 1st day of a month. You must specify either this parameter or DayOfWeek. Example value: 1</p>
+         * @type {string || null}
+         */
+        this.DayOfMonth = null;
+
+        /**
+         * <p>Day of the week for data retrieval repetition. Valid values: 1–7. 1 indicates Monday and 7 indicates Sunday. You must specify either this parameter or DayOfMonth. Example value: 2,3</p>
+         * @type {string || null}
+         */
+        this.DayOfWeek = null;
+
+        /**
+         * <p>Hour of the day for repetition. Valid values: 0–23. Example value: 1,3,5</p>
+         * @type {string || null}
+         */
+        this.Hour = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.FileSystemId = 'FileSystemId' in params ? params.FileSystemId : null;
+        this.DataRetrievalName = 'DataRetrievalName' in params ? params.DataRetrievalName : null;
+        this.CompoundCondition = 'CompoundCondition' in params ? params.CompoundCondition : null;
+        this.QueryCondition = 'QueryCondition' in params ? params.QueryCondition : null;
+        this.DayOfMonth = 'DayOfMonth' in params ? params.DayOfMonth : null;
+        this.DayOfWeek = 'DayOfWeek' in params ? params.DayOfWeek : null;
+        this.Hour = 'Hour' in params ? params.Hour : null;
+
+    }
+}
+
+/**
  * Version control - protocol details.
  * @class
  */
@@ -4446,40 +4859,52 @@ class DescribeCfsFileSystemsRequest extends  AbstractModel {
         super();
 
         /**
-         * File system ID
+         * <p>File system ID.</p>
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * VPC ID
+         * <p>Virtual Private Cloud (VPC) ID.</p>
          * @type {string || null}
          */
         this.VpcId = null;
 
         /**
-         * Subnet ID
+         * <p>Subnet ID.</p>
          * @type {string || null}
          */
         this.SubnetId = null;
 
         /**
-         * Offset paging number. default 0.
+         * <p>Offset for pagination. Default value: 0.</p>
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * Limit page size. default value 10.
+         * <p>Limit for page size. Default value: 10.</p>
          * @type {number || null}
          */
         this.Limit = null;
 
         /**
-         * User-defined name
+         * <p>User-defined name.</p>
          * @type {string || null}
          */
         this.CreationToken = null;
+
+        /**
+         * <p>Filter conditions.<br><br><li>Protocol - Array of String - optional - (Filter condition) Filters by protocol. (NFS | CIFS | TURBO) </li><br><br><li>StorageType - Array of String - optional - (Filter condition) Filters by storage type. (SD | HP | TB | TP | THP) </li><br><br><li>LifeCycleState - Array of String - optional - (Filter condition) Filters by lifecycle state. (creating | create_failed | available | deleting | delete_failed | upgrading | unserviced | expanding) </li><br><br><li>Zone - Array of String - optional - (Filter condition) Filters by AZ. (For example: ap-guangzhou-3) </li><br><br><li>IpAddress - Array of String - optional - (Filter condition) Filters by export point IP address. (For example: 10.0.0.3) </li><br><br><li>PGroupId - Array of String - optional - (Filter condition) Filters by permission group ID. (For example: pgroup-xxxxxrxt) </li><br><br><li>PGroupName - Array of String - optional - (Filter condition) Filters by permission group name. (For example: default permission group) </li><br><br><li>Scenario- Array of String - optional - (Filter condition) Filters by permission group name. (For example: AgentSandbox) </li></p>
+         * @type {Array.<Filter> || null}
+         */
+        this.Filters = null;
+
+        /**
+         * <p>Tag.</p>
+         * @type {Array.<TagInfo> || null}
+         */
+        this.Tags = null;
 
     }
 
@@ -4496,6 +4921,24 @@ class DescribeCfsFileSystemsRequest extends  AbstractModel {
         this.Offset = 'Offset' in params ? params.Offset : null;
         this.Limit = 'Limit' in params ? params.Limit : null;
         this.CreationToken = 'CreationToken' in params ? params.CreationToken : null;
+
+        if (params.Filters) {
+            this.Filters = new Array();
+            for (let z in params.Filters) {
+                let obj = new Filter();
+                obj.deserialize(params.Filters[z]);
+                this.Filters.push(obj);
+            }
+        }
+
+        if (params.Tags) {
+            this.Tags = new Array();
+            for (let z in params.Tags) {
+                let obj = new TagInfo();
+                obj.deserialize(params.Tags[z]);
+                this.Tags.push(obj);
+            }
+        }
 
     }
 }
@@ -4573,134 +5016,130 @@ class CreateCfsFileSystemRequest extends  AbstractModel {
         super();
 
         /**
-         * AZ name, such as "ap-beijing-1". For the list of regions and AZs, please see [Overview](https://intl.cloud.tencent.com/document/product/582/13225?from_cn_redirect=1)
+         * <p>AZ name</p><p>For valid values, see <a href="https://www.tencentcloud.com/document/product/213/15707??from_cn_redirect=1">Querying the List of AZs</a></p>
          * @type {string || null}
          */
         this.Zone = null;
 
         /**
-         * Network type. Valid values: `VPC` and `CCN`. Select `VPC` for a Standard or High-Performance file system, and `CCN` for a Standard Turbo or High-Performance Turbo one.
+         * <p>Network type</p><p>Valid values:</p><ul><li><p>VPC: Virtual Private Cloud</p></li><li><p>CCN: Cloud Connect Network</p></li><li><p>For General-purpose Standard/Performance (including enhanced) and Throughput types, select VPC.</p></li><li><p>For Turbo Standard/Performance types, VPC or CCN can be selected.</p></li><li><p>When Scenario=AgentSandbox, this parameter is not required for creating AgentCFS and will be ignored if passed in.</p></li></ul>
          * @type {string || null}
          */
         this.NetInterface = null;
 
         /**
-         * Permission group ID. pgroupbasic is the default permission group. obtain through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/product/582/38157?from_cn_redirect=1) to query the permission group list.
+         * <p>Permission group ID. A permission group defines a set of allowlisted visitors and operation permissions.</p><p>For valid values, see <a href="https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1">DescribeCfsPGroups</a></p><ul><li>pgroupbasic is the default permission group, which allows access and read/write permissions for all IP addresses. </li><li>Note: When Scenario=AgentSandbox, that is, when creating AgentCFS, pgroupbasic (the default permission group) must be passed in. Passing in other values will cause an error.</li></ul>
          * @type {string || null}
          */
         this.PGroupId = null;
 
         /**
-         * File system protocol type. valid values: NFS, CIFS, and TURBO. if left blank, NFS by default. the TURBO series must select TURBO. NFS and CIFS are not supported.
+         * <p>File system protocol type</p><p>Valid values:</p><ul><li>NFS: Instances of General-purpose Standard (including enhanced) and General-purpose Performance (including enhanced) types can be created with this protocol.</li><li>CIFS: The SMB protocol. Only General-purpose Standard and Throughput types in certain AZs support this protocol.</li><li>TURBO: Instances of Turbo Standard/Turbo Performance/AgentCFS types can be created with this protocol.</li></ul><p>Default value: NFS</p>
          * @type {string || null}
          */
         this.Protocol = null;
 
         /**
-         * Storage type of the file system. Valid values: `SD` (Standard), `HP` (High-Performance), `TB` (Standard Turbo), and `TP` (High-Performance Turbo). Default value: `SD`.
+         * <p>File system storage type. SD indicates General-purpose Standard storage, HP indicates General-purpose Performance storage, TB indicates Turbo Standard, and TP indicates Turbo Performance.</p><p>Valid values:</p><ul><li>SD: General-purpose Standard (including enhanced). For General-purpose Standard, version = v1.5; for General-purpose Standard (enhanced), version = v3.1.</li><li>HP: General-purpose Performance (including enhanced). For General-purpose Performance, version = v1.5; for General-purpose Performance (enhanced), version = v3.1.</li><li>TB: Turbo Standard</li><li>TP: Turbo Performance</li><li>THP: Throughput</li></ul><p>Default value: SD</p>
          * @type {string || null}
          */
         this.StorageType = null;
 
         /**
-         * Private network (VPC) ID. if the network type is VPC, this field must be specified. obtain it by querying the private network interface.
-[DescribeVpcs](https://www.tencentcloud.com/document/product/215/15778?from_cn_redirect=1)
+         * <p>VPC ID. This field is required if VPC is selected as the network type.</p><p>For valid values, see <a href="https://www.tencentcloud.com/document/product/215/15778?from_cn_redirect=1">Querying the List of VPCs</a></p><p>When Scenario=AgentSandbox, that is, when creating AgentCFS, this parameter is not required and will be ignored if passed in.</p>
          * @type {string || null}
          */
         this.VpcId = null;
 
         /**
-         * Subnet ID. this field must be specified if the network type is VPC. obtain through the api for querying subnets.
-[DescribeSubnets](https://www.tencentcloud.com/document/product/215/15784?from_cn_redirect=1)
+         * <p>Subnet ID. This field is required if VPC is selected as the network type.</p><p>For valid values, see <a href="https://www.tencentcloud.com/document/product/215/15784?from_cn_redirect=1">Querying the List of Subnets</a></p><p>When Scenario=AgentSandbox, that is, when creating AgentCFS, this parameter is not required and will be ignored if passed in.</p>
          * @type {string || null}
          */
         this.SubnetId = null;
 
         /**
-         * IP address (this parameter supports only the VPC network type, and the Turbo series is not supported). If this parameter is left empty, a random IP in the subnet will be assigned.
+         * <p>Specifies the IP address. Only VPC networks support this. If this parameter is not specified, an IP address will be randomly assigned from the subnet. Turbo series currently does not support specifying an IP address.</p>
          * @type {string || null}
          */
         this.MountIP = null;
 
         /**
-         * Custom file system name
+         * <p>User-defined file system name</p>
          * @type {string || null}
          */
         this.FsName = null;
 
         /**
-         * 
+         * <p>Indicates whether the file system is encrypted. If this parameter is left empty, the file system is not encrypted by default.</p>
          * @type {boolean || null}
          */
         this.Encrypted = null;
 
         /**
-         * File system tag
+         * <p>File system tag</p>
          * @type {Array.<TagInfo> || null}
          */
         this.ResourceTags = null;
 
         /**
-         * A unique string supplied by the client to ensure that the request is idempotent. Its maximum length is 64 ASCII characters. If this parameter is not specified, the idempotency of the request cannot be guaranteed. This string is valid for 2 hours.
+         * <p>String used to ensure the idempotency of the request. This string is generated by the customer and must be unique across different requests, with a maximum length of 64 ASCII characters. If this parameter is not specified, the idempotency of the request cannot be guaranteed. The string used to ensure idempotency expires after 2 hours.</p>
          * @type {string || null}
          */
         this.ClientToken = null;
 
         /**
-         * Cloud connect network ID. this field must be specified if the network type is CCN. obtain it by querying the CCN list through the api.
-[DescribeCcns](https://www.tencentcloud.com/document/product/215/19199?from_cn_redirect=1)
-
+         * <p>CCN ID. This field is required if CCN is selected as the network type.</p><p>For valid values, see <a href="https://www.tencentcloud.com/document/product/215/19199?from_cn_redirect=1">Querying the List of CCNs</a></p><p>When Scenario=AgentSandbox, that is, when creating AgentCFS, this parameter is not required and will be ignored if passed in.</p>
          * @type {string || null}
          */
         this.CcnId = null;
 
         /**
-         * CCN IP range used by the CFS (required if the network type is CCN), which cannot conflict with other IP ranges bound in CCN
+         * <p>CIDR block used by CFS in the CCN. This field is required if CCN is selected as the network type, and it cannot conflict with CIDR blocks already bound in the CCN.</p><p>When Scenario=AgentSandbox, that is, when creating AgentCFS, this parameter is not required and will be ignored if passed in.</p>
          * @type {string || null}
          */
         this.CidrBlock = null;
 
         /**
-         * File system capacity, required for the turbo series, in GiB. turbo standard type in GB, starting from 20 TiB (20480 GiB); scaling increment 10 TiB (10240 GiB). turbo performance type starts from 10 TiB (10240 GiB); capacity expansion step 10 TiB (10240 GiB).
+         * <p>File system capacity. This parameter is required for Turbo series.</p><p>Unit: GiB</p><p>Turbo Standard starts at 20 TiB, that is, 20,480 GiB, with a scale-out step of 10 TiB, that is, 10,240 GiB. Turbo Performance starts at 10 TiB, that is, 10,240 GiB, with a scale-out step of 10 TiB, that is, 10,240 GiB.</p>
          * @type {number || null}
          */
         this.Capacity = null;
 
         /**
-         * File system snapshot ID. this parameter can be obtained by querying the snapshot list.
-[DescribeCfsSnapshots](https://www.tencentcloud.com/document/product/582/80206?from_cn_redirect=1)
+         * <p>File system snapshot ID</p><p>For valid values, see <a href="https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1">DescribeCfsSnapshots</a></p>
          * @type {string || null}
          */
         this.SnapshotId = null;
 
         /**
-         * Scheduled snapshot policy ID, which can be obtained by querying the snapshot policy information.
-[DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/product/582/38157?from_cn_redirect=1)
+         * <p>Scheduled snapshot policy ID</p><p>For valid values, see <a href="https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1">DescribeAutoSnapshotPolicies</a></p>
          * @type {string || null}
          */
         this.AutoSnapshotPolicyId = null;
 
         /**
-         * Whether default expansion is enabled. only turbo file storage supports this feature.
+         * <p>Indicates whether to enable the automatic scale-out policy. Only turbo file storage supports this feature.</p>
          * @type {boolean || null}
          */
         this.EnableAutoScaleUp = null;
 
         /**
-         * v1.5: create a standard edition general file system.
-v3.1: create an enhanced general file system.
-Description: the enhanced universal system requires enabling the allowlist to use. if needed, submit a ticket to contact us.
+         * <p>File system version.</p><p>Valid values:</p><ul><li>v1.5: Creates a General Purpose Standard or General Purpose Performance file system.</li><li>v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.</li><li>v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional.</li></ul><p>To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.</p>
          * @type {string || null}
          */
         this.CfsVersion = null;
 
         /**
-         * turbo file system metadata attribute.
-basic: creates metadata of the standard type.
-Enhanced: creates enhanced metadata.
+         * <p>Metadata type of the Turbo file system.</p><p>Valid values:</p><ul><li>basic: Creates standard metadata.</li><li>enhanced: Creates enhanced metadata.</li></ul><p>For details, see <a href="https://www.tencentcloud.com/document/product/582/116836?from_cn_redirect=1">Turbo File System Metadata Types</a></p>
          * @type {string || null}
          */
         this.MetaType = null;
+
+        /**
+         * <p>Business scenario.</p><p>Valid values:</p><ul><li>AgentSandbox: Required when creating AgentCFS.</li></ul>
+         * @type {string || null}
+         */
+        this.Scenario = null;
 
     }
 
@@ -4739,6 +5178,7 @@ Enhanced: creates enhanced metadata.
         this.EnableAutoScaleUp = 'EnableAutoScaleUp' in params ? params.EnableAutoScaleUp : null;
         this.CfsVersion = 'CfsVersion' in params ? params.CfsVersion : null;
         this.MetaType = 'MetaType' in params ? params.MetaType : null;
+        this.Scenario = 'Scenario' in params ? params.Scenario : null;
 
     }
 }
@@ -5093,18 +5533,18 @@ class ExstraPerformanceInfo extends  AbstractModel {
 }
 
 /**
- * BindAutoSnapshotPolicy response structure.
+ * CreateAutoDeletePolicy response structure.
  * @class
  */
-class BindAutoSnapshotPolicyResponse extends  AbstractModel {
+class CreateAutoDeletePolicyResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Snapshot policy ID
+         * <p>Auto deletion policy ID.</p>
          * @type {string || null}
          */
-        this.AutoSnapshotPolicyId = null;
+        this.PolicyId = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -5121,7 +5561,7 @@ class BindAutoSnapshotPolicyResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.AutoSnapshotPolicyId = 'AutoSnapshotPolicyId' in params ? params.AutoSnapshotPolicyId : null;
+        this.PolicyId = 'PolicyId' in params ? params.PolicyId : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -5241,6 +5681,56 @@ class UpdateCfsFileSystemSizeLimitResponse extends  AbstractModel {
 }
 
 /**
+ * DescribeAutoDeletePolicies response structure.
+ * @class
+ */
+class DescribeAutoDeletePoliciesResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>List of auto deletion policies</p>
+         * @type {Array.<AutoDeletePolicy> || null}
+         */
+        this.Policies = null;
+
+        /**
+         * <p>Total.</p>
+         * @type {number || null}
+         */
+        this.TotalCount = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.Policies) {
+            this.Policies = new Array();
+            for (let z in params.Policies) {
+                let obj = new AutoDeletePolicy();
+                obj.deserialize(params.Policies[z]);
+                this.Policies.push(obj);
+            }
+        }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * UpdateAutoSnapshotPolicy request structure.
  * @class
  */
@@ -5348,6 +5838,34 @@ class UpdateCfsFileSystemSizeLimitRequest extends  AbstractModel {
         }
         this.FsLimit = 'FsLimit' in params ? params.FsLimit : null;
         this.FileSystemId = 'FileSystemId' in params ? params.FileSystemId : null;
+
+    }
+}
+
+/**
+ * DeleteDataRetrieval response structure.
+ * @class
+ */
+class DeleteDataRetrievalResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -5786,6 +6304,41 @@ Creation failed.
 }
 
 /**
+ * BindAutoSnapshotPolicy response structure.
+ * @class
+ */
+class BindAutoSnapshotPolicyResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Snapshot policy ID
+         * @type {string || null}
+         */
+        this.AutoSnapshotPolicyId = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.AutoSnapshotPolicyId = 'AutoSnapshotPolicyId' in params ? params.AutoSnapshotPolicyId : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * UpdateCfsFileSystemPGroup request structure.
  * @class
  */
@@ -5830,7 +6383,7 @@ class CreateMigrationTaskResponse extends  AbstractModel {
         super();
 
         /**
-         * Migration task ID.
+         * <p>Migration task ID.</p>
          * @type {string || null}
          */
         this.TaskId = null;
@@ -6637,6 +7190,41 @@ class StopMigrationTaskRequest extends  AbstractModel {
 }
 
 /**
+ * DeleteAutoDeletePolicy request structure.
+ * @class
+ */
+class DeleteAutoDeletePolicyRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>File system ID.</p>
+         * @type {string || null}
+         */
+        this.FileSystemId = null;
+
+        /**
+         * <p>Auto deletion policy ID.</p>
+         * @type {string || null}
+         */
+        this.PolicyId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.FileSystemId = 'FileSystemId' in params ? params.FileSystemId : null;
+        this.PolicyId = 'PolicyId' in params ? params.PolicyId : null;
+
+    }
+}
+
+/**
  * DescribeAutoSnapshotPolicies response structure.
  * @class
  */
@@ -6885,79 +7473,79 @@ class CreateDataFlowRequest extends  AbstractModel {
         super();
 
         /**
-         * File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+         * <p>File system ID, which can be obtained through the API for querying file systems <a href="https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1">DescribeCfsFileSystems</a>.</p>
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * Source data type; includes S3_COS, S3_L5.
+         * <p>Source data type. Valid values: S3_COS and S3_L5.</p>
          * @type {string || null}
          */
         this.SourceStorageType = null;
 
         /**
-         * Source storage address.
+         * <p>Source storage address</p>
          * @type {string || null}
          */
         this.SourceStorageAddress = null;
 
         /**
-         * Source path.
+         * <p>Source path</p>
          * @type {string || null}
          */
         this.SourcePath = null;
 
         /**
-         * Target path in the file system.
+         * <p>Target path in the file system specified when setting data flow. It must start with /cfs/ and represents a logical path inside the file storage instance, not a local mount point path.<br>Example:</p><ul><li>If the CFS root directory / is mounted, and you need to map the source directory on object storage to test1/test2 under the mount path, the value of this parameter is /cfs/test1/test2.</li><li>If the CFS subdirectory /subdir is mounted, and you need to map the source directory on object storage to test1/test2 under the mount path, the value of this parameter is /cfs/subdir/test1/test2.</li></ul>
          * @type {string || null}
          */
         this.TargetPath = null;
 
         /**
-         * Key ID.
+         * <p>Secret ID</p>
          * @type {string || null}
          */
         this.SecretId = null;
 
         /**
-         * key.
+         * <p>Secret key</p>
          * @type {string || null}
          */
         this.SecretKey = null;
 
         /**
-         * Data flow name, supports no more than 64 characters in length, supports chinese, numbers, _, and -.
+         * <p>Data flow name. It supports up to 64 characters, including Chinese characters, digits, underscores (_), and hyphens (-).</p>
          * @type {string || null}
          */
         this.DataFlowName = null;
 
         /**
-         * 0: disable auto-update  1: enable auto-update.
+         * <p>0: Automatic update disabled. 1: Automatic update enabled.</p>
          * @type {number || null}
          */
         this.AutoRefresh = null;
 
         /**
-         * Topic Parameter used by KafkaConsumer during consumption
+         * <p>Topic parameter used by KafkaConsumer for consumption</p>
          * @type {string || null}
          */
         this.UserKafkaTopic = null;
 
         /**
-         * 	Service address example value: kafkaconsumer-ap-beijing.cls.tencentyun.com:9095.
+         * <p>Service address. Example: kafkaconsumer-ap-beijing.cls.tencentyun.com:9095</p>
          * @type {string || null}
          */
         this.ServerAddr = null;
 
         /**
-         * Kafka consuming user name. example value: name.
+         * <p>Kafka consumer username. Example: name</p>
          * @type {string || null}
          */
         this.UserName = null;
 
         /**
-         * Kafka consuming user password. default ${SecretId}#${SecretKey}.
+         * <p>Kafka consumer password. Default value: ${SecretId}#${SecretKey}.</p>
          * @type {string || null}
          */
         this.Password = null;
@@ -6984,6 +7572,34 @@ class CreateDataFlowRequest extends  AbstractModel {
         this.ServerAddr = 'ServerAddr' in params ? params.ServerAddr : null;
         this.UserName = 'UserName' in params ? params.UserName : null;
         this.Password = 'Password' in params ? params.Password : null;
+
+    }
+}
+
+/**
+ * DeleteAutoDeletePolicy response structure.
+ * @class
+ */
+class DeleteAutoDeletePolicyResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -7047,33 +7663,31 @@ class DoDirectoryOperationRequest extends  AbstractModel {
         super();
 
         /**
-         * File system ID. currently, only Turbo series file systems support calling this api. general series file systems (including enhanced) do not support calling.
+         * <p>File system ID. Currently, only Turbo file systems support this API. General-purpose file systems (including enhanced ones) do not support this API.</p>
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * create a directory, equivalent to mkdir.
-check: confirm the existence of the directory, equivalent to stat.
-move: rename a file or directory, equivalent to mv.
+         * <p>create: creates a directory, equivalent to mkdir.<br>check: checks whether a directory exists, equivalent to stat.<br>move: renames a file or directory, equivalent to mv.</p>
          * @type {string || null}
          */
         this.OpetationType = null;
 
         /**
-         * Absolute path of the directory. recursive creation is enabled by default (if the directory contains non-existent subdirectories, create the corresponding subdirectory first).
+         * <p>The system recursively creates all parent directories in the path by default. The path must start with /cfs/, which represents the logical path inside the file storage instance, not the local mount point path.<br>Example:</p><ul><li><p>If the operation is create/check</p><ul><li>If the CFS root directory / is mounted, and you need to create/check whether test1/test2 exists under the mount path, the input value is /cfs/test1/test2</li><li>If the CFS subdirectory /subdir is mounted, and you need to create/check whether test1/test2 exists under the mount path, the input value is /cfs/subdir/test1/test2</li></ul></li><li><p>If the operation is move</p><ul><li>If the CFS root directory / is mounted, and you need to move files under test1/test2 to DestPath, the input value is /cfs/test1/test2</li><li>If the CFS subdirectory /subdir is mounted, and you need to move files under test1/test2 to DestPath, the input value is /cfs/subdir/test1/test2</li></ul></li></ul>
          * @type {string || null}
          */
         this.DirectoryPath = null;
 
         /**
-         * Permission to create directory. if not specified, it defaults to 0755. if OperationType is check, this value is meaningless.
+         * <p>Permission for creating the directory. If not specified, the default value is 0755. If OperationType is check, this value is meaningless.</p>
          * @type {string || null}
          */
         this.Mode = null;
 
         /**
-         * The destination directory name for the mv operation. the path must start with /cfs/.
+         * <p>Target directory path for the mv operation. It must start with /cfs/, which represents the logical path inside the file storage instance, not the local mount point path.<br>Example:</p><ul><li>If the CFS root directory / is mounted, and you need to move files under DirectoryPath to test3/test4 under the mount path, the input value is /cfs/test3/test4</li><li>If the CFS subdirectory /subdir is mounted, and you need to move files under DirectoryPath to test3/test4 under the mount path, the input value is /cfs/subdir/test3/test4</li></ul>
          * @type {string || null}
          */
         this.DestPath = null;
@@ -7109,10 +7723,10 @@ module.exports = {
     MigrationTaskInfo: MigrationTaskInfo,
     StopLifecycleDataTaskRequest: StopLifecycleDataTaskRequest,
     FileSystemClient: FileSystemClient,
-    DescribeCfsFileSystemsResponse: DescribeCfsFileSystemsResponse,
+    AutoDeletePolicy: AutoDeletePolicy,
     CreateLifecycleDataTaskResponse: CreateLifecycleDataTaskResponse,
     ApplyPathLifecyclePolicyRequest: ApplyPathLifecyclePolicyRequest,
-    BindAutoSnapshotPolicyRequest: BindAutoSnapshotPolicyRequest,
+    CreateAutoDeletePolicyRequest: CreateAutoDeletePolicyRequest,
     ModifyFileSystemAutoScaleUpRuleRequest: ModifyFileSystemAutoScaleUpRuleRequest,
     ScaleUpFileSystemRequest: ScaleUpFileSystemRequest,
     CreateCfsPGroupRequest: CreateCfsPGroupRequest,
@@ -7120,15 +7734,17 @@ module.exports = {
     DescribeAutoSnapshotPoliciesRequest: DescribeAutoSnapshotPoliciesRequest,
     DescribeAvailableZoneInfoRequest: DescribeAvailableZoneInfoRequest,
     DescribeMountTargetsRequest: DescribeMountTargetsRequest,
+    CreateDataRetrievalResponse: CreateDataRetrievalResponse,
     CreateDataFlowResponse: CreateDataFlowResponse,
     SignUpCfsServiceRequest: SignUpCfsServiceRequest,
+    DeleteDataRetrievalRequest: DeleteDataRetrievalRequest,
     SignUpCfsServiceResponse: SignUpCfsServiceResponse,
     AutoSnapshotPolicyInfo: AutoSnapshotPolicyInfo,
     CreateLifecyclePolicyDownloadTaskResponse: CreateLifecyclePolicyDownloadTaskResponse,
     DescribeCfsRulesRequest: DescribeCfsRulesRequest,
     UpdateCfsFileSystemNameRequest: UpdateCfsFileSystemNameRequest,
     DeleteCfsPGroupRequest: DeleteCfsPGroupRequest,
-    DoDirectoryOperationResponse: DoDirectoryOperationResponse,
+    DescribeLifecycleDataTaskResponse: DescribeLifecycleDataTaskResponse,
     UpdateCfsPGroupResponse: UpdateCfsPGroupResponse,
     DescribeLifecyclePoliciesRequest: DescribeLifecyclePoliciesRequest,
     DeleteAutoSnapshotPolicyRequest: DeleteAutoSnapshotPolicyRequest,
@@ -7138,21 +7754,24 @@ module.exports = {
     DescribeAvailableZoneInfoResponse: DescribeAvailableZoneInfoResponse,
     DeleteCfsSnapshotResponse: DeleteCfsSnapshotResponse,
     DescribeCfsFileSystemClientsResponse: DescribeCfsFileSystemClientsResponse,
-    DescribeLifecycleDataTaskResponse: DescribeLifecycleDataTaskResponse,
+    DoDirectoryOperationResponse: DoDirectoryOperationResponse,
     ModifyLifecyclePolicyResponse: ModifyLifecyclePolicyResponse,
     CreateCfsSnapshotRequest: CreateCfsSnapshotRequest,
     DescribeBucketListRequest: DescribeBucketListRequest,
     DeleteCfsRuleRequest: DeleteCfsRuleRequest,
+    ModifyAutoDeletePolicyResponse: ModifyAutoDeletePolicyResponse,
     ApplyPathLifecyclePolicyResponse: ApplyPathLifecyclePolicyResponse,
     UpdateCfsRuleResponse: UpdateCfsRuleResponse,
     DeleteMigrationTaskResponse: DeleteMigrationTaskResponse,
     DescribeLifecycleDataTaskRequest: DescribeLifecycleDataTaskRequest,
     DescribeSnapshotOperationLogsResponse: DescribeSnapshotOperationLogsResponse,
+    ModifyAutoDeletePolicyRequest: ModifyAutoDeletePolicyRequest,
     DeleteCfsFileSystemRequest: DeleteCfsFileSystemRequest,
     DeleteLifecyclePolicyResponse: DeleteLifecyclePolicyResponse,
     CreateCfsPGroupResponse: CreateCfsPGroupResponse,
     DescribeCfsServiceStatusRequest: DescribeCfsServiceStatusRequest,
     CheckResult: CheckResult,
+    DescribeAutoDeletePoliciesRequest: DescribeAutoDeletePoliciesRequest,
     DeleteMigrationTaskRequest: DeleteMigrationTaskRequest,
     PGroup: PGroup,
     CreateAutoSnapshotPolicyResponse: CreateAutoSnapshotPolicyResponse,
@@ -7162,6 +7781,7 @@ module.exports = {
     LifecyclePolicy: LifecyclePolicy,
     CreateCfsSnapshotResponse: CreateCfsSnapshotResponse,
     LifecycleRule: LifecycleRule,
+    DescribeCfsFileSystemsResponse: DescribeCfsFileSystemsResponse,
     CreateCfsRuleRequest: CreateCfsRuleRequest,
     DeleteCfsFileSystemResponse: DeleteCfsFileSystemResponse,
     CreateCfsFileSystemResponse: CreateCfsFileSystemResponse,
@@ -7172,12 +7792,14 @@ module.exports = {
     DescribeLifecyclePoliciesResponse: DescribeLifecyclePoliciesResponse,
     FileSystemInfo: FileSystemInfo,
     DescribeDataFlowRequest: DescribeDataFlowRequest,
+    BindAutoSnapshotPolicyRequest: BindAutoSnapshotPolicyRequest,
     DescribeBucketListResponse: DescribeBucketListResponse,
     UpdateCfsFileSystemNameResponse: UpdateCfsFileSystemNameResponse,
     DescribeCfsSnapshotOverviewResponse: DescribeCfsSnapshotOverviewResponse,
     AutoScaleUpRule: AutoScaleUpRule,
     DeleteCfsSnapshotRequest: DeleteCfsSnapshotRequest,
     DescribeCfsFileSystemClientsRequest: DescribeCfsFileSystemClientsRequest,
+    CreateDataRetrievalRequest: CreateDataRetrievalRequest,
     AvailableProtoStatus: AvailableProtoStatus,
     DescribeCfsFileSystemsRequest: DescribeCfsFileSystemsRequest,
     AvailableRegion: AvailableRegion,
@@ -7190,17 +7812,20 @@ module.exports = {
     UnbindAutoSnapshotPolicyResponse: UnbindAutoSnapshotPolicyResponse,
     DescribeCfsServiceStatusResponse: DescribeCfsServiceStatusResponse,
     ExstraPerformanceInfo: ExstraPerformanceInfo,
-    BindAutoSnapshotPolicyResponse: BindAutoSnapshotPolicyResponse,
+    CreateAutoDeletePolicyResponse: CreateAutoDeletePolicyResponse,
     DescribeCfsSnapshotsRequest: DescribeCfsSnapshotsRequest,
     UpdateCfsFileSystemSizeLimitResponse: UpdateCfsFileSystemSizeLimitResponse,
+    DescribeAutoDeletePoliciesResponse: DescribeAutoDeletePoliciesResponse,
     UpdateAutoSnapshotPolicyRequest: UpdateAutoSnapshotPolicyRequest,
     UpdateCfsFileSystemSizeLimitRequest: UpdateCfsFileSystemSizeLimitRequest,
+    DeleteDataRetrievalResponse: DeleteDataRetrievalResponse,
     DescribeCfsRulesResponse: DescribeCfsRulesResponse,
     UpdateCfsFileSystemPGroupResponse: UpdateCfsFileSystemPGroupResponse,
     UpdateAutoSnapshotPolicyResponse: UpdateAutoSnapshotPolicyResponse,
     FileSystemByPolicy: FileSystemByPolicy,
     SnapshotInfo: SnapshotInfo,
     MountInfo: MountInfo,
+    BindAutoSnapshotPolicyResponse: BindAutoSnapshotPolicyResponse,
     UpdateCfsFileSystemPGroupRequest: UpdateCfsFileSystemPGroupRequest,
     CreateMigrationTaskResponse: CreateMigrationTaskResponse,
     DeleteAutoSnapshotPolicyResponse: DeleteAutoSnapshotPolicyResponse,
@@ -7222,11 +7847,13 @@ module.exports = {
     StopMigrationTaskResponse: StopMigrationTaskResponse,
     DescribeCfsSnapshotsResponse: DescribeCfsSnapshotsResponse,
     StopMigrationTaskRequest: StopMigrationTaskRequest,
+    DeleteAutoDeletePolicyRequest: DeleteAutoDeletePolicyRequest,
     DescribeAutoSnapshotPoliciesResponse: DescribeAutoSnapshotPoliciesResponse,
     ModifyDataFlowRequest: ModifyDataFlowRequest,
     DescribeCfsSnapshotOverviewRequest: DescribeCfsSnapshotOverviewRequest,
     CreateAutoSnapshotPolicyRequest: CreateAutoSnapshotPolicyRequest,
     CreateDataFlowRequest: CreateDataFlowRequest,
+    DeleteAutoDeletePolicyResponse: DeleteAutoDeletePolicyResponse,
     DescribeDataFlowResponse: DescribeDataFlowResponse,
     DoDirectoryOperationRequest: DoDirectoryOperationRequest,
 

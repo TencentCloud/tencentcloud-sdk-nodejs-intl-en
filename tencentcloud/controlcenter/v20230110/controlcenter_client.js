@@ -88,7 +88,7 @@ class ControlcenterClient extends AbstractClient {
     }
 
     /**
-     * This API is used to obtain account factory system baseline items.
+     * This API is used to obtain Account Factory system baseline items.
      * @param {ListAccountFactoryBaselineItemsRequest} req
      * @param {function(string, ListAccountFactoryBaselineItemsResponse):void} cb
      * @public

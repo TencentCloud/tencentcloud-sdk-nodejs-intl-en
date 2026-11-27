@@ -28,10 +28,10 @@ const CreateLifecyclePolicyDownloadTaskRequest = models.CreateLifecyclePolicyDow
 const MigrationTaskInfo = models.MigrationTaskInfo;
 const StopLifecycleDataTaskRequest = models.StopLifecycleDataTaskRequest;
 const FileSystemClient = models.FileSystemClient;
-const DescribeCfsFileSystemsResponse = models.DescribeCfsFileSystemsResponse;
+const AutoDeletePolicy = models.AutoDeletePolicy;
 const CreateLifecycleDataTaskResponse = models.CreateLifecycleDataTaskResponse;
 const ApplyPathLifecyclePolicyRequest = models.ApplyPathLifecyclePolicyRequest;
-const BindAutoSnapshotPolicyRequest = models.BindAutoSnapshotPolicyRequest;
+const CreateAutoDeletePolicyRequest = models.CreateAutoDeletePolicyRequest;
 const ModifyFileSystemAutoScaleUpRuleRequest = models.ModifyFileSystemAutoScaleUpRuleRequest;
 const ScaleUpFileSystemRequest = models.ScaleUpFileSystemRequest;
 const CreateCfsPGroupRequest = models.CreateCfsPGroupRequest;
@@ -39,15 +39,17 @@ const DescribeMigrationTasksResponse = models.DescribeMigrationTasksResponse;
 const DescribeAutoSnapshotPoliciesRequest = models.DescribeAutoSnapshotPoliciesRequest;
 const DescribeAvailableZoneInfoRequest = models.DescribeAvailableZoneInfoRequest;
 const DescribeMountTargetsRequest = models.DescribeMountTargetsRequest;
+const CreateDataRetrievalResponse = models.CreateDataRetrievalResponse;
 const CreateDataFlowResponse = models.CreateDataFlowResponse;
 const SignUpCfsServiceRequest = models.SignUpCfsServiceRequest;
+const DeleteDataRetrievalRequest = models.DeleteDataRetrievalRequest;
 const SignUpCfsServiceResponse = models.SignUpCfsServiceResponse;
 const AutoSnapshotPolicyInfo = models.AutoSnapshotPolicyInfo;
 const CreateLifecyclePolicyDownloadTaskResponse = models.CreateLifecyclePolicyDownloadTaskResponse;
 const DescribeCfsRulesRequest = models.DescribeCfsRulesRequest;
 const UpdateCfsFileSystemNameRequest = models.UpdateCfsFileSystemNameRequest;
 const DeleteCfsPGroupRequest = models.DeleteCfsPGroupRequest;
-const DoDirectoryOperationResponse = models.DoDirectoryOperationResponse;
+const DescribeLifecycleDataTaskResponse = models.DescribeLifecycleDataTaskResponse;
 const UpdateCfsPGroupResponse = models.UpdateCfsPGroupResponse;
 const DescribeLifecyclePoliciesRequest = models.DescribeLifecyclePoliciesRequest;
 const DeleteAutoSnapshotPolicyRequest = models.DeleteAutoSnapshotPolicyRequest;
@@ -57,21 +59,24 @@ const StopLifecycleDataTaskResponse = models.StopLifecycleDataTaskResponse;
 const DescribeAvailableZoneInfoResponse = models.DescribeAvailableZoneInfoResponse;
 const DeleteCfsSnapshotResponse = models.DeleteCfsSnapshotResponse;
 const DescribeCfsFileSystemClientsResponse = models.DescribeCfsFileSystemClientsResponse;
-const DescribeLifecycleDataTaskResponse = models.DescribeLifecycleDataTaskResponse;
+const DoDirectoryOperationResponse = models.DoDirectoryOperationResponse;
 const ModifyLifecyclePolicyResponse = models.ModifyLifecyclePolicyResponse;
 const CreateCfsSnapshotRequest = models.CreateCfsSnapshotRequest;
 const DescribeBucketListRequest = models.DescribeBucketListRequest;
 const DeleteCfsRuleRequest = models.DeleteCfsRuleRequest;
+const ModifyAutoDeletePolicyResponse = models.ModifyAutoDeletePolicyResponse;
 const ApplyPathLifecyclePolicyResponse = models.ApplyPathLifecyclePolicyResponse;
 const UpdateCfsRuleResponse = models.UpdateCfsRuleResponse;
 const DeleteMigrationTaskResponse = models.DeleteMigrationTaskResponse;
 const DescribeLifecycleDataTaskRequest = models.DescribeLifecycleDataTaskRequest;
 const DescribeSnapshotOperationLogsResponse = models.DescribeSnapshotOperationLogsResponse;
+const ModifyAutoDeletePolicyRequest = models.ModifyAutoDeletePolicyRequest;
 const DeleteCfsFileSystemRequest = models.DeleteCfsFileSystemRequest;
 const DeleteLifecyclePolicyResponse = models.DeleteLifecyclePolicyResponse;
 const CreateCfsPGroupResponse = models.CreateCfsPGroupResponse;
 const DescribeCfsServiceStatusRequest = models.DescribeCfsServiceStatusRequest;
 const CheckResult = models.CheckResult;
+const DescribeAutoDeletePoliciesRequest = models.DescribeAutoDeletePoliciesRequest;
 const DeleteMigrationTaskRequest = models.DeleteMigrationTaskRequest;
 const PGroup = models.PGroup;
 const CreateAutoSnapshotPolicyResponse = models.CreateAutoSnapshotPolicyResponse;
@@ -81,6 +86,7 @@ const AvailableType = models.AvailableType;
 const LifecyclePolicy = models.LifecyclePolicy;
 const CreateCfsSnapshotResponse = models.CreateCfsSnapshotResponse;
 const LifecycleRule = models.LifecycleRule;
+const DescribeCfsFileSystemsResponse = models.DescribeCfsFileSystemsResponse;
 const CreateCfsRuleRequest = models.CreateCfsRuleRequest;
 const DeleteCfsFileSystemResponse = models.DeleteCfsFileSystemResponse;
 const CreateCfsFileSystemResponse = models.CreateCfsFileSystemResponse;
@@ -91,12 +97,14 @@ const LifecycleDataTaskInfo = models.LifecycleDataTaskInfo;
 const DescribeLifecyclePoliciesResponse = models.DescribeLifecyclePoliciesResponse;
 const FileSystemInfo = models.FileSystemInfo;
 const DescribeDataFlowRequest = models.DescribeDataFlowRequest;
+const BindAutoSnapshotPolicyRequest = models.BindAutoSnapshotPolicyRequest;
 const DescribeBucketListResponse = models.DescribeBucketListResponse;
 const UpdateCfsFileSystemNameResponse = models.UpdateCfsFileSystemNameResponse;
 const DescribeCfsSnapshotOverviewResponse = models.DescribeCfsSnapshotOverviewResponse;
 const AutoScaleUpRule = models.AutoScaleUpRule;
 const DeleteCfsSnapshotRequest = models.DeleteCfsSnapshotRequest;
 const DescribeCfsFileSystemClientsRequest = models.DescribeCfsFileSystemClientsRequest;
+const CreateDataRetrievalRequest = models.CreateDataRetrievalRequest;
 const AvailableProtoStatus = models.AvailableProtoStatus;
 const DescribeCfsFileSystemsRequest = models.DescribeCfsFileSystemsRequest;
 const AvailableRegion = models.AvailableRegion;
@@ -109,17 +117,20 @@ const UnbindAutoSnapshotPolicyRequest = models.UnbindAutoSnapshotPolicyRequest;
 const UnbindAutoSnapshotPolicyResponse = models.UnbindAutoSnapshotPolicyResponse;
 const DescribeCfsServiceStatusResponse = models.DescribeCfsServiceStatusResponse;
 const ExstraPerformanceInfo = models.ExstraPerformanceInfo;
-const BindAutoSnapshotPolicyResponse = models.BindAutoSnapshotPolicyResponse;
+const CreateAutoDeletePolicyResponse = models.CreateAutoDeletePolicyResponse;
 const DescribeCfsSnapshotsRequest = models.DescribeCfsSnapshotsRequest;
 const UpdateCfsFileSystemSizeLimitResponse = models.UpdateCfsFileSystemSizeLimitResponse;
+const DescribeAutoDeletePoliciesResponse = models.DescribeAutoDeletePoliciesResponse;
 const UpdateAutoSnapshotPolicyRequest = models.UpdateAutoSnapshotPolicyRequest;
 const UpdateCfsFileSystemSizeLimitRequest = models.UpdateCfsFileSystemSizeLimitRequest;
+const DeleteDataRetrievalResponse = models.DeleteDataRetrievalResponse;
 const DescribeCfsRulesResponse = models.DescribeCfsRulesResponse;
 const UpdateCfsFileSystemPGroupResponse = models.UpdateCfsFileSystemPGroupResponse;
 const UpdateAutoSnapshotPolicyResponse = models.UpdateAutoSnapshotPolicyResponse;
 const FileSystemByPolicy = models.FileSystemByPolicy;
 const SnapshotInfo = models.SnapshotInfo;
 const MountInfo = models.MountInfo;
+const BindAutoSnapshotPolicyResponse = models.BindAutoSnapshotPolicyResponse;
 const UpdateCfsFileSystemPGroupRequest = models.UpdateCfsFileSystemPGroupRequest;
 const CreateMigrationTaskResponse = models.CreateMigrationTaskResponse;
 const DeleteAutoSnapshotPolicyResponse = models.DeleteAutoSnapshotPolicyResponse;
@@ -141,11 +152,13 @@ const CreateCfsRuleResponse = models.CreateCfsRuleResponse;
 const StopMigrationTaskResponse = models.StopMigrationTaskResponse;
 const DescribeCfsSnapshotsResponse = models.DescribeCfsSnapshotsResponse;
 const StopMigrationTaskRequest = models.StopMigrationTaskRequest;
+const DeleteAutoDeletePolicyRequest = models.DeleteAutoDeletePolicyRequest;
 const DescribeAutoSnapshotPoliciesResponse = models.DescribeAutoSnapshotPoliciesResponse;
 const ModifyDataFlowRequest = models.ModifyDataFlowRequest;
 const DescribeCfsSnapshotOverviewRequest = models.DescribeCfsSnapshotOverviewRequest;
 const CreateAutoSnapshotPolicyRequest = models.CreateAutoSnapshotPolicyRequest;
 const CreateDataFlowRequest = models.CreateDataFlowRequest;
+const DeleteAutoDeletePolicyResponse = models.DeleteAutoDeletePolicyResponse;
 const DescribeDataFlowResponse = models.DescribeDataFlowResponse;
 const DoDirectoryOperationRequest = models.DoDirectoryOperationRequest;
 
@@ -239,25 +252,38 @@ To use this API, submit a ticket for us to add you to the allowlist.
     }
 
     /**
-     * This API is used to query the list of scheduled snapshot policies of a file system.
-     * @param {DescribeAutoSnapshotPoliciesRequest} req
-     * @param {function(string, DescribeAutoSnapshotPoliciesResponse):void} cb
+     * This API is used to query the list of automatic data deletion policies.
+     * @param {DescribeAutoDeletePoliciesRequest} req
+     * @param {function(string, DescribeAutoDeletePoliciesResponse):void} cb
      * @public
      */
-    DescribeAutoSnapshotPolicies(req, cb) {
-        let resp = new DescribeAutoSnapshotPoliciesResponse();
-        this.request("DescribeAutoSnapshotPolicies", req, resp, cb);
+    DescribeAutoDeletePolicies(req, cb) {
+        let resp = new DescribeAutoDeletePoliciesResponse();
+        this.request("DescribeAutoDeletePolicies", req, resp, cb);
     }
 
     /**
-     * This API is used to query the mount targets of a file system.
-     * @param {DescribeMountTargetsRequest} req
-     * @param {function(string, DescribeMountTargetsResponse):void} cb
+     * This API is used to delete data retrieval.
+
+This API is used to delete a specified data retrieval configuration. Deletion is not allowed when associated tasks exist. After this API is called, if the corresponding data retrieval cannot be found through the DescribeDataRetrieval API, the deletion is successful.
+     * @param {DeleteDataRetrievalRequest} req
+     * @param {function(string, DeleteDataRetrievalResponse):void} cb
      * @public
      */
-    DescribeMountTargets(req, cb) {
-        let resp = new DescribeMountTargetsResponse();
-        this.request("DescribeMountTargets", req, resp, cb);
+    DeleteDataRetrieval(req, cb) {
+        let resp = new DeleteDataRetrievalResponse();
+        this.request("DeleteDataRetrieval", req, resp, cb);
+    }
+
+    /**
+     * This API is used to bind one or multiple file systems to a snapshot policy. A file system can be bound to only one policy.
+     * @param {BindAutoSnapshotPolicyRequest} req
+     * @param {function(string, BindAutoSnapshotPolicyResponse):void} cb
+     * @public
+     */
+    BindAutoSnapshotPolicy(req, cb) {
+        let resp = new BindAutoSnapshotPolicyResponse();
+        this.request("BindAutoSnapshotPolicy", req, resp, cb);
     }
 
     /**
@@ -291,6 +317,17 @@ To use this API, submit a ticket for us to add you to the allowlist.
     DeleteLifecyclePolicy(req, cb) {
         let resp = new DeleteLifecyclePolicyResponse();
         this.request("DeleteLifecyclePolicy", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the list of scheduled snapshot policies of a file system.
+     * @param {DescribeAutoSnapshotPoliciesRequest} req
+     * @param {function(string, DescribeAutoSnapshotPoliciesResponse):void} cb
+     * @public
+     */
+    DescribeAutoSnapshotPolicies(req, cb) {
+        let resp = new DescribeAutoSnapshotPoliciesResponse();
+        this.request("DescribeAutoSnapshotPolicies", req, resp, cb);
     }
 
     /**
@@ -349,14 +386,14 @@ To use this API, submit a ticket for us to add you to the allowlist.
     }
 
     /**
-     * To obtain the list of data source buckets.
-     * @param {DescribeBucketListRequest} req
-     * @param {function(string, DescribeBucketListResponse):void} cb
+     * This API is used to create data retrieval.
+     * @param {CreateDataRetrievalRequest} req
+     * @param {function(string, CreateDataRetrievalResponse):void} cb
      * @public
      */
-    DescribeBucketList(req, cb) {
-        let resp = new DescribeBucketListResponse();
-        this.request("DescribeBucketList", req, resp, cb);
+    CreateDataRetrieval(req, cb) {
+        let resp = new CreateDataRetrievalResponse();
+        this.request("CreateDataRetrieval", req, resp, cb);
     }
 
     /**
@@ -448,6 +485,17 @@ To use this API, submit a ticket for us to add you to the allowlist.
     }
 
     /**
+     * To obtain the list of data source buckets.
+     * @param {DescribeBucketListRequest} req
+     * @param {function(string, DescribeBucketListResponse):void} cb
+     * @public
+     */
+    DescribeBucketList(req, cb) {
+        let resp = new DescribeBucketListResponse();
+        this.request("DescribeBucketList", req, resp, cb);
+    }
+
+    /**
      * This API is used to query the list of permission groups.
      * @param {DescribeCfsPGroupsRequest} req
      * @param {function(string, DescribeCfsPGroupsResponse):void} cb
@@ -536,14 +584,25 @@ To use this API, submit a ticket for us to add you to the allowlist.
     }
 
     /**
-     * This API is used to bind one or multiple file systems to a snapshot policy. A file system can be bound to only one policy.
-     * @param {BindAutoSnapshotPolicyRequest} req
-     * @param {function(string, BindAutoSnapshotPolicyResponse):void} cb
+     * This API is used to update the information of a permission group.
+     * @param {UpdateCfsPGroupRequest} req
+     * @param {function(string, UpdateCfsPGroupResponse):void} cb
      * @public
      */
-    BindAutoSnapshotPolicy(req, cb) {
-        let resp = new BindAutoSnapshotPolicyResponse();
-        this.request("BindAutoSnapshotPolicy", req, resp, cb);
+    UpdateCfsPGroup(req, cb) {
+        let resp = new UpdateCfsPGroupResponse();
+        this.request("UpdateCfsPGroup", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create an automatic data deletion policy for a specified CFS file system.
+     * @param {CreateAutoDeletePolicyRequest} req
+     * @param {function(string, CreateAutoDeletePolicyResponse):void} cb
+     * @public
+     */
+    CreateAutoDeletePolicy(req, cb) {
+        let resp = new CreateAutoDeletePolicyResponse();
+        this.request("CreateAutoDeletePolicy", req, resp, cb);
     }
 
     /**
@@ -723,14 +782,36 @@ To use this API, submit a ticket for us to add you to the allowlist.
     }
 
     /**
-     * This API is used to update the information of a permission group.
-     * @param {UpdateCfsPGroupRequest} req
-     * @param {function(string, UpdateCfsPGroupResponse):void} cb
+     * This API is used to delete a specified automatic deletion policy.
+     * @param {DeleteAutoDeletePolicyRequest} req
+     * @param {function(string, DeleteAutoDeletePolicyResponse):void} cb
      * @public
      */
-    UpdateCfsPGroup(req, cb) {
-        let resp = new UpdateCfsPGroupResponse();
-        this.request("UpdateCfsPGroup", req, resp, cb);
+    DeleteAutoDeletePolicy(req, cb) {
+        let resp = new DeleteAutoDeletePolicyResponse();
+        this.request("DeleteAutoDeletePolicy", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the mount targets of a file system.
+     * @param {DescribeMountTargetsRequest} req
+     * @param {function(string, DescribeMountTargetsResponse):void} cb
+     * @public
+     */
+    DescribeMountTargets(req, cb) {
+        let resp = new DescribeMountTargetsResponse();
+        this.request("DescribeMountTargets", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify the name or cleanup path of an automatic deletion policy.
+     * @param {ModifyAutoDeletePolicyRequest} req
+     * @param {function(string, ModifyAutoDeletePolicyResponse):void} cb
+     * @public
+     */
+    ModifyAutoDeletePolicy(req, cb) {
+        let resp = new ModifyAutoDeletePolicyResponse();
+        this.request("ModifyAutoDeletePolicy", req, resp, cb);
     }
 
 

@@ -158,13 +158,13 @@ class ScaleUpFileSystemResponse extends  AbstractModel {
         super();
 
         /**
-         * File system ID
+         * File System Id
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * Target capacity after scale-out (unit GiB).
+         * Target capacity for scale-out (in GiB)
          * @type {number || null}
          */
         this.TargetCapacity = null;
@@ -192,7 +192,7 @@ class ScaleUpFileSystemResponse extends  AbstractModel {
 }
 
 /**
- * File system snapshot statistics
+ * File System Snapshot Statistics
  * @class
  */
 class SnapshotStatistics extends  AbstractModel {
@@ -200,19 +200,19 @@ class SnapshotStatistics extends  AbstractModel {
         super();
 
         /**
-         * Region
+         * Region.
          * @type {string || null}
          */
         this.Region = null;
 
         /**
-         * Total number of snapshots
+         * Total Number of Snapshots
          * @type {number || null}
          */
         this.SnapshotNumber = null;
 
         /**
-         * Total snapshot capacity in MiB.
+         * Total snapshot capacity, in MiB.
          * @type {number || null}
          */
         this.SnapshotSize = null;
@@ -312,7 +312,7 @@ class DescribeCfsPGroupsResponse extends  AbstractModel {
         super();
 
         /**
-         * Permission group information list
+         * Permission Group Information List
          * @type {Array.<PGroupInfo> || null}
          */
         this.PGroupList = null;
@@ -355,7 +355,7 @@ class ModifyDataFlowResponse extends  AbstractModel {
         super();
 
         /**
-         * Data flow manage ID.
+         * Data flow management ID
          * @type {string || null}
          */
         this.DataFlowId = null;
@@ -390,13 +390,13 @@ class DescribeMountTargetsResponse extends  AbstractModel {
         super();
 
         /**
-         * Mount target details
+         * Mount Point Details
          * @type {Array.<MountInfo> || null}
          */
         this.MountTargets = null;
 
         /**
-         * The number of mount targets
+         * Number of Mount Points
          * @type {number || null}
          */
         this.NumberOfMountTargets = null;
@@ -440,19 +440,19 @@ class DescribeSnapshotOperationLogsRequest extends  AbstractModel {
         super();
 
         /**
-         * Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+         * Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
          * @type {string || null}
          */
         this.SnapshotId = null;
 
         /**
-         * Start time, format "YYYY-MM-DD hh:MM:ss".
+         * Start time in the format of "YYYY-MM-DD hh:mm:ss".
          * @type {string || null}
          */
         this.StartTime = null;
 
         /**
-         * End time, format "YYYY-MM-DD hh:MM:ss".
+         * End time in the format of "YYYY-MM-DD hh:mm:ss".
          * @type {string || null}
          */
         this.EndTime = null;
@@ -488,7 +488,7 @@ class CreateLifecyclePolicyDownloadTaskRequest extends  AbstractModel {
         this.TaskId = null;
 
         /**
-         * Download file type, including FileSuccessList, FileTotalList, FileFailedList.
+         * Type of the file to download. Valid values: FileSuccessList, FileTotalList, and FileFailedList.
          * @type {string || null}
          */
         this.Type = null;
@@ -509,7 +509,7 @@ class CreateLifecyclePolicyDownloadTaskRequest extends  AbstractModel {
 }
 
 /**
- * Information of a CFS data migration task
+ * CFS data migration task information
  * @class
  */
 class MigrationTaskInfo extends  AbstractModel {
@@ -517,160 +517,166 @@ class MigrationTaskInfo extends  AbstractModel {
         super();
 
         /**
-         * Migration task name
+         * <p>Migration task name.</p>
          * @type {string || null}
          */
         this.TaskName = null;
 
         /**
-         * Migration task ID
+         * <p>Migration task ID.</p>
          * @type {string || null}
          */
         this.TaskId = null;
 
         /**
-         * Migration type. Valid values: `0` (bucket) and `1` (list). Default value: `0`.
+         * <p>Migration mode flag. Default value: 0. 0: Bucket migration; 1: Inventory migration.</p>
          * @type {number || null}
          */
         this.MigrationType = null;
 
         /**
-         * Migration mode. Default value: `0` (full migration).
+         * <p>Migration mode. Default value: 0. 0: Full migration.</p>
          * @type {number || null}
          */
         this.MigrationMode = null;
 
         /**
-         * Data source bucket name.
+         * <p>Data source bucket name.</p>
          * @type {string || null}
          */
         this.BucketName = null;
 
         /**
-         * Source bucket region.
+         * <p>Region of the data source bucket.</p>
          * @type {string || null}
          */
         this.BucketRegion = null;
 
         /**
-         * Data source bucket address.
+         * <p>Data source bucket address.</p>
          * @type {string || null}
          */
         this.BucketAddress = null;
 
         /**
-         * Checklist address.
+         * <p>Inventory address.</p>
          * @type {string || null}
          */
         this.ListAddress = null;
 
         /**
-         * File system instance name.
+         * <p>File system instance name</p>
          * @type {string || null}
          */
         this.FsName = null;
 
         /**
-         * File system instance ID
+         * <p>File system instance Id</p>
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * File system path
+         * <p>Directory path in the file system. It does not involve the actual mounted subdirectory or root directory, and does not need to be prefixed with /cfs/.</p>
          * @type {string || null}
          */
         this.FsPath = null;
 
         /**
-         * Overwrite policy for files with the same name. Valid values: `0` (retain the file with the latest modified time), `1` (overwrite); and `2` (not overwrite). Default value: `0`.
+         * <p>Overwrite policy for files with the same name during migration. Default value: 0. 0: The file with the latest modification time takes precedence; 1: Full overwrite; 2: No overwrite.</p>
          * @type {number || null}
          */
         this.CoverType = null;
 
         /**
-         * Creation time
+         * <p>Creation time.</p>
          * @type {number || null}
          */
         this.CreateTime = null;
 
         /**
-         * Completion/Termination time.
+         * <p>Completion/termination time.</p>
          * @type {number || null}
          */
         this.EndTime = null;
 
         /**
-         * Migration status. 0: completed; 1: creating; 2: running; 3: terminating; 4: terminated; 5: creation failed; 6: running failure; 7: ending; 8: deleting; 9: waiting.
+         * <p>Migration status. 0: Completed; 1: Creating; 2: Running; 3: Terminating; 4: Terminated; 5: Failed to create; 6: Failed to run; 7: Ending; 8: Deleting; 9: Pending.</p>
          * @type {number || null}
          */
         this.Status = null;
 
         /**
-         * Number of files.
+         * <p>Number of files</p>
          * @type {number || null}
          */
         this.FileTotalCount = null;
 
         /**
-         * Number of migrated files.
+         * <p>Number of migrated files</p>
          * @type {number || null}
          */
         this.FileMigratedCount = null;
 
         /**
-         * Number of failed files in migration.
+         * <p>Number of files that failed to migrate</p>
          * @type {number || null}
          */
         this.FileFailedCount = null;
 
         /**
-         * File capacity, in Byte.
+         * <p>File size, in bytes</p>
          * @type {number || null}
          */
         this.FileTotalSize = null;
 
         /**
-         * Migrated file capacity in Byte.
+         * <p>Capacity of migrated files, in bytes</p>
          * @type {number || null}
          */
         this.FileMigratedSize = null;
 
         /**
-         * Capacity of failed migration files, in Byte.
+         * <p>Capacity of files that failed to migrate, in bytes</p>
          * @type {number || null}
          */
         this.FileFailedSize = null;
 
         /**
-         * Total inventory.
+         * <p>Full inventory.</p>
          * @type {string || null}
          */
         this.FileTotalList = null;
 
         /**
-         * File list completed.
+         * <p>List of completed files.</p>
          * @type {string || null}
          */
         this.FileCompletedList = null;
 
         /**
-         * Failed file list.
+         * <p>List of failed files.</p>
          * @type {string || null}
          */
         this.FileFailedList = null;
 
         /**
-         * Source bucket path.
+         * <p>Source bucket path</p>
          * @type {string || null}
          */
         this.BucketPath = null;
 
         /**
-         * Migration direction. valid values: 0 (cos migration to file system), 1 (file system migration to cos). default is 0.
+         * <p>Migration direction. 0: From COS to a file system; 1: From a file system to COS. Default value: 0.</p>
          * @type {number || null}
          */
         this.Direction = null;
+
+        /**
+         * <p>Data source service provider.</p><p>Valid values:</p><ul><li>COS: Tencent Cloud COS</li><li>OSS: Alibaba Cloud OSS</li><li>OBS: Huawei Cloud OBS</li><li>BOS: Baidu Cloud BOS</li><li>TOS: Volcano Engine TOS</li></ul>
+         * @type {string || null}
+         */
+        this.SrcService = null;
 
     }
 
@@ -707,6 +713,7 @@ class MigrationTaskInfo extends  AbstractModel {
         this.FileFailedList = 'FileFailedList' in params ? params.FileFailedList : null;
         this.BucketPath = 'BucketPath' in params ? params.BucketPath : null;
         this.Direction = 'Direction' in params ? params.Direction : null;
+        this.SrcService = 'SrcService' in params ? params.SrcService : null;
 
     }
 }
@@ -740,7 +747,7 @@ class StopLifecycleDataTaskRequest extends  AbstractModel {
 }
 
 /**
- * Information on the file system client
+ * File System Client Information
  * @class
  */
 class FileSystemClient extends  AbstractModel {
@@ -748,38 +755,37 @@ class FileSystemClient extends  AbstractModel {
         super();
 
         /**
-         * IP address of the file system
+         * File System IP Address
          * @type {string || null}
          */
         this.CfsVip = null;
 
         /**
-         * Client IP
+         * Client IP Address
          * @type {string || null}
          */
         this.ClientIp = null;
 
         /**
-         * File system VPCID
+         * VPCID That File System Belongs to
          * @type {string || null}
          */
         this.VpcId = null;
 
         /**
-         * Availability zone name, such as ap-beijing-1. see the region and availability zone list in the description [Introduction
-](https://www.tencentcloud.com/zh/document/product/582/50830)
+         * AZ name, for example, ap-beijing-1. For more information, see [Overview](https://www.tencentcloud.com/document/api/582/38144?from_cn_redirect=1).
          * @type {string || null}
          */
         this.Zone = null;
 
         /**
-         * AZ name
+         * AZ Chinese name.
          * @type {string || null}
          */
         this.ZoneName = null;
 
         /**
-         * Path in which the file system is mounted to the client
+         * Path Information About File System Mounted to the Client
          * @type {string || null}
          */
         this.MountDirectory = null;
@@ -1016,25 +1022,25 @@ class ModifyFileSystemAutoScaleUpRuleRequest extends  AbstractModel {
         super();
 
         /**
-         * File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+         * File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * Threshold for triggering scaling. Value range: 10-90
+         * Scale-up threshold. The valid range is 10–90.
          * @type {number || null}
          */
         this.ScaleUpThreshold = null;
 
         /**
-         * Target threshold after expansion. value range: 10-90. the value must be less than ScaleUpThreshold.
+         * Target threshold after scale-up. The valid range is 10–90, and this value must be smaller than `ScaleUpThreshold`.
          * @type {number || null}
          */
         this.TargetThreshold = null;
 
         /**
-         * Rule status 0: turn off, 1: turn on; keep the original status if not specified.
+         * Rule status. 0: Disabled; 1: Enabled. If this parameter is not passed, the original status is retained.
          * @type {number || null}
          */
         this.Status = null;
@@ -1065,13 +1071,13 @@ class ScaleUpFileSystemRequest extends  AbstractModel {
         super();
 
         /**
-         * File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+         * File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * Target capacity after scale-out (unit GiB).
+         * Target capacity for scale-out (in GiB)
          * @type {number || null}
          */
         this.TargetCapacity = null;
@@ -1100,13 +1106,13 @@ class CreateCfsPGroupRequest extends  AbstractModel {
         super();
 
         /**
-         * Permission group name, which can contain 1-64 Chinese characters, letters, numbers, underscores, or dashes
+         * Permission group name. It supports 1–64 characters and can only include Chinese characters, letters, digits, underscores, or hyphens.
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * Permission group description, which can contain 1-255 characters
+         * Permission group description information. It supports 1–255 characters.
          * @type {string || null}
          */
         this.DescInfo = null;
@@ -1141,7 +1147,7 @@ class DescribeMigrationTasksResponse extends  AbstractModel {
         this.TotalCount = null;
 
         /**
-         * Migration task details
+         * Migration task details.
          * @type {Array.<MigrationTaskInfo> || null}
          */
         this.MigrationTasks = null;
@@ -1191,31 +1197,31 @@ class DescribeAutoSnapshotPoliciesRequest extends  AbstractModel {
         this.AutoSnapshotPolicyId = null;
 
         /**
-         * Page offset
+         * Page number.
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * Page length
+         * Page length.
          * @type {number || null}
          */
         this.Limit = null;
 
         /**
-         * Filters
+         * Filter criteria.
          * @type {Array.<Filter> || null}
          */
         this.Filters = null;
 
         /**
-         * Ascending or descending order
+         * Ascending or descending order.
          * @type {string || null}
          */
         this.Order = null;
 
         /**
-         * Sorting field
+         * Sorting field. Valid values:
          * @type {string || null}
          */
         this.OrderField = null;
@@ -1277,7 +1283,7 @@ class DescribeMountTargetsRequest extends  AbstractModel {
         super();
 
         /**
-         * File system ID. you can obtain the ID by querying the file system list through the [describecfsfilesystems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1) api.
+         * File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
          * @type {string || null}
          */
         this.FileSystemId = null;
@@ -1424,7 +1430,7 @@ class SignUpCfsServiceResponse extends  AbstractModel {
         super();
 
         /**
-         * Current status of the CFS service for this user. Valid values: `creating` (activating); `created` (activated)
+         * The current status of the user's CFS service. "creating" indicates Being Activated; "created" indicates Activated.
          * @type {string || null}
          */
         this.CfsServiceStatus = null;
@@ -1465,7 +1471,7 @@ class AutoSnapshotPolicyInfo extends  AbstractModel {
         this.AutoSnapshotPolicyId = null;
 
         /**
-         * Snapshot policy name.
+         * Snapshot policy name
          * @type {string || null}
          */
         this.PolicyName = null;
@@ -1477,37 +1483,37 @@ class AutoSnapshotPolicyInfo extends  AbstractModel {
         this.CreationTime = null;
 
         /**
-         * Number of bound file systems
+         * Number of Associated File Systems
          * @type {number || null}
          */
         this.FileSystemNums = null;
 
         /**
-         * The specific day of the week on which to create a snapshot. This parameter is mutually exclusive with `DayOfMonth` and `IntervalDays`.
+         * Day of the week for scheduled snapshot backups. This parameter is mutually exclusive with DayOfMonth and IntervalDays.
          * @type {string || null}
          */
         this.DayOfWeek = null;
 
         /**
-         * The hour of a day at which to regularly back up the snapshot
+         * Hour for scheduled snapshot backups
          * @type {string || null}
          */
         this.Hour = null;
 
         /**
-         * Whether the periodic snapshot function is activated; 1 indicates activated, 0 indicates inactive.
+         * Whether the scheduled snapshot feature is activated. 1 indicates activated; 0 indicates not activated.
          * @type {number || null}
          */
         this.IsActivated = null;
 
         /**
-         * Next time to trigger snapshot
+         * Next snapshot trigger time
          * @type {string || null}
          */
         this.NextActiveTime = null;
 
         /**
-         * Snapshot policy status. available represents normal status. only status here.
+         * Snapshot policy status. available indicates that the snapshot policy is in a normal state. This is the only status.
          * @type {string || null}
          */
         this.Status = null;
@@ -1519,45 +1525,43 @@ class AutoSnapshotPolicyInfo extends  AbstractModel {
         this.AppId = null;
 
         /**
-         * Retention period
+         * Retention period.
          * @type {number || null}
          */
         this.AliveDays = null;
 
         /**
-         * Region
+         * Region.
          * @type {string || null}
          */
         this.RegionName = null;
 
         /**
-         * File system information
+         * File System Information
          * @type {Array.<FileSystemByPolicy> || null}
          */
         this.FileSystems = null;
 
         /**
-         * The specific day of the month on which to create a snapshot. This parameter is mutually exclusive with `DayOfWeek` and `IntervalDays`.
-Note: This field may return null, indicating that no valid values can be obtained.
+         * Day of the month for scheduled snapshot backups. This parameter is mutually exclusive with DayOfWeek and IntervalDays.
          * @type {string || null}
          */
         this.DayOfMonth = null;
 
         /**
-         * The snapshot interval (1 to 365 days). This parameter is mutually exclusive with `DayOfWeek` and `DayOfMonth`.
-Note: This field may return null, indicating that no valid values can be obtained.
+         * Interval in days for scheduled snapshots. The parameter range is 1-365 days. This parameter is mutually exclusive with DayOfMonth and DayOfWeek.
          * @type {number || null}
          */
         this.IntervalDays = null;
 
         /**
-         * Snapshot retention time for cross-region replication, in days.
+         * Retention period of cross-region snapshot replication, in days.
          * @type {number || null}
          */
         this.CrossRegionsAliveDays = null;
 
         /**
-         * Snapshot policy tag.
+         * Snapshot policy tag
          * @type {Array.<TagInfo> || null}
          */
         this.Tags = null;
@@ -1617,7 +1621,7 @@ class CreateLifecyclePolicyDownloadTaskResponse extends  AbstractModel {
         super();
 
         /**
-         * Download path.
+         * Download path
          * @type {string || null}
          */
         this.DownloadAddress = null;
@@ -1652,7 +1656,7 @@ class DescribeCfsRulesRequest extends  AbstractModel {
         super();
 
         /**
-         * Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+         * Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
          * @type {string || null}
          */
         this.PGroupId = null;
@@ -1680,14 +1684,13 @@ class UpdateCfsFileSystemNameRequest extends  AbstractModel {
         super();
 
         /**
-         * File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems
-](https://www.tencentcloud.com/zh/document/product/582/34514)
+         * File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * User-Defined file system name, alphanumeric chinese characters or _,- within 64 bytes. at least one of them or CreationToken must be provided.
+         * User-defined file system name, which consists of Chinese characters, letters, digits, underscores (_), or hyphens (-) within 64 bytes. At least one of this parameter and CreationToken must be specified.
          * @type {string || null}
          */
         this.FsName = null;
@@ -1716,7 +1719,7 @@ class DeleteCfsPGroupRequest extends  AbstractModel {
         super();
 
         /**
-         * Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+         * Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
          * @type {string || null}
          */
         this.PGroupId = null;
@@ -1806,7 +1809,7 @@ class UpdateCfsPGroupResponse extends  AbstractModel {
         this.Name = null;
 
         /**
-         * Description
+         * Description information
          * @type {string || null}
          */
         this.DescInfo = null;
@@ -1899,7 +1902,7 @@ class DeleteAutoSnapshotPolicyRequest extends  AbstractModel {
         super();
 
         /**
-         * Snapshot policy ID, which can be obtained by querying the snapshot policy interface through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+         * Snapshot policy ID, which can be obtained through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) API.
          * @type {string || null}
          */
         this.AutoSnapshotPolicyId = null;
@@ -1962,42 +1965,42 @@ class UpdateCfsRuleRequest extends  AbstractModel {
         super();
 
         /**
-         * Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+         * Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
          * @type {string || null}
          */
         this.PGroupId = null;
 
         /**
-         * Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) api.
+         * Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) API.
          * @type {string || null}
          */
         this.RuleId = null;
 
         /**
-         * You can enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default visiting address is `*`, indicating that all IPs are allowed. Please note that you need to enter the CVM instance's private IP here.
+         * Enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default address is *, indicating that all IPs are allowed. Be sure to enter the CVM instance's private network IP.
          * @type {string || null}
          */
         this.AuthClientIp = null;
 
         /**
-         * Read/write permission. Valid values: RO (read-only), RW (read & write). Default value: RO
+         * Read-write permissions. The value can be RO or RW. Wherein, "RO" indicates read-only and "RW" indicates read-write. It is read-only by default if not specified.
          * @type {string || null}
          */
         this.RWPermission = null;
 
         /**
-         * User permission. valid values: all_squash, no_all_squash, root_squash, no_root_squash. default value: root_squash.
-All_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.
-no_all_squash: all accessing users (including the root user) retain original UID/GID information.
-root_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.
-no_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.
+         * User permissions. Valid values: all_squash, no_all_squash, root_squash, and no_root_squash. The default value is root_squash
+all_squash: All access users (including root users) are mapped to anonymous users or groups.
+no_all_squash: All access users (including root users) retain their original UID/GID information.
+root_squash: Maps root users to anonymous users or groups, while non-root users retain their original UID/GID information.
+no_root_squash: The effect is the same as that of no_all_squash. All access users (including root users) retain their original UID/GID information.
 
          * @type {string || null}
          */
         this.UserPermission = null;
 
         /**
-         * Rule priority. value range: 1-100. among them, 1 is the highest and 100 is the minimum. default value: 100.
+         * Rule priority. The parameter range is 1-100. "1" indicates the highest and "100" indicates the lowest. The default value is 100.
          * @type {number || null}
          */
         this.Priority = null;
@@ -2058,7 +2061,7 @@ class DescribeAvailableZoneInfoResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Resource sale status in each availability zone as well as supported storage types, storage protocol, etc.</p>
+         * <p>Resource availability, supported storage types, storage protocols, and other information of each AZ.</p>
          * @type {Array.<AvailableRegion> || null}
          */
         this.RegionZones = null;
@@ -2101,7 +2104,7 @@ class DeleteCfsSnapshotResponse extends  AbstractModel {
         super();
 
         /**
-         * File system ID
+         * File system ID.
          * @type {string || null}
          */
         this.SnapshotId = null;
@@ -2142,7 +2145,7 @@ class DescribeCfsFileSystemClientsResponse extends  AbstractModel {
         this.ClientList = null;
 
         /**
-         * Total number of file systems.
+         * Total number of file systems
          * @type {number || null}
          */
         this.TotalCount = null;
@@ -2256,13 +2259,13 @@ class CreateCfsSnapshotRequest extends  AbstractModel {
         super();
 
         /**
-         * File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+         * File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * Snapshot name, supports no more than 64 characters in length, supports chinese, numbers, _, and -.
+         * Snapshot name. It supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).
          * @type {string || null}
          */
         this.SnapshotName = null;
@@ -2306,7 +2309,7 @@ class DescribeBucketListRequest extends  AbstractModel {
         super();
 
         /**
-         * Data source service provider. Valid values: `COS` (Tencent Cloud COS), `OSS` (Alibaba Cloud OSS), and `OBS` (Huawei Cloud OBS).
+         * Data source service provider. COS: Tencent Cloud COS, OSS: Alibaba Cloud OSS, OBS: Huawei Cloud OBS.
          * @type {string || null}
          */
         this.SrcService = null;
@@ -2318,7 +2321,7 @@ class DescribeBucketListRequest extends  AbstractModel {
         this.SrcSecretId = null;
 
         /**
-         * SecretKey of the data source account
+         * SecretKey of the data source account.
          * @type {string || null}
          */
         this.SrcSecretKey = null;
@@ -2348,13 +2351,13 @@ class DeleteCfsRuleRequest extends  AbstractModel {
         super();
 
         /**
-         * Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+         * Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
          * @type {string || null}
          */
         this.PGroupId = null;
 
         /**
-         * Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) api.
+         * Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) API.
          * @type {string || null}
          */
         this.RuleId = null;
@@ -2454,7 +2457,7 @@ class UpdateCfsRuleResponse extends  AbstractModel {
         super();
 
         /**
-         * Permission group ID
+         * Permission Group ID
          * @type {string || null}
          */
         this.PGroupId = null;
@@ -2466,13 +2469,13 @@ class UpdateCfsRuleResponse extends  AbstractModel {
         this.RuleId = null;
 
         /**
-         * Client IP or IP range allowed for access
+         * Accessible Client IPs or IP Ranges
          * @type {string || null}
          */
         this.AuthClientIp = null;
 
         /**
-         * Read & write permission
+         * Read-write permission
          * @type {string || null}
          */
         this.RWPermission = null;
@@ -2792,31 +2795,31 @@ class CreateCfsPGroupResponse extends  AbstractModel {
         super();
 
         /**
-         * Permission group ID
+         * Permission Group ID
          * @type {string || null}
          */
         this.PGroupId = null;
 
         /**
-         * Permission group name
+         * Permission Group Name
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * Permission group description
+         * Permission Group Description Information
          * @type {string || null}
          */
         this.DescInfo = null;
 
         /**
-         * The number of file systems bound to this permission group
+         * Number of File Systems Bound to this Permission Group
          * @type {number || null}
          */
         this.BindCfsNum = null;
 
         /**
-         * Permission group creation time
+         * Permission Group Creation Time
          * @type {string || null}
          */
         this.CDate = null;
@@ -2982,7 +2985,7 @@ class DeleteMigrationTaskRequest extends  AbstractModel {
         super();
 
         /**
-         * Migration task ID
+         * Migration Task ID
          * @type {string || null}
          */
         this.TaskId = null;
@@ -3080,25 +3083,25 @@ class ModifyFileSystemAutoScaleUpRuleResponse extends  AbstractModel {
         super();
 
         /**
-         * File system ID
+         * File System ID
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * Rule status 0: turn off, 1: turn on.
+         * Rule status. 0: Disabled; 1: Enabled.
          * @type {number || null}
          */
         this.Status = null;
 
         /**
-         * Expansion threshold. value range: 10-90.
+         * Scale-up threshold. The valid range is 10–90.
          * @type {number || null}
          */
         this.ScaleUpThreshold = null;
 
         /**
-         * Reach the threshold after expansion. value range: [10-90].
+         * Threshold reached after scale-up. The valid range is 10–90.
          * @type {number || null}
          */
         this.TargetThreshold = null;
@@ -3128,7 +3131,7 @@ class ModifyFileSystemAutoScaleUpRuleResponse extends  AbstractModel {
 }
 
 /**
- * Data flow information.
+ * Data flow information
  * @class
  */
 class DataFlowInfo extends  AbstractModel {
@@ -3136,98 +3139,91 @@ class DataFlowInfo extends  AbstractModel {
         super();
 
         /**
-         * Data flow manage ID.
+         * <p>Data flow management ID</p>
          * @type {string || null}
          */
         this.DataFlowId = null;
 
         /**
-         * Data flow name.
+         * <p>Data flow name</p>
          * @type {string || null}
          */
         this.DataFlowName = null;
 
         /**
-         * Source data type.
+         * <p>Source data type</p>
          * @type {string || null}
          */
         this.SourceStorageType = null;
 
         /**
-         * Source storage address.
+         * <p>Source storage address</p>
          * @type {string || null}
          */
         this.SourceStorageAddress = null;
 
         /**
-         * Source path.
+         * <p>Source path</p>
          * @type {string || null}
          */
         this.SourcePath = null;
 
         /**
-         * Directory path.
+         * <p>Target path in the file system specified when setting data flow. It must start with /cfs/ and represents a logical path inside the file storage instance, not a local mount point path.<br>Example:</p><ul><li>If the CFS root directory / is mounted, and you need to map the source directory on object storage to test1/test2 under the mount path, the value of this parameter is /cfs/test1/test2.</li><li>If the CFS subdirectory /subdir is mounted, and you need to map the source directory on object storage to test1/test2 under the mount path, the value of this parameter is /cfs/subdir/test1/test2.</li></ul>
          * @type {string || null}
          */
         this.TargetPath = null;
 
         /**
-         * available: effective.
-pending: configuring.
-unavailable.
-Deleting: deleting.
+         * <p>available: effective<br>pending: configuring<br>unavailable: ineffective<br>deleting: deleting</p>
          * @type {string || null}
          */
         this.Status = null;
 
         /**
-         * Creation time.
+         * <p>Creation time.</p>
          * @type {string || null}
          */
         this.CreationTime = null;
 
         /**
-         * File system ID
+         * <p>File system ID</p>
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * 0: disable auto-update.
-
-1: enable auto-update.
+         * <p>0: Disable automatic update.</p><p>1: Enable automatic update.</p>
          * @type {number || null}
          */
         this.AutoRefresh = null;
 
         /**
-         * Topic Parameter used by KafkaConsumer during consumption
+         * <p>Topic parameter used by KafkaConsumer for consumption</p>
          * @type {string || null}
          */
         this.UserKafkaTopic = null;
 
         /**
-         * Service address.
+         * <p>Service address</p>
          * @type {string || null}
          */
         this.ServerAddr = null;
 
         /**
-         * Kafka consuming user name.
+         * <p>Kafka consumer username</p>
          * @type {string || null}
          */
         this.UserName = null;
 
         /**
-         * Auto refresh status, available: in effect.
-pending: configuring.
-unavailable.
+         * <p>Status of automatic refresh. available: effective<br>pending: configuring<br>unavailable: ineffective</p>
          * @type {string || null}
          */
         this.AutoRefreshStatus = null;
 
         /**
-         * Automatically refresh start time.
+         * <p>Time when automatic refresh is enabled</p>
          * @type {string || null}
          */
         this.AutoRefreshTime = null;
@@ -3261,7 +3257,7 @@ unavailable.
 }
 
 /**
- * Versioning - array of classes
+ * Version Control - Type Array
  * @class
  */
 class AvailableType extends  AbstractModel {
@@ -3275,19 +3271,19 @@ class AvailableType extends  AbstractModel {
         this.Protocols = null;
 
         /**
-         * <p>Storage type. In the return value, SD indicates General Standard Storage, HP indicates General Performance Storage, TB indicates Standard Turbo, and TP indicates High-Performance Turbo.</p>
+         * <p>Storage type. In the response, SD indicates Standard storage, HP indicates High-Performance storage, TB indicates Standard Turbo storage, and TP indicates High-Performance Turbo storage.</p>
          * @type {string || null}
          */
         this.Type = null;
 
         /**
-         * <p>Support for prepaid. In the return value, true means supported and false means unsupported.</p>
+         * <p>Whether prepaid is supported. In the response, true indicates supported, and false indicates not supported.</p>
          * @type {boolean || null}
          */
         this.Prepayment = null;
 
         /**
-         * <p>File system version</p><p>Enumeration value:</p><ul><li>v1.5: Universal Series</li><li>v3.1: Universal Series (enhanced)</li><li>v4.0: Turbo series</li></ul>
+         * <p>File system version.</p><p>Valid values:</p><ul><li>v1.5: General series</li><li>v3.1: General series (enhanced)</li><li>v4.0: Turbo series</li></ul>
          * @type {string || null}
          */
         this.Version = null;
@@ -3318,7 +3314,7 @@ class AvailableType extends  AbstractModel {
 }
 
 /**
- * Lifecycle management policy information.
+ * Lifecycle management policy information
  * @class
  */
 class LifecyclePolicy extends  AbstractModel {
@@ -3326,34 +3322,31 @@ class LifecyclePolicy extends  AbstractModel {
         super();
 
         /**
-         * <P>The time when the lifecycle management policy was created</p>.
+         * <p>Time when the lifecycle management policy was created.</p>
          * @type {string || null}
          */
         this.CreateTime = null;
 
         /**
-         * <p>Lifecycle management policy ID.</p>.
+         * <p>Lifecycle management policy ID.</p>
          * @type {string || null}
          */
         this.LifecyclePolicyID = null;
 
         /**
-         * <P>Lifecycle management policy name</p>.
-Note: This field may return null, indicating that no valid values can be obtained.
+         * <p>Lifecycle management policy name.</p>
          * @type {string || null}
          */
         this.LifecyclePolicyName = null;
 
         /**
-         * <P>List of management rules associated with the lifecycle management policy.</p>.
-Note: This field may return null, indicating that no valid values can be obtained.
+         * <p>List of management rules associated with the lifecycle management policy.</p>
          * @type {Array.<LifecycleRule> || null}
          */
         this.LifecycleRules = null;
 
         /**
-         * <P>List of absolute paths for directories associated with the lifecycle management policy</p>.
-Note: This field may return null, indicating that no valid values can be obtained.
+         * <p>List of absolute paths of directories associated with the lifecycle management policy.</p>
          * @type {Array.<PathInfo> || null}
          */
         this.Paths = null;
@@ -3401,7 +3394,7 @@ class CreateCfsSnapshotResponse extends  AbstractModel {
         super();
 
         /**
-         * File system snapshot ID
+         * File system snapshot id.
          * @type {string || null}
          */
         this.SnapshotId = null;
@@ -3598,35 +3591,35 @@ class CreateCfsRuleRequest extends  AbstractModel {
         super();
 
         /**
-         * Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+         * Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
          * @type {string || null}
          */
         this.PGroupId = null;
 
         /**
-         * You can enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default visiting address is `*`, indicating that all IPs are allowed. Please note that you need to enter the CVM instance's private IP here.
+         * Enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default address is *, indicating that all IPs are allowed. Be sure to enter the CVM instance's private network IP.
          * @type {string || null}
          */
         this.AuthClientIp = null;
 
         /**
-         * Rule priority. Value range: 1-100. 1 represents the highest priority, while 100 the lowest
+         * Rule priority. The parameter range is 1–100. "1" indicates the highest and "100" indicates the lowest.
          * @type {number || null}
          */
         this.Priority = null;
 
         /**
-         * Read/write permission. Valid values: RO (read-only), RW (read & write). Default value: RO
+         * Read-write permissions. The value can be RO or RW. Wherein, "RO" indicates read-only and "RW" indicates read-write. It is read-only by default if not specified.
          * @type {string || null}
          */
         this.RWPermission = null;
 
         /**
-         * User permission. valid values: all_squash, no_all_squash, root_squash, no_root_squash. default value: root_squash.
-All_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.
-no_all_squash: all accessing users (including the root user) retain original UID/GID information.
-root_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.
-no_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.
+         * User permissions. Valid values: all_squash, no_all_squash, root_squash, and no_root_squash. The default value is root_squash
+all_squash: All access users (including root) are mapped to anonymous users or user groups.
+no_all_squash: All access users (including root) retain their original UID/GID information.
+root_squash: Maps the root user to an anonymous user or user group, while non-root users retain their original UID/GID information.
+no_root_squash: The effect is the same as no_all_squash. All access users (including root) retain their original UID/GID information.
 
          * @type {string || null}
          */
@@ -3763,7 +3756,7 @@ class CreateCfsFileSystemResponse extends  AbstractModel {
 }
 
 /**
- * Bucket information
+ * COS bucket
  * @class
  */
 class BucketInfo extends  AbstractModel {
@@ -3778,7 +3771,6 @@ class BucketInfo extends  AbstractModel {
 
         /**
          * Bucket region
-Note: This field may return null, indicating that no valid values can be obtained.
          * @type {string || null}
          */
         this.Region = null;
@@ -3836,22 +3828,22 @@ class SnapshotOperateLog extends  AbstractModel {
 
         /**
          * Operation type
-CreateCfsSnapshot: create a snapshot.
-DeleteCfsSnapshot: delete snapshot.
-CreateCfsFileSystem: create a file system.
-UpdateCfsSnapshotAttribute: update snapshot.
+CreateCfsSnapshot: Creates a snapshot
+DeleteCfsSnapshot: Deletes a snapshot
+CreateCfsFileSystem: Creates a file system
+UpdateCfsSnapshotAttribute: Updates a snapshot
          * @type {string || null}
          */
         this.Action = null;
 
         /**
-         * Operation time
+         * Operation time.
          * @type {string || null}
          */
         this.ActionTime = null;
 
         /**
-         * Operation name.
+         * Operation name
 CreateCfsSnapshot
 DeleteCfsSnapshot
 CreateCfsFileSystem
@@ -3867,7 +3859,7 @@ UpdateCfsSnapshotAttribute
         this.Operator = null;
 
         /**
-         * 1- task in progress; 2- task success; 3- task failure.
+         * 1-In progress; 2-Succeeded; 3-Failed.
          * @type {number || null}
          */
         this.Result = null;
@@ -4078,7 +4070,7 @@ class DescribeLifecyclePoliciesResponse extends  AbstractModel {
         this.TotalCount = null;
 
         /**
-         * Lifecycle management policy list.
+         * List of lifecycle management policies.
          * @type {Array.<LifecyclePolicy> || null}
          */
         this.LifecyclePolicies = null;
@@ -4400,19 +4392,19 @@ class DescribeDataFlowRequest extends  AbstractModel {
         super();
 
         /**
-         * File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+         * File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * Data flow ID, returned by creating a data flow.
+         * Data flow ID, which is returned by the data flow creation.
          * @type {string || null}
          */
         this.DataFlowId = null;
 
         /**
-         * Number of query return values. it is 20 by default, and the maximum value is 100.
+         * Number of returned entries per query. Default value: 20. Maximum value: 100.
          * @type {number || null}
          */
         this.Limit = null;
@@ -4424,7 +4416,7 @@ class DescribeDataFlowRequest extends  AbstractModel {
         this.Offset = null;
 
         /**
-         * File system version; version number: v1.5, v3.0, v3.1, v4.0.
+         * File system version. Version numbers: v1.5, v3.0, v3.1, and v4.0.
          * @type {string || null}
          */
         this.CfsVersion = null;
@@ -4456,13 +4448,13 @@ class BindAutoSnapshotPolicyRequest extends  AbstractModel {
         super();
 
         /**
-         * List of file system ids to be unbound, separated by ",". file system ids can be obtained by querying the file system list through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+         * List of file system IDs to unbind, separated by comma (,). You can obtain the file system IDs through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
          * @type {string || null}
          */
         this.AutoSnapshotPolicyId = null;
 
         /**
-         * Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+         * ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).
          * @type {string || null}
          */
         this.FileSystemIds = null;
@@ -4541,19 +4533,19 @@ class UpdateCfsFileSystemNameResponse extends  AbstractModel {
         super();
 
         /**
-         * Custom file system name
+         * User-Defined File System Name
          * @type {string || null}
          */
         this.CreationToken = null;
 
         /**
-         * File system ID
+         * File system ID.
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * Custom file system name
+         * User-Defined File System Name
          * @type {string || null}
          */
         this.FsName = null;
@@ -4675,14 +4667,14 @@ class DeleteCfsSnapshotRequest extends  AbstractModel {
         super();
 
         /**
-         * Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+         * Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
          * @type {string || null}
          */
         this.SnapshotId = null;
 
         /**
-         * Snapshot ID of the file system snapshot that needs to be deleted. specify either the snapshot ID or the ID list, at least one is required.
-Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+         * List of file system snapshot IDs to delete. Fill in at least one of the snapshot ID and ID list.
+Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
          * @type {Array.<string> || null}
          */
         this.SnapshotIds = null;
@@ -4711,20 +4703,19 @@ class DescribeCfsFileSystemClientsRequest extends  AbstractModel {
         super();
 
         /**
-         * File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems
-](https://www.tencentcloud.com/zh/document/product/582/34514)
+         * File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * Offset paging number, defaults to 0.
+         * Page Offset. Default value: 0.
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * Limit page size. default value 10. maximum value 100.
+         * Page size. Default value: 10. Maximum value: 100.
          * @type {number || null}
          */
         this.Limit = null;
@@ -4816,7 +4807,7 @@ class CreateDataRetrievalRequest extends  AbstractModel {
 }
 
 /**
- * Version control - protocol details.
+ * Version Control - Protocol Details
  * @class
  */
 class AvailableProtoStatus extends  AbstractModel {
@@ -4824,13 +4815,13 @@ class AvailableProtoStatus extends  AbstractModel {
         super();
 
         /**
-         * Sale status. Valid values: sale_out (sold out), saling (purchasable), no_saling (non-purchasable)
+         * Sales status. The value can be sale_out, selling, or no_selling. Wherein, "sale_out" indicates Sold Out; "selling" indicates Available for Sale; "no_selling" indicates Not Available for Sale.
          * @type {string || null}
          */
         this.SaleStatus = null;
 
         /**
-         * Protocol type. optional values: NFS, CIFS, and TURBO.
+         * Protocol type. Valid values: NFS, CIFS, and TURBO.
          * @type {string || null}
          */
         this.Protocol = null;
@@ -4944,7 +4935,7 @@ class DescribeCfsFileSystemsRequest extends  AbstractModel {
 }
 
 /**
- * Versioning - array of regions
+ * Version Control - Zone Array
  * @class
  */
 class AvailableRegion extends  AbstractModel {
@@ -4952,31 +4943,31 @@ class AvailableRegion extends  AbstractModel {
         super();
 
         /**
-         * Region name, such as "ap-beijing"
+         * Zone name, for example, ap-beijing
          * @type {string || null}
          */
         this.Region = null;
 
         /**
-         * Region name, such as "bj"
+         * Zone name, for example, bj
          * @type {string || null}
          */
         this.RegionName = null;
 
         /**
-         * Region availability. If a region has at least one AZ where resources are purchasable, this value will be `AVAILABLE`; otherwise, it will be `UNAVAILABLE`
+         * Zone availability. When at least one availability zone in the zone is available for sale, the value is Available. Otherwise, it is Unavailable.
          * @type {string || null}
          */
         this.RegionStatus = null;
 
         /**
-         * Array of AZs
+         * Availability Zone Array
          * @type {Array.<AvailableZone> || null}
          */
         this.Zones = null;
 
         /**
-         * Region name, such as "Guangzhou"
+         * Zone name (Chinese), for example, Guangzhou
          * @type {string || null}
          */
         this.RegionCnName = null;
@@ -5076,6 +5067,12 @@ class CreateCfsFileSystemRequest extends  AbstractModel {
         this.Encrypted = null;
 
         /**
+         * <p>Encryption key ID</p><p>Required only when encrypting General series file systems. Encryption for General series file systems is an allowlist feature and is not supported in all regions. To use it, submit a ticket.</p>
+         * @type {string || null}
+         */
+        this.KmsKeyId = null;
+
+        /**
          * <p>File system tag</p>
          * @type {Array.<TagInfo> || null}
          */
@@ -5160,6 +5157,7 @@ class CreateCfsFileSystemRequest extends  AbstractModel {
         this.MountIP = 'MountIP' in params ? params.MountIP : null;
         this.FsName = 'FsName' in params ? params.FsName : null;
         this.Encrypted = 'Encrypted' in params ? params.Encrypted : null;
+        this.KmsKeyId = 'KmsKeyId' in params ? params.KmsKeyId : null;
 
         if (params.ResourceTags) {
             this.ResourceTags = new Array();
@@ -5184,7 +5182,7 @@ class CreateCfsFileSystemRequest extends  AbstractModel {
 }
 
 /**
- * Versioning - array of AZs
+ * Version Control - Availability Zone Array
  * @class
  */
 class AvailableZone extends  AbstractModel {
@@ -5192,31 +5190,31 @@ class AvailableZone extends  AbstractModel {
         super();
 
         /**
-         * AZ name
+         * AZ name.
          * @type {string || null}
          */
         this.Zone = null;
 
         /**
-         * AZ ID
+         * AZ ID.
          * @type {number || null}
          */
         this.ZoneId = null;
 
         /**
-         * Chinese name of an AZ
+         * AZ Chinese name.
          * @type {string || null}
          */
         this.ZoneCnName = null;
 
         /**
-         * Array of classes
+         * Type Array
          * @type {Array.<AvailableType> || null}
          */
         this.Types = null;
 
         /**
-         * Chinese and English names of an AZ
+         * AZ name in Chinese and English.
          * @type {string || null}
          */
         this.ZoneName = null;
@@ -5256,7 +5254,7 @@ class DescribeMigrationTasksRequest extends  AbstractModel {
         super();
 
         /**
-         * The pagination offset. Default value: 0.
+         * Page offset. Default value: 0
          * @type {number || null}
          */
         this.Offset = null;
@@ -5268,7 +5266,7 @@ class DescribeMigrationTasksRequest extends  AbstractModel {
         this.Limit = null;
 
         /**
-         * <br><li> taskId Filters by [migration task id]. type: String required: no<br></li><br><li> taskName does fuzzy search filtering by [migration task name]. type: String required: no the maximum number of Filters per request is 10, and the maximum number of Filter.Values is 100.</li>.
+         * <br><li> taskId: Filters by migration task id. Type: String. Optional: No<br></li><br><li> taskName: Filters by migration task name with fuzzy search. Type: String. Optional: No. The maximum number of Filters per request is 10, and the maximum number of Filter.Values is 100.</li>
          * @type {Array.<Filter> || null}
          */
         this.Filters = null;
@@ -5298,7 +5296,7 @@ class DescribeMigrationTasksRequest extends  AbstractModel {
 }
 
 /**
- * List of permission group rules
+ * Permission Group Rule List
  * @class
  */
 class PGroupRuleInfo extends  AbstractModel {
@@ -5312,29 +5310,29 @@ class PGroupRuleInfo extends  AbstractModel {
         this.RuleId = null;
 
         /**
-         * Client IP allowed for access
+         * Accessible Client IP
          * @type {string || null}
          */
         this.AuthClientIp = null;
 
         /**
-         * Read/write permission. ro: read-only; rw: read & write
+         * Read-write permissions. Wherein, "RO" indicates read-only and "RW" indicates read-write.
          * @type {string || null}
          */
         this.RWPermission = null;
 
         /**
-         * All_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.
-no_all_squash: all accessing users (including the root user) retain original UID/GID information.
-root_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.
-no_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.
+         * all_squash: All access users (including root users) are mapped to anonymous users or groups.
+no_all_squash: All access users (including root users) retain their original UID/GID information.
+root_squash: Maps root users to anonymous users or groups, while non-root users retain their original UID/GID information.
+no_root_squash: The effect is the same as that of no_all_squash. All access users (including root users) retain their original UID/GID information.
 
          * @type {string || null}
          */
         this.UserPermission = null;
 
         /**
-         * Rule priority. Value range: 1-100. 1 represents the highest priority, while 100 the lowest
+         * Rule priority. The parameter range is 1–100. "1" indicates the highest and "100" indicates the lowest.
          * @type {number || null}
          */
         this.Priority = null;
@@ -5401,13 +5399,13 @@ class UnbindAutoSnapshotPolicyRequest extends  AbstractModel {
         super();
 
         /**
-         * List of file system ids to be unbound, separated by ",". file system ids can be obtained by querying the file system list through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+         * List of file system IDs to unbind, separated by comma (,). You can obtain the file system IDs through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
          * @type {string || null}
          */
         this.FileSystemIds = null;
 
         /**
-         * Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+         * ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).
          * @type {string || null}
          */
         this.AutoSnapshotPolicyId = null;
@@ -5471,7 +5469,7 @@ class DescribeCfsServiceStatusResponse extends  AbstractModel {
         super();
 
         /**
-         * Current status of the CFS service for this user. Valid values: none (not activated), creating (activating), created (activated)
+         * The current status of the user's CFS service. "none" indicates Not Activated; "creating" indicates Being Activated; "created" indicates Activated.
          * @type {string || null}
          */
         this.CfsServiceStatus = null;
@@ -5576,50 +5574,50 @@ class DescribeCfsSnapshotsRequest extends  AbstractModel {
         super();
 
         /**
-         * File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+         * File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * Snapshot ID.
+         * Snapshot ID
          * @type {string || null}
          */
         this.SnapshotId = null;
 
         /**
-         * Paging start position, defaults to 0.
+         * Pagination offset. Default value: 0.
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * Page length. default value 20.
+         * Page size. Default value: 20.
          * @type {number || null}
          */
         this.Limit = null;
 
         /**
-         * Filter criteria
-SnapshotId - Array of String - required: no - (filter condition) filter by snapshot ID.
-<br>SnapshotName - Array of String - required: no - (filter condition) filter by snapshot name.
-<br>FileSystemId - Array of String - required: no - (filter condition) filter by file system ID.
-<br>FsName - Array of String - required: no - (filtering conditions) filters file system names.
-<br>Status - Array of String - required: no - (filter criteria) filter by snapshot Status. Status classification: creating: under creation | available: running | deleting: deleting | rollbacking_new: being created for new file system | create-failed: creation failed.
-<br>tag-key - Array of String - required: no - (filter condition) filter by tag key.
-<br>tag:tag-key - Array of String - required: no - (filter condition) filter by tag key-value pair. replace tag-key with a specific tag key.
+         * Filter criteria.
+<br>SnapshotId - Array of String - optional - (Filter criteria) Filters by snapshot ID.
+<br>SnapshotName - Array of String - optional - (Filter criteria) Filters by snapshot name.
+<br>FileSystemId - Array of String - optional - (Filter criteria) Filters by file system ID.
+<br>FsName - Array of String - optional - (Filter criteria) Filters by file system name.
+<br>Status - Array of String - optional - (Filter criteria) Filters by snapshot status. Status categories: creating: Creating | available: Running | deleting: Deleting | rollbacking_new: Creating a new file system from the snapshot | create-failed: Failed to create.
+<br>tag-key - Array of String - optional - (Filter criteria) Filters by tag key.
+<br>tag:tag-key - Array of String - optional - (Filter criteria) Filters by tag key-value pair. Replace tag-key with the actual tag key.
          * @type {Array.<Filter> || null}
          */
         this.Filters = null;
 
         /**
-         * Sort by creation time to obtain value.
+         * Sort by creation time.
          * @type {string || null}
          */
         this.OrderField = null;
 
         /**
-         * Sorting order; ascending or descending order.
+         * Sort order: ascending or descending.
          * @type {string || null}
          */
         this.Order = null;
@@ -5739,49 +5737,49 @@ class UpdateAutoSnapshotPolicyRequest extends  AbstractModel {
         super();
 
         /**
-         * Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+         * ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).
          * @type {string || null}
          */
         this.AutoSnapshotPolicyId = null;
 
         /**
-         * Snapshot policy name, no more than 64 characters.
+         * Snapshot policy name, up to 64 characters.
          * @type {string || null}
          */
         this.PolicyName = null;
 
         /**
-         * Snapshot periodic backup, monday to sunday. 1 represents monday, 7 represents sunday. choose one from three: DayOfMonth, IntervalDays.
+         * Scheduled snapshot backup by day of the week. 1 indicates Monday and 7 indicates Sunday. Choose one among this parameter, DayOfMonth, and IntervalDays.
          * @type {string || null}
          */
         this.DayOfWeek = null;
 
         /**
-         * The hour of a day at which to regularly back up the snapshot
+         * Hour for scheduled snapshot backups
          * @type {string || null}
          */
         this.Hour = null;
 
         /**
-         * Snapshot retention days.
+         * Snapshot retention period in days.
          * @type {number || null}
          */
         this.AliveDays = null;
 
         /**
-         * Whether the periodic snapshot function is activated; 1 indicates activate, 0 indicates inactive.
+         * Whether the scheduled snapshot feature is activated. 1 indicates activated; 0 indicates not activated.
          * @type {number || null}
          */
         this.IsActivated = null;
 
         /**
-         * Scheduled snapshot creates a snapshot on the day of the month. this parameter is used in combination with DayOfWeek and IntervalDays. choose one of the three.
+         * Day of the month for scheduled snapshot creation. Choose one among this parameter, DayOfWeek, and IntervalDays.
          * @type {string || null}
          */
         this.DayOfMonth = null;
 
         /**
-         * Periodically execute snapshots at interval days. this parameter is used in combination with DayOfWeek and DayOfMonth. choose one of the three.
+         * Interval in days for scheduled snapshots. Choose one among this parameter, DayOfWeek, and DayOfMonth.
          * @type {number || null}
          */
         this.IntervalDays = null;
@@ -5816,13 +5814,13 @@ class UpdateCfsFileSystemSizeLimitRequest extends  AbstractModel {
         super();
 
         /**
-         * File system capacity limit in GB. Value range: 0-1,073,741,824. If 0 is entered, no limit will be imposed on the file system capacity.
+         * File system capacity limit, in GB. Value range: 0-1073741824, where 0 indicates no limit on file system capacity.
          * @type {number || null}
          */
         this.FsLimit = null;
 
         /**
-         * File system ID. this feature requires allowlist for usage. please [submit a ticket](https://console.cloud.tencent.com/workorder/category?from=ticket-tab) to apply. currently only common standard file system supports setting the storage capacity limit. this parameter can be obtained by [querying the file system](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+         * File system ID. This feature is not generally available. To use it, please [submit a ticket](https://console.cloud.tencent.com/workorder/category?from=ticket-tab) to apply. Currently, only Standard file systems support setting a storage capacity limit. This parameter can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
          * @type {string || null}
          */
         this.FileSystemId = null;
@@ -5879,7 +5877,7 @@ class DescribeCfsRulesResponse extends  AbstractModel {
         super();
 
         /**
-         * List of permission group rules
+         * Permission Group Rule List
          * @type {Array.<PGroupRuleInfo> || null}
          */
         this.RuleList = null;
@@ -5922,13 +5920,13 @@ class UpdateCfsFileSystemPGroupResponse extends  AbstractModel {
         super();
 
         /**
-         * Permission group ID
+         * Permission Group ID
          * @type {string || null}
          */
         this.PGroupId = null;
 
         /**
-         * File system ID
+         * File System ID
          * @type {string || null}
          */
         this.FileSystemId = null;
@@ -5991,7 +5989,7 @@ class UpdateAutoSnapshotPolicyResponse extends  AbstractModel {
 }
 
 /**
- * Information of the file system bound to the snapshot policy
+ * Information About File System Bound with Snapshot Policy
  * @class
  */
 class FileSystemByPolicy extends  AbstractModel {
@@ -5999,19 +5997,19 @@ class FileSystemByPolicy extends  AbstractModel {
         super();
 
         /**
-         * File system name
+         * File System Name
          * @type {string || null}
          */
         this.CreationToken = null;
 
         /**
-         * File system ID
+         * File system ID.
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * File system size, in Byte.
+         * File system size, in bytes.
          * @type {number || null}
          */
         this.SizeByte = null;
@@ -6023,19 +6021,19 @@ class FileSystemByPolicy extends  AbstractModel {
         this.StorageType = null;
 
         /**
-         * Total snapshot size in GiB.
+         * Total snapshot size, in GiB.
          * @type {number || null}
          */
         this.TotalSnapshotSize = null;
 
         /**
-         * File system creation time
+         * File System Creation Time
          * @type {string || null}
          */
         this.CreationTime = null;
 
         /**
-         * Region ID of the file system
+         * ID of the Zone Where the File System Resides
          * @type {number || null}
          */
         this.ZoneId = null;
@@ -6069,96 +6067,100 @@ class SnapshotInfo extends  AbstractModel {
         super();
 
         /**
-         * <P>Snapshot creation time</p>.
+         * <p>Snapshot creation time.</p>
          * @type {string || null}
          */
         this.CreationTime = null;
 
         /**
-         * <P>Snapshot name</p>.
+         * <p>Snapshot name.</p>
          * @type {string || null}
          */
         this.SnapshotName = null;
 
         /**
-         * <p>Snapshot ID.</p>.
+         * <p>Snapshot ID.</p>
          * @type {string || null}
          */
         this.SnapshotId = null;
 
         /**
-         * <P>Snapshot status: creating - creating; available - running; deleting - deleting; rollbacking-new - creating new file system; create-failed - creation failed.</p>.
+         * <p>Snapshot status. creating: Creating; available: Running; deleting: Deleting; rollbacking-new: Creating a new file system; create-failed: Failed to create.</p>
          * @type {string || null}
          */
         this.Status = null;
 
         /**
-         * <P>Region name</p>.
+         * <p>Region name.</p>
          * @type {string || null}
          */
         this.RegionName = null;
 
         /**
-         * <p>File system ID</p>.
+         * <p>File system ID</p>
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * <p>Snapshot size</p><p>unit: MiB</p>.
+         * <p>Snapshot size</p><p>Unit: MiB</p>
          * @type {number || null}
          */
         this.Size = null;
 
         /**
-         * <P>Retention duration days</p>.
+         * <p>Retention period in days</p>
          * @type {number || null}
          */
         this.AliveDay = null;
 
         /**
-         * <P>Snapshot progress percentage. 1 means 1%. value range: 1-100.</p>.
+         * <p>Snapshot progress in percentage. 1 indicates 1%. Value range: 1-100.</p>
          * @type {number || null}
          */
         this.Percent = null;
 
         /**
-         * <p>Account ID.</p>.
+         * <p>Account ID</p>
          * @type {number || null}
          */
         this.AppId = null;
 
         /**
-         * <P>Snapshot deletion time</p>.
+         * <p>Snapshot deletion time.</p>
          * @type {string || null}
          */
         this.DeleteTime = null;
 
         /**
-         * <P>File system name</p>.
+         * <p>File system name</p>
          * @type {string || null}
          */
         this.FsName = null;
 
         /**
-         * <P>Snapshot tag.</p>.
+         * <p>Snapshot tag</p>
          * @type {Array.<TagInfo> || null}
          */
         this.Tags = null;
 
         /**
-         * <p>Snapshot type. general indicates a snapshot of the general series. turbo indicates a snapshot of the turbo series.</p>.
-Note: This field may return null, indicating that no valid values can be obtained.
+         * <p>Snapshot type. General: General series snapshot; Turbo: Turbo series snapshot.</p>
          * @type {string || null}
          */
         this.SnapshotType = null;
 
         /**
-         * <P>Snapshot time reflects the data of the corresponding file system at a certain moment.</p>.
-Note: This field may return null, indicating that no valid values can be obtained.
+         * <p>Actual snapshot time, which reflects the data of the file system at a specific point in time.</p>
          * @type {string || null}
          */
         this.SnapshotTime = null;
+
+        /**
+         * <p>Snapshot completion time.</p>
+         * @type {string || null}
+         */
+        this.FinishTime = null;
 
     }
 
@@ -6192,6 +6194,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
         }
         this.SnapshotType = 'SnapshotType' in params ? params.SnapshotType : null;
         this.SnapshotTime = 'SnapshotTime' in params ? params.SnapshotTime : null;
+        this.FinishTime = 'FinishTime' in params ? params.FinishTime : null;
 
     }
 }
@@ -6205,78 +6208,88 @@ class MountInfo extends  AbstractModel {
         super();
 
         /**
-         * File system ID
+         * <p>File system ID</p>
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * Mount target ID
+         * <p>Mount target ID</p>
          * @type {string || null}
          */
         this.MountTargetId = null;
 
         /**
-         * Mount target IP
+         * <p>Mount target IP</p>
          * @type {string || null}
          */
         this.IpAddress = null;
 
         /**
-         * Mount root-directory
+         * <p>Mount root directory</p>
          * @type {string || null}
          */
         this.FSID = null;
 
         /**
-         * Mount point status, including creating: under creation; available: running.
-Deleting: deleting.
-Creation failed.
+         * <p>Mount target status. Creating: Creating; available: Running; <br>Deleting: Deleting; <br>create_failed: Failed to create.</p>
          * @type {string || null}
          */
         this.LifeCycleState = null;
 
         /**
-         * Network type, including VPC, CCN.
+         * <p>Network type. Valid values: VPC and CCN.</p>
          * @type {string || null}
          */
         this.NetworkInterface = null;
 
         /**
-         * VPC ID
+         * <p>VPC ID</p>
          * @type {string || null}
          */
         this.VpcId = null;
 
         /**
-         * VPC name
+         * <p>VPC name</p>
          * @type {string || null}
          */
         this.VpcName = null;
 
         /**
-         * Subnet ID
+         * <p>Subnet Id</p>
          * @type {string || null}
          */
         this.SubnetId = null;
 
         /**
-         * Subnet name
+         * <p>Subnet name.</p>
          * @type {string || null}
          */
         this.SubnetName = null;
 
         /**
-         * CCN instance ID used by CFS Turbo
+         * <p>CCN ID used by CFS Turbo</p>
          * @type {string || null}
          */
         this.CcnID = null;
 
         /**
-         * CCN IP range used by CFS Turbo
+         * <p>Subnet used by CFS Turbo in CCN</p>
          * @type {string || null}
          */
         this.CidrBlock = null;
+
+        /**
+         * <p>List of occupied user IPs</p>
+         * @type {Array.<string> || null}
+         */
+        this.ServerList = null;
+
+        /**
+         * <p>Whether more than 200 IPs are occupied</p>
+         * @type {boolean || null}
+         */
+        this.ServerListTruncated = null;
 
     }
 
@@ -6299,6 +6312,8 @@ Creation failed.
         this.SubnetName = 'SubnetName' in params ? params.SubnetName : null;
         this.CcnID = 'CcnID' in params ? params.CcnID : null;
         this.CidrBlock = 'CidrBlock' in params ? params.CidrBlock : null;
+        this.ServerList = 'ServerList' in params ? params.ServerList : null;
+        this.ServerListTruncated = 'ServerListTruncated' in params ? params.ServerListTruncated : null;
 
     }
 }
@@ -6347,14 +6362,13 @@ class UpdateCfsFileSystemPGroupRequest extends  AbstractModel {
         super();
 
         /**
-         * Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+         * Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
          * @type {string || null}
          */
         this.PGroupId = null;
 
         /**
-         * File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems
-](https://www.tencentcloud.com/zh/document/product/582/34514)
+         * File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
          * @type {string || null}
          */
         this.FileSystemId = null;
@@ -6459,7 +6473,7 @@ class DeleteCfsRuleResponse extends  AbstractModel {
         this.RuleId = null;
 
         /**
-         * Permission group ID
+         * Permission Group ID
          * @type {string || null}
          */
         this.PGroupId = null;
@@ -6530,19 +6544,19 @@ class UpdateCfsPGroupRequest extends  AbstractModel {
         super();
 
         /**
-         * Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+         * Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
          * @type {string || null}
          */
         this.PGroupId = null;
 
         /**
-         * Permission group name, which can contain 1-64 Chinese characters, letters, numbers, underscores, or dashes
+         * Permission group name. It supports 1–64 characters and can only include Chinese characters, letters, digits, underscores, or hyphens.
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * Permission group description, 1-255 characters. Name and Descinfo cannot be empty at the same time.
+         * Permission group description information. It supports 1–255 characters. Name and Descinfo cannot be empty at the same time.
          * @type {string || null}
          */
         this.DescInfo = null;
@@ -6572,13 +6586,13 @@ class DeleteDataFlowRequest extends  AbstractModel {
         super();
 
         /**
-         * Data flow manage ID.
+         * Data flow management ID
          * @type {string || null}
          */
         this.DataFlowId = null;
 
         /**
-         * File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+         * File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
          * @type {string || null}
          */
         this.FileSystemId = null;
@@ -6705,13 +6719,13 @@ class DeleteCfsPGroupResponse extends  AbstractModel {
         super();
 
         /**
-         * Permission group ID
+         * Permission Group ID
          * @type {string || null}
          */
         this.PGroupId = null;
 
         /**
-         * User ID
+         * User ID.
          * @type {number || null}
          */
         this.AppId = null;
@@ -6747,19 +6761,19 @@ class UpdateCfsSnapshotAttributeRequest extends  AbstractModel {
         super();
 
         /**
-         * Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+         * Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
          * @type {string || null}
          */
         this.SnapshotId = null;
 
         /**
-         * File system snapshot name, must fill in either this or AliveDays. snapshot name supports no more than 64 characters in length, supports chinese, numbers, _, and -.
+         * File system snapshot name. Either this parameter or AliveDays must be specified. The snapshot name supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).
          * @type {string || null}
          */
         this.SnapshotName = null;
 
         /**
-         * File system snapshot retention days. either this or SnapshotName must be specified. if the original setting has permanent retention attribute, it is not allowed to be modified to short-term validity.
+         * File system snapshot retention period in days. Either this parameter or SnapshotName must be specified. If the snapshot was originally set to permanent retention, changing it to a short-term retention period is not allowed.
          * @type {number || null}
          */
         this.AliveDays = null;
@@ -6789,7 +6803,7 @@ class ModifyLifecyclePolicyRequest extends  AbstractModel {
         super();
 
         /**
-         * Lifecycle management policy name, a combination of chinese/english/digits/underscores/hyphens, no more than 64 characters.
+         * Lifecycle management policy name, consisting of Chinese characters/English letters/digits/underscores (_)/hyphens (-), up to 64 characters.
          * @type {string || null}
          */
         this.LifecyclePolicyName = null;
@@ -6902,7 +6916,7 @@ class CreateLifecyclePolicyRequest extends  AbstractModel {
         super();
 
         /**
-         * Lifecycle management policy name, a combination of chinese/english/digits/underscores/hyphens, no more than 64 characters.
+         * Lifecycle management policy name, consisting of Chinese characters/English letters/digits/underscores (_)/hyphens (-), up to 64 characters.
          * @type {string || null}
          */
         this.LifecyclePolicyName = null;
@@ -6937,7 +6951,7 @@ class CreateLifecyclePolicyRequest extends  AbstractModel {
 }
 
 /**
- * Array of permission groups
+ * Permission Group Array
  * @class
  */
 class PGroupInfo extends  AbstractModel {
@@ -6957,19 +6971,19 @@ class PGroupInfo extends  AbstractModel {
         this.Name = null;
 
         /**
-         * Description
+         * Description information
          * @type {string || null}
          */
         this.DescInfo = null;
 
         /**
-         * Creation time
+         * Creation time.
          * @type {string || null}
          */
         this.CDate = null;
 
         /**
-         * The number of bound file system
+         * Number of Associated File Systems
          * @type {number || null}
          */
         this.BindCfsNum = null;
@@ -7007,7 +7021,7 @@ class CreateCfsRuleResponse extends  AbstractModel {
         this.RuleId = null;
 
         /**
-         * Permission group ID
+         * Permission Group ID
          * @type {string || null}
          */
         this.PGroupId = null;
@@ -7019,7 +7033,7 @@ class CreateCfsRuleResponse extends  AbstractModel {
         this.AuthClientIp = null;
 
         /**
-         * Read & write permissions
+         * Read-write permission
          * @type {string || null}
          */
         this.RWPermission = null;
@@ -7071,13 +7085,13 @@ class StopMigrationTaskResponse extends  AbstractModel {
         super();
 
         /**
-         * Migration task ID
+         * Migration Task Id
          * @type {string || null}
          */
         this.TaskId = null;
 
         /**
-         * Migration status. 0: completed; 1: creating; 2: running; 3: terminating; 4: terminated; 5: creation failed; 6: running failure; 7: ending; 8: deleting; 9: waiting.
+         * Migration status. 0: Completed; 1: Creating; 2: Running; 3: Terminating; 4: Terminated; 5: Failed to create; 6: Failed to run; 7: Ending; 8: Deleting; 9: Pending.
          * @type {number || null}
          */
         this.Status = null;
@@ -7125,7 +7139,7 @@ class DescribeCfsSnapshotsResponse extends  AbstractModel {
         this.Snapshots = null;
 
         /**
-         * Total size of snapshots
+         * Snapshot list and summary
          * @type {number || null}
          */
         this.TotalSize = null;
@@ -7170,7 +7184,7 @@ class StopMigrationTaskRequest extends  AbstractModel {
         super();
 
         /**
-         * Migration task Id.
+         * Migration Task Id
          * @type {string || null}
          */
         this.TaskId = null;
@@ -7283,31 +7297,31 @@ class ModifyDataFlowRequest extends  AbstractModel {
         super();
 
         /**
-         * Data flow manage ID, obtained through the api for querying data flow.
+         * Data flow management ID, obtained through the data flow query API.
          * @type {string || null}
          */
         this.DataFlowId = null;
 
         /**
-         * File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+         * File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
          * @type {string || null}
          */
         this.FileSystemId = null;
 
         /**
-         * Data flow name, supports no more than 64 characters in length, supports chinese, numbers, _, and -.
+         * Data flow name. It supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).
          * @type {string || null}
          */
         this.DataFlowName = null;
 
         /**
-         * Key ID.
+         * Secret ID.
          * @type {string || null}
          */
         this.SecretId = null;
 
         /**
-         * key.
+         * Secret key.
          * @type {string || null}
          */
         this.SecretKey = null;
@@ -7319,7 +7333,7 @@ class ModifyDataFlowRequest extends  AbstractModel {
         this.UserKafkaTopic = null;
 
         /**
-         * Service address.
+         * Service address
          * @type {string || null}
          */
         this.ServerAddr = null;
@@ -7331,13 +7345,13 @@ class ModifyDataFlowRequest extends  AbstractModel {
         this.UserName = null;
 
         /**
-         * Kafka consuming user password.
+         * Kafka consumer password
          * @type {string || null}
          */
         this.Password = null;
 
         /**
-         * Metadata incremental update switch; 1 enables, 0 disables.
+         * Metadata incremental update switch. 1: Enable; 0: Disable.
          * @type {number || null}
          */
         this.AutoRefresh = null;
@@ -7395,43 +7409,43 @@ class CreateAutoSnapshotPolicyRequest extends  AbstractModel {
         super();
 
         /**
-         * Snapshot repeat time point. value range: 0-23 hr.
+         * Snapshot repeat time point, 0-23, in hours.
          * @type {string || null}
          */
         this.Hour = null;
 
         /**
-         * Policy name, limited to 64 characters, only supports input of chinese, letters, numbers, _, or -.
+         * Policy name. It supports up to 64 characters and can only include Chinese characters, letters, digits, underscores (_), or hyphens (-).
          * @type {string || null}
          */
         this.PolicyName = null;
 
         /**
-         * Snapshot repeat date, monday to sunday. 1 represents monday, 7 represents sunday. choose one from three: DayOfMonth, IntervalDays.
+         * Snapshot repeat day, from Monday to Sunday. 1 indicates Monday and 7 indicates Sunday. Choose one among this parameter, DayOfMonth, and IntervalDays.
          * @type {string || null}
          */
         this.DayOfWeek = null;
 
         /**
-         * Specifies the snapshot retention duration in days. the default value is 0 (permanent).
+         * Snapshot retention period in days. Default value: 0, which indicates permanent retention.
          * @type {number || null}
          */
         this.AliveDays = null;
 
         /**
-         * Snapshot monthly recurrence, select a day from the 1st to the 31st of each month, and a snapshot will be automatically created on that day. for example, 1 represents the 1st. choose one of the three: DayOfWeek, IntervalDays.
+         * Snapshot repeats monthly. Select a day from 1 to 31, and a snapshot will be automatically created on that day each month. For example, 1 indicates the 1st day. Choose one among this parameter, DayOfWeek, and IntervalDays.
          * @type {string || null}
          */
         this.DayOfMonth = null;
 
         /**
-         * Interval days. choose one of the three with DayOfWeek and DayOfMonth.
+         * Interval in days. Choose one among this parameter, DayOfWeek, and DayOfMonth.
          * @type {number || null}
          */
         this.IntervalDays = null;
 
         /**
-         * Snapshot policy tag.
+         * Snapshot policy tag
          * @type {Array.<TagInfo> || null}
          */
         this.ResourceTags = null;
@@ -7613,7 +7627,7 @@ class DescribeDataFlowResponse extends  AbstractModel {
         super();
 
         /**
-         * Total number of queries.
+         * Total number of queries
          * @type {number || null}
          */
         this.TotalCount = null;

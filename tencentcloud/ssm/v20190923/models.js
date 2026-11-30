@@ -25,13 +25,13 @@ class DeleteSecretVersionResponse extends  AbstractModel {
         super();
 
         /**
-         * Name of the Secret.
+         * <p>Secret name.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * Version ID of the Secret.
+         * <p>Secret version number.</p>
          * @type {string || null}
          */
         this.VersionId = null;
@@ -67,7 +67,7 @@ class RestoreSecretResponse extends  AbstractModel {
         super();
 
         /**
-         * Name of the Secret.
+         * Secret name.
          * @type {string || null}
          */
         this.SecretName = null;
@@ -102,7 +102,7 @@ class UpdateDescriptionResponse extends  AbstractModel {
         super();
 
         /**
-         * Name of the Secret.
+         * Secret name.
          * @type {string || null}
          */
         this.SecretName = null;
@@ -137,115 +137,136 @@ class DescribeSecretResponse extends  AbstractModel {
         super();
 
         /**
-         * Name of the Secret.
+         * <p>Credential name.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * Description of the Secret.
+         * <p>Credential description.</p>
          * @type {string || null}
          */
         this.Description = null;
 
         /**
-         * ID of the KMS CMK used for encryption.
+         * <p>KMS CMK ID used for encryption.</p>
          * @type {string || null}
          */
         this.KmsKeyId = null;
 
         /**
-         * Creator UIN.
+         * <p>Creator UIN.</p>
          * @type {number || null}
          */
         this.CreateUin = null;
 
         /**
-         * Credential status: Enabled, Disabled, PendingDelete, Creating, Failed.
+         * <p>Credential status: Enabled, Disabled, PendingDelete, Creating, Failed.</p>
          * @type {string || null}
          */
         this.Status = null;
 
         /**
-         * Deletion time, formatted as a Unix timestamp. For a Secret that is not in `PendingDelete` status, this value is 0.
+         * <p>Deletion date, Unix timestamp. The value is 0 for credentials not in the pending deletion status.</p>
          * @type {number || null}
          */
         this.DeleteTime = null;
 
         /**
-         * Creation time.
+         * <p>Creation date.</p>
          * @type {number || null}
          */
         this.CreateTime = null;
 
         /**
-         * 0: custom secret; 1: database credential; 2: SSH key secret; 3: cloud API key (AKSK) secret (To use this function, you need to contact the cloud assistant to activate the allowlist separately); 4: Redis secret.Note: This field may return `null`, indicating no valid value can be obtained.
+         * <p>0 -- user-defined credential type; 1 -- database credential type; 2 -- SSH key pair credential type; 3 -- cloud API key (AKSK) credential type (to use this feature, contact cloud assistant to enable the allowlist separately); 4 -- Redis credential type.</p>
          * @type {number || null}
          */
         this.SecretType = null;
 
         /**
-         * Tencent Cloud service name.
-Note: this field may return null, indicating that no valid values can be obtained.
+         * <p>Cloud product name.</p>
          * @type {string || null}
          */
         this.ProductName = null;
 
         /**
-         * Tencent Cloud service instance ID.
-Note: this field may return null, indicating that no valid values can be obtained.
+         * <p>Cloud product instance ID.</p>
          * @type {string || null}
          */
         this.ResourceID = null;
 
         /**
-         * Whether to enable rotation. `True`: enable rotation; `False`: disable rotation.
-Note: this field may return `null`, indicating that no valid values can be obtained.
+         * <p>Whether to enable rotation: True -- enable rotation; False -- disable rotation.</p>
          * @type {boolean || null}
          */
         this.RotationStatus = null;
 
         /**
-         * Rotation frequency in days by default.
-Note: this field may return null, indicating that no valid values can be obtained.
+         * <p>Rotation period, in days by default.</p>
          * @type {number || null}
          */
         this.RotationFrequency = null;
 
         /**
-         * Secret name. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return null, indicating that no valid values can be obtained.
+         * <p>This field is valid when the credential type is SSH key pair credential, and it indicates the name of the SSH key pair credential.</p>
          * @type {string || null}
          */
         this.ResourceName = null;
 
         /**
-         * Project ID. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return null, indicating that no valid values can be obtained.
+         * <p>This field is valid when the credential type is SSH key pair credential, and it indicates the project ID to which the SSH key pair belongs.</p>
          * @type {number || null}
          */
         this.ProjectID = null;
 
         /**
-         * ID of the CVM instance associated with the SSH key. ID. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return null, indicating that no valid values can be obtained.
+         * <p>This field is valid when the credential type is SSH key pair credential, and it indicates the ID of the CVM instance associated with the SSH key pair.</p>
          * @type {Array.<string> || null}
          */
         this.AssociatedInstanceIDs = null;
 
         /**
-         * UIN of the Tencent Cloud API key. This field is valid when the secret type is Tencent Cloud API key secret.
-Note: this field may return null, indicating that no valid values can be obtained.
+         * <p>This field is valid when the credential type is cloud API key pair credential, and it indicates the UIN of the user to which the cloud API key pair belongs.</p>
          * @type {number || null}
          */
         this.TargetUin = null;
 
         /**
-         * Additional configuration of the Secret
-Note: This field may return null, indicating that no valid values can be obtained.
+         * <p>Additional credential configuration</p>
          * @type {string || null}
          */
         this.AdditionalConfig = null;
+
+        /**
+         * <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Soft key encryption</li></ul><p>Default value: 0</p>
+         * @type {number || null}
+         */
+        this.EncryptType = null;
+
+        /**
+         * <p>Credential update status</p>
+         * @type {boolean || null}
+         */
+        this.EncryptSwitching = null;
+
+        /**
+         * <p>Creator uin string</p>
+         * @type {string || null}
+         */
+        this.CreateUinString = null;
+
+        /**
+         * <p>UIN string of the user</p>
+         * @type {string || null}
+         */
+        this.TargetUinString = null;
+
+        /**
+         * <p>Account information of the corresponding cloud product</p>
+         * @type {Array.<SecretAccountInfo> || null}
+         */
+        this.AccountInfoList = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -279,6 +300,19 @@ Note: This field may return null, indicating that no valid values can be obtaine
         this.AssociatedInstanceIDs = 'AssociatedInstanceIDs' in params ? params.AssociatedInstanceIDs : null;
         this.TargetUin = 'TargetUin' in params ? params.TargetUin : null;
         this.AdditionalConfig = 'AdditionalConfig' in params ? params.AdditionalConfig : null;
+        this.EncryptType = 'EncryptType' in params ? params.EncryptType : null;
+        this.EncryptSwitching = 'EncryptSwitching' in params ? params.EncryptSwitching : null;
+        this.CreateUinString = 'CreateUinString' in params ? params.CreateUinString : null;
+        this.TargetUinString = 'TargetUinString' in params ? params.TargetUinString : null;
+
+        if (params.AccountInfoList) {
+            this.AccountInfoList = new Array();
+            for (let z in params.AccountInfoList) {
+                let obj = new SecretAccountInfo();
+                obj.deserialize(params.AccountInfoList[z]);
+                this.AccountInfoList.push(obj);
+            }
+        }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -314,17 +348,34 @@ class GetSecretValueRequest extends  AbstractModel {
         super();
 
         /**
-         * Name of a Secret.
+         * <p>Specifies the name of the credential.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * Specifies the version number of the corresponding credential.
-For Tencent Cloud service credentials such as MySQL credentials, this API is used to get the plaintext information of a previously rotated credential by specifying the credential name and historical version number. If you want to get the plaintext of the credential version currently in use, you need to specify the version number as `SSM_Current`.
+         * <p>Specifies the version ID of the credential to read. If only VersionId is passed, the specified version is read. For cloud product credentials and Redis/MongoDB credentials, the current version can be read through SSM_Current.</p><p>Input limits: If VersionStage is also specified, both must point to the same version; Otherwise, ResourceNotFound is returned.</p><p>For custom, cloud product, and Redis/MongoDB credentials, if neither VersionId nor VersionStage is specified, the version pointed to by the Stage_Current tag is read by default. If this tag is not set, InvalidParameterValue is returned, and it does not fall back to SSM_Current.</p>
          * @type {string || null}
          */
         this.VersionId = null;
+
+        /**
+         * <p>PEM-format public key used to encrypt the returned credential value. RSA 2048 and SM2 are supported. If not specified, the credential value is returned in the original way.</p>
+         * @type {string || null}
+         */
+        this.EncryptionPublicKey = null;
+
+        /**
+         * <p>Asymmetric encryption algorithm. It takes effect only when EncryptionPublicKey is specified. Supported algorithms: SM2, SM2_C1C3C2_ASN1, RSAES_PKCS1_V1_5, RSAES_OAEP_SHA_1, and RSAES_OAEP_SHA_256. The default value is SM2.</p>
+         * @type {string || null}
+         */
+        this.EncryptionAlgorithm = null;
+
+        /**
+         * <p>Tag used to select the credential version. It supports custom, cloud product, and Redis/MongoDB credentials.</p><p>Valid values:</p><ul><li>Stage_Current: Reads the version bound to the current version tag set by the user. The tag is not set automatically and does not migrate with the account.</li></ul><p>Only Stage_Current is supported, and it is case-sensitive. If only the tag is passed, the value is obtained based on the binding relationship. If it is passed together with VersionId, both must point to the same version. If neither is passed, Stage_Current is resolved by default. If this tag is not set, InvalidParameterValue is returned.</p>
+         * @type {string || null}
+         */
+        this.VersionStage = null;
 
     }
 
@@ -337,6 +388,9 @@ For Tencent Cloud service credentials such as MySQL credentials, this API is use
         }
         this.SecretName = 'SecretName' in params ? params.SecretName : null;
         this.VersionId = 'VersionId' in params ? params.VersionId : null;
+        this.EncryptionPublicKey = 'EncryptionPublicKey' in params ? params.EncryptionPublicKey : null;
+        this.EncryptionAlgorithm = 'EncryptionAlgorithm' in params ? params.EncryptionAlgorithm : null;
+        this.VersionStage = 'VersionStage' in params ? params.VersionStage : null;
 
     }
 }
@@ -350,25 +404,28 @@ class DeleteSecretRequest extends  AbstractModel {
         super();
 
         /**
-         * Name of the Secret to be deleted.
+         * <p>Specifies the name of the credential to delete.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * Scheduled deletion time (in days), indicating the number of retention days for the secret. Value range: 0-30. If it is `0`, the secret is deleted immediately.
-For an SSH key secret, this field can only be `0`.
+         * <p>Specifies the scheduled deletion date, in days. 0 (default) indicates immediate deletion, and 1-30 indicates the number of days to retain before permanent deletion.<br>When the credential type is SSH key pair credential, this field can only be set to 0.</p>
          * @type {number || null}
          */
         this.RecoveryWindowInDays = null;
 
         /**
-         * Specifies whether to delete the SSH key from both the secret and the SSH key list in the CVM console. This field is only valid for SSH key secrets. Valid values:
-`True`: deletes SSH key from both the secret and SSH key list in the CVM console. Note that the deletion will fail if the SSH key is already bound to a CVM instance.
-`False`: only deletes the SSH key information in the secret.
+         * <p>This field is valid when the credential type is SSH key pair credential. Valid values:<br>True -- Cleans up not only the SSH key information stored in this credential, but also the SSH key pair on the CVM side. Note that if the SSH key is bound to a CVM instance at this time, the cleanup will fail.<br>False -- Cleans up only the SSH key information stored in this credential, and does not clean up on the CVM side.</p>
          * @type {boolean || null}
          */
         this.CleanSSHKey = null;
+
+        /**
+         * <p>Deletion mode</p><p>Valid values:</p><ul><li>0: Deletes only the credential.</li><li>1: Deletes both the credential and the account.</li></ul>
+         * @type {number || null}
+         */
+        this.DeleteMode = null;
 
     }
 
@@ -382,6 +439,7 @@ For an SSH key secret, this field can only be `0`.
         this.SecretName = 'SecretName' in params ? params.SecretName : null;
         this.RecoveryWindowInDays = 'RecoveryWindowInDays' in params ? params.RecoveryWindowInDays : null;
         this.CleanSSHKey = 'CleanSSHKey' in params ? params.CleanSSHKey : null;
+        this.DeleteMode = 'DeleteMode' in params ? params.DeleteMode : null;
 
     }
 }
@@ -395,58 +453,70 @@ class CreateSecretRequest extends  AbstractModel {
         super();
 
         /**
-         * Secret name, which must be unique in the same region. It can contain 128 bytes ([a-z], [A-Z], [0-9], [-_]). It must begin with a letter or digit. Note that it cannot be modified once created. 
+         * <p>Credential name, which must be unique within the same region and can contain up to 128 bytes. It can contain only letters, digits, hyphens (-), and underscores (_), and the first character must be a letter or digit. Once created, it cannot be modified.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * Secret version. It can contain up to 64 bytes ([a-z], [A-Z], [0-9], [-_.]). It must begin with a letter or digit. `SecretName` and `VersionId` are used to query the Secret information. If it is left empty, the initial Secret version number is used by default.
+         * <p>Credential version, which is used together with SecretName to query credential information. It can contain up to 64 bytes and can contain only letters, digits, hyphens (-), underscores (_), and periods (.), and must start with a letter or digit. If it is empty, the default initial credential version is used. This parameter is optional. If it is empty or the credential is a cloud product credential, the version defaults to SSM_Current.</p>
          * @type {string || null}
          */
         this.VersionId = null;
 
         /**
-         * Description information, such as the detailed use cases. It can be up to 2048 bytes.
+         * <p>Description, which is used to describe the purpose in detail. It can contain up to 2048 bytes.</p>
          * @type {string || null}
          */
         this.Description = null;
 
         /**
-         * KMS CMK used for Secret encryption. If this parameter is left empty, SecretsManager will create a CMK by default. You can also specify a KMS CMK that is created in the same region.
+         * <p>Specifies the KMS CMK used to encrypt the credential. If it is empty, the CMK created by Secrets Manager by default is used for encryption. You can also specify a KMS CMK created by yourself in the same region for encryption.</p>
          * @type {string || null}
          */
         this.KmsKeyId = null;
 
         /**
-         * Secret type. It defaults to `custom`.
+         * <p>Credential type. The default value is 0, which indicates a custom credential.</p>
          * @type {number || null}
          */
         this.SecretType = null;
 
         /**
-         * Base64-encoded plaintext of a binary secret. Either `SecretBinary` or `SecretString` is required to be set but not both. A maximum of 32KB is supported.
+         * <p>Plaintext of the binary credential after base64 encoding. You must set either SecretBinary or SecretString, but not both. The maximum size is 32 KB.</p>
          * @type {string || null}
          */
         this.SecretBinary = null;
 
         /**
-         * The plaintext of a Secret in text format. It does not require base64 encoding. Either `SecretBinary` or `SecretString` is required to be set but not both. A maximum of 32KB is supported.
+         * <p>Plaintext of the text credential, which does not need to be base64 encoded. You must set either SecretBinary or SecretString, but not both. The maximum size is 32 KB.</p>
          * @type {string || null}
          */
         this.SecretString = null;
 
         /**
-         * Additional configuration of the Secret in JSON format
+         * <p>JSON string used to specify additional configuration for a specific credential type.</p>
          * @type {string || null}
          */
         this.AdditionalConfig = null;
 
         /**
-         * List of tags.
+         * <p>Tag list.</p>
          * @type {Array.<Tag> || null}
          */
         this.Tags = null;
+
+        /**
+         * <p>ID of the dedicated KMS cluster. This parameter is valid only when KmsKeyId is empty and the user's KMS has a valid HsmClusterId.</p>
+         * @type {string || null}
+         */
+        this.KmsHsmClusterId = null;
+
+        /**
+         * <p>Credential encryption type.</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Software key encryption</li></ul>
+         * @type {number || null}
+         */
+        this.EncryptType = null;
 
     }
 
@@ -474,6 +544,8 @@ class CreateSecretRequest extends  AbstractModel {
                 this.Tags.push(obj);
             }
         }
+        this.KmsHsmClusterId = 'KmsHsmClusterId' in params ? params.KmsHsmClusterId : null;
+        this.EncryptType = 'EncryptType' in params ? params.EncryptType : null;
 
     }
 }
@@ -487,7 +559,7 @@ class RotateProductSecretRequest extends  AbstractModel {
         super();
 
         /**
-         * Name of the credential to be rotated.
+         * Name of the credential to rotate.
          * @type {string || null}
          */
         this.SecretName = null;
@@ -515,88 +587,100 @@ class CreateProductSecretRequest extends  AbstractModel {
         super();
 
         /**
-         * Credential name, which must be unique in the same region. It can contain 128 bytes of letters, digits, hyphens, and underscores and must begin with a letter or digit.
+         * <p>Credential name, which must be unique within the same region and can contain up to 128 bytes. It can contain only letters, digits, hyphens (-), and underscores (_), and must start with a letter or digit.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * Prefix of the user account name, which is specified by you and can contain up to 8 characters.
-Supported character sets include:
-Digits: [0, 9].
-Lowercase letters: [a, z].
-Uppercase letters: [A, Z].
-Special symbols: underscore.
-The prefix must begin with a letter.
+         * <p>Prefix of the user account name, specified by the user. It can contain up to 8 characters.<br>Valid characters:<br>Digits: [0, 9]<br>Lowercase letters: [a, z]<br>Uppercase letters: [A, Z]<br>Special characters (English symbols): Underscore (_)<br>The prefix must start with an uppercase or lowercase letter.</p>
          * @type {string || null}
          */
         this.UserNamePrefix = null;
 
         /**
-         * Name of the Tencent Cloud service bound to the credential, such as `Mysql`. The `DescribeSupportedProducts` API can be used to get the names of the supported Tencent Cloud services.
+         * <p>Name of the cloud service bound to the credential, such as Mysql. You can call the DescribeSupportedProducts API to obtain the supported cloud service names.</p>
          * @type {string || null}
          */
         this.ProductName = null;
 
         /**
-         * Tencent Cloud service instance ID.
+         * <p>Cloud service instance ID.</p>
          * @type {string || null}
          */
         this.InstanceID = null;
 
         /**
-         * Domain name of the account in the form of IP. You can enter `%`.
+         * <p>Domain name of the account, in IP format. % is supported.</p>
          * @type {Array.<string> || null}
          */
         this.Domains = null;
 
         /**
-         * List of permissions that need to be granted when the credential is bound to a Tencent Cloud service.
+         * <p>List of permissions to grant when binding the credential to a cloud service instance.</p>
          * @type {Array.<ProductPrivilegeUnit> || null}
          */
         this.PrivilegesList = null;
 
         /**
-         * Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
+         * <p>Description used to describe the purpose in detail, up to 2048 bytes.</p>
          * @type {string || null}
          */
         this.Description = null;
 
         /**
-         * Specifies the KMS CMK that encrypts the credential.
-If this parameter is left empty, the CMK created by Secrets Manager by default will be used for encryption.
-You can also specify a custom KMS CMK created in the same region for encryption.
+         * <p>Specifies the KMS CMK used to encrypt the credential.<br>If this parameter is empty, the CMK created by Secrets Manager by default is used for encryption.<br>You can also specify a KMS CMK created in the same region for encryption.</p>
          * @type {string || null}
          */
         this.KmsKeyId = null;
 
         /**
-         * List of tags.
+         * <p>Tag list.</p>
          * @type {Array.<Tag> || null}
          */
         this.Tags = null;
 
         /**
-         * User-Defined rotation start time in the format of 2006-01-02 15:04:05.
-When `EnableRotation` is `True`, this parameter is required.
+         * <p>User-defined rotation start time in the format of 2006-01-02 15:04:05.<br>This parameter is required when EnableRotation is True.</p>
          * @type {string || null}
          */
         this.RotationBeginTime = null;
 
         /**
-         * Specifies whether to enable rotation
-True - enable
-False - do not enable
-If this parameter is not specified, `False` will be used by default.
+         * <p>Specifies whether to enable rotation.<br>True: Enable<br>False: Disable<br>If this parameter is not specified, False is used by default.</p>
          * @type {boolean || null}
          */
         this.EnableRotation = null;
 
         /**
-         * Rotation frequency in days. Default value: 1 day.
+         * <p>Rotation period in days. Default value: 1.</p>
          * @type {number || null}
          */
         this.RotationFrequency = null;
+
+        /**
+         * <p>ID of the dedicated KMS cluster. This parameter is valid when KmsKeyId is empty and a valid HsmClusterId exists in the user's KMS.</p>
+         * @type {string || null}
+         */
+        this.KmsHsmClusterId = null;
+
+        /**
+         * <p>Account remarks</p>
+         * @type {string || null}
+         */
+        this.AccountRemark = null;
+
+        /**
+         * <p>Database account type. This parameter is used only when creating SQL Server credentials. Only L3 is supported.</p><p>Valid values:</p><ul><li>L3: Account with regular permissions</li></ul>
+         * @type {string || null}
+         */
+        this.AccountType = null;
+
+        /**
+         * <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key</li><li>1: Software key</li></ul><p>Default value: 0</p>
+         * @type {number || null}
+         */
+        this.EncryptType = null;
 
     }
 
@@ -635,6 +719,10 @@ If this parameter is not specified, `False` will be used by default.
         this.RotationBeginTime = 'RotationBeginTime' in params ? params.RotationBeginTime : null;
         this.EnableRotation = 'EnableRotation' in params ? params.EnableRotation : null;
         this.RotationFrequency = 'RotationFrequency' in params ? params.RotationFrequency : null;
+        this.KmsHsmClusterId = 'KmsHsmClusterId' in params ? params.KmsHsmClusterId : null;
+        this.AccountRemark = 'AccountRemark' in params ? params.AccountRemark : null;
+        this.AccountType = 'AccountType' in params ? params.AccountType : null;
+        this.EncryptType = 'EncryptType' in params ? params.EncryptType : null;
 
     }
 }
@@ -648,27 +736,25 @@ class GetSecretValueResponse extends  AbstractModel {
         super();
 
         /**
-         * Name of the Secret.
+         * <p>Credential name.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * ID of the Secret version.
+         * <p>Version number of the credential.</p>
          * @type {string || null}
          */
         this.VersionId = null;
 
         /**
-         * When creating a credential (CreateSecret), if you specify binary data, this field will be the Base64-encoded returned result. The application needs to Base64-decode the result to get the original data.
-Either `SecretBinary` or `SecretString` cannot be empty.
+         * <p>If binary data is specified when creating a credential (CreateSecret), this field is returned and encoded in base64. The application needs to decode the base64 data to obtain the original data.<br>Only one of SecretBinary and SecretString is not empty.</p>
          * @type {string || null}
          */
         this.SecretBinary = null;
 
         /**
-         * When creating a credential (CreateSecret), if you specify general text data, this field will be the returned result.
-Either `SecretBinary` or `SecretString` cannot be empty.
+         * <p>If plaintext data is specified when creating a credential (CreateSecret), this field is returned.<br>Only one of SecretBinary and SecretString is not empty.</p>
          * @type {string || null}
          */
         this.SecretString = null;
@@ -741,14 +827,18 @@ class DescribeSupportedProductsResponse extends  AbstractModel {
         super();
 
         /**
-         * List of all supported Tencent Cloud products.
-The correspondence between each cloud product and secrets type is as follows:When `SecretType` is 1, the list of supported cloud products includes: Mysql, Tdsql-mysql, Tdsql_C_Mysql;When `SecretType` is 2, the supported product list is: Cvm;When `SecretType` is 3, the supported product list is: Cam (To use this function, you need to contact the cloud assistant to activate the allowlist separately);When `SecretType` is 4, the supported product list is: Redis.
+         * List of all supported cloud products.
+The mapping between each cloud product and credential type is as follows:
+When SecretType is 1, the supported cloud products include: Mysql, Tdsql-mysql, and Tdsql_C_Mysql;
+When SecretType is 2, the supported product list is: Cvm;
+When SecretType is 3, the supported product list is: Cam (to use this feature, contact Cloud Assistant to enable the allowlist separately);
+When SecretType is 4, the supported product list is: Redis.
          * @type {Array.<string> || null}
          */
         this.Products = null;
 
         /**
-         * Number of supported services
+         * Number of supported products
          * @type {number || null}
          */
         this.TotalCount = null;
@@ -784,13 +874,13 @@ class DeleteSecretVersionRequest extends  AbstractModel {
         super();
 
         /**
-         * Name of the Secret.
+         * <p>Specifies the credential name.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * ID of the Secret version to be deleted.
+         * <p>Specifies the version number of the credential to delete under this name.</p><p>Only custom credential versions can be deleted. If the target version holds the Stage_Current label, FailedOperation is returned. You must first migrate the label to another existing version through UpdateSecret. If there are concurrent writes or rotations and the shared write lock is not obtained, OperationDenied is returned.</p>
          * @type {string || null}
          */
         this.VersionId = null;
@@ -811,7 +901,7 @@ class DeleteSecretVersionRequest extends  AbstractModel {
 }
 
 /**
- * Basic information of the Secret.
+ * Basic information of the credential
  * @class
  */
 class SecretMetadata extends  AbstractModel {
@@ -819,128 +909,142 @@ class SecretMetadata extends  AbstractModel {
         super();
 
         /**
-         * Credential name
+         * <p>Credential name</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * Credential description
+         * <p>Description of the credential</p>
          * @type {string || null}
          */
         this.Description = null;
 
         /**
-         * KMS `KeyId` used to encrypt the credential
+         * <p>KMS KeyId used to encrypt the credential</p>
          * @type {string || null}
          */
         this.KmsKeyId = null;
 
         /**
-         * Creator UIN
+         * <p>Creator UIN</p>
          * @type {number || null}
          */
         this.CreateUin = null;
 
         /**
-         * Credential status: Enabled, Disabled, PendingDelete, Creating, Failed.
+         * <p>Credential status: Enabled, Disabled, PendingDelete, Creating, Failed</p>
          * @type {string || null}
          */
         this.Status = null;
 
         /**
-         * Credential deletion date, which takes effect for credentials in `PendingDelete` status and is in UNIX timestamp format
+         * <p>Deletion date of the credential, valid when the status is PendingDelete, in unix timestamp</p>
          * @type {number || null}
          */
         this.DeleteTime = null;
 
         /**
-         * Credential creation time in UNIX timestamp format
+         * <p>Creation time of the credential, in unix timestamp</p>
          * @type {number || null}
          */
         this.CreateTime = null;
 
         /**
-         * Type of the KMS CMK used to encrypt the credential. `DEFAULT` represents the default key created by Secrets Manager, and `CUSTOMER` represents the user-specified key
+         * <p>KMS CMK type used to encrypt the credential. DEFAULT indicates the default key created by SecretsManager, and CUSTOMER indicates a user-specified key</p>
          * @type {string || null}
          */
         this.KmsKeyType = null;
 
         /**
-         * 1: enable rotation; 0: disable rotation
-Note: this field may return null, indicating that no valid values can be obtained.
+         * <p>1: -- Rotation enabled; 0: -- Rotation disabled</p>
          * @type {number || null}
          */
         this.RotationStatus = null;
 
         /**
-         * Start time of the next rotation in UNIX timestamp format
-Note: this field may return null, indicating that no valid values can be obtained.
+         * <p>Start time of the next rotation, in unix timestamp</p>
          * @type {number || null}
          */
         this.NextRotationTime = null;
 
         /**
-         * 0: custom secret;1: database credential;2: SSH key secret;3: cloud API key secret;4: Redis secret;Note: This field may return `null`, indicating no valid value can be obtained.
+         * <p>0: -- User-defined credential; <br>1: -- Cloud product credential; <br>2: -- SSH key pair credential; <br>3: -- Cloud API key pair credential; <br>4: -- Redis credential;</p>
          * @type {number || null}
          */
         this.SecretType = null;
 
         /**
-         * Tencent Cloud service name, which takes effect only when `SecretType` is 1 (Tencent Cloud service credential)
-Note: this field may return null, indicating that no valid values can be obtained.
+         * <p>Cloud product name, effective only when SecretType is 1, that is, the credential type is cloud product credential</p>
          * @type {string || null}
          */
         this.ProductName = null;
 
         /**
-         * Secret name. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return `null`, indicating that no valid values can be obtained.
+         * <p>Effective when the credential type is SSH key pair credential, used to indicate the name of the SSH key pair credential.</p>
          * @type {string || null}
          */
         this.ResourceName = null;
 
         /**
-         * Project ID. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return `null`, indicating that no valid values can be obtained.
+         * <p>Effective when the credential type is SSH key pair credential, used to indicate the project ID to which the SSH key pair belongs.</p>
          * @type {number || null}
          */
         this.ProjectID = null;
 
         /**
-         * ID of the CVM instance associated with the SSH key. ID. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-Note: this field may return `null`, indicating that no valid values can be obtained.
+         * <p>Effective when the credential type is SSH key pair credential, used to indicate the ID of the CVM instance associated with the SSH key pair.</p>
          * @type {Array.<string> || null}
          */
         this.AssociatedInstanceIDs = null;
 
         /**
-         * UIN of the Tencent Cloud API key. This field is valid when the secret type is Tencent Cloud API key secret.
-Note: this field may return `null`, indicating that no valid values can be obtained.
+         * <p>Effective when the credential type is cloud API key pair credential, used to indicate the UIN of the user to which the cloud API key pair belongs.</p>
          * @type {number || null}
          */
         this.TargetUin = null;
 
         /**
-         * Rotation frequency in days. It takes effect when the rotation feature is enabled. 
-Note: This field may return null, indicating that no valid values can be obtained.
+         * <p>Rotation frequency, in days, effective when rotation is enabled.</p>
          * @type {number || null}
          */
         this.RotationFrequency = null;
 
         /**
-         * ID of Tencent Cloud resource corresponding with the Secret. 
-Note: This field may return null, indicating that no valid values can be obtained.
+         * <p>ID of the cloud product instance corresponding to the cloud product credential.</p>
          * @type {string || null}
          */
         this.ResourceID = null;
 
         /**
-         * The rotation start time.
-Note: This field may return null, indicating that no valid values can be obtained.
+         * <p>User-specified start time of rotation.</p>
          * @type {string || null}
          */
         this.RotationBeginTime = null;
+
+        /**
+         * <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Soft key encryption</li></ul><p>Default value: 0</p>
+         * @type {number || null}
+         */
+        this.EncryptType = null;
+
+        /**
+         * <p>Credential key encryption switching in progress</p>
+         * @type {boolean || null}
+         */
+        this.EncryptSwitching = null;
+
+        /**
+         * <p>Creator UIN string</p>
+         * @type {string || null}
+         */
+        this.CreateUinString = null;
+
+        /**
+         * <p>Owner UIN string</p><p>Used for compatibility with uint64 to prevent precision loss</p>
+         * @type {string || null}
+         */
+        this.TargetUinString = null;
 
     }
 
@@ -970,6 +1074,10 @@ Note: This field may return null, indicating that no valid values can be obtaine
         this.RotationFrequency = 'RotationFrequency' in params ? params.RotationFrequency : null;
         this.ResourceID = 'ResourceID' in params ? params.ResourceID : null;
         this.RotationBeginTime = 'RotationBeginTime' in params ? params.RotationBeginTime : null;
+        this.EncryptType = 'EncryptType' in params ? params.EncryptType : null;
+        this.EncryptSwitching = 'EncryptSwitching' in params ? params.EncryptSwitching : null;
+        this.CreateUinString = 'CreateUinString' in params ? params.CreateUinString : null;
+        this.TargetUinString = 'TargetUinString' in params ? params.TargetUinString : null;
 
     }
 }
@@ -983,7 +1091,7 @@ class ListSecretVersionIdsRequest extends  AbstractModel {
         super();
 
         /**
-         * Name of the Secret.
+         * Credential name
          * @type {string || null}
          */
         this.SecretName = null;
@@ -1003,18 +1111,24 @@ class ListSecretVersionIdsRequest extends  AbstractModel {
 }
 
 /**
- * DescribeRotationDetail request structure.
+ * DisableSecret response structure.
  * @class
  */
-class DescribeRotationDetailRequest extends  AbstractModel {
+class DisableSecretResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Specifies the name of the credential for which to get the credential rotation details.
+         * Name of the disabled credential.
          * @type {string || null}
          */
         this.SecretName = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
 
     }
 
@@ -1026,6 +1140,7 @@ class DescribeRotationDetailRequest extends  AbstractModel {
             return;
         }
         this.SecretName = 'SecretName' in params ? params.SecretName : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -1039,33 +1154,31 @@ class CreateSSHKeyPairSecretResponse extends  AbstractModel {
         super();
 
         /**
-         * Name of the created secret.
+         * <p>Name of the created credential.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * ID of the created SSH key.
+         * <p>ID of the created SSH key.</p>
          * @type {string || null}
          */
         this.SSHKeyID = null;
 
         /**
-         * Name of the created SSH key.
+         * <p>Name of the created SSH key.</p>
          * @type {string || null}
          */
         this.SSHKeyName = null;
 
         /**
-         * Tag return code. `0`: success; `1`: internal error; `2`: business processing error.
-Note: this field may return `null`, indicating that no valid values can be obtained.
+         * <p>Return code for tag operation. 0: Success; 1: Internal error; 2: Business processing error</p>
          * @type {number || null}
          */
         this.TagCode = null;
 
         /**
-         * Tag return message.
-Note: this field may return `null`, indicating that no valid values can be obtained.
+         * <p>Return message for tag operation.</p>
          * @type {string || null}
          */
         this.TagMsg = null;
@@ -1132,27 +1245,25 @@ class CreateSecretResponse extends  AbstractModel {
         super();
 
         /**
-         * Name of the new Secret.
+         * <p>Name of the newly created credential.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * ID of the new Secret version.
+         * <p>Newly created credential version.</p>
          * @type {string || null}
          */
         this.VersionId = null;
 
         /**
-         * Return code of tag operation. `0`: success; `1`: internal error; `2`: business processing error
-Note: This field may return `null`, indicating that no valid value was found.
+         * <p>Return code of the tag operation. 0: success; 1: internal error; 2: business processing error</p>
          * @type {number || null}
          */
         this.TagCode = null;
 
         /**
-         * Return message of tag operation.
-Note: This field may return `null`, indicating that no valid value was found.
+         * <p>Return message of the tag operation</p>
          * @type {string || null}
          */
         this.TagMsg = null;
@@ -1211,13 +1322,13 @@ class UpdateSecretResponse extends  AbstractModel {
         super();
 
         /**
-         * Name of the Secret.
+         * <p>Credential name.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * Version ID of the Secret.
+         * <p>Credential version number.</p>
          * @type {string || null}
          */
         this.VersionId = null;
@@ -1245,24 +1356,18 @@ class UpdateSecretResponse extends  AbstractModel {
 }
 
 /**
- * DisableSecret response structure.
+ * DescribeRotationDetail request structure.
  * @class
  */
-class DisableSecretResponse extends  AbstractModel {
+class DescribeRotationDetailRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Name of the disabled Secret.
+         * Specifies the name of the credential whose rotation details are to be obtained.
          * @type {string || null}
          */
         this.SecretName = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
 
     }
 
@@ -1274,7 +1379,6 @@ class DisableSecretResponse extends  AbstractModel {
             return;
         }
         this.SecretName = 'SecretName' in params ? params.SecretName : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -1288,13 +1392,13 @@ class Tag extends  AbstractModel {
         super();
 
         /**
-         * Tag key
+         * Tag key.
          * @type {string || null}
          */
         this.TagKey = null;
 
         /**
-         * Tag value
+         * Tag value.
          * @type {string || null}
          */
         this.TagValue = null;
@@ -1323,63 +1427,64 @@ class ListSecretsRequest extends  AbstractModel {
         super();
 
         /**
-         * Starting position of the list, starting at 0. If not specified, 0 is used by default.
+         * <p>Start position of the query list, starting from 0. The default value is 0 if not set.</p>
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * Maximum number of returned Secrets in a query. If not set or set to 0, 20 is used by default.
+         * <p>Maximum number of results returned for a single query. The default value is 20 if it is set to 0 or not set.</p>
          * @type {number || null}
          */
         this.Limit = null;
 
         /**
-         * Sorting order according to the creation time. If not set or set to 0, descending order is used; if set to 1, ascending order is used.
+         * <p>Sorting method by creation time. The default value is 0, which indicates descending order. 1 indicates ascending order.</p>
          * @type {number || null}
          */
         this.OrderType = null;
 
         /**
-         * Filter based on credential status.
-The default value is 0, indicating to query all.
-1: query the list of credentials in `Enabled` status.
-2: query the list of credentials in `Disabled` status.
-3: query the list of credentials in `PendingDelete` status.
-4: query the list of credentials in `PendingCreate` status.
-5: query the list of credentials in `CreateFailed` status.
-The `PendingCreate` and `CreateFailed` status only take effect when `SecretType` is Tencent Cloud service credential
+         * <p>Filters by credential status.<br>The default value is 0, which indicates querying all.<br>1 -- Indicates querying the list of Enabled credentials.<br>2 -- Indicates querying the list of Disabled credentials.<br>3 -- Indicates querying the list of PendingDelete credentials.<br>4 -- Indicates PendingCreate.<br>5 -- Indicates CreateFailed.<br>The PendingCreate and CreateFailed statuses only take effect when SecretType is a cloud product credential.</p>
          * @type {number || null}
          */
         this.State = null;
 
         /**
-         * Filter according to Secret names. If left empty, this filter is not applied.
+         * <p>Filters by credential name. An empty value indicates no filtering.</p>
          * @type {string || null}
          */
         this.SearchSecretName = null;
 
         /**
-         * Tag filter.
+         * <p>Tag filter condition.</p>
          * @type {Array.<TagFilter> || null}
          */
         this.TagFilters = null;
 
         /**
-         * `0` (default): user-defined secret.
-`1`: Tencent Cloud services secret.
-`2`: SSH key secret.
-`3`: Tencent Cloud API key secret.
+         * <p>0 -- Indicates a user-defined credential. The default value is 0.<br>1 -- Indicates a user cloud product credential.<br>2 -- Indicates an SSH key pair credential.<br>3 -- Indicates a cloud API key pair credential.</p>
          * @type {number || null}
          */
         this.SecretType = null;
 
         /**
-         * This parameter only takes effect when the value of the SecretType parameter is 1.\nWhen the value of SecretType is `1`:
-If the ProductName value is empty, it means querying all types of Tencent Cloud product secrets;If the ProductName value is a specific cloud product value such as MySQL, it means querying MySQL database credential;If the ProductName value is multiple cloud product values, such as: Mysql, Tdsql-mysql, Tdsql_C_Mysql (multiple values are separated by commas in English), it means querying the secrets of three cloud product types;To query the list of supported cloud products, use the interface: `DescribeSupportedProducts`.
+         * <p>This parameter only takes effect when the SecretType parameter value is 1.<br>When the SecretType value is 1:<br>If the ProductName value is empty, it indicates querying all types of cloud product credentials.<br>If the ProductName value is a specified cloud product value such as Mysql, it indicates querying Mysql database credentials.<br>If the ProductName value contains multiple cloud product values, such as Mysql,Tdsql-mysql,Tdsql_C_Mysql (multiple values separated by commas), it indicates querying credentials of three cloud product types.<br>For the supported cloud product list, call the DescribeSupportedProducts API.</p>
          * @type {string || null}
          */
         this.ProductName = null;
+
+        /**
+         * <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Soft key encryption</li></ul><p>Default value: 0</p>
+         * @type {number || null}
+         */
+        this.EncryptType = null;
+
+        /**
+         * <p>Cloud product instance ID</p>
+         * @type {string || null}
+         */
+        this.InstanceID = null;
 
     }
 
@@ -1406,6 +1511,8 @@ If the ProductName value is empty, it means querying all types of Tencent Cloud 
         }
         this.SecretType = 'SecretType' in params ? params.SecretType : null;
         this.ProductName = 'ProductName' in params ? params.ProductName : null;
+        this.EncryptType = 'EncryptType' in params ? params.EncryptType : null;
+        this.InstanceID = 'InstanceID' in params ? params.InstanceID : null;
 
     }
 }
@@ -1419,13 +1526,13 @@ class UpdateDescriptionRequest extends  AbstractModel {
         super();
 
         /**
-         * Name of a Secret whose description is to be updated.
+         * Specifies the name of the credential whose description is to be updated.
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * New description information, which can be up to 2048 bytes.
+         * New description, with a maximum length of 2048 bytes.
          * @type {string || null}
          */
         this.Description = null;
@@ -1454,7 +1561,7 @@ class EnableSecretResponse extends  AbstractModel {
         super();
 
         /**
-         * Name of the enabled Secret.
+         * Name of the enabled credential.
          * @type {string || null}
          */
         this.SecretName = null;
@@ -1489,42 +1596,52 @@ class CreateSSHKeyPairSecretRequest extends  AbstractModel {
         super();
 
         /**
-         * Secret name, which must be unique in the same region. It can contain 128 bytes of letters, digits, hyphens and underscores and must begin with a letter or digit.
+         * <p>Credential name. It must be unique within the same region and can contain up to 128 bytes. It can contain only letters, digits, hyphens (-), and underscores (_), and must start with a letter or digit.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * ID of the project to which the created SSH key belongs.
+         * <p>ID of the project to which the SSH key pair belongs after creation.</p>
          * @type {number || null}
          */
         this.ProjectId = null;
 
         /**
-         * Description, such as what it is used for. It contains up to 2,048 bytes.
+         * <p>Description used to describe the purpose and other details. It can contain up to 2,048 bytes.</p>
          * @type {string || null}
          */
         this.Description = null;
 
         /**
-         * Specifies a KMS CMK to encrypt the secret.
-If this parameter is left empty, the CMK created by Secrets Manager by default will be used for encryption.
-You can also specify a custom KMS CMK created in the same region for encryption.
+         * <p>Specifies the KMS CMK used to encrypt the credential.<br>If this parameter is empty, the CMK created by Secrets Manager by default is used for encryption.<br>You can also specify a KMS CMK created in the same region for encryption.</p>
          * @type {string || null}
          */
         this.KmsKeyId = null;
 
         /**
-         * List of tags.
+         * <p>Tag list.</p>
          * @type {Array.<Tag> || null}
          */
         this.Tags = null;
 
         /**
-         * Name of the SSH key pair, which only contains digits, letters and underscores and must start with a digit or letter. The maximum length is 25 characters.
+         * <p>User-defined name of the SSH key pair. It can contain digits, letters, and underscores (_), must start with a digit or letter, and can contain up to 25 characters.</p>
          * @type {string || null}
          */
         this.SSHKeyName = null;
+
+        /**
+         * <p>ID of the dedicated KMS cluster. This parameter is valid only when KmsKeyId is empty and a valid HsmClusterId exists in KMS.</p>
+         * @type {string || null}
+         */
+        this.KmsHsmClusterId = null;
+
+        /**
+         * <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key</li><li>1: Software key</li></ul><p>Default value: 0</p>
+         * @type {number || null}
+         */
+        this.EncryptType = null;
 
     }
 
@@ -1549,6 +1666,8 @@ You can also specify a custom KMS CMK created in the same region for encryption.
             }
         }
         this.SSHKeyName = 'SSHKeyName' in params ? params.SSHKeyName : null;
+        this.KmsHsmClusterId = 'KmsHsmClusterId' in params ? params.KmsHsmClusterId : null;
+        this.EncryptType = 'EncryptType' in params ? params.EncryptType : null;
 
     }
 }
@@ -1562,28 +1681,28 @@ class UpdateRotationStatusRequest extends  AbstractModel {
         super();
 
         /**
-         * Tencent Cloud service credential name.
+         * Name of the cloud product credential.
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * Specifies whether to enable rotation.
-`true`: enables rotation.
-`false`: disables rotation.
+         * Indicates whether rotation is enabled.
+true -- rotation is enabled;
+false -- rotation is disabled.
          * @type {boolean || null}
          */
         this.EnableRotation = null;
 
         /**
-         * Rotation frequency in days. Value range: 30–365.
+         * Rotation period in days. Valid range: 30 to 365.
          * @type {number || null}
          */
         this.Frequency = null;
 
         /**
-         * User-defined rotation start time in the format of 2006-01-02 15:04:05.
-When `EnableRotation` is `true` and `RotationBeginTime` is left empty, the current time will be entered by default.
+         * User-defined expected rotation start time in the format of 2006-01-02 15:04:05.
+If EnableRotation is true and RotationBeginTime is not specified, the current time is used by default.
          * @type {string || null}
          */
         this.RotationBeginTime = null;
@@ -1614,29 +1733,34 @@ class UpdateSecretRequest extends  AbstractModel {
         super();
 
         /**
-         * Name of a Secret whose content is to be updated.
+         * <p>Specifies the name of the credential content to update.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * ID of the Secret version whose content is to be updated.
+         * <p>Specifies the existing version number whose content is to be updated or version label is to be set. This parameter is required.</p><p>If VersionStage is specified, the label is migrated to this version. If the target version does not exist, ResourceNotFound is returned. If the credential is in the PendingCreate or CreateFailed state, FailedOperation is returned.</p>
          * @type {string || null}
          */
         this.VersionId = null;
 
         /**
-         * This field should be used and Base64-encoded if the content of the new credential is binary.
-Either `SecretBinary` or `SecretString` cannot be empty.
+         * <p>New binary credential content, which must be Base64-encoded. Only custom credentials support content update through this API.</p><p>Input limits: If VersionStage is not specified, one and only one of SecretString and SecretBinary must be non-empty. If VersionStage is specified, both can be omitted to only migrate the label, but they cannot be non-empty at the same time. For cloud product credentials and Redis/MongoDB credentials, both fields must be omitted.</p>
          * @type {string || null}
          */
         this.SecretBinary = null;
 
         /**
-         * This field should be used without being Base64-encoded if the content of the new credential is text. Either `SecretBinary` or `SecretString` cannot be empty.
+         * <p>New text credential content, which does not need to be Base64-encoded. Only custom credentials support content update through this API.</p><p>Input limits: If VersionStage is not specified, one and only one of SecretString and SecretBinary must be non-empty. If VersionStage is specified, both can be omitted to only migrate the label, but they cannot be non-empty at the same time. For cloud product credentials and Redis/MongoDB credentials, both fields must be omitted.</p>
          * @type {string || null}
          */
         this.SecretString = null;
+
+        /**
+         * <p>Sets or migrates the Stage_Current label to the existing version specified by VersionId. This parameter is case-sensitive.</p><p>Input limits: This parameter supports custom credentials, cloud product credentials, and Redis/MongoDB credentials. VersionId is required.</p><p>For custom credentials, you can set only the label or update the content at the same time. SecretString and SecretBinary cannot be non-empty at the same time. For cloud product credentials and Redis/MongoDB credentials, only label operations are supported, and both content fields must be omitted. The label is bound to the version number, and the original rotation process remains unchanged. Binding a historical version does not guarantee that the account and password are still valid.</p>
+         * @type {string || null}
+         */
+        this.VersionStage = null;
 
     }
 
@@ -1651,6 +1775,7 @@ Either `SecretBinary` or `SecretString` cannot be empty.
         this.VersionId = 'VersionId' in params ? params.VersionId : null;
         this.SecretBinary = 'SecretBinary' in params ? params.SecretBinary : null;
         this.SecretString = 'SecretString' in params ? params.SecretString : null;
+        this.VersionStage = 'VersionStage' in params ? params.VersionStage : null;
 
     }
 }
@@ -1664,7 +1789,7 @@ class DescribeAsyncRequestInfoResponse extends  AbstractModel {
         super();
 
         /**
-         * 0: processing, 1: processing succeeded, 2: processing failed
+         * 0: Processing, 1: Succeeded, 2: Failed
          * @type {number || null}
          */
         this.TaskStatus = null;
@@ -1706,7 +1831,7 @@ class RestoreSecretRequest extends  AbstractModel {
         super();
 
         /**
-         * Name of the Secret to be restored.
+         * Specifies the name of the credential to restore.
          * @type {string || null}
          */
         this.SecretName = null;
@@ -1734,7 +1859,7 @@ class RotateProductSecretResponse extends  AbstractModel {
         super();
 
         /**
-         * Asynchronous rotation task ID. This field is valid when `SecretType` is `1` (i.e., the secret type is Tencent Cloud services secret, such as MySQL/TDSQL credentials).
+         * This field is valid when the secret type is a cloud product secret (that is, SecretType is 1, such as MySQL, Tdsql, and other managed secrets). It returns the ID of the asynchronous rotation task.
          * @type {number || null}
          */
         this.FlowID = null;
@@ -1761,7 +1886,49 @@ class RotateProductSecretResponse extends  AbstractModel {
 }
 
 /**
- * List of version ID information.
+ * CreateService response structure.
+ * @class
+ */
+class CreateServiceResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>SSM service resource ID, which is saved by the caller to identify the service resource.</p><p>Parameter format: For postpaid services in phase 1, the ID is ssm_ plus AppId, for example, ssm_1250000000.</p><p>Default value: Leave it empty.</p><p>When returned, the resource may still be being provisioned, which does not mean that the service is available.</p>
+         * @type {string || null}
+         */
+        this.ResourceId = null;
+
+        /**
+         * <p>Billing transaction order number, which is used to verify the activation order.</p><p>Parameter format: Leave it empty. No fixed length or pure numeric format is guaranteed.</p><p>Default value: Leave it empty.</p><p>Order number returned by the billing system. The formation of an order does not mean that the provisioning is complete.</p>
+         * @type {string || null}
+         */
+        this.OrderId = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ResourceId = 'ResourceId' in params ? params.ResourceId : null;
+        this.OrderId = 'OrderId' in params ? params.OrderId : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * List of secret version numbers
  * @class
  */
 class VersionInfo extends  AbstractModel {
@@ -1769,16 +1936,22 @@ class VersionInfo extends  AbstractModel {
         super();
 
         /**
-         * Version ID.
+         * <p>Version number</p>
          * @type {string || null}
          */
         this.VersionId = null;
 
         /**
-         * Creation time, formatted as a Unix timestamp.
+         * <p>Creation time, unix timestamp.</p>
          * @type {number || null}
          */
         this.CreateTime = null;
+
+        /**
+         * <p>List of public version tags held by this version, used to view tag targets.</p><p>Custom, cloud product, and Redis/MongoDB secrets return this field in the version list, containing only Stage_Current. An empty array [] is returned when there are no tags.</p>
+         * @type {Array.<string> || null}
+         */
+        this.VersionStages = null;
 
     }
 
@@ -1791,12 +1964,48 @@ class VersionInfo extends  AbstractModel {
         }
         this.VersionId = 'VersionId' in params ? params.VersionId : null;
         this.CreateTime = 'CreateTime' in params ? params.CreateTime : null;
+        this.VersionStages = 'VersionStages' in params ? params.VersionStages : null;
 
     }
 }
 
 /**
- * Tag filter.
+ * CreateService request structure.
+ * @class
+ */
+class CreateServiceRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Only PostPay is supported. It is case-sensitive.</p><p>Valid values:</p><ul><li>PostPay: Postpaid pay-as-you-go billing mode</li></ul><p>Only PostPay is supported. It is case-sensitive.</p>
+         * @type {string || null}
+         */
+        this.PayMode = null;
+
+        /**
+         * <p>Creation request identifier generated by the client. The same value must be used when retrying the same logical creation.</p><p>Parameter format: 1 to 64 visible ASCII characters (from ! to ~).</p><p>Input restrictions: required. It cannot contain spaces, Chinese characters, or control characters. It is recommended to use ssm-&lt;UUID&gt; and not to include keys or personal information.</p><p>Default value: Leave it empty. It is generated by the caller. Do not set a fixed default value.</p><p>SSM passes it through to the billing side and does not store or return it. If the order status is unknown, verify the order first before deciding whether to retry with the original value.</p>
+         * @type {string || null}
+         */
+        this.ClientToken = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.PayMode = 'PayMode' in params ? params.PayMode : null;
+        this.ClientToken = 'ClientToken' in params ? params.ClientToken : null;
+
+    }
+}
+
+/**
+ * Tag filter
  * @class
  */
 class TagFilter extends  AbstractModel {
@@ -1804,13 +2013,13 @@ class TagFilter extends  AbstractModel {
         super();
 
         /**
-         * Tag key
+         * Tag key.
          * @type {string || null}
          */
         this.TagKey = null;
 
         /**
-         * Tag value
+         * Tag value.
          * @type {Array.<string> || null}
          */
         this.TagValue = null;
@@ -1839,29 +2048,34 @@ class PutSecretValueRequest extends  AbstractModel {
         super();
 
         /**
-         * Name of a Secret where the version is added to.
+         * <p>Specifies the name of the secret to which a version is to be added.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * ID of the new Secret version. It can be up to 64 bytes, contain letters, digits, hyphens (-), and underscores (_), and must begin with a letter or digit.
+         * <p>Specifies the version number of the new secret version. This parameter is optional. If not specified, the system generates a UUID v4 and returns it through the response field VersionId.</p><p>Format: Up to 64 bytes, consisting of letters, digits, or a combination of - _ . and starting with a letter or digit.</p><p>Each call that omits VersionId generates a new version. To identify the same version or handle retries, the caller should generate and reuse VersionId. If the version number already exists, ResourceInUse.VersionIdExists is returned.</p>
          * @type {string || null}
          */
         this.VersionId = null;
 
         /**
-         * Base64-encoded binary credential information.
-Either `SecretBinary` or `SecretString` must be set.
+         * <p>Binary secret information, encoded in base64.<br>You must set either SecretBinary or SecretString, but not both.</p>
          * @type {string || null}
          */
         this.SecretBinary = null;
 
         /**
-         * Secret information plaintext in text format, base64 encoding is not needed. Either `SecretBinary` or `SecretString` must be set.
+         * <p>Plaintext of the text secret information (base64 encoding is not required). You must set either SecretBinary or SecretString, but not both.</p>
          * @type {string || null}
          */
         this.SecretString = null;
+
+        /**
+         * <p>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only.</p><p>Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</p>
+         * @type {string || null}
+         */
+        this.VersionStage = null;
 
     }
 
@@ -1876,6 +2090,7 @@ Either `SecretBinary` or `SecretString` must be set.
         this.VersionId = 'VersionId' in params ? params.VersionId : null;
         this.SecretBinary = 'SecretBinary' in params ? params.SecretBinary : null;
         this.SecretString = 'SecretString' in params ? params.SecretString : null;
+        this.VersionStage = 'VersionStage' in params ? params.VersionStage : null;
 
     }
 }
@@ -1889,13 +2104,13 @@ class PutSecretValueResponse extends  AbstractModel {
         super();
 
         /**
-         * Name of the Secret.
+         * <p>Secret name.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * Version ID that is newly added.
+         * <p>Newly added version number.</p>
          * @type {string || null}
          */
         this.VersionId = null;
@@ -1931,16 +2146,22 @@ class DescribeRotationHistoryResponse extends  AbstractModel {
         super();
 
         /**
-         * List of version numbers.
+         * <p>List of version numbers</p>
          * @type {Array.<string> || null}
          */
         this.VersionIDs = null;
 
         /**
-         * Number of version numbers. The maximum number of version numbers that can be shown to users is 10.
+         * <p>Number of version numbers. The maximum number of version numbers that can be displayed to users is 10.</p>
          * @type {number || null}
          */
         this.TotalCount = null;
+
+        /**
+         * <p>Information about the account associated with the secret</p>
+         * @type {Array.<SecretAccountInfo> || null}
+         */
+        this.AccountInfoList = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1959,6 +2180,15 @@ class DescribeRotationHistoryResponse extends  AbstractModel {
         }
         this.VersionIDs = 'VersionIDs' in params ? params.VersionIDs : null;
         this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+
+        if (params.AccountInfoList) {
+            this.AccountInfoList = new Array();
+            for (let z in params.AccountInfoList) {
+                let obj = new SecretAccountInfo();
+                obj.deserialize(params.AccountInfoList[z]);
+                this.AccountInfoList.push(obj);
+            }
+        }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -1973,13 +2203,13 @@ class GetSSHKeyPairValueRequest extends  AbstractModel {
         super();
 
         /**
-         * Secret name. This field is only valid for SSH key secrets.
+         * Secret name. This secret can only be of the SSH key pair secret type.
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * ID of the key pair, which is the unique identifier of the key pair in the CVM.
+         * SSH key pair ID, which is the unique identifier of the SSH key pair in CVM.
          * @type {string || null}
          */
         this.SSHKeyId = null;
@@ -2036,23 +2266,70 @@ class GetServiceStatusResponse extends  AbstractModel {
         super();
 
         /**
-         * `true`: The service is activated; `false`: The service is not activated.
+         * <p>true indicates that the service is activated, and false indicates that the service is not activated.</p>
          * @type {boolean || null}
          */
         this.ServiceEnabled = null;
 
         /**
-         * Invalid service type. `0`: not purchased; `1`: normal; `2`: suspended due to arrears; `3`: resource released
+         * <p>Service unavailability type. Valid values: 0 - not purchased; 1 - normal; 2 - service suspended due to overdue payment; 3 - resource released.</p>
          * @type {number || null}
          */
         this.InvalidType = null;
 
         /**
-         * `true`: Allow SSM to manage Tencent Cloud API key secrets.
-`false`: Forbid SSM to manage Tencent Cloud API key secrets.
+         * <p>true indicates that the user can use the key escrow feature, and <br>false indicates that the user cannot use the key escrow feature for the time being.</p>
          * @type {boolean || null}
          */
         this.AccessKeyEscrowEnabled = null;
+
+        /**
+         * <p>Expiration time.</p>
+         * @type {string || null}
+         */
+        this.ExpireTime = null;
+
+        /**
+         * <p>Computing performance limit.</p>
+         * @type {number || null}
+         */
+        this.QPSLimit = null;
+
+        /**
+         * <p>Credential quantity limit.</p>
+         * @type {number || null}
+         */
+        this.SecretLimit = null;
+
+        /**
+         * <p>Billing mode.</p>
+         * @type {string || null}
+         */
+        this.PayModel = null;
+
+        /**
+         * <p>Auto-renewal flag. Valid values: 0 - Manual renewal; 1 - Auto-renewal; 2 - No renewal upon expiration.</p>
+         * @type {number || null}
+         */
+        this.RenewFlag = null;
+
+        /**
+         * <p>Resource ID.</p>
+         * @type {string || null}
+         */
+        this.ResourceId = null;
+
+        /**
+         * <p>Number of managed credentials.</p>
+         * @type {number || null}
+         */
+        this.TotalCount = null;
+
+        /**
+         * <p>Region ID of the prepaid SSM resource.</p>
+         * @type {number || null}
+         */
+        this.ResourceRegion = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -2072,6 +2349,14 @@ class GetServiceStatusResponse extends  AbstractModel {
         this.ServiceEnabled = 'ServiceEnabled' in params ? params.ServiceEnabled : null;
         this.InvalidType = 'InvalidType' in params ? params.InvalidType : null;
         this.AccessKeyEscrowEnabled = 'AccessKeyEscrowEnabled' in params ? params.AccessKeyEscrowEnabled : null;
+        this.ExpireTime = 'ExpireTime' in params ? params.ExpireTime : null;
+        this.QPSLimit = 'QPSLimit' in params ? params.QPSLimit : null;
+        this.SecretLimit = 'SecretLimit' in params ? params.SecretLimit : null;
+        this.PayModel = 'PayModel' in params ? params.PayModel : null;
+        this.RenewFlag = 'RenewFlag' in params ? params.RenewFlag : null;
+        this.ResourceId = 'ResourceId' in params ? params.ResourceId : null;
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+        this.ResourceRegion = 'ResourceRegion' in params ? params.ResourceRegion : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -2086,28 +2371,25 @@ class DescribeRotationDetailResponse extends  AbstractModel {
         super();
 
         /**
-         * Whether to enable rotation. `true`: enabled; `false`: disabled.
+         * Indicates whether rotation is allowed. true indicates that rotation is enabled, and false indicates that rotation is disabled.
          * @type {boolean || null}
          */
         this.EnableRotation = null;
 
         /**
-         * Rotation frequency in days. Default value: 1 day.
-Note: this field may return null, indicating that no valid values can be obtained.
+         * Rotation frequency, in days. Default value: 1 day.
          * @type {number || null}
          */
         this.Frequency = null;
 
         /**
-         * Last rotation time, which is an explicitly visible time string in the format of 2006-01-02 15:04:05.
-Note: this field may return null, indicating that no valid values can be obtained.
+         * Time of the latest rotation, displayed as a time string in the format of 2006-01-02 15:04:05.
          * @type {string || null}
          */
         this.LatestRotateTime = null;
 
         /**
-         * Next rotation start time, which is an explicitly visible time string in the format of 2006-01-02 15:04:05.
-Note: this field may return null, indicating that no valid values can be obtained.
+         * Time when the next rotation starts, displayed as a time string in the format of 2006-01-02 15:04:05.
          * @type {string || null}
          */
         this.NextRotateBeginTime = null;
@@ -2145,7 +2427,7 @@ class EnableSecretRequest extends  AbstractModel {
         super();
 
         /**
-         * Name of the Secret to be enabled.
+         * Specifies the name of the secret to enable.
          * @type {string || null}
          */
         this.SecretName = null;
@@ -2165,7 +2447,7 @@ class EnableSecretRequest extends  AbstractModel {
 }
 
 /**
- * Permission granted when the credential is associated with the service
+ * Permissions granted to the credential when it is associated with a product.
  * @class
  */
 class ProductPrivilegeUnit extends  AbstractModel {
@@ -2173,59 +2455,108 @@ class ProductPrivilegeUnit extends  AbstractModel {
         super();
 
         /**
-         * Permission name. Valid values:
+         * Permission name. Currently supported options:
 GlobalPrivileges
 DatabasePrivileges
 TablePrivileges
 ColumnPrivileges
 
-When the permission is `DatabasePrivileges`, the database name must be specified by the `Database` parameter;
+When the permission is DatabasePrivileges, the database name must be specified through the Database parameter;
 
-When the permission is `TablePrivileges`, the database name and the table name in the database must be specified by the `Database` and `TableName` parameters;
+When the permission is TablePrivileges, the database name and the table name in the database must be specified through the Database and TableName parameters;
 
-When the permission is `ColumnPrivileges`, the database name, table name in the database, and column name in the table must be specified by the `Database`, `TableName`, and `ColumnName` parameters.
+When the permission is ColumnPrivileges, the database, the table name in the database, and the column name in the table must be specified through the Database, TableName, and CoulmnName parameters.
          * @type {string || null}
          */
         this.PrivilegeName = null;
 
         /**
-         * Permission list.
-For the `Mysql` service, optional permission values are:
+         * List of permissions.
+For Mysql, the optional permission values are:
 
-1. Valid values of `GlobalPrivileges`: "SELECT","INSERT","UPDATE","DELETE","CREATE", "PROCESS", "DROP","REFERENCES","INDEX","ALTER","SHOW DATABASES","CREATE TEMPORARY TABLES","LOCK TABLES","EXECUTE","CREATE VIEW","SHOW VIEW","CREATE ROUTINE","ALTER ROUTINE","EVENT","TRIGGER".
-Note: if this parameter is not passed in, it means to clear the permission.
+1. For GlobalPrivileges, the optional permission values are: "SELECT","INSERT","UPDATE","DELETE","CREATE", "PROCESS", "DROP","REFERENCES","INDEX","ALTER","SHOW DATABASES","CREATE TEMPORARY TABLES","LOCK TABLES","EXECUTE","CREATE VIEW","SHOW VIEW","CREATE ROUTINE","ALTER ROUTINE","EVENT","TRIGGER".
+Note: If this parameter is not passed, the permission will be cleared.
 
-2. Valid values of `DatabasePrivileges`: "SELECT","INSERT","UPDATE","DELETE","CREATE", "DROP","REFERENCES","INDEX","ALTER","CREATE TEMPORARY TABLES","LOCK TABLES","EXECUTE","CREATE VIEW","SHOW VIEW","CREATE ROUTINE","ALTER ROUTINE","EVENT","TRIGGER".
-Note: if this parameter is not passed in, it means to clear the permission.
+2. For DatabasePrivileges, the optional permission values are: "SELECT","INSERT","UPDATE","DELETE","CREATE", "DROP","REFERENCES","INDEX","ALTER","CREATE TEMPORARY TABLES","LOCK TABLES","EXECUTE","CREATE VIEW","SHOW VIEW","CREATE ROUTINE","ALTER ROUTINE","EVENT","TRIGGER".
+Note: If this parameter is not passed, the permission will be cleared.
 
-3. Valid values of `TablePrivileges`: "SELECT","INSERT","UPDATE","DELETE","CREATE", "DROP","REFERENCES","INDEX","ALTER","CREATE VIEW","SHOW VIEW", "TRIGGER".
-Note: if this parameter is not passed in, it means to clear the permission.
+3. For TablePrivileges, the optional permission values are: "SELECT","INSERT","UPDATE","DELETE","CREATE", "DROP","REFERENCES","INDEX","ALTER","CREATE VIEW","SHOW VIEW", "TRIGGER".
+Note: If this parameter is not passed, the permission will be cleared.
 
-4. Valid values of `ColumnPrivileges`: "SELECT","INSERT","UPDATE","REFERENCES".
-Note: if this parameter is not passed in, it means to clear the permission.
+4. For ColumnPrivileges, the optional permission values are: "SELECT","INSERT","UPDATE","REFERENCES".
+Note: If this parameter is not passed, the permission will be cleared.
          * @type {Array.<string> || null}
          */
         this.Privileges = null;
 
         /**
-         * This value takes effect only when `PrivilegeName` is `DatabasePrivileges`.
+         * This value is valid only when PrivilegeName is DatabasePrivileges.
          * @type {string || null}
          */
         this.Database = null;
 
         /**
-         * This value takes effect only when `PrivilegeName` is `TablePrivileges`, and the `Database` parameter is required in this case to explicitly indicate the database instance.
+         * This value is valid only when PrivilegeName is TablePrivileges, and in this case, Database must be filled in to explicitly specify the database instance.
          * @type {string || null}
          */
         this.TableName = null;
 
         /**
-         * This value takes effect only when `PrivilegeName` is `ColumnPrivileges`, and the following parameters are required in this case:
-Database: explicitly indicate the database instance.
-TableName: explicitly indicate the table
+         * This value is valid only when PrivilegeName is ColumnPrivileges, and in this case, the following must be filled in:
+Database - explicitly specifies the database instance.
+TableName - explicitly specifies the table.
          * @type {string || null}
          */
         this.ColumnName = null;
+
+        /**
+         * This value is valid only when PrivilegeName is SchemaPrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+         * @type {string || null}
+         */
+        this.SchemaName = null;
+
+        /**
+         * This value is valid only when PrivilegeName is SequencePrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+         * @type {string || null}
+         */
+        this.SequenceName = null;
+
+        /**
+         * This value is valid only when PrivilegeName is ProcedurePrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+         * @type {string || null}
+         */
+        this.ProcedureName = null;
+
+        /**
+         * This value is valid only when PrivilegeName is TypePrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+         * @type {string || null}
+         */
+        this.TypeName = null;
+
+        /**
+         * This value is valid only when PrivilegeName is FunctionPrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+         * @type {string || null}
+         */
+        this.FunctionName = null;
+
+        /**
+         * This value is valid only when PrivilegeName is ViewPrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+         * @type {string || null}
+         */
+        this.ViewName = null;
+
+        /**
+         * This value is valid only when PrivilegeName is MatviewPrivileges, and in this case, the following must be filled in:
+Currently required only for PostgreSQL.
+         * @type {string || null}
+         */
+        this.MatviewName = null;
 
     }
 
@@ -2241,6 +2572,13 @@ TableName: explicitly indicate the table
         this.Database = 'Database' in params ? params.Database : null;
         this.TableName = 'TableName' in params ? params.TableName : null;
         this.ColumnName = 'ColumnName' in params ? params.ColumnName : null;
+        this.SchemaName = 'SchemaName' in params ? params.SchemaName : null;
+        this.SequenceName = 'SequenceName' in params ? params.SequenceName : null;
+        this.ProcedureName = 'ProcedureName' in params ? params.ProcedureName : null;
+        this.TypeName = 'TypeName' in params ? params.TypeName : null;
+        this.FunctionName = 'FunctionName' in params ? params.FunctionName : null;
+        this.ViewName = 'ViewName' in params ? params.ViewName : null;
+        this.MatviewName = 'MatviewName' in params ? params.MatviewName : null;
 
     }
 }
@@ -2254,7 +2592,7 @@ class DescribeRotationHistoryRequest extends  AbstractModel {
         super();
 
         /**
-         * Specifies the name of the credential for which to get the credential rotation records.
+         * <p>Specifies the name of the credential whose rotation history is to be obtained.</p>
          * @type {string || null}
          */
         this.SecretName = null;
@@ -2282,39 +2620,39 @@ class GetSSHKeyPairValueResponse extends  AbstractModel {
         super();
 
         /**
-         * ID of the SSH key.
+         * SSH key pair ID.
          * @type {string || null}
          */
         this.SSHKeyID = null;
 
         /**
-         * Plaintext value of the Base64-encoded public key.
+         * Public key in plaintext, encoded in base64.
          * @type {string || null}
          */
         this.PublicKey = null;
 
         /**
-         * Plaintext value of the Base64-encoded private key.
+         * Private key in plaintext, encoded in base64.
          * @type {string || null}
          */
         this.PrivateKey = null;
 
         /**
-         * ID of the project to which the SSH key belongs.
+         * ID of the project to which the key pair belongs.
          * @type {number || null}
          */
         this.ProjectID = null;
 
         /**
-         * Description of the SSH key.
-The description can be modified in the CVM console.
+         * Description of the SSH key pair.
+Users can modify the description of the key pair in the CVM console.
          * @type {string || null}
          */
         this.SSHKeyDescription = null;
 
         /**
-         * Name of the SSH key.
-The name can be modified in the CVM console.
+         * Name of the SSH key pair.
+Users can modify the name of the key pair in the CVM console.
          * @type {string || null}
          */
         this.SSHKeyName = null;
@@ -2354,16 +2692,22 @@ class DeleteSecretResponse extends  AbstractModel {
         super();
 
         /**
-         * Name of deleted Secret.
+         * <p>Specifies the name of the secret to delete.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * Secret deletion time, formatted as a Unix timestamp.
+         * <p>Date when the secret is deleted, in unix timestamp.</p>
          * @type {number || null}
          */
         this.DeleteTime = null;
+
+        /**
+         * <p>Asynchronous deletion task ID.</p>
+         * @type {number || null}
+         */
+        this.FlowID = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -2382,6 +2726,7 @@ class DeleteSecretResponse extends  AbstractModel {
         }
         this.SecretName = 'SecretName' in params ? params.SecretName : null;
         this.DeleteTime = 'DeleteTime' in params ? params.DeleteTime : null;
+        this.FlowID = 'FlowID' in params ? params.FlowID : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -2396,7 +2741,7 @@ class DisableSecretRequest extends  AbstractModel {
         super();
 
         /**
-         * Name of the Secret to be disabled.
+         * Specifies the name of the secret to disable.
          * @type {string || null}
          */
         this.SecretName = null;
@@ -2424,28 +2769,25 @@ class CreateProductSecretResponse extends  AbstractModel {
         super();
 
         /**
-         * Name of the created credential.
+         * <p>Name of the created secret.</p>
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * Tag operation return code. 0: success; 1: internal error; 2: business processing error.
-Note: this field may return null, indicating that no valid values can be obtained.
-Note: this field may return null, indicating that no valid values can be obtained.
+         * <p>Return code of the tag operation. 0: success; 1: internal error; 2: business processing error.</p>
          * @type {number || null}
          */
         this.TagCode = null;
 
         /**
-         * Tag operation return message.
-Note: this field may return null, indicating that no valid values can be obtained.
+         * <p>Return message of the tag operation.</p>
          * @type {string || null}
          */
         this.TagMsg = null;
 
         /**
-         * ID of the created Tencent Cloud service credential async task.
+         * <p>ID of the asynchronous task for creating the cloud product secret.</p>
          * @type {number || null}
          */
         this.FlowID = null;
@@ -2483,13 +2825,13 @@ class ListSecretsResponse extends  AbstractModel {
         super();
 
         /**
-         * Number of filtered Secrets according to `State` and `SearchSecretName`.
+         * <p>Total number of credentials filtered by State and SearchSecretName.</p>
          * @type {number || null}
          */
         this.TotalCount = null;
 
         /**
-         * List of Secret information.
+         * <p>Returns the list of credential information.</p>
          * @type {Array.<SecretMetadata> || null}
          */
         this.SecretMetadatas = null;
@@ -2533,7 +2875,7 @@ class DescribeSecretRequest extends  AbstractModel {
         super();
 
         /**
-         * Name of a Secret whose detailed information is to be obtained.
+         * <p>Specifies the name of the credential whose details are to be obtained.</p>
          * @type {string || null}
          */
         this.SecretName = null;
@@ -2548,6 +2890,55 @@ class DescribeSecretRequest extends  AbstractModel {
             return;
         }
         this.SecretName = 'SecretName' in params ? params.SecretName : null;
+
+    }
+}
+
+/**
+ * Account information corresponding to the credential (username, host, version, and rotation time)
+ * @class
+ */
+class SecretAccountInfo extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Account name</p>
+         * @type {string || null}
+         */
+        this.AccountName = null;
+
+        /**
+         * <p>Host for account login</p>
+         * @type {Array.<string> || null}
+         */
+        this.Host = null;
+
+        /**
+         * <p>Account status (active/pending rotation)</p>
+         * @type {string || null}
+         */
+        this.Version = null;
+
+        /**
+         * <p>Account rotation time</p>
+         * @type {string || null}
+         */
+        this.RotatedTime = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.AccountName = 'AccountName' in params ? params.AccountName : null;
+        this.Host = 'Host' in params ? params.Host : null;
+        this.Version = 'Version' in params ? params.Version : null;
+        this.RotatedTime = 'RotatedTime' in params ? params.RotatedTime : null;
 
     }
 }
@@ -2582,14 +2973,13 @@ class ListSecretVersionIdsResponse extends  AbstractModel {
         super();
 
         /**
-         * Name of the Secret.
+         * Credential name.
          * @type {string || null}
          */
         this.SecretName = null;
 
         /**
-         * `VersionId` list.
-Note: This field may return `null`, indicating that no valid value was found.
+         * List of VersionIds.
          * @type {Array.<VersionInfo> || null}
          */
         this.Versions = null;
@@ -2641,13 +3031,13 @@ module.exports = {
     DeleteSecretVersionRequest: DeleteSecretVersionRequest,
     SecretMetadata: SecretMetadata,
     ListSecretVersionIdsRequest: ListSecretVersionIdsRequest,
-    DescribeRotationDetailRequest: DescribeRotationDetailRequest,
+    DisableSecretResponse: DisableSecretResponse,
     CreateSSHKeyPairSecretResponse: CreateSSHKeyPairSecretResponse,
     UpdateRotationStatusResponse: UpdateRotationStatusResponse,
     CreateSecretResponse: CreateSecretResponse,
     GetRegionsRequest: GetRegionsRequest,
     UpdateSecretResponse: UpdateSecretResponse,
-    DisableSecretResponse: DisableSecretResponse,
+    DescribeRotationDetailRequest: DescribeRotationDetailRequest,
     Tag: Tag,
     ListSecretsRequest: ListSecretsRequest,
     UpdateDescriptionRequest: UpdateDescriptionRequest,
@@ -2658,7 +3048,9 @@ module.exports = {
     DescribeAsyncRequestInfoResponse: DescribeAsyncRequestInfoResponse,
     RestoreSecretRequest: RestoreSecretRequest,
     RotateProductSecretResponse: RotateProductSecretResponse,
+    CreateServiceResponse: CreateServiceResponse,
     VersionInfo: VersionInfo,
+    CreateServiceRequest: CreateServiceRequest,
     TagFilter: TagFilter,
     PutSecretValueRequest: PutSecretValueRequest,
     PutSecretValueResponse: PutSecretValueResponse,
@@ -2676,6 +3068,7 @@ module.exports = {
     CreateProductSecretResponse: CreateProductSecretResponse,
     ListSecretsResponse: ListSecretsResponse,
     DescribeSecretRequest: DescribeSecretRequest,
+    SecretAccountInfo: SecretAccountInfo,
     GetServiceStatusRequest: GetServiceStatusRequest,
     ListSecretVersionIdsResponse: ListSecretVersionIdsResponse,
 

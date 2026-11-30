@@ -18,30 +18,54 @@ const models = require("./models");
 const AbstractClient = require('../../common/abstract_client')
 const DeleteProtectionRequest = models.DeleteProtectionRequest;
 const ModifyProtectionResourceRequest = models.ModifyProtectionResourceRequest;
+const AbnormalConnectionLimit = models.AbnormalConnectionLimit;
+const AbnormalConnectCondition = models.AbnormalConnectCondition;
 const ProtectionFilter = models.ProtectionFilter;
+const SpeedLimitRules = models.SpeedLimitRules;
 const ModifyProtectionResponse = models.ModifyProtectionResponse;
-const DeleteProtectionResponse = models.DeleteProtectionResponse;
 const ResourceProtection = models.ResourceProtection;
+const ModifyDDoSProtectionPolicyRequest = models.ModifyDDoSProtectionPolicyRequest;
+const DeleteProtectionResponse = models.DeleteProtectionResponse;
+const DescribeDDoSProtectionPolicyRequest = models.DescribeDDoSProtectionPolicyRequest;
+const PacketFilterRule = models.PacketFilterRule;
+const ProtocolBlockingConfig = models.ProtocolBlockingConfig;
+const PacketFilterCondition = models.PacketFilterCondition;
 const ProtectionInfo = models.ProtectionInfo;
+const TagInfo = models.TagInfo;
 const DescribeProtectionResourcesRequest = models.DescribeProtectionResourcesRequest;
+const SizeRange = models.SizeRange;
 const DescribeProtectionsResponse = models.DescribeProtectionsResponse;
 const DDoSUnblockQuota = models.DDoSUnblockQuota;
 const CreateProtectionResponse = models.CreateProtectionResponse;
-const TagInfo = models.TagInfo;
+const DescribeDDoSProtectionPolicyResponse = models.DescribeDDoSProtectionPolicyResponse;
+const DefaultProtectionConfig = models.DefaultProtectionConfig;
 const ResourceInfo = models.ResourceInfo;
-const UnblockResourcesResponse = models.UnblockResourcesResponse;
+const ProtectionPolicy = models.ProtectionPolicy;
 const DescribeProtectionResourcesResponse = models.DescribeProtectionResourcesResponse;
 const DescribeDDoSBlockRecordsResponse = models.DescribeDDoSBlockRecordsResponse;
+const GeoBlockingConfig = models.GeoBlockingConfig;
+const PortACLRule = models.PortACLRule;
+const PacketMatchContent = models.PacketMatchContent;
+const PortRange = models.PortRange;
 const CreateProtectionRequest = models.CreateProtectionRequest;
-const ModifyProtectionResourceResponse = models.ModifyProtectionResourceResponse;
+const DescribeProtectionsRequest = models.DescribeProtectionsRequest;
 const Filter = models.Filter;
+const UnblockResourcesResponse = models.UnblockResourcesResponse;
+const ModifyProtectionResourceResponse = models.ModifyProtectionResourceResponse;
+const PortACLRules = models.PortACLRules;
 const DescribeDDoSBlockRecordsRequest = models.DescribeDDoSBlockRecordsRequest;
+const ConnectionProtectionConfig = models.ConnectionProtectionConfig;
+const TrafficSignatureConfig = models.TrafficSignatureConfig;
+const IPACLRules = models.IPACLRules;
+const IPACLRule = models.IPACLRule;
+const PacketFilterRules = models.PacketFilterRules;
+const ModifyDDoSProtectionPolicyResponse = models.ModifyDDoSProtectionPolicyResponse;
 const DDoSBlockRecord = models.DDoSBlockRecord;
 const ModifyProtectionRequest = models.ModifyProtectionRequest;
 const DescribeResourceProtectionsRequest = models.DescribeResourceProtectionsRequest;
-const DescribeResourceProtectionsResponse = models.DescribeResourceProtectionsResponse;
 const UnblockResourcesRequest = models.UnblockResourcesRequest;
-const DescribeProtectionsRequest = models.DescribeProtectionsRequest;
+const SpeedLimitRule = models.SpeedLimitRule;
+const DescribeResourceProtectionsResponse = models.DescribeResourceProtectionsResponse;
 
 
 /**
@@ -78,6 +102,17 @@ class AntiddosClient extends AbstractClient {
     }
 
     /**
+     * <p>This API is used to query the DDoS Defender protection instance currently bound to a cloud resource by the six-segment resource format.</p>
+     * @param {DescribeResourceProtectionsRequest} req
+     * @param {function(string, DescribeResourceProtectionsResponse):void} cb
+     * @public
+     */
+    DescribeResourceProtections(req, cb) {
+        let resp = new DescribeResourceProtectionsResponse();
+        this.request("DescribeResourceProtections", req, resp, cb);
+    }
+
+    /**
      * <p>This API is used to query the DDoS Defender protection instances that the current account has permission to access by filter conditions, with pagination supported.</p>
      * @param {DescribeProtectionsRequest} req
      * @param {function(string, DescribeProtectionsResponse):void} cb
@@ -111,14 +146,14 @@ class AntiddosClient extends AbstractClient {
     }
 
     /**
-     * <p>This API is used to query the DDoS Defender protection instance currently bound to a cloud resource by the six-segment resource format.</p>
-     * @param {DescribeResourceProtectionsRequest} req
-     * @param {function(string, DescribeResourceProtectionsResponse):void} cb
+     * <p>This API is used to query the details of L3/4 DDoS protection policies under a protection instance by instance ID.</p>
+     * @param {DescribeDDoSProtectionPolicyRequest} req
+     * @param {function(string, DescribeDDoSProtectionPolicyResponse):void} cb
      * @public
      */
-    DescribeResourceProtections(req, cb) {
-        let resp = new DescribeResourceProtectionsResponse();
-        this.request("DescribeResourceProtections", req, resp, cb);
+    DescribeDDoSProtectionPolicy(req, cb) {
+        let resp = new DescribeDDoSProtectionPolicyResponse();
+        this.request("DescribeDDoSProtectionPolicy", req, resp, cb);
     }
 
     /**
@@ -152,6 +187,17 @@ class AntiddosClient extends AbstractClient {
     DescribeProtectionResources(req, cb) {
         let resp = new DescribeProtectionResourcesResponse();
         this.request("DescribeProtectionResources", req, resp, cb);
+    }
+
+    /**
+     * <p>This API is used to modify the L3/4 DDoS protection policy of a protection instance by the protection instance ID.</p>
+     * @param {ModifyDDoSProtectionPolicyRequest} req
+     * @param {function(string, ModifyDDoSProtectionPolicyResponse):void} cb
+     * @public
+     */
+    ModifyDDoSProtectionPolicy(req, cb) {
+        let resp = new ModifyDDoSProtectionPolicyResponse();
+        this.request("ModifyDDoSProtectionPolicy", req, resp, cb);
     }
 
 

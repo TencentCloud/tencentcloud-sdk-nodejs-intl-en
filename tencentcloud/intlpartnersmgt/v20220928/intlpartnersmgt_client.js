@@ -27,6 +27,7 @@ const QueryT1IndirectCustomersDetailRequest = models.QueryT1IndirectCustomersDet
 const CreateAndSendClientInvitationMailResponse = models.CreateAndSendClientInvitationMailResponse;
 const QueryPendingClientsV2Request = models.QueryPendingClientsV2Request;
 const RegionSummaryOverviewItem = models.RegionSummaryOverviewItem;
+const ProductInfo = models.ProductInfo;
 const QuerySubAgentsDetailV2Response = models.QuerySubAgentsDetailV2Response;
 const DescribeCustomerBillDownloadUrlRequest = models.DescribeCustomerBillDownloadUrlRequest;
 const DescribeCustomerUinData = models.DescribeCustomerUinData;
@@ -45,7 +46,7 @@ const QueryCustomerBillingQuotaData = models.QueryCustomerBillingQuotaData;
 const QueryPartnerCreditRequest = models.QueryPartnerCreditRequest;
 const GetTradeConfigListRequest = models.GetTradeConfigListRequest;
 const DescribeBillSummaryByProductRequest = models.DescribeBillSummaryByProductRequest;
-const DescribeBillDownloadUrlRequest = models.DescribeBillDownloadUrlRequest;
+const ModifyClientRemarkResponse = models.ModifyClientRemarkResponse;
 const QueryPartnerCreditResponse = models.QueryPartnerCreditResponse;
 const QueryVoucherListByUinResponse = models.QueryVoucherListByUinResponse;
 const QueryVoucherPoolRequest = models.QueryVoucherPoolRequest;
@@ -62,8 +63,9 @@ const QueryAccountVerificationStatusResponse = models.QueryAccountVerificationSt
 const AllocateCustomerCreditRequest = models.AllocateCustomerCreditRequest;
 const DescribeCustomerOwnVoucherListResponse = models.DescribeCustomerOwnVoucherListResponse;
 const DescribeCustomerOwnCostExplorerSummaryResponse = models.DescribeCustomerOwnCostExplorerSummaryResponse;
-const ModifyClientRemarkResponse = models.ModifyClientRemarkResponse;
+const DescribeBillDownloadUrlRequest = models.DescribeBillDownloadUrlRequest;
 const QueryInvitationInfoData = models.QueryInvitationInfoData;
+const DescribeCustomerOrderResponse = models.DescribeCustomerOrderResponse;
 const DescribeCustomerVoucherUsageDetailsResponse = models.DescribeCustomerVoucherUsageDetailsResponse;
 const DescribeBillSummaryByPayModeRequest = models.DescribeBillSummaryByPayModeRequest;
 const QuerySubAgentsDetailV2Request = models.QuerySubAgentsDetailV2Request;
@@ -130,6 +132,7 @@ const QueryInvitationInfoRequest = models.QueryInvitationInfoRequest;
 const QueryCreditByUinListResponse = models.QueryCreditByUinListResponse;
 const BusinessSummaryOverviewItem = models.BusinessSummaryOverviewItem;
 const ForceQNRequest = models.ForceQNRequest;
+const DescribeCustomerOrderRequest = models.DescribeCustomerOrderRequest;
 const DescribeCustomerInfoRequest = models.DescribeCustomerInfoRequest;
 const QueryPolicyProductListByCodeResponse = models.QueryPolicyProductListByCodeResponse;
 const QueryVoucherListByUinVoucherItem = models.QueryVoucherListByUinVoucherItem;
@@ -139,6 +142,7 @@ const QueryPendingSubAgentsV2Response = models.QueryPendingSubAgentsV2Response;
 const DescribeCustomerBillDetailByDayRequest = models.DescribeCustomerBillDetailByDayRequest;
 const BillDetailData = models.BillDetailData;
 const QueryCustomerBillingQuotaRequest = models.QueryCustomerBillingQuotaRequest;
+const CustomerOrderData = models.CustomerOrderData;
 const DescribeCustomerInfoData = models.DescribeCustomerInfoData;
 const CreateAndSendClientInvitationMailRequest = models.CreateAndSendClientInvitationMailRequest;
 const DimensionPeriodData = models.DimensionPeriodData;
@@ -246,15 +250,15 @@ Resellers/Agents can call this API.
     }
 
     /**
-     * This API is used to query information of second-level resellers in application.
-Invocation Role: Distributor.
-     * @param {QueryPendingSubAgentsV2Request} req
-     * @param {function(string, QueryPendingSubAgentsV2Response):void} cb
+     * This API is used to query the order list of sub-customers.
+Data before November 20, 2026 does not support querying indirect sub-customer data. When querying direct sub-customer data, the data of both direct and indirect sub-customers is included. Second-level resellers are not supported to query sub-customer data.
+     * @param {DescribeCustomerOrderRequest} req
+     * @param {function(string, DescribeCustomerOrderResponse):void} cb
      * @public
      */
-    QueryPendingSubAgentsV2(req, cb) {
-        let resp = new QueryPendingSubAgentsV2Response();
-        this.request("QueryPendingSubAgentsV2", req, resp, cb);
+    DescribeCustomerOrder(req, cb) {
+        let resp = new DescribeCustomerOrderResponse();
+        this.request("DescribeCustomerOrder", req, resp, cb);
     }
 
     /**
@@ -712,6 +716,18 @@ Callable roles: Distributor, Second-level reseller, Reseller
     DescribeBillSummaryByProduct(req, cb) {
         let resp = new DescribeBillSummaryByProductResponse();
         this.request("DescribeBillSummaryByProduct", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query information of second-level resellers in application.
+Invocation Role: Distributor.
+     * @param {QueryPendingSubAgentsV2Request} req
+     * @param {function(string, QueryPendingSubAgentsV2Response):void} cb
+     * @public
+     */
+    QueryPendingSubAgentsV2(req, cb) {
+        let resp = new QueryPendingSubAgentsV2Response();
+        this.request("QueryPendingSubAgentsV2", req, resp, cb);
     }
 
     /**

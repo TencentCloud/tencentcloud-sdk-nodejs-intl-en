@@ -890,6 +890,105 @@ class IPReputation extends  AbstractModel {
 }
 
 /**
+ * Inference probe.
+ * @class
+ */
+class InferenceProbe extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Probe check type.</p><p>Valid values:</p><ul><li>HTTPGet: HTTP GET check</li><li>TCPSocket: TCP socket check</li><li>GRPC: GRPC check</li></ul><p>Default value: HTTPGet</p>
+         * @type {string || null}
+         */
+        this.ProbeType = null;
+
+        /**
+         * <p>HTTP GET request check configuration.</p><p>Input parameter restriction: required when <code>ProbeType</code> is set to <code>HTTPGet</code>.</p><p> The probe is considered healthy when the HTTP response status code is greater than or equal to 200 and less than 400.</p>
+         * @type {InferenceProbeHTTPGetConfig || null}
+         */
+        this.HTTPGet = null;
+
+        /**
+         * <p>TCP socket check configuration.</p><p>Input parameter restriction: required when <code>ProbeType</code> is set to <code>TCPSocket</code>.</p><p>The probe is considered healthy when a TCP connection is successfully established.</p>
+         * @type {InferenceProbeTCPSocketConfig || null}
+         */
+        this.TCPSocket = null;
+
+        /**
+         * <p>GRPC check configuration.</p><p>Input parameter restriction: required when <code>ProbeType</code> is set to <code>GRPC</code>.</p><p>Calls the gRPC health check API. The probe is considered healthy when the response <code>status</code> is <code>SERVING</code>.</p>
+         * @type {InferenceProbeGRPCConfig || null}
+         */
+        this.GRPC = null;
+
+        /**
+         * <p>Initial delay time.</p><p>Valid range: [0, 600]</p><p>Unit: Seconds</p><p>Default value: 0</p>
+         * @type {number || null}
+         */
+        this.InitialDelaySeconds = null;
+
+        /**
+         * <p>Probe interval.</p><p>Valid range: [1, 120]</p><p>Unit: Seconds</p><p>Default value: 10</p>
+         * @type {number || null}
+         */
+        this.PeriodSeconds = null;
+
+        /**
+         * <p>Probe timeout.</p><p>Valid range: [1, 120]</p><p>Unit: Seconds</p><p>Default value: 1</p>
+         * @type {number || null}
+         */
+        this.TimeoutSeconds = null;
+
+        /**
+         * <p>Probe success threshold.</p><p>Valid range: [1, 120]</p><p>Unit: Times</p><p>Default value: 1</p><p>The value is fixed at 1 for startup probes and liveness probes.</p>
+         * @type {number || null}
+         */
+        this.SuccessThreshold = null;
+
+        /**
+         * <p>Probe failure threshold.</p><p>Valid range: [1, 120]</p><p>Unit: Times</p><p>Default value: 3</p>
+         * @type {number || null}
+         */
+        this.FailureThreshold = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ProbeType = 'ProbeType' in params ? params.ProbeType : null;
+
+        if (params.HTTPGet) {
+            let obj = new InferenceProbeHTTPGetConfig();
+            obj.deserialize(params.HTTPGet)
+            this.HTTPGet = obj;
+        }
+
+        if (params.TCPSocket) {
+            let obj = new InferenceProbeTCPSocketConfig();
+            obj.deserialize(params.TCPSocket)
+            this.TCPSocket = obj;
+        }
+
+        if (params.GRPC) {
+            let obj = new InferenceProbeGRPCConfig();
+            obj.deserialize(params.GRPC)
+            this.GRPC = obj;
+        }
+        this.InitialDelaySeconds = 'InitialDelaySeconds' in params ? params.InitialDelaySeconds : null;
+        this.PeriodSeconds = 'PeriodSeconds' in params ? params.PeriodSeconds : null;
+        this.TimeoutSeconds = 'TimeoutSeconds' in params ? params.TimeoutSeconds : null;
+        this.SuccessThreshold = 'SuccessThreshold' in params ? params.SuccessThreshold : null;
+        this.FailureThreshold = 'FailureThreshold' in params ? params.FailureThreshold : null;
+
+    }
+}
+
+/**
  * CreateSecurityAPIService request structure.
  * @class
  */
@@ -2788,7 +2887,7 @@ class CreateInferenceServiceRequest extends  AbstractModel {
         this.Name = null;
 
         /**
-         * <p>Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.</p>
+         * <p>Model service listening port.</p><p>Valid range: [1024, 9999]</p>
          * @type {number || null}
          */
         this.ListenPort = null;
@@ -3885,6 +3984,34 @@ class EdgeKVGetRequest extends  AbstractModel {
         this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
         this.Namespace = 'Namespace' in params ? params.Namespace : null;
         this.Keys = 'Keys' in params ? params.Keys : null;
+
+    }
+}
+
+/**
+ * Configuration of the TCP socket check for the inference probe.
+ * @class
+ */
+class InferenceProbeTCPSocketConfig extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>TCP socket probe port.</p><p>Default value: 0</p><p>If this parameter is left empty or set to <code>0</code>, the service <code>ListenPort</code> is used. If specified, the valid port range is <code>[1024, 9999]</code>.</p>
+         * @type {number || null}
+         */
+        this.Port = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Port = 'Port' in params ? params.Port : null;
 
     }
 }
@@ -14408,142 +14535,148 @@ class ZoneConfig extends  AbstractModel {
         super();
 
         /**
-         * Intelligent acceleration configuration.
+         * <p>Intelligent acceleration configuration.</p>
          * @type {SmartRoutingParameters || null}
          */
         this.SmartRouting = null;
 
         /**
-         * Cache expiration time configuration.
+         * <p>Cache expiration time configuration.</p>
          * @type {CacheConfigParameters || null}
          */
         this.Cache = null;
 
         /**
-         * Browser cache configuration.
+         * <p>Browser cache configuration.</p>
          * @type {MaxAgeParameters || null}
          */
         this.MaxAge = null;
 
         /**
-         * Node cache key configuration.
+         * <p>Node cache key configuration.</p>
          * @type {CacheKeyConfigParameters || null}
          */
         this.CacheKey = null;
 
         /**
-         * Cache pre-refresh configuration.
+         * <p>Cache prefresh configuration.</p>
          * @type {CachePrefreshParameters || null}
          */
         this.CachePrefresh = null;
 
         /**
-         * Offline cache configuration.
+         * <p>Offline cache configuration.</p>
          * @type {OfflineCacheParameters || null}
          */
         this.OfflineCache = null;
 
         /**
-         * Intelligent compression configuration.
+         * <p>Intelligent compression configuration.</p>
          * @type {CompressionParameters || null}
          */
         this.Compression = null;
 
         /**
-         * Forced HTTPS redirect configuration for access protocols.
+         * <p>Forced HTTPS redirect configuration for access protocols.</p>
          * @type {ForceRedirectHTTPSParameters || null}
          */
         this.ForceRedirectHTTPS = null;
 
         /**
-         * HSTS configuration.
+         * <p>HSTS-related configuration.</p>
          * @type {HSTSParameters || null}
          */
         this.HSTS = null;
 
         /**
-         * TLS configuration.
+         * <p>TLS-related configuration.</p>
          * @type {TLSConfigParameters || null}
          */
         this.TLSConfig = null;
 
         /**
-         * OCSP stapling configuration.
+         * <p>OCSP stapling configuration.</p>
          * @type {OCSPStaplingParameters || null}
          */
         this.OCSPStapling = null;
 
         /**
-         * HTTP/2 configuration.
+         * <p>HTTP/2-related configuration.</p>
          * @type {HTTP2Parameters || null}
          */
         this.HTTP2 = null;
 
         /**
-         * QUIC access configuration.
+         * <p>QUIC access configuration.</p>
          * @type {QUICParameters || null}
          */
         this.QUIC = null;
 
         /**
-         * HTTP/2 origin-pull configuration.
+         * <p>HTTP/2 origin-pull configuration.</p>
          * @type {UpstreamHTTP2Parameters || null}
          */
         this.UpstreamHTTP2 = null;
 
         /**
-         * IPv6 access configuration.
+         * <p>IPv6 access configuration.</p>
          * @type {IPv6Parameters || null}
          */
         this.IPv6 = null;
 
         /**
-         * WebSocket configuration.
+         * <p>WebSocket configuration.</p>
          * @type {WebSocketParameters || null}
          */
         this.WebSocket = null;
 
         /**
-         * Configuration for POST request transmission.
+         * <p>POST request transmission configuration.</p>
          * @type {PostMaxSizeParameters || null}
          */
         this.PostMaxSize = null;
 
         /**
-         * Client IP origin-pull request header configuration.
+         * <p>Client IP origin-pull request header configuration.</p>
          * @type {ClientIPHeaderParameters || null}
          */
         this.ClientIPHeader = null;
 
         /**
-         * Configuration of whether to carry the regional information of the client IP during origin-pull.
+         * <p>Configuration of whether to include the region information of the client IP during origin-pull.</p>
          * @type {ClientIPCountryParameters || null}
          */
         this.ClientIPCountry = null;
 
         /**
-         * The gRPC protocol supports configuration.
+         * <p>gRPC protocol support configuration.</p>
          * @type {GrpcParameters || null}
          */
         this.Grpc = null;
 
         /**
-         * Network error log configuration.
+         * <p>Network error logging configuration.</p>
          * @type {NetworkErrorLoggingParameters || null}
          */
         this.NetworkErrorLogging = null;
 
         /**
-         * Acceleration optimization configuration in the Chinese mainland.
+         * <p>Acceleration optimization configuration for the Chinese mainland.</p>
          * @type {AccelerateMainlandParameters || null}
          */
         this.AccelerateMainland = null;
 
         /**
-         * Standard Debug configuration.
+         * <p>Standard Debug configuration.</p>
          * @type {StandardDebugParameters || null}
          */
         this.StandardDebug = null;
+
+        /**
+         * <p>URL normalization configuration.</p>
+         * @type {URLNormalizationParameters || null}
+         */
+        this.URLNormalization = null;
 
     }
 
@@ -14691,6 +14824,12 @@ class ZoneConfig extends  AbstractModel {
             let obj = new StandardDebugParameters();
             obj.deserialize(params.StandardDebug)
             this.StandardDebug = obj;
+        }
+
+        if (params.URLNormalization) {
+            let obj = new URLNormalizationParameters();
+            obj.deserialize(params.URLNormalization)
+            this.URLNormalization = obj;
         }
 
     }
@@ -17438,7 +17577,7 @@ class ModifyInferenceServiceRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Zone ID.</p>
+         * <p>Site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
@@ -17450,37 +17589,37 @@ class ModifyInferenceServiceRequest extends  AbstractModel {
         this.ServiceId = null;
 
         /**
-         * <p>Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.</p>
+         * <p>Port on which the model service listens.</p><p>Value range: [1024, 9999]</p>
          * @type {number || null}
          */
         this.ListenPort = null;
 
         /**
-         * <p>Request path list for the inference service. Supports up to 20 paths.</p>
+         * <p>List of request paths for the inference service. A maximum of 20 paths is supported.</p>
          * @type {Array.<string> || null}
          */
         this.RequestPaths = null;
 
         /**
-         * <p>Container configuration for the inference service. Currently only support setting 1 container.</p>
+         * <p>Container configuration for the inference service. Currently, only one container can be configured.</p>
          * @type {Array.<InferenceContainerConfigForModify> || null}
          */
         this.Containers = null;
 
         /**
-         * <p>Resource configuration of the inference service.</p>
+         * <p>Resource configuration for the inference service.</p>
          * @type {InferenceResourceConfigForModify || null}
          */
         this.ResourceConfig = null;
 
         /**
-         * <p>Inference service affinity configuration</p>
+         * <p>Affinity configuration for the inference service</p>
          * @type {InferenceAffinityConfig || null}
          */
         this.AffinityConfig = null;
 
         /**
-         * <p>Description. Length limit: no more than 60 characters.</p>
+         * <p>Description. The maximum length is 60 characters.</p>
          * @type {string || null}
          */
         this.Description = null;
@@ -21186,48 +21325,24 @@ class DescribeZoneCustomVariablesRequest extends  AbstractModel {
 }
 
 /**
- * ModifyCustomErrorPage request structure.
+ * Configuration of the gRPC check for the inference probe.
  * @class
  */
-class ModifyCustomErrorPageRequest extends  AbstractModel {
+class InferenceProbeGRPCConfig extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>ID of the custom response page.</p>
-         * @type {string || null}
+         * <p>Probe port</p><p>Default value: 0</p><p>If this parameter is left empty or set to <code>0</code>, the service <code>ListenPort</code> is used. If specified, the valid port range is <code>[1024, 9999]</code>.</p>
+         * @type {number || null}
          */
-        this.PageId = null;
+        this.Port = null;
 
         /**
-         * <p>Zone ID.</p>
+         * <p>Probe service name.</p><p>Input limit: Up to 256 characters.</p><p>If not specified, the default behavior defined by gRPC is used.</p>
          * @type {string || null}
          */
-        this.ZoneId = null;
-
-        /**
-         * <p>Custom response page name, which must contain 2 to 60 characters.</p>
-         * @type {string || null}
-         */
-        this.Name = null;
-
-        /**
-         * <p>Describe the custom response page. The described content should be no more than 60 characters.</p>
-         * @type {string || null}
-         */
-        this.Description = null;
-
-        /**
-         * <p>Custom response page type, with values:</p><ul><li>text/html</li><li>application/json</li><li>plain/text</li><li>text/xml</li><li>text/css</li><li>text/javascript</li><li>application/javascript</li><li>text/markdown</li></ul>
-         * @type {string || null}
-         */
-        this.ContentType = null;
-
-        /**
-         * <p>Custom response page content. The content should be no more than 16KB.</p>
-         * @type {string || null}
-         */
-        this.Content = null;
+        this.Service = null;
 
     }
 
@@ -21238,12 +21353,8 @@ class ModifyCustomErrorPageRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.PageId = 'PageId' in params ? params.PageId : null;
-        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
-        this.Name = 'Name' in params ? params.Name : null;
-        this.Description = 'Description' in params ? params.Description : null;
-        this.ContentType = 'ContentType' in params ? params.ContentType : null;
-        this.Content = 'Content' in params ? params.Content : null;
+        this.Port = 'Port' in params ? params.Port : null;
+        this.Service = 'Service' in params ? params.Service : null;
 
     }
 }
@@ -22261,6 +22372,41 @@ class DescribeSecurityAPIServiceResponse extends  AbstractModel {
             }
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Configuration of the HTTP GET request for the inference probe.
+ * @class
+ */
+class InferenceProbeHTTPGetConfig extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>HTTP probe path.</p><p>Format: must start with <code>/</code> and can contain up to 256 characters.</p><p>Default value: <code>/health</code></p>
+         * @type {string || null}
+         */
+        this.Path = null;
+
+        /**
+         * <p>HTTP probe port.</p><p>If this parameter is left empty or set to <code>0</code>, the service <code>ListenPort</code> is used. If specified, the valid port range is <code>[1024, 9999]</code>.</p>
+         * @type {number || null}
+         */
+        this.Port = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Path = 'Path' in params ? params.Path : null;
+        this.Port = 'Port' in params ? params.Port : null;
 
     }
 }
@@ -25268,6 +25414,69 @@ class AccountProtectionSettings extends  AbstractModel {
 }
 
 /**
+ * ModifyCustomErrorPage request structure.
+ * @class
+ */
+class ModifyCustomErrorPageRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>ID of the custom response page.</p>
+         * @type {string || null}
+         */
+        this.PageId = null;
+
+        /**
+         * <p>Zone ID.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Custom response page name, which must contain 2 to 60 characters.</p>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Describe the custom response page. The described content should be no more than 60 characters.</p>
+         * @type {string || null}
+         */
+        this.Description = null;
+
+        /**
+         * <p>Custom response page type, with values:</p><ul><li>text/html</li><li>application/json</li><li>plain/text</li><li>text/xml</li><li>text/css</li><li>text/javascript</li><li>application/javascript</li><li>text/markdown</li></ul>
+         * @type {string || null}
+         */
+        this.ContentType = null;
+
+        /**
+         * <p>Custom response page content. The content should be no more than 16KB.</p>
+         * @type {string || null}
+         */
+        this.Content = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.PageId = 'PageId' in params ? params.PageId : null;
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.Name = 'Name' in params ? params.Name : null;
+        this.Description = 'Description' in params ? params.Description : null;
+        this.ContentType = 'ContentType' in params ? params.ContentType : null;
+        this.Content = 'Content' in params ? params.Content : null;
+
+    }
+}
+
+/**
  * ModifyOriginACL response structure.
  * @class
  */
@@ -25324,7 +25533,7 @@ class VerifyOwnershipRequest extends  AbstractModel {
 }
 
 /**
- * Parameter modification for the inference service container configuration.
+ * Modification parameters for the inference service container configuration.
  * @class
  */
 class InferenceContainerConfigForModify extends  AbstractModel {
@@ -25332,28 +25541,34 @@ class InferenceContainerConfigForModify extends  AbstractModel {
         super();
 
         /**
-         * <p>Image type. Valid values: <li>TCR: an image from Tencent Cloud container mirroring service.</li></p>
+         * <p>Image type. Valid values: <li>TCR: Image from Tencent Cloud Container Registry.</li></p>
          * @type {string || null}
          */
         this.ImageType = null;
 
         /**
-         * <p>TCR image repository info. Required when ImageType is TCR.</p>
+         * <p>TCR image repository information. Required when ImageType is TCR.</p>
          * @type {InferenceTCRRepositoryConfig || null}
          */
         this.TcrRepositoryConfig = null;
 
         /**
-         * <p>Command executed at container startup. If left empty, the image's Entrypoint/CMD is used by default. Supports up to 1024 characters.</p>
+         * <p>Command executed at container startup. If not specified, the Entrypoint/CMD of the image is used by default. A maximum of 1024 characters is supported.</p>
          * @type {string || null}
          */
         this.StartupCommand = null;
 
         /**
-         * <p>Environment variables of the container runtime. Supports up to 10 variables.</p>
+         * <p>Environment variables for the container runtime. A maximum of 50 variables is supported.</p>
          * @type {Array.<InferenceEnvironmentVariable> || null}
          */
         this.EnvironmentVariables = null;
+
+        /**
+         * <p>Container health check configuration.</p>
+         * @type {InferenceHealthCheckConfig || null}
+         */
+        this.HealthCheckConfig = null;
 
     }
 
@@ -25380,6 +25595,12 @@ class InferenceContainerConfigForModify extends  AbstractModel {
                 obj.deserialize(params.EnvironmentVariables[z]);
                 this.EnvironmentVariables.push(obj);
             }
+        }
+
+        if (params.HealthCheckConfig) {
+            let obj = new InferenceHealthCheckConfig();
+            obj.deserialize(params.HealthCheckConfig)
+            this.HealthCheckConfig = obj;
         }
 
     }
@@ -31200,7 +31421,7 @@ class LogItem extends  AbstractModel {
 }
 
 /**
- * Parameter modification for inference service resource configuration.
+ * Modification parameters for the inference service resource configuration.
  * @class
  */
 class InferenceResourceConfigForModify extends  AbstractModel {
@@ -31208,31 +31429,31 @@ class InferenceResourceConfigForModify extends  AbstractModel {
         super();
 
         /**
-         * <p>Scaling method. Valid values: <li>Auto: automatically adjust the number of instances based on request volume;</li><li>Manual: manually set a fixed number of instances.</li></p>
+         * <p>Scaling method. Valid values: <li>Auto: Automatically adjusts the number of instances based on the request volume;</li><li>Manual: Manually sets a fixed number of instances.</li></p>
          * @type {string || null}
          */
         this.ScalingMode = null;
 
         /**
-         * <p>Automatic scaling configuration for the inference service. Required when ScalingMode is Auto.</p>
+         * <p>Auto scaling configuration for the inference service. Required when ScalingMode is Auto.</p>
          * @type {InferenceAutoScalingConfig || null}
          */
         this.AutoScalingConfig = null;
 
         /**
-         * <p>Inference service manual setting instance configuration. Required when ScalingMode is Manual.</p>
+         * <p>Manual instance configuration for the inference service. Required when ScalingMode is Manual.</p>
          * @type {InferenceManualInstanceConfig || null}
          */
         this.ManualInstanceConfig = null;
 
         /**
-         * <p>Concurrency of a single instance. Default value: 1.</p>
+         * <p>Number of concurrent requests per instance. Default value: 1.</p>
          * @type {number || null}
          */
         this.Concurrency = null;
 
         /**
-         * <p>Hardware resource configuration of the inference service.</p>
+         * <p>Hardware resource configuration for the inference service.</p>
          * @type {InferenceHardwareConfigForModify || null}
          */
         this.HardwareConfig = null;
@@ -33667,6 +33888,63 @@ class ExceptUserRuleScope extends  AbstractModel {
                 obj.deserialize(params.SkipConditions[z]);
                 this.SkipConditions.push(obj);
             }
+        }
+
+    }
+}
+
+/**
+ * Edge inference health check configuration.
+ * @class
+ */
+class InferenceHealthCheckConfig extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Startup probe.</p><p>If not specified, no startup probe check is configured.</p>
+         * @type {InferenceProbe || null}
+         */
+        this.StartupProbe = null;
+
+        /**
+         * <p>Liveness probe.</p><p>If not specified, no liveness probe check is configured.</p>
+         * @type {InferenceProbe || null}
+         */
+        this.LivenessProbe = null;
+
+        /**
+         * <p>Readiness probe.</p><p>If not specified, no readiness probe check is configured.</p>
+         * @type {InferenceProbe || null}
+         */
+        this.ReadinessProbe = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.StartupProbe) {
+            let obj = new InferenceProbe();
+            obj.deserialize(params.StartupProbe)
+            this.StartupProbe = obj;
+        }
+
+        if (params.LivenessProbe) {
+            let obj = new InferenceProbe();
+            obj.deserialize(params.LivenessProbe)
+            this.LivenessProbe = obj;
+        }
+
+        if (params.ReadinessProbe) {
+            let obj = new InferenceProbe();
+            obj.deserialize(params.ReadinessProbe)
+            this.ReadinessProbe = obj;
         }
 
     }
@@ -42421,6 +42699,12 @@ class InferenceContainerConfig extends  AbstractModel {
          */
         this.EnvironmentVariables = null;
 
+        /**
+         * <p>Container health check configuration.</p>
+         * @type {InferenceHealthCheckConfig || null}
+         */
+        this.HealthCheckConfig = null;
+
     }
 
     /**
@@ -42446,6 +42730,12 @@ class InferenceContainerConfig extends  AbstractModel {
                 obj.deserialize(params.EnvironmentVariables[z]);
                 this.EnvironmentVariables.push(obj);
             }
+        }
+
+        if (params.HealthCheckConfig) {
+            let obj = new InferenceHealthCheckConfig();
+            obj.deserialize(params.HealthCheckConfig)
+            this.HealthCheckConfig = obj;
         }
 
     }
@@ -44399,7 +44689,7 @@ class RuleEngineSubRule extends  AbstractModel {
 }
 
 /**
- * Parameter modification for the configured resource hardware of the inference service.
+ * Modification parameters for the inference service resource hardware configuration.
  * @class
  */
 class InferenceHardwareConfigForModify extends  AbstractModel {
@@ -44407,19 +44697,19 @@ class InferenceHardwareConfigForModify extends  AbstractModel {
         super();
 
         /**
-         * <p>CPU cores per instance allocation for the inference service. Currently only support integer values.</p><p>If left blank, no modification will be made.</p>
+         * <p>Number of CPU cores allocated to a single instance of the inference service. Currently, only integer values are supported.</p><p>If not specified, no modification is made.</p>
          * @type {number || null}
          */
         this.CPUNum = null;
 
         /**
-         * <p>Memory size allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If left blank, no modification is made; if filled, it must be an integral multiple of <code>1024</code>.</p>
+         * <p>Memory size allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If not specified, no modification is made. If specified, it must be an integer multiple of <code>1024</code>.</p>
          * @type {number || null}
          */
         this.MemSize = null;
 
         /**
-         * <p>Temporary disk space allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If left blank, no modification is made; if filled, it must be an integral multiple of <code>1024</code>.</p>
+         * <p>Ephemeral disk size allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If not specified, no modification is made. If specified, it must be an integer multiple of <code>1024</code>.</p>
          * @type {number || null}
          */
         this.DiskSize = null;
@@ -46575,7 +46865,7 @@ When the value of Name is body_depth, Values only support passing in a single va
 }
 
 /**
- * Inference service information.
+ * Information about the inference service.
  * @class
  */
 class InferenceService extends  AbstractModel {
@@ -46583,79 +46873,85 @@ class InferenceService extends  AbstractModel {
         super();
 
         /**
-         * Inference service ID.
+         * <p>Inference service ID.</p>
          * @type {string || null}
          */
         this.ServiceId = null;
 
         /**
-         * Name of the inference service.
+         * <p>Inference service name.</p>
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * Description information.
+         * <p>Description.</p>
          * @type {string || null}
          */
         this.Description = null;
 
         /**
-         * Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.
+         * <p>Model service listening port.</p><p>Value range: [1024, 9999]</p>
          * @type {number || null}
          */
         this.ListenPort = null;
 
         /**
-         * Request path list for the inference service. Supports up to 20 paths.
+         * <p>List of request paths for the inference service. A maximum of 20 paths is supported.</p>
          * @type {Array.<string> || null}
          */
         this.RequestPaths = null;
 
         /**
-         * Container configuration of the inference service.
+         * <p>Container configuration of the inference service.</p>
          * @type {Array.<InferenceContainerConfig> || null}
          */
         this.Containers = null;
 
         /**
-         * Resource configuration of the inference service.
+         * <p>Resource configuration of the inference service.</p>
          * @type {InferenceResourceConfig || null}
          */
         this.ResourceConfig = null;
 
         /**
-         * Status of the inference service, including the following: <li>Deploying: deployment in progress;</li><li>Running: running;</li><li>Stopping: stopping;</li><li>Stopped: stopped;</li><li>Exception: exception;</li><li>Banned: banned.</li>
+         * <p>Affinity configuration of the inference service.</p>
+         * @type {InferenceAffinityConfig || null}
+         */
+        this.AffinityConfig = null;
+
+        /**
+         * <p>Inference service status, including the following: <li>Deploying: Deploying;</li><li>Running: Running;</li><li>Stopping: Stopping;</li><li>Stopped: Stopped;</li><li>Exception: Exception;</li><li>Banned: Banned.</li></p>
          * @type {string || null}
          */
         this.Status = null;
 
         /**
-         * Scaling status. Valid values: <li>Normal: running steadily with no scaling operation in progress;</li><li>ScalingOut: scaling out;</li><li>ScalingIn: scaling in.</li>
+         * <p>Scaling status. Valid values: <li>Normal: Running stably, with no ongoing scaling operations;</li><li>ScalingOut: Scaling out;</li><li>ScalingIn: Scaling in.</li></p>
          * @type {string || null}
          */
         this.ScalingStatus = null;
 
         /**
-         * Number of currently running instances.
+         * <p>Number of currently running instances.</p>
          * @type {number || null}
          */
         this.CurrentInstanceCount = null;
 
         /**
-         * Inference access address. You can access the underlying model for reasoning via links.
+         * <p>Inference access address. You can access the underlying model for inference through this link.</p>
          * @type {string || null}
          */
         this.InferenceURL = null;
 
         /**
-         * Creation time in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+         * <p>Creation time, in <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format</a>.</p>
          * @type {string || null}
          */
         this.CreateTime = null;
 
         /**
-         * Last modification time in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+         * <p>Last modified time, in <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format</a>.</p>
          * @type {string || null}
          */
         this.UpdateTime = null;
@@ -46688,6 +46984,12 @@ class InferenceService extends  AbstractModel {
             let obj = new InferenceResourceConfig();
             obj.deserialize(params.ResourceConfig)
             this.ResourceConfig = obj;
+        }
+
+        if (params.AffinityConfig) {
+            let obj = new InferenceAffinityConfig();
+            obj.deserialize(params.AffinityConfig)
+            this.AffinityConfig = obj;
         }
         this.Status = 'Status' in params ? params.Status : null;
         this.ScalingStatus = 'ScalingStatus' in params ? params.ScalingStatus : null;
@@ -48044,6 +48346,55 @@ Import up to 100 site IDs. To query data of all sites under the Tencent Cloud ro
 }
 
 /**
+ * URL normalization configuration parameters.
+ * @class
+ */
+class URLNormalizationParameters extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Indicates whether to enable URL normalization.</p><p>Valid values:</p><ul><li>on: Enables URL normalization.</li><li>off: Disables URL normalization.</li></ul><p>After it is enabled, client requests are normalized according to RFC-3986 when they arrive at the edge node. The rule engine, cache purge and prefetch, and security protection are all based on the normalized URL. It takes effect for both client access and origin-pull requests. Token authentication calculation still uses the URL before normalization. When the value of Switch is on, you need to set the URL normalization behavior (whether to enable converting backslashes to forward slashes ConvertBackslashesToForwardSlashes, whether to enable merging consecutive forward slashes CollapseConsecutiveSlashes, and whether to enable percent-encoding request parameters PercentEncodeRequestParams).</p>
+         * @type {string || null}
+         */
+        this.Switch = null;
+
+        /**
+         * <p>Indicates whether to convert backslashes to forward slashes.</p><p>Valid values:</p><ul><li>on: Converts backslashes to forward slashes.</li><li>off: Does not convert backslashes to forward slashes.</li></ul><p>Default value: off</p><p>This field is a URL normalization behavior. To enable converting backslashes to forward slashes, you need to enable URL normalization, that is, set Switch to on.</p>
+         * @type {string || null}
+         */
+        this.ConvertBackslashesToForwardSlashes = null;
+
+        /**
+         * <p>Indicates whether to merge consecutive forward slashes.</p><p>Valid values:</p><ul><li>on: Merges consecutive forward slashes.</li><li>off: Does not merge consecutive forward slashes.</li></ul><p>Default value: off</p><p>This field is a URL normalization behavior. To enable merging consecutive forward slashes, you need to enable URL normalization, that is, set Switch to on.</p>
+         * @type {string || null}
+         */
+        this.CollapseConsecutiveSlashes = null;
+
+        /**
+         * <p>Indicates whether to enable percent-encoding for request parameters.</p><p>Valid values:</p><ul><li>on: Enables percent-encoding for request parameters.</li><li>off: Does not enable percent-encoding for request parameters.</li></ul><p>Default value: off</p><p>This field is a URL normalization behavior. To enable percent-encoding for request parameters, you need to enable URL normalization, that is, set Switch to on.</p>
+         * @type {string || null}
+         */
+        this.PercentEncodeRequestParams = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Switch = 'Switch' in params ? params.Switch : null;
+        this.ConvertBackslashesToForwardSlashes = 'ConvertBackslashesToForwardSlashes' in params ? params.ConvertBackslashesToForwardSlashes : null;
+        this.CollapseConsecutiveSlashes = 'CollapseConsecutiveSlashes' in params ? params.CollapseConsecutiveSlashes : null;
+        this.PercentEncodeRequestParams = 'PercentEncodeRequestParams' in params ? params.PercentEncodeRequestParams : null;
+
+    }
+}
+
+/**
  * DescribeTimingL4Data response structure.
  * @class
  */
@@ -48759,6 +49110,7 @@ module.exports = {
     DescribeWebSecurityTemplatesRequest: DescribeWebSecurityTemplatesRequest,
     SecurityAction: SecurityAction,
     IPReputation: IPReputation,
+    InferenceProbe: InferenceProbe,
     CreateSecurityAPIServiceRequest: CreateSecurityAPIServiceRequest,
     RateLimitingRules: RateLimitingRules,
     DescribeMultiPathGatewayLineRequest: DescribeMultiPathGatewayLineRequest,
@@ -48815,6 +49167,7 @@ module.exports = {
     WebSocket: WebSocket,
     ModifyAccelerationDomainRequest: ModifyAccelerationDomainRequest,
     EdgeKVGetRequest: EdgeKVGetRequest,
+    InferenceProbeTCPSocketConfig: InferenceProbeTCPSocketConfig,
     ModifyContentIdentifierResponse: ModifyContentIdentifierResponse,
     DeleteEdgeKVNamespaceResponse: DeleteEdgeKVNamespaceResponse,
     DeleteSecurityAPIServiceResponse: DeleteSecurityAPIServiceResponse,
@@ -49134,7 +49487,7 @@ module.exports = {
     FunctionReplica: FunctionReplica,
     TimingDataItem: TimingDataItem,
     DescribeZoneCustomVariablesRequest: DescribeZoneCustomVariablesRequest,
-    ModifyCustomErrorPageRequest: ModifyCustomErrorPageRequest,
+    InferenceProbeGRPCConfig: InferenceProbeGRPCConfig,
     ModifyFunctionRuleResponse: ModifyFunctionRuleResponse,
     ModifyFunctionReplicaResponse: ModifyFunctionReplicaResponse,
     DescribeL7AccRulesRequest: DescribeL7AccRulesRequest,
@@ -49156,6 +49509,7 @@ module.exports = {
     DescribeIdentificationsRequest: DescribeIdentificationsRequest,
     ModifyHostsCertificateResponse: ModifyHostsCertificateResponse,
     DescribeSecurityAPIServiceResponse: DescribeSecurityAPIServiceResponse,
+    InferenceProbeHTTPGetConfig: InferenceProbeHTTPGetConfig,
     CreateAccelerationDomainRequest: CreateAccelerationDomainRequest,
     BotRatings: BotRatings,
     ReferenceHolder: ReferenceHolder,
@@ -49214,6 +49568,7 @@ module.exports = {
     CustomEndpoint: CustomEndpoint,
     WebSecurityTemplates: WebSecurityTemplates,
     AccountProtectionSettings: AccountProtectionSettings,
+    ModifyCustomErrorPageRequest: ModifyCustomErrorPageRequest,
     ModifyOriginACLResponse: ModifyOriginACLResponse,
     VerifyOwnershipRequest: VerifyOwnershipRequest,
     InferenceContainerConfigForModify: InferenceContainerConfigForModify,
@@ -49370,6 +49725,7 @@ module.exports = {
     DropPageConfig: DropPageConfig,
     DescribeSecurityIPGroupInfoRequest: DescribeSecurityIPGroupInfoRequest,
     ExceptUserRuleScope: ExceptUserRuleScope,
+    InferenceHealthCheckConfig: InferenceHealthCheckConfig,
     CreateLogAnalysisDownloadTaskRequest: CreateLogAnalysisDownloadTaskRequest,
     PartialModule: PartialModule,
     DescribeZoneConfigImportResultRequest: DescribeZoneConfigImportResultRequest,
@@ -49653,6 +50009,7 @@ module.exports = {
     DescribeAccelerationDomainsRequest: DescribeAccelerationDomainsRequest,
     CreateDnsRecordResponse: CreateDnsRecordResponse,
     DescribeTimingL4DataRequest: DescribeTimingL4DataRequest,
+    URLNormalizationParameters: URLNormalizationParameters,
     DescribeTimingL4DataResponse: DescribeTimingL4DataResponse,
     CNAMEDetail: CNAMEDetail,
     OriginAuthenticationParameters: OriginAuthenticationParameters,

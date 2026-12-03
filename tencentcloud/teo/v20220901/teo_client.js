@@ -34,6 +34,7 @@ const RenewFlag = models.RenewFlag;
 const DescribeWebSecurityTemplatesRequest = models.DescribeWebSecurityTemplatesRequest;
 const SecurityAction = models.SecurityAction;
 const IPReputation = models.IPReputation;
+const InferenceProbe = models.InferenceProbe;
 const CreateSecurityAPIServiceRequest = models.CreateSecurityAPIServiceRequest;
 const RateLimitingRules = models.RateLimitingRules;
 const DescribeMultiPathGatewayLineRequest = models.DescribeMultiPathGatewayLineRequest;
@@ -90,6 +91,7 @@ const SlowPostConfig = models.SlowPostConfig;
 const WebSocket = models.WebSocket;
 const ModifyAccelerationDomainRequest = models.ModifyAccelerationDomainRequest;
 const EdgeKVGetRequest = models.EdgeKVGetRequest;
+const InferenceProbeTCPSocketConfig = models.InferenceProbeTCPSocketConfig;
 const ModifyContentIdentifierResponse = models.ModifyContentIdentifierResponse;
 const DeleteEdgeKVNamespaceResponse = models.DeleteEdgeKVNamespaceResponse;
 const DeleteSecurityAPIServiceResponse = models.DeleteSecurityAPIServiceResponse;
@@ -409,7 +411,7 @@ const CreateJustInTimeTranscodeTemplateRequest = models.CreateJustInTimeTranscod
 const FunctionReplica = models.FunctionReplica;
 const TimingDataItem = models.TimingDataItem;
 const DescribeZoneCustomVariablesRequest = models.DescribeZoneCustomVariablesRequest;
-const ModifyCustomErrorPageRequest = models.ModifyCustomErrorPageRequest;
+const InferenceProbeGRPCConfig = models.InferenceProbeGRPCConfig;
 const ModifyFunctionRuleResponse = models.ModifyFunctionRuleResponse;
 const ModifyFunctionReplicaResponse = models.ModifyFunctionReplicaResponse;
 const DescribeL7AccRulesRequest = models.DescribeL7AccRulesRequest;
@@ -431,6 +433,7 @@ const DescribeL4ProxyRequest = models.DescribeL4ProxyRequest;
 const DescribeIdentificationsRequest = models.DescribeIdentificationsRequest;
 const ModifyHostsCertificateResponse = models.ModifyHostsCertificateResponse;
 const DescribeSecurityAPIServiceResponse = models.DescribeSecurityAPIServiceResponse;
+const InferenceProbeHTTPGetConfig = models.InferenceProbeHTTPGetConfig;
 const CreateAccelerationDomainRequest = models.CreateAccelerationDomainRequest;
 const BotRatings = models.BotRatings;
 const ReferenceHolder = models.ReferenceHolder;
@@ -489,6 +492,7 @@ const ClientAttestationRule = models.ClientAttestationRule;
 const CustomEndpoint = models.CustomEndpoint;
 const WebSecurityTemplates = models.WebSecurityTemplates;
 const AccountProtectionSettings = models.AccountProtectionSettings;
+const ModifyCustomErrorPageRequest = models.ModifyCustomErrorPageRequest;
 const ModifyOriginACLResponse = models.ModifyOriginACLResponse;
 const VerifyOwnershipRequest = models.VerifyOwnershipRequest;
 const InferenceContainerConfigForModify = models.InferenceContainerConfigForModify;
@@ -645,6 +649,7 @@ const DescribeSecurityJSInjectionRuleRequest = models.DescribeSecurityJSInjectio
 const DropPageConfig = models.DropPageConfig;
 const DescribeSecurityIPGroupInfoRequest = models.DescribeSecurityIPGroupInfoRequest;
 const ExceptUserRuleScope = models.ExceptUserRuleScope;
+const InferenceHealthCheckConfig = models.InferenceHealthCheckConfig;
 const CreateLogAnalysisDownloadTaskRequest = models.CreateLogAnalysisDownloadTaskRequest;
 const PartialModule = models.PartialModule;
 const DescribeZoneConfigImportResultRequest = models.DescribeZoneConfigImportResultRequest;
@@ -928,6 +933,7 @@ const ModifySecurityClientAttesterRequest = models.ModifySecurityClientAttesterR
 const DescribeAccelerationDomainsRequest = models.DescribeAccelerationDomainsRequest;
 const CreateDnsRecordResponse = models.CreateDnsRecordResponse;
 const DescribeTimingL4DataRequest = models.DescribeTimingL4DataRequest;
+const URLNormalizationParameters = models.URLNormalizationParameters;
 const DescribeTimingL4DataResponse = models.DescribeTimingL4DataResponse;
 const CNAMEDetail = models.CNAMEDetail;
 const OriginAuthenticationParameters = models.OriginAuthenticationParameters;
@@ -2726,7 +2732,7 @@ For rule-level custom variable related operations, call the CreateL7AccRules or 
     }
 
     /**
-     * Modify an inference service to support updates to the listening port, request path, container image, resource configuration, and description. Only passed parameters will be modified, while unpassed parameters remain unchanged.
+     * This API is used to modify an inference service, including the listening port, request path, container image, resource configuration, and description. Only the parameters passed in are modified, and the parameters not passed in remain unchanged.
      * @param {ModifyInferenceServiceRequest} req
      * @param {function(string, ModifyInferenceServiceResponse):void} cb
      * @public

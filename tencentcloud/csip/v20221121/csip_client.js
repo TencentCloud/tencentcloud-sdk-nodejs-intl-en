@@ -831,6 +831,7 @@ const DescribeDspmSyncUsersStatusResponse = models.DescribeDspmSyncUsersStatusRe
 const DescribeSearchBugInfoRequest = models.DescribeSearchBugInfoRequest;
 const DescribeBaselinePolicyNameExistAppidListResponse = models.DescribeBaselinePolicyNameExistAppidListResponse;
 const DescribeOrganizationUserInfoResponse = models.DescribeOrganizationUserInfoResponse;
+const DescribeCWPMachinePortsResponse = models.DescribeCWPMachinePortsResponse;
 const DspmIdentifyRuleDetail = models.DspmIdentifyRuleDetail;
 const VulSpreadTrend = models.VulSpreadTrend;
 const CreateBaselineAggregatedItemExportJobResponse = models.CreateBaselineAggregatedItemExportJobResponse;
@@ -1194,6 +1195,7 @@ const DescribeCSPMPayInfoResponse = models.DescribeCSPMPayInfoResponse;
 const UserAKInfo = models.UserAKInfo;
 const MachineDetail = models.MachineDetail;
 const DescribeProcessDaemonHostRequest = models.DescribeProcessDaemonHostRequest;
+const MachinePort = models.MachinePort;
 const ModifyNetAttackSettingResponse = models.ModifyNetAttackSettingResponse;
 const AttackStageCount = models.AttackStageCount;
 const BaselinePolicySubCategoryConf = models.BaselinePolicySubCategoryConf;
@@ -1278,6 +1280,7 @@ const DescribeSandboxACLRuleListResponse = models.DescribeSandboxACLRuleListResp
 const DescribeSkillScanAlertListResponse = models.DescribeSkillScanAlertListResponse;
 const DescribeMachineGeneralRequest = models.DescribeMachineGeneralRequest;
 const DescribeHostVulItemVPRInfoRequest = models.DescribeHostVulItemVPRInfoRequest;
+const MachineBaseInfo = models.MachineBaseInfo;
 const LicenseBindTaskDetail = models.LicenseBindTaskDetail;
 const StopProcessDaemonResponse = models.StopProcessDaemonResponse;
 const BatchModifyImageVulWhitelistResponse = models.BatchModifyImageVulWhitelistResponse;
@@ -1698,6 +1701,7 @@ const DescribeAIAnalysisHistoryRequest = models.DescribeAIAnalysisHistoryRequest
 const ModifyAssetCoreAttributeResponse = models.ModifyAssetCoreAttributeResponse;
 const CreateDspmAssetsExportJobRequest = models.CreateDspmAssetsExportJobRequest;
 const ModifyDspmLogDeliveryTypeRequest = models.ModifyDspmLogDeliveryTypeRequest;
+const DescribeCWPMachinePortsRequest = models.DescribeCWPMachinePortsRequest;
 const DescribeGatewayAssetsRequest = models.DescribeGatewayAssetsRequest;
 const DeleteAssetFilterViewResponse = models.DeleteAssetFilterViewResponse;
 const DescribeRiskCallRecordRequest = models.DescribeRiskCallRecordRequest;
@@ -9370,6 +9374,17 @@ Create an AI scheduled task by entering the task name, prompt content, and trigg
     DescribeBaselineUserWeakPasswordConf(req, cb) {
         let resp = new DescribeBaselineUserWeakPasswordConfResponse();
         this.request("DescribeBaselineUserWeakPasswordConf", req, resp, cb);
+    }
+
+    /**
+     * Host asset fingerprint - port
+     * @param {DescribeCWPMachinePortsRequest} req
+     * @param {function(string, DescribeCWPMachinePortsResponse):void} cb
+     * @public
+     */
+    DescribeCWPMachinePorts(req, cb) {
+        let resp = new DescribeCWPMachinePortsResponse();
+        this.request("DescribeCWPMachinePorts", req, resp, cb);
     }
 
     /**

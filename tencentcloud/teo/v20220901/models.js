@@ -25938,7 +25938,7 @@ If this field is not specified, the default value 'none' will be used.
         this.ClientCertInfo = null;
 
         /**
-         * Used to enable or disable origin-pull mutual authentication and origin certificate verification respectively. Off by default. Leave blank to indicate retaining the original configuration. The origin-pull mutual authentication configuration is currently in internal allowlist testing. If needed, contact us (https://www.tencentcloud.com/online?from_cn_redirect=1-service).
+         * Used to enable or disable origin-pull mutual authentication and origin certificate verification respectively. Off by default. Leave blank to indicate retaining the original configuration. The origin-pull mutual authentication configuration is currently in internal allowlist testing. If needed, [contact us](https://www.tencentcloud.com/contact-us).
          * @type {UpstreamCertInfo || null}
          */
         this.UpstreamCertInfo = null;

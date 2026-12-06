@@ -16,10 +16,13 @@
  */
 const models = require("./models");
 const AbstractClient = require('../../common/abstract_client')
+const CreateSubtitleTemplateResponse = models.CreateSubtitleTemplateResponse;
 const CreateLiveSnapshotRuleRequest = models.CreateLiveSnapshotRuleRequest;
 const BillDataInfo = models.BillDataInfo;
+const ModifyCustomDictTemplateResponse = models.ModifyCustomDictTemplateResponse;
 const EnableLiveDomainResponse = models.EnableLiveDomainResponse;
 const DescribeUploadStreamNumsResponse = models.DescribeUploadStreamNumsResponse;
+const DescribeSubtitleTemplateResponse = models.DescribeSubtitleTemplateResponse;
 const HlsSpecialParam = models.HlsSpecialParam;
 const TranscodeTotalInfo = models.TranscodeTotalInfo;
 const StopRecordTaskResponse = models.StopRecordTaskResponse;
@@ -27,10 +30,11 @@ const DescribeDeliverBandwidthListResponse = models.DescribeDeliverBandwidthList
 const DeleteLiveRecordRuleRequest = models.DeleteLiveRecordRuleRequest;
 const ResumeLiveStreamRequest = models.ResumeLiveStreamRequest;
 const DeleteLiveTranscodeTemplateResponse = models.DeleteLiveTranscodeTemplateResponse;
-const FlvSpecialParam = models.FlvSpecialParam;
+const DescribeSubtitleTemplatesRequest = models.DescribeSubtitleTemplatesRequest;
 const DescribeBillBandwidthAndFluxListResponse = models.DescribeBillBandwidthAndFluxListResponse;
 const CreateScreenshotTaskResponse = models.CreateScreenshotTaskResponse;
 const DeleteLiveCallbackRuleResponse = models.DeleteLiveCallbackRuleResponse;
+const UnBindLiveDomainCertRequest = models.UnBindLiveDomainCertRequest;
 const ResumeDelayLiveStreamRequest = models.ResumeDelayLiveStreamRequest;
 const DescribeLiveStreamPublishedListRequest = models.DescribeLiveStreamPublishedListRequest;
 const DescribeLiveCallbackTemplateResponse = models.DescribeLiveCallbackTemplateResponse;
@@ -60,9 +64,11 @@ const DescribeLivePlayAuthKeyResponse = models.DescribeLivePlayAuthKeyResponse;
 const DescribeLiveCallbackTemplatesRequest = models.DescribeLiveCallbackTemplatesRequest;
 const CreateLivePadRuleRequest = models.CreateLivePadRuleRequest;
 const DescribeLiveTranscodeRulesRequest = models.DescribeLiveTranscodeRulesRequest;
+const DescribeSubtitleTemplatesResponse = models.DescribeSubtitleTemplatesResponse;
 const DeleteLiveSnapshotRuleRequest = models.DeleteLiveSnapshotRuleRequest;
 const DescribePlayErrorCodeDetailInfoListRequest = models.DescribePlayErrorCodeDetailInfoListRequest;
 const DeleteLivePullStreamTaskRequest = models.DeleteLivePullStreamTaskRequest;
+const CreateSubtitleTemplateRequest = models.CreateSubtitleTemplateRequest;
 const CreateLiveTimeShiftRuleRequest = models.CreateLiveTimeShiftRuleRequest;
 const CommonMixOutputParams = models.CommonMixOutputParams;
 const DescribePushBandwidthAndFluxListResponse = models.DescribePushBandwidthAndFluxListResponse;
@@ -87,11 +93,12 @@ const DescribeDeliverBandwidthListRequest = models.DescribeDeliverBandwidthListR
 const PlayCodeTotalInfo = models.PlayCodeTotalInfo;
 const AddLiveWatermarkRequest = models.AddLiveWatermarkRequest;
 const TranscodeTaskNum = models.TranscodeTaskNum;
+const FlvSpecialParam = models.FlvSpecialParam;
 const ModifyLivePlayDomainRequest = models.ModifyLivePlayDomainRequest;
 const DeleteLiveRecordTemplateResponse = models.DeleteLiveRecordTemplateResponse;
 const DescribeLiveWatermarkRequest = models.DescribeLiveWatermarkRequest;
 const ProIspPlayCodeDataInfo = models.ProIspPlayCodeDataInfo;
-const AddDelayLiveStreamRequest = models.AddDelayLiveStreamRequest;
+const CommonMixLayoutParams = models.CommonMixLayoutParams;
 const DescribeLiveDomainCertRequest = models.DescribeLiveDomainCertRequest;
 const DescribeLiveStreamEventListRequest = models.DescribeLiveStreamEventListRequest;
 const CallBackTemplateInfo = models.CallBackTemplateInfo;
@@ -110,8 +117,9 @@ const RuleInfo = models.RuleInfo;
 const UpdateLiveWatermarkResponse = models.UpdateLiveWatermarkResponse;
 const ModifyLiveDomainCertBindingsRequest = models.ModifyLiveDomainCertBindingsRequest;
 const DescribeRecordTaskRequest = models.DescribeRecordTaskRequest;
+const StopLivePadStreamRequest = models.StopLivePadStreamRequest;
 const CreateLiveTranscodeTemplateResponse = models.CreateLiveTranscodeTemplateResponse;
-const TimeShiftTemplate = models.TimeShiftTemplate;
+const SubtitleTemplate = models.SubtitleTemplate;
 const LiveCertDomainInfo = models.LiveCertDomainInfo;
 const DescribeLiveTimeShiftRulesRequest = models.DescribeLiveTimeShiftRulesRequest;
 const DescribeVisitTopSumInfoListRequest = models.DescribeVisitTopSumInfoListRequest;
@@ -133,7 +141,7 @@ const ModifyLivePlayAuthKeyResponse = models.ModifyLivePlayAuthKeyResponse;
 const CreateLiveCallbackTemplateRequest = models.CreateLiveCallbackTemplateRequest;
 const DescribeOriginWhiteIpListResponse = models.DescribeOriginWhiteIpListResponse;
 const DescribeTopClientIpSumInfoListResponse = models.DescribeTopClientIpSumInfoListResponse;
-const DropLiveStreamResponse = models.DropLiveStreamResponse;
+const CreateLiveTranscodeRuleRequest = models.CreateLiveTranscodeRuleRequest;
 const DescribeLiveStreamStateResponse = models.DescribeLiveStreamStateResponse;
 const StopLiveRecordRequest = models.StopLiveRecordRequest;
 const TranscodeDetailInfo = models.TranscodeDetailInfo;
@@ -141,17 +149,17 @@ const DeleteLiveWatermarkRuleRequest = models.DeleteLiveWatermarkRuleRequest;
 const StreamEventInfo = models.StreamEventInfo;
 const DeleteRecordTaskResponse = models.DeleteRecordTaskResponse;
 const DescribeLiveWatermarksRequest = models.DescribeLiveWatermarksRequest;
-const CreateLiveTranscodeRuleRequest = models.CreateLiveTranscodeRuleRequest;
+const DeleteCustomDictTemplateRequest = models.DeleteCustomDictTemplateRequest;
 const DescribeLiveWatermarkRulesRequest = models.DescribeLiveWatermarkRulesRequest;
 const DropLiveStreamRequest = models.DropLiveStreamRequest;
 const DeleteLiveTimeShiftRuleResponse = models.DeleteLiveTimeShiftRuleResponse;
 const PullPushWatermarkInfo = models.PullPushWatermarkInfo;
-const UnBindLiveDomainCertRequest = models.UnBindLiveDomainCertRequest;
+const TermPhrase = models.TermPhrase;
 const CreateCommonMixStreamRequest = models.CreateCommonMixStreamRequest;
 const RefererAuthConfig = models.RefererAuthConfig;
 const DescribeTimeShiftRecordDetailRequest = models.DescribeTimeShiftRecordDetailRequest;
 const PushDataInfo = models.PushDataInfo;
-const CommonMixLayoutParams = models.CommonMixLayoutParams;
+const AddDelayLiveStreamRequest = models.AddDelayLiveStreamRequest;
 const DescribeGroupProIspPlayInfoListRequest = models.DescribeGroupProIspPlayInfoListRequest;
 const RestartLivePullStreamTaskResponse = models.RestartLivePullStreamTaskResponse;
 const DescribeStreamDayPlayInfoListRequest = models.DescribeStreamDayPlayInfoListRequest;
@@ -160,7 +168,7 @@ const DescribeLiveSnapshotTemplateResponse = models.DescribeLiveSnapshotTemplate
 const DescribeLiveTranscodeRulesResponse = models.DescribeLiveTranscodeRulesResponse;
 const CreateLiveTimeShiftTemplateRequest = models.CreateLiveTimeShiftTemplateRequest;
 const DescribeLiveDomainRefererResponse = models.DescribeLiveDomainRefererResponse;
-const StopLivePadStreamRequest = models.StopLivePadStreamRequest;
+const ModifySubtitleTemplateResponse = models.ModifySubtitleTemplateResponse;
 const AddLiveDomainRequest = models.AddLiveDomainRequest;
 const StreamName = models.StreamName;
 const DescribeStreamPushInfoListRequest = models.DescribeStreamPushInfoListRequest;
@@ -189,15 +197,18 @@ const DescribeStreamPushInfoListResponse = models.DescribeStreamPushInfoListResp
 const DescribeLiveStreamPushInfoListRequest = models.DescribeLiveStreamPushInfoListRequest;
 const StopLiveRecordResponse = models.StopLiveRecordResponse;
 const DescribeLiveWatermarksResponse = models.DescribeLiveWatermarksResponse;
-const TimeShiftBillData = models.TimeShiftBillData;
+const ModifyCustomDictTemplateRequest = models.ModifyCustomDictTemplateRequest;
 const DescribeProvinceIspPlayInfoListResponse = models.DescribeProvinceIspPlayInfoListResponse;
 const DescribeTopClientIpSumInfoListRequest = models.DescribeTopClientIpSumInfoListRequest;
 const CreateLiveCallbackRuleRequest = models.CreateLiveCallbackRuleRequest;
 const DeleteLiveWatermarkRuleResponse = models.DeleteLiveWatermarkRuleResponse;
 const TimeShiftRecord = models.TimeShiftRecord;
+const ModifySubtitleTemplateRequest = models.ModifySubtitleTemplateRequest;
 const PublishTime = models.PublishTime;
+const ChildTemplateInfo = models.ChildTemplateInfo;
 const ModifyLiveTranscodeTemplateResponse = models.ModifyLiveTranscodeTemplateResponse;
 const ModifyLivePullStreamTaskRequest = models.ModifyLivePullStreamTaskRequest;
+const DescribePlayErrorCodeSumInfoListRequest = models.DescribePlayErrorCodeSumInfoListRequest;
 const DescribeLiveTranscodeDetailInfoRequest = models.DescribeLiveTranscodeDetailInfoRequest;
 const ModifyLiveDomainRefererResponse = models.ModifyLiveDomainRefererResponse;
 const DeleteLiveWatermarkRequest = models.DeleteLiveWatermarkRequest;
@@ -209,6 +220,7 @@ const CreateLiveRecordRequest = models.CreateLiveRecordRequest;
 const DescribeLiveTimeShiftBillInfoListResponse = models.DescribeLiveTimeShiftBillInfoListResponse;
 const BandwidthInfo = models.BandwidthInfo;
 const CancelCommonMixStreamRequest = models.CancelCommonMixStreamRequest;
+const DomainInfo = models.DomainInfo;
 const UpdateLiveWatermarkRequest = models.UpdateLiveWatermarkRequest;
 const CertInfo = models.CertInfo;
 const StartLivePadStreamRequest = models.StartLivePadStreamRequest;
@@ -220,7 +232,8 @@ const ClientIpPlaySumInfo = models.ClientIpPlaySumInfo;
 const DescribeLiveTranscodeTemplateResponse = models.DescribeLiveTranscodeTemplateResponse;
 const CreateLiveSnapshotTemplateResponse = models.CreateLiveSnapshotTemplateResponse;
 const DescribeConcurrentRecordStreamNumRequest = models.DescribeConcurrentRecordStreamNumRequest;
-const DescribePlayErrorCodeSumInfoListRequest = models.DescribePlayErrorCodeSumInfoListRequest;
+const ResumeDelayLiveStreamResponse = models.ResumeDelayLiveStreamResponse;
+const DeleteCustomDictTemplateResponse = models.DeleteCustomDictTemplateResponse;
 const ModifyLiveRecordTemplateResponse = models.ModifyLiveRecordTemplateResponse;
 const CommonMixControlParams = models.CommonMixControlParams;
 const ModifyLiveRecordTemplateRequest = models.ModifyLiveRecordTemplateRequest;
@@ -262,10 +275,11 @@ const DescribeLiveSnapshotRulesRequest = models.DescribeLiveSnapshotRulesRequest
 const CreateRecordTaskRequest = models.CreateRecordTaskRequest;
 const DescribeLivePullStreamTasksResponse = models.DescribeLivePullStreamTasksResponse;
 const CreateLiveTranscodeRuleResponse = models.CreateLiveTranscodeRuleResponse;
-const ResumeDelayLiveStreamResponse = models.ResumeDelayLiveStreamResponse;
+const DescribeTimeShiftRecordDetailResponse = models.DescribeTimeShiftRecordDetailResponse;
 const CreateLiveCallbackRuleResponse = models.CreateLiveCallbackRuleResponse;
 const DescribeLiveRecordTemplateResponse = models.DescribeLiveRecordTemplateResponse;
 const DescribeVisitTopSumInfoListResponse = models.DescribeVisitTopSumInfoListResponse;
+const DropLiveStreamResponse = models.DropLiveStreamResponse;
 const CallBackRuleInfo = models.CallBackRuleInfo;
 const PlaySumStatInfo = models.PlaySumStatInfo;
 const DescribeLiveTranscodeTemplatesRequest = models.DescribeLiveTranscodeTemplatesRequest;
@@ -275,12 +289,13 @@ const CreateLiveSnapshotTemplateRequest = models.CreateLiveSnapshotTemplateReque
 const TemplateInfo = models.TemplateInfo;
 const DescribeLivePullStreamTasksRequest = models.DescribeLivePullStreamTasksRequest;
 const DescribeLiveStreamOnlineListRequest = models.DescribeLiveStreamOnlineListRequest;
+const TimeShiftBillData = models.TimeShiftBillData;
 const DeleteLiveCallbackTemplateRequest = models.DeleteLiveCallbackTemplateRequest;
 const DescribeLiveSnapshotTemplateRequest = models.DescribeLiveSnapshotTemplateRequest;
 const LiveDomainCertBindings = models.LiveDomainCertBindings;
 const CreateCommonMixStreamResponse = models.CreateCommonMixStreamResponse;
 const ModifyLiveDomainRefererRequest = models.ModifyLiveDomainRefererRequest;
-const DomainInfo = models.DomainInfo;
+const DescribeCustomDictTemplatesResponse = models.DescribeCustomDictTemplatesResponse;
 const CreateLiveCallbackTemplateResponse = models.CreateLiveCallbackTemplateResponse;
 const DescribeLivePushAuthKeyRequest = models.DescribeLivePushAuthKeyRequest;
 const PlayStatInfo = models.PlayStatInfo;
@@ -300,8 +315,10 @@ const DeleteRecordTaskRequest = models.DeleteRecordTaskRequest;
 const PullStreamTaskInfo = models.PullStreamTaskInfo;
 const DescribeOriginWhiteIpListRequest = models.DescribeOriginWhiteIpListRequest;
 const CreateLiveTimeShiftTemplateResponse = models.CreateLiveTimeShiftTemplateResponse;
+const DeleteSubtitleTemplateResponse = models.DeleteSubtitleTemplateResponse;
 const DescribeStreamDayPlayInfoListResponse = models.DescribeStreamDayPlayInfoListResponse;
 const RecordTemplateInfo = models.RecordTemplateInfo;
+const TimeShiftTemplate = models.TimeShiftTemplate;
 const ModifyLivePullStreamTaskResponse = models.ModifyLivePullStreamTaskResponse;
 const CreateLiveSnapshotRuleResponse = models.CreateLiveSnapshotRuleResponse;
 const DelayInfo = models.DelayInfo;
@@ -310,14 +327,17 @@ const ForbidLiveDomainResponse = models.ForbidLiveDomainResponse;
 const DescribeTranscodeTaskNumRequest = models.DescribeTranscodeTaskNumRequest;
 const DescribeLiveCallbackRulesResponse = models.DescribeLiveCallbackRulesResponse;
 const DescribeLiveTranscodeTotalInfoRequest = models.DescribeLiveTranscodeTotalInfoRequest;
+const DeleteSubtitleTemplateRequest = models.DeleteSubtitleTemplateRequest;
 const StopScreenshotTaskResponse = models.StopScreenshotTaskResponse;
 const CreateRecordTaskResponse = models.CreateRecordTaskResponse;
 const RecordTask = models.RecordTask;
-const DescribeTimeShiftRecordDetailResponse = models.DescribeTimeShiftRecordDetailResponse;
+const DescribeCustomDictTemplatesRequest = models.DescribeCustomDictTemplatesRequest;
 const DescribeLiveDomainCertBindingsRequest = models.DescribeLiveDomainCertBindingsRequest;
 const DeleteLiveDomainResponse = models.DeleteLiveDomainResponse;
+const DescribeSubtitleTemplateRequest = models.DescribeSubtitleTemplateRequest;
 const CommonMixCropParams = models.CommonMixCropParams;
 const CreateLiveRecordTemplateRequest = models.CreateLiveRecordTemplateRequest;
+const HotWordsTemplate = models.HotWordsTemplate;
 const DescribeHttpStatusInfoListResponse = models.DescribeHttpStatusInfoListResponse;
 const DeleteLiveRecordRuleResponse = models.DeleteLiveRecordRuleResponse;
 
@@ -577,6 +597,17 @@ Referer information is included in HTTP requests. After you enable referer confi
     DescribeTopClientIpSumInfoList(req, cb) {
         let resp = new DescribeTopClientIpSumInfoListResponse();
         this.request("DescribeTopClientIpSumInfoList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify a subtitle template.
+     * @param {ModifySubtitleTemplateRequest} req
+     * @param {function(string, ModifySubtitleTemplateResponse):void} cb
+     * @public
+     */
+    ModifySubtitleTemplate(req, cb) {
+        let resp = new ModifySubtitleTemplateResponse();
+        this.request("ModifySubtitleTemplate", req, resp, cb);
     }
 
     /**
@@ -848,7 +879,7 @@ Note: if you are to set the delay before stream push, set it at least 5 minutes 
     }
 
     /**
-     * This API is used to modify the transcoding template configuration.
+     * This API is used to modify a transcoding template configuration.
      * @param {ModifyLiveTranscodeTemplateRequest} req
      * @param {function(string, ModifyLiveTranscodeTemplateResponse):void} cb
      * @public
@@ -910,6 +941,17 @@ Notes:
     }
 
     /**
+     * This API is used to query the transcoding details of a particular day or a specific time period. Querying may fail if the amount of data queried is too large. In such cases, try shortening the time period.
+     * @param {DescribeLiveTranscodeDetailInfoRequest} req
+     * @param {function(string, DescribeLiveTranscodeDetailInfoResponse):void} cb
+     * @public
+     */
+    DescribeLiveTranscodeDetailInfo(req, cb) {
+        let resp = new DescribeLiveTranscodeDetailInfoResponse();
+        this.request("DescribeLiveTranscodeDetailInfo", req, resp, cb);
+    }
+
+    /**
      * This API is used to create a task to pull streams from video files or an external live streaming source and publish them to a specified destination URL.
 Notes:
 1. By default, you can have at most 20 stream pulling tasks at a time. You can submit a ticket to raise the limit.
@@ -936,6 +978,17 @@ Notes:
     DescribeLiveCert(req, cb) {
         let resp = new DescribeLiveCertResponse();
         this.request("DescribeLiveCert", req, resp, cb);
+    }
+
+    /**
+     * This API is used to return the subtitle template list of the current user.
+     * @param {DescribeSubtitleTemplatesRequest} req
+     * @param {function(string, DescribeSubtitleTemplatesResponse):void} cb
+     * @public
+     */
+    DescribeSubtitleTemplates(req, cb) {
+        let resp = new DescribeSubtitleTemplatesResponse();
+        this.request("DescribeSubtitleTemplates", req, resp, cb);
     }
 
     /**
@@ -1111,6 +1164,17 @@ Note: to query by `AppName`, you need to submit a ticket first. After your appli
     }
 
     /**
+     * This API is used to delete a subtitle template.
+     * @param {DeleteSubtitleTemplateRequest} req
+     * @param {function(string, DeleteSubtitleTemplateResponse):void} cb
+     * @public
+     */
+    DeleteSubtitleTemplate(req, cb) {
+        let resp = new DeleteSubtitleTemplateResponse();
+        this.request("DeleteSubtitleTemplate", req, resp, cb);
+    }
+
+    /**
      * This API is used to terminate an ongoing recording task and generate a recording file.
      * @param {StopRecordTaskRequest} req
      * @param {function(string, StopRecordTaskResponse):void} cb
@@ -1177,7 +1241,7 @@ Note: to query by `AppName`, you need to submit a ticket first. After your appli
     }
 
     /**
-     * This API is used to get a single transcoding template.
+     * This API is used to obtain a single transcoding template.
      * @param {DescribeLiveTranscodeTemplateRequest} req
      * @param {function(string, DescribeLiveTranscodeTemplateResponse):void} cb
      * @public
@@ -1221,14 +1285,14 @@ Note: to query by `AppName`, you need to submit a ticket first. After your appli
     }
 
     /**
-     * This API is used to query the transcoding details of a particular day or a specific time period. Querying may fail if the amount of data queried is too large. In such cases, try shortening the time period.
-     * @param {DescribeLiveTranscodeDetailInfoRequest} req
-     * @param {function(string, DescribeLiveTranscodeDetailInfoResponse):void} cb
+     * This API is used to delete a subtitle hotword template.
+     * @param {DeleteCustomDictTemplateRequest} req
+     * @param {function(string, DeleteCustomDictTemplateResponse):void} cb
      * @public
      */
-    DescribeLiveTranscodeDetailInfo(req, cb) {
-        let resp = new DescribeLiveTranscodeDetailInfoResponse();
-        this.request("DescribeLiveTranscodeDetailInfo", req, resp, cb);
+    DeleteCustomDictTemplate(req, cb) {
+        let resp = new DeleteCustomDictTemplateResponse();
+        this.request("DeleteCustomDictTemplate", req, resp, cb);
     }
 
     /**
@@ -1381,6 +1445,17 @@ Note:
     }
 
     /**
+     * This API is used to obtain a single subtitle template.
+     * @param {DescribeSubtitleTemplateRequest} req
+     * @param {function(string, DescribeSubtitleTemplateResponse):void} cb
+     * @public
+     */
+    DescribeSubtitleTemplate(req, cb) {
+        let resp = new DescribeSubtitleTemplateResponse();
+        this.request("DescribeSubtitleTemplate", req, resp, cb);
+    }
+
+    /**
      * This API is used to add a domain name. Only one domain name can be submitted at a time, and it must have an ICP filing.
      * @param {AddLiveDomainRequest} req
      * @param {function(string, AddLiveDomainResponse):void} cb
@@ -1449,7 +1524,7 @@ Note:
     }
 
     /**
-     * This API is used to get the transcoding template list.
+     * This API is used to obtain the transcoding template list.
      * @param {DescribeLiveTranscodeTemplatesRequest} req
      * @param {function(string, DescribeLiveTranscodeTemplatesResponse):void} cb
      * @public
@@ -1469,6 +1544,17 @@ Note:
     CreateLiveRecordTemplate(req, cb) {
         let resp = new CreateLiveRecordTemplateResponse();
         this.request("CreateLiveRecordTemplate", req, resp, cb);
+    }
+
+    /**
+     * This API is used to return the subtitle hotword template list of the current user.
+     * @param {DescribeCustomDictTemplatesRequest} req
+     * @param {function(string, DescribeCustomDictTemplatesResponse):void} cb
+     * @public
+     */
+    DescribeCustomDictTemplates(req, cb) {
+        let resp = new DescribeCustomDictTemplatesResponse();
+        this.request("DescribeCustomDictTemplates", req, resp, cb);
     }
 
     /**
@@ -1607,6 +1693,17 @@ Note: only one screencapturing template can be associated with one domain name.
     }
 
     /**
+     * This API is used to create a single subtitle template.
+     * @param {CreateSubtitleTemplateRequest} req
+     * @param {function(string, CreateSubtitleTemplateResponse):void} cb
+     * @public
+     */
+    CreateSubtitleTemplate(req, cb) {
+        let resp = new CreateSubtitleTemplateResponse();
+        this.request("CreateSubtitleTemplate", req, resp, cb);
+    }
+
+    /**
      * This API is used to get the stream status, which may be active, inactive, or disabled.
 
 Notes:
@@ -1681,8 +1778,8 @@ Referer information is included in HTTP requests. After you enable referer confi
     }
 
     /**
-     * This API is used to create a transcoding template. Up to 50 transcoding templates can be created in total. To use a template, you need to call [CreateLiveTranscodeRule](https://intl.cloud.tencent.com/document/product/267/32647?from_cn_redirect=1) to bind the template ID returned by this API to a stream.
-<br>For more information about transcoding, see [Live Remuxing and Transcoding](https://intl.cloud.tencent.com/document/product/267/32736?from_cn_redirect=1).
+     * This API is used to create a transcoding template. The maximum number of templates is 50. After the template id is returned, call [CreateLiveTranscodeRule](https://www.tencentcloud.com/document/product/267/32647?from_cn_redirect=1) to bind the returned template id to a stream for use.
+<br>Transcoding-related documentation: [Live Remuxing and Transcoding](https://www.tencentcloud.com/document/product/267/32736?from_cn_redirect=1).
      * @param {CreateLiveTranscodeTemplateRequest} req
      * @param {function(string, CreateLiveTranscodeTemplateResponse):void} cb
      * @public
@@ -1756,6 +1853,17 @@ Referer information is included in HTTP requests. After you enable referer confi
     StartLivePadStream(req, cb) {
         let resp = new StartLivePadStreamResponse();
         this.request("StartLivePadStream", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create a custom lexicon template.
+     * @param {ModifyCustomDictTemplateRequest} req
+     * @param {function(string, ModifyCustomDictTemplateResponse):void} cb
+     * @public
+     */
+    ModifyCustomDictTemplate(req, cb) {
+        let resp = new ModifyCustomDictTemplateResponse();
+        this.request("ModifyCustomDictTemplate", req, resp, cb);
     }
 
     /**

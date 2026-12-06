@@ -63989,7 +63989,7 @@ class SearchMediaRequest extends  AbstractModel {
 }
 
 /**
- * Visual dynamic range information.
+ * Dynamic range information of the image.
  * @class
  */
 class DynamicRangeInfo extends  AbstractModel {
@@ -63997,17 +63997,13 @@ class DynamicRangeInfo extends  AbstractModel {
         super();
 
         /**
-         * Frame dynamic range information. Valid values:
-<li>SDR: Standard Dynamic Range;</li>
-<li>HDR: High Dynamic Range.</li>
+         * <p>Dynamic range information of the image.</p><p>Valid values:</p><ul><li>SDR: Standard Dynamic Range</li><li>HDR: High Dynamic Range</li><li>Unknown: The dynamic range of the video cannot be determined, for example, no recognizable HDR/SDR attributes are detected or detection fails.</li></ul>
          * @type {string || null}
          */
         this.Type = null;
 
         /**
-         * High dynamic range type. Valid when Type is HDR. Currently supports the following valid values:
-<li>hdr10: refers to the hdr10 standard;</li>
-<li>hlg: refers to the hlg standard.</li>
+         * <p>High dynamic range type. This parameter is valid only when Type is HDR. Currently supported values:</p><li>hdr10: hdr10 standard</li><li>hlg: hlg standard</li>
          * @type {string || null}
          */
         this.HDRType = null;

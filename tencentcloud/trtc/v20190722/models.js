@@ -2726,7 +2726,7 @@ class DescribeCloudTranscriptionResponse extends  AbstractModel {
         super();
 
         /**
-         * Time of starting the transcription task.
+         * The time when the transcription task starts.
          * @type {number || null}
          */
         this.StartTime = null;
@@ -8446,7 +8446,7 @@ class DescribeCloudTranscriptionRequest extends  AbstractModel {
         this.SdkAppId = null;
 
         /**
-         * The unique Id of the transcription task will be returned upon successful startup.
+         * The unique Id of the transcription task will be returned upon creation.
          * @type {string || null}
          */
         this.TaskId = null;

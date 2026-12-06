@@ -1320,7 +1320,7 @@ class CreateEKYCWebhookResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Returned results</p>
+         * <p>Response result</p>
          * @type {string || null}
          */
         this.Result = null;
@@ -7529,25 +7529,25 @@ class CreateEKYCWebhookRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Webhook name, used for console display</p>
+         * <p>Webhook name displayed in the console. It can contain up to 50 characters.</p>
          * @type {string || null}
          */
         this.WebhookName = null;
 
         /**
-         * <p>Callback URL, which must use the HTTPS protocol</p>
+         * <p>Callback URL. It must use the HTTPS protocol and can contain up to 256 characters.</p>
          * @type {string || null}
          */
         this.WebhookURL = null;
 
         /**
-         * <p>Business scenario. Default if not passed: AML_SCREENING_RESULT_CHANGE. For parameter values, see the enumeration below.</p><p>Enumeration values:</p><ul><li>AML_SCREENING_RESULT_CHANGE: AML anti-money laundering screening result change notification (default value)    </li><li>NONDOC_VERIFICATION_RESULT: Non-document (NonDoc) verification result notification</li></ul>
+         * <p>Business scenario. If not specified, the default value is AML_SCREENING_RESULT_CHANGE. For valid values, see the following enums.</p><p>Valid values:</p><ul><li>AML_SCREENING_RESULT_CHANGE: AML anti-money laundering screening result change notification (default value)    </li><li>NONDOC_VERIFICATION_RESULT: NonDoc verification result notification</li></ul>
          * @type {string || null}
          */
         this.Scene = null;
 
         /**
-         * <p>Callback signature key, up to 128 characters. Used for HMAC-SHA256 signature verification of subsequent callback messages. If not passed, signature is not enabled. We recommend using OpenSSL random bytes to generate the key. Recommended command: openssl rand -base64 32</p><blockquote><p>Our side uses your configured <code>SignatureKey</code> to calculate an HMAC-SHA256 signature over "timestamp (<code>X-Webhook-Timestamp</code>) + <code>.</code> + request body", and puts the hexadecimal result in the request header <code>X-Webhook-Signature</code>. The message itself is unencrypted and transmitted over HTTPS. Use the same key to recalculate and compare the signature by the same rule to confirm that the notification source is trustworthy and the content has not been tampered with.</p></blockquote>
+         * <p>Callback signature key. It can contain up to 128 characters. It is used for HMAC-SHA256 signature verification of subsequent callback messages. If not specified, signature verification is not enabled. We recommend using OpenSSL random bytes to generate the key. Recommended command: openssl rand -base64 32</p><blockquote><p>We use the <code>SignatureKey</code> you configured to calculate an HMAC-SHA256 signature over "timestamp (<code>X-Webhook-Timestamp</code>) + <code>.</code> + request body". The result is placed in the request header <code>X-Webhook-Signature</code> in hexadecimal format. The message itself is not encrypted and is transmitted over HTTPS. Use the same key to recalculate and compare the signature using the same rules to confirm that the notification source is trustworthy and the content has not been tampered with.</p></blockquote>
          * @type {string || null}
          */
         this.SignatureKey = null;

@@ -39,9 +39,10 @@ const APPOverview = models.APPOverview;
 const DescribeMNGListResp = models.DescribeMNGListResp;
 const DeleteApplicationResponse = models.DeleteApplicationResponse;
 const ResetMNPAppSecretResp = models.ResetMNPAppSecretResp;
-const DeleteUserRequest = models.DeleteUserRequest;
+const DescribePaymentDataLineChartResponse = models.DescribePaymentDataLineChartResponse;
 const MNPVersionSubPackageInfo = models.MNPVersionSubPackageInfo;
 const CreateMNPVersionRequest = models.CreateMNPVersionRequest;
+const DescribeAppReportDetailedData = models.DescribeAppReportDetailedData;
 const DescribeMNPAccessAnalysisOverviewRequest = models.DescribeMNPAccessAnalysisOverviewRequest;
 const DescribeApplicationConfigInfosResponse = models.DescribeApplicationConfigInfosResponse;
 const DescribeGlobalOverviewReportDetailResponse = models.DescribeGlobalOverviewReportDetailResponse;
@@ -78,7 +79,7 @@ const DescribeMNGVersionAuditDetailResponse = models.DescribeMNGVersionAuditDeta
 const DescribeMNPSensitiveAPIPermissionListResp = models.DescribeMNPSensitiveAPIPermissionListResp;
 const ChangePaymentBoundMerchantResponse = models.ChangePaymentBoundMerchantResponse;
 const DescribeMNPSubscribeMessageTemplateListResp = models.DescribeMNPSubscribeMessageTemplateListResp;
-const DescribeMNGVersionResponse = models.DescribeMNGVersionResponse;
+const DescribePaymentDataDetailResponse = models.DescribePaymentDataDetailResponse;
 const DescribeMNGSubscribeMessageTemplateLibraryListResponse = models.DescribeMNGSubscribeMessageTemplateLibraryListResponse;
 const CreateDomainParam = models.CreateDomainParam;
 const DescribeMNPAdvertisingDetailResponse = models.DescribeMNPAdvertisingDetailResponse;
@@ -96,9 +97,12 @@ const DescribeUserListData = models.DescribeUserListData;
 const MNPSubscribeMessageTemplateDetailResp = models.MNPSubscribeMessageTemplateDetailResp;
 const DescribePaymentDataLineChartRequest = models.DescribePaymentDataLineChartRequest;
 const MNPI18NSyncDto = models.MNPI18NSyncDto;
+const DescribeAppDeviceRankingRequest = models.DescribeAppDeviceRankingRequest;
 const DescribeMNPSensitiveAPIPermissionListResponse = models.DescribeMNPSensitiveAPIPermissionListResponse;
-const DescribePaymentDataDetailResponse = models.DescribePaymentDataDetailResponse;
+const DescribeMNGVersionResponse = models.DescribeMNGVersionResponse;
 const DescribeMNPApprovalListResp = models.DescribeMNPApprovalListResp;
+const DescribeApplicationUsageAnalysisResponse = models.DescribeApplicationUsageAnalysisResponse;
+const DescribeAppAdvertChartRequest = models.DescribeAppAdvertChartRequest;
 const DescribeMNPAccessAnalysisOverviewResponse = models.DescribeMNPAccessAnalysisOverviewResponse;
 const ProcessMNPSensitiveAPIPermissionApprovalResponse = models.ProcessMNPSensitiveAPIPermissionApprovalResponse;
 const CreateMNPAppSecretResp = models.CreateMNPAppSecretResp;
@@ -111,6 +115,7 @@ const DescribeMNGAllStageVersionsResp = models.DescribeMNGAllStageVersionsResp;
 const CreateMNPApprovalResp = models.CreateMNPApprovalResp;
 const DescribeMNGVersionRequest = models.DescribeMNGVersionRequest;
 const DescribeApplicationConfigInfo = models.DescribeApplicationConfigInfo;
+const DescribeAppReportOverviewDataRequest = models.DescribeAppReportOverviewDataRequest;
 const DescribeMNGSubscribeMessageTemplateListResponse = models.DescribeMNGSubscribeMessageTemplateListResponse;
 const AccessAnalysisDetail = models.AccessAnalysisDetail;
 const CreateMNGApprovalRequest = models.CreateMNGApprovalRequest;
@@ -187,6 +192,7 @@ const DescribeMNPSensitiveAPIPermissionListData = models.DescribeMNPSensitiveAPI
 const TeamAdminUserInfo = models.TeamAdminUserInfo;
 const DescribeMNGVersionAuditListResp = models.DescribeMNGVersionAuditListResp;
 const DescribeTempSecret4UploadFile2CosResponse = models.DescribeTempSecret4UploadFile2CosResponse;
+const AnalysisDataData = models.AnalysisDataData;
 const ApproveMNPPaymentEnableResponse = models.ApproveMNPPaymentEnableResponse;
 const DescribeUserDetailResp = models.DescribeUserDetailResp;
 const DescribeMNPReleasedVersionHistoryRequest = models.DescribeMNPReleasedVersionHistoryRequest;
@@ -194,6 +200,7 @@ const CreateMNPSensitiveAPIPermissionApprovalResponse = models.CreateMNPSensitiv
 const ModifyTeamMemberRequest = models.ModifyTeamMemberRequest;
 const DescribeAPPDataDetailLineChartRequest = models.DescribeAPPDataDetailLineChartRequest;
 const ResetMNGAppSecretRequest = models.ResetMNGAppSecretRequest;
+const SubscribeMessageTemplateLibraryKeywordI18nInfoResp = models.SubscribeMessageTemplateLibraryKeywordI18nInfoResp;
 const DescribeSubscribeMessageTemplateLibraryKeywordData = models.DescribeSubscribeMessageTemplateLibraryKeywordData;
 const DescribeRevertOnlineVersionPageResp = models.DescribeRevertOnlineVersionPageResp;
 const DescribeMNGAccessAnalysisDetailResponse = models.DescribeMNGAccessAnalysisDetailResponse;
@@ -205,7 +212,7 @@ const ReleaseMNPVersionResponse = models.ReleaseMNPVersionResponse;
 const DescribeMNGAccessAnalysisLineChartResponse = models.DescribeMNGAccessAnalysisLineChartResponse;
 const CreateMNGVersionResp = models.CreateMNGVersionResp;
 const RollbackMNPVersionResponse = models.RollbackMNPVersionResponse;
-const DescribeMNPApprovalListRequest = models.DescribeMNPApprovalListRequest;
+const DescribeSubscribeMessageTemplateLibraryResp = models.DescribeSubscribeMessageTemplateLibraryResp;
 const DescribeMNGPaymentRetentionAnalysisResponse = models.DescribeMNGPaymentRetentionAnalysisResponse;
 const DescribeGlobalDomainsListData = models.DescribeGlobalDomainsListData;
 const DescribeMNPManagerDetailData = models.DescribeMNPManagerDetailData;
@@ -244,12 +251,14 @@ const CreateApplicationResponse = models.CreateApplicationResponse;
 const DescribeMNPVersionAuditListResponse = models.DescribeMNPVersionAuditListResponse;
 const DeleteGlobalDomainRequest = models.DeleteGlobalDomainRequest;
 const DescribeMNGSubscribeMessageTemplateLibraryResp = models.DescribeMNGSubscribeMessageTemplateLibraryResp;
+const DescribeDeviceRankRes = models.DescribeDeviceRankRes;
 const CreateGlobalDomainACLRequest = models.CreateGlobalDomainACLRequest;
 const DescribeTeamMemberListResponse = models.DescribeTeamMemberListResponse;
 const CreatePresetKeyResponse = models.CreatePresetKeyResponse;
 const DescribeTeamMemberListRequest = models.DescribeTeamMemberListRequest;
 const DescribeMNGMAUMonthlyComparisonMetricCardRequest = models.DescribeMNGMAUMonthlyComparisonMetricCardRequest;
-const DescribePaymentDataLineChartResponse = models.DescribePaymentDataLineChartResponse;
+const DeleteUserRequest = models.DeleteUserRequest;
+const AdvertTrendChart = models.AdvertTrendChart;
 const DescribeMNGAdvertisingDetailRequest = models.DescribeMNGAdvertisingDetailRequest;
 const QueryMNPMerchantInfoResponse = models.QueryMNPMerchantInfoResponse;
 const DescribeMNPPreviewResponse = models.DescribeMNPPreviewResponse;
@@ -268,6 +277,7 @@ const DescribeMNGMAUDataDetailRequest = models.DescribeMNGMAUDataDetailRequest;
 const DescribeMNGSubscribeMessageTemplateLibraryRequest = models.DescribeMNGSubscribeMessageTemplateLibraryRequest;
 const MAUDetail = models.MAUDetail;
 const DescribeMNGPreviewResponse = models.DescribeMNGPreviewResponse;
+const DescribeAppDeviceRankingResponse = models.DescribeAppDeviceRankingResponse;
 const DescribeAPPDataDetailLineChartResponse = models.DescribeAPPDataDetailLineChartResponse;
 const DescribeApplicationListResponse = models.DescribeApplicationListResponse;
 const DescribeRoleListResp = models.DescribeRoleListResp;
@@ -278,7 +288,7 @@ const DescribeUserListResp = models.DescribeUserListResp;
 const QueryOnlineVersionResp = models.QueryOnlineVersionResp;
 const DescribeMNPVersionAuditListResp = models.DescribeMNPVersionAuditListResp;
 const DescribeMNGCategoryRequest = models.DescribeMNGCategoryRequest;
-const DescribeSubscribeMessageTemplateLibraryResp = models.DescribeSubscribeMessageTemplateLibraryResp;
+const DescribeMNPApprovalListRequest = models.DescribeMNPApprovalListRequest;
 const DescribeApplicationConfigInfosRequest = models.DescribeApplicationConfigInfosRequest;
 const CreateTeamMemberInfoReq = models.CreateTeamMemberInfoReq;
 const DownloadApplicationConfigResp = models.DownloadApplicationConfigResp;
@@ -342,18 +352,21 @@ const DescribeMNGSubscribeMessageTemplateLibraryKeywordInfoResp = models.Describ
 const CreateMNGAppSecretResp = models.CreateMNGAppSecretResp;
 const AccessAnalysisOverview = models.AccessAnalysisOverview;
 const CreateMNPAppSecretRequest = models.CreateMNPAppSecretRequest;
+const DescribeApplicationUsageAnalysisRes = models.DescribeApplicationUsageAnalysisRes;
+const DescribeAppReportOverviewTrendChartResponse = models.DescribeAppReportOverviewTrendChartResponse;
 const DescribeMNGCategoryResponse = models.DescribeMNGCategoryResponse;
 const MNPAdOverview = models.MNPAdOverview;
 const DescribeMNGPaymentOverviewRequest = models.DescribeMNGPaymentOverviewRequest;
 const DescribeUserResponse = models.DescribeUserResponse;
 const DescribeApplicationSensitiveAPIListData = models.DescribeApplicationSensitiveAPIListData;
 const DescribeGlobalOverviewDataSummaryRequest = models.DescribeGlobalOverviewDataSummaryRequest;
-const SubscribeMessageTemplateLibraryKeywordI18nInfoResp = models.SubscribeMessageTemplateLibraryKeywordI18nInfoResp;
+const DescribeAppReportOverviewTrendChartRequest = models.DescribeAppReportOverviewTrendChartRequest;
 const DescribeMNPSubscribeMessageTemplateLibraryListRequest = models.DescribeMNPSubscribeMessageTemplateLibraryListRequest;
 const DescribeMNGAdvertisingDetailResponse = models.DescribeMNGAdvertisingDetailResponse;
 const EnableApplicationSensitiveAPIRequest = models.EnableApplicationSensitiveAPIRequest;
 const GlobalDomainDeleteResp = models.GlobalDomainDeleteResp;
 const DescribeMNPAppSecretResp = models.DescribeMNPAppSecretResp;
+const DescribeAppAdvertChartResponse = models.DescribeAppAdvertChartResponse;
 const CreateGlobalDomainResp = models.CreateGlobalDomainResp;
 const DescribeApplicationSensitiveAPIListRequest = models.DescribeApplicationSensitiveAPIListRequest;
 const ModifyMNPAppSecretStatusResponse = models.ModifyMNPAppSecretStatusResponse;
@@ -362,15 +375,18 @@ const DescribeAdvertisingOverviewResponse = models.DescribeAdvertisingOverviewRe
 const RequestPaymentMerchantBindingResponse = models.RequestPaymentMerchantBindingResponse;
 const CreateApplicationSensitiveAPIReq = models.CreateApplicationSensitiveAPIReq;
 const CreateMNGVersionResponse = models.CreateMNGVersionResponse;
+const DescribeAppReportOverviewDataResponse = models.DescribeAppReportOverviewDataResponse;
 const DescribeMNGSensitiveAPIPermissionApprovalResponse = models.DescribeMNGSensitiveAPIPermissionApprovalResponse;
 const EnableApplicationSensitiveAPIResponse = models.EnableApplicationSensitiveAPIResponse;
 const ProcessMNPApprovalResponse = models.ProcessMNPApprovalResponse;
+const DescribeDeviceRankData = models.DescribeDeviceRankData;
 const ModifyMNGAppSecretStatusRequest = models.ModifyMNGAppSecretStatusRequest;
 const DescribeMNGAccessAnalysisLineChartRequest = models.DescribeMNGAccessAnalysisLineChartRequest;
 const RemoveMNPResponse = models.RemoveMNPResponse;
 const DescribeMNPSensitiveAPIPermissionApprovalListData = models.DescribeMNPSensitiveAPIPermissionApprovalListData;
 const DescribeMNPVersionRequest = models.DescribeMNPVersionRequest;
 const DescribeApplicationListRequest = models.DescribeApplicationListRequest;
+const DescribeAppUsageAnalysisTrendChartRequest = models.DescribeAppUsageAnalysisTrendChartRequest;
 const MNGPaymentOverview = models.MNGPaymentOverview;
 const DescribeMNGVersionResp = models.DescribeMNGVersionResp;
 const ModifyApplicationConfigResponse = models.ModifyApplicationConfigResponse;
@@ -402,6 +418,7 @@ const DescribeMNPSensitiveAPIPermissionApprovalListResp = models.DescribeMNPSens
 const DescribeMNGSubscribeMessageTemplateLibraryInfoResp = models.DescribeMNGSubscribeMessageTemplateLibraryInfoResp;
 const ChangePaymentBoundMerchantRequest = models.ChangePaymentBoundMerchantRequest;
 const DescribeMNPSensitiveAPIPermissionApprovalListRequest = models.DescribeMNPSensitiveAPIPermissionApprovalListRequest;
+const DescribeAppReportDetailedDataResponse = models.DescribeAppReportDetailedDataResponse;
 const DescribeMNGListRequest = models.DescribeMNGListRequest;
 const DescribeMNGAdvertisingOverviewRequest = models.DescribeMNGAdvertisingOverviewRequest;
 const DescribeMNGManagerDetailData = models.DescribeMNGManagerDetailData;
@@ -428,7 +445,9 @@ const DescribeMNPSubscribeMessageTemplateLibraryRequest = models.DescribeMNPSubs
 const DescribeAPPDataOverviewRequest = models.DescribeAPPDataOverviewRequest;
 const DescribeMNGDomainACLResponse = models.DescribeMNGDomainACLResponse;
 const DescribeMNPSensitiveAPIPermissionApprovalData = models.DescribeMNPSensitiveAPIPermissionApprovalData;
+const DescribeAppReportDetailedDataRequest = models.DescribeAppReportDetailedDataRequest;
 const DescribeMNPSensitiveAPIPermissionApprovalListResponse = models.DescribeMNPSensitiveAPIPermissionApprovalListResponse;
+const DescribeAppUsageAnalysisTrendChartResponse = models.DescribeAppUsageAnalysisTrendChartResponse;
 const DescribeMNPOfflinePackageURLRequest = models.DescribeMNPOfflinePackageURLRequest;
 const DescribeApplicationSensitiveAPIListResp = models.DescribeApplicationSensitiveAPIListResp;
 const ModifyMNGResponse = models.ModifyMNGResponse;
@@ -438,6 +457,7 @@ const CreateMNGRequest = models.CreateMNGRequest;
 const DescribeTempSecret4UploadFile2CosRequest = models.DescribeTempSecret4UploadFile2CosRequest;
 const DescribeMNGSensitiveAPIPermissionListData = models.DescribeMNGSensitiveAPIPermissionListData;
 const CreateMNGSubscribeMessageTemplateResponse = models.CreateMNGSubscribeMessageTemplateResponse;
+const DescribeAppReportOverviewDataRes = models.DescribeAppReportOverviewDataRes;
 const DescribeApplicationRequest = models.DescribeApplicationRequest;
 const DescribeMNPDomainACLResponse = models.DescribeMNPDomainACLResponse;
 const CreateMNGDomainACLRequest = models.CreateMNGDomainACLRequest;
@@ -473,6 +493,8 @@ const DeleteGlobalDomainResponse = models.DeleteGlobalDomainResponse;
 const MNGMAULineChartData = models.MNGMAULineChartData;
 const DescribeMNGPaymentOverviewResponse = models.DescribeMNGPaymentOverviewResponse;
 const DescribeMNGSubscribeMessageTemplateResponse = models.DescribeMNGSubscribeMessageTemplateResponse;
+const DescribeAppReportDetailRes = models.DescribeAppReportDetailRes;
+const DescribeApplicationUsageAnalysisRequest = models.DescribeApplicationUsageAnalysisRequest;
 
 
 /**
@@ -516,6 +538,17 @@ class TcsasClient extends AbstractClient {
     ModifyApplicationConfig(req, cb) {
         let resp = new ModifyApplicationConfigResponse();
         this.request("ModifyApplicationConfig", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the rankings of mini programs and mini games in a superapp by the number of active devices and the number of new devices within a specified time range.
+     * @param {DescribeAppDeviceRankingRequest} req
+     * @param {function(string, DescribeAppDeviceRankingResponse):void} cb
+     * @public
+     */
+    DescribeAppDeviceRanking(req, cb) {
+        let resp = new DescribeAppDeviceRankingResponse();
+        this.request("DescribeAppDeviceRanking", req, resp, cb);
     }
 
     /**
@@ -893,6 +926,17 @@ class TcsasClient extends AbstractClient {
     }
 
     /**
+     * This API is used to query the daily report data of a superapp within a specified time range.
+     * @param {DescribeAppReportDetailedDataRequest} req
+     * @param {function(string, DescribeAppReportDetailedDataResponse):void} cb
+     * @public
+     */
+    DescribeAppReportDetailedData(req, cb) {
+        let resp = new DescribeAppReportDetailedDataResponse();
+        this.request("DescribeAppReportDetailedData", req, resp, cb);
+    }
+
+    /**
      * This API is used to create a mini game secret key.
      * @param {CreateMNGAppSecretRequest} req
      * @param {function(string, CreateMNGAppSecretResponse):void} cb
@@ -992,6 +1036,17 @@ class TcsasClient extends AbstractClient {
     }
 
     /**
+     * This API is used to query the time-series data of a specified usage metric for a superapp within a specified time range.
+     * @param {DescribeAppUsageAnalysisTrendChartRequest} req
+     * @param {function(string, DescribeAppUsageAnalysisTrendChartResponse):void} cb
+     * @public
+     */
+    DescribeAppUsageAnalysisTrendChart(req, cb) {
+        let resp = new DescribeAppUsageAnalysisTrendChartResponse();
+        this.request("DescribeAppUsageAnalysisTrendChart", req, resp, cb);
+    }
+
+    /**
      * This API is used to query the user retention data for a mini game within a specified date range.
      * @param {DescribeMNGRetentionDataRequest} req
      * @param {function(string, DescribeMNGRetentionDataResponse):void} cb
@@ -1055,6 +1110,17 @@ class TcsasClient extends AbstractClient {
     UnbindPaymentMerchant(req, cb) {
         let resp = new UnbindPaymentMerchantResponse();
         this.request("UnbindPaymentMerchant", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query usage analytics for a specified superapp within a specified date range.
+     * @param {DescribeApplicationUsageAnalysisRequest} req
+     * @param {function(string, DescribeApplicationUsageAnalysisResponse):void} cb
+     * @public
+     */
+    DescribeApplicationUsageAnalysis(req, cb) {
+        let resp = new DescribeApplicationUsageAnalysisResponse();
+        this.request("DescribeApplicationUsageAnalysis", req, resp, cb);
     }
 
     /**
@@ -1209,6 +1275,17 @@ class TcsasClient extends AbstractClient {
     CreateMNPVersion(req, cb) {
         let resp = new CreateMNPVersionResponse();
         this.request("CreateMNPVersion", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query overview data for a specified superapp.
+     * @param {DescribeAppReportOverviewDataRequest} req
+     * @param {function(string, DescribeAppReportOverviewDataResponse):void} cb
+     * @public
+     */
+    DescribeAppReportOverviewData(req, cb) {
+        let resp = new DescribeAppReportOverviewDataResponse();
+        this.request("DescribeAppReportOverviewData", req, resp, cb);
     }
 
     /**
@@ -1476,6 +1553,17 @@ class TcsasClient extends AbstractClient {
     }
 
     /**
+     * This API is used to query the time-series data of specified metrics in the superapp overview.
+     * @param {DescribeAppReportOverviewTrendChartRequest} req
+     * @param {function(string, DescribeAppReportOverviewTrendChartResponse):void} cb
+     * @public
+     */
+    DescribeAppReportOverviewTrendChart(req, cb) {
+        let resp = new DescribeAppReportOverviewTrendChartResponse();
+        this.request("DescribeAppReportOverviewTrendChart", req, resp, cb);
+    }
+
+    /**
      * This API is used to query mini program subscription message template library details.
      * @param {DescribeMNPSubscribeMessageTemplateLibraryRequest} req
      * @param {function(string, DescribeMNPSubscribeMessageTemplateLibraryResponse):void} cb
@@ -1520,14 +1608,14 @@ class TcsasClient extends AbstractClient {
     }
 
     /**
-     * This API is used to query the mini game version creation results.
-     * @param {DescribeMNGVersionRequest} req
-     * @param {function(string, DescribeMNGVersionResponse):void} cb
+     * This API is used to delete a mini program.
+     * @param {DeleteMNPRequest} req
+     * @param {function(string, DeleteMNPResponse):void} cb
      * @public
      */
-    DescribeMNGVersion(req, cb) {
-        let resp = new DescribeMNGVersionResponse();
-        this.request("DescribeMNGVersion", req, resp, cb);
+    DeleteMNP(req, cb) {
+        let resp = new DeleteMNPResponse();
+        this.request("DeleteMNP", req, resp, cb);
     }
 
     /**
@@ -1982,6 +2070,17 @@ class TcsasClient extends AbstractClient {
     }
 
     /**
+     * This API is used to query the time series data of ad metrics for a superapp within a specified date range.
+     * @param {DescribeAppAdvertChartRequest} req
+     * @param {function(string, DescribeAppAdvertChartResponse):void} cb
+     * @public
+     */
+    DescribeAppAdvertChart(req, cb) {
+        let resp = new DescribeAppAdvertChartResponse();
+        this.request("DescribeAppAdvertChart", req, resp, cb);
+    }
+
+    /**
      * This API is used to query the mini program details.
      * @param {DescribeMNPRequest} req
      * @param {function(string, DescribeMNPResponse):void} cb
@@ -2059,14 +2158,14 @@ class TcsasClient extends AbstractClient {
     }
 
     /**
-     * This API is used to delete a mini program.
-     * @param {DeleteMNPRequest} req
-     * @param {function(string, DeleteMNPResponse):void} cb
+     * This API is used to query the mini game version creation results.
+     * @param {DescribeMNGVersionRequest} req
+     * @param {function(string, DescribeMNGVersionResponse):void} cb
      * @public
      */
-    DeleteMNP(req, cb) {
-        let resp = new DeleteMNPResponse();
-        this.request("DeleteMNP", req, resp, cb);
+    DescribeMNGVersion(req, cb) {
+        let resp = new DescribeMNGVersionResponse();
+        this.request("DescribeMNGVersion", req, resp, cb);
     }
 
     /**

@@ -9860,7 +9860,7 @@ class AbnormalLightingConfigureInfo extends  AbstractModel {
 }
 
 /**
- * Text watermarking template
+ * Text watermarking template.
  * @class
  */
 class TextWatermarkTemplateInputForUpdate extends  AbstractModel {
@@ -9869,7 +9869,7 @@ class TextWatermarkTemplateInputForUpdate extends  AbstractModel {
 
         /**
          * Font type. Currently two are supported:
-<li>simkai.ttf: support Chinese and English;</li>
+<li>simkai.ttf: Chinese and English supported;</li>
 <li>arial.ttf: English only.</li>
          * @type {string || null}
          */
@@ -9882,7 +9882,7 @@ class TextWatermarkTemplateInputForUpdate extends  AbstractModel {
         this.FontSize = null;
 
         /**
-         * Text color. Format: 0xRRGGBB. Default value: 0xFFFFFF (white).
+         * Font color. Format: 0xRRGGBB. Default value: 0xFFFFFF (white).
          * @type {string || null}
          */
         this.FontColor = null;
@@ -10436,6 +10436,55 @@ class DescribeProcedureTemplatesRequest extends  AbstractModel {
                 this.SortBy.push(obj);
             }
         }
+
+    }
+}
+
+/**
+ * Output storage configuration for video depth estimation.
+ * @class
+ */
+class VideoDepthEstimationOutputConfig extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Storage mode. Valid values: Temporary (default, the output is stored temporarily for 7 days and no FileId is returned) and Permanent (the output is written to the media asset library of the current application and a FileId is returned).</p>
+         * @type {string || null}
+         */
+        this.StorageMode = null;
+
+        /**
+         * <p>Name of the output media asset. This parameter takes effect only when StorageMode is Permanent. If not specified, the default value is depthVideoGenFile.</p>
+         * @type {string || null}
+         */
+        this.MediaName = null;
+
+        /**
+         * <p>Expiration time of the output media asset, in <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format</a>. This parameter takes effect only when StorageMode is Permanent. If not specified, the media asset never expires.</p>
+         * @type {string || null}
+         */
+        this.ExpireTime = null;
+
+        /**
+         * <p>Whether to retain the audio of the original video. By default, the audio is not retained.</p><p>Valid values:</p><ul><li>ON: Retain the audio</li><li>OFF: Do not retain the audio</li></ul>
+         * @type {string || null}
+         */
+        this.KeepAudio = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.StorageMode = 'StorageMode' in params ? params.StorageMode : null;
+        this.MediaName = 'MediaName' in params ? params.MediaName : null;
+        this.ExpireTime = 'ExpireTime' in params ? params.ExpireTime : null;
+        this.KeepAudio = 'KeepAudio' in params ? params.KeepAudio : null;
 
     }
 }
@@ -11053,7 +11102,7 @@ class CreatePersonSampleRequest extends  AbstractModel {
 
         /**
          * String encoded from the material image in [Base64](https://tools.ietf.org/html/rfc4648). Only jpeg and png image formats are supported. Array length limit: 5 images.
-Note: The image must be a single portrait with clear facial features, with pixels not less than 200×200.
+Note: The image must be a single portrait with clear facial features, with pixels not less than 200*200.
          * @type {Array.<string> || null}
          */
         this.FaceContents = null;
@@ -18316,7 +18365,7 @@ class AiSampleFaceOperation extends  AbstractModel {
 }
 
 /**
- * SVG watermark template input parameters.
+ * Input parameters of the SVG watermark template
  * @class
  */
 class SvgWatermarkInputForUpdate extends  AbstractModel {
@@ -18325,12 +18374,12 @@ class SvgWatermarkInputForUpdate extends  AbstractModel {
 
         /**
          * Width of a watermark, supporting six formats: px, %, W%, H%, S%, and L%.
-<li>If a string ends with px, it means the watermark Width is in pixels. For example, 100px means the Width is 100 pixels. If 0px is entered and
-When Height is not 0px, it means the width of the watermark is proportionally scaled based on the original SVG image. When both Width and Height are set to 0px, it means the width of the watermark is the width of the original SVG image.</li>
+<li>If a string ends with px, it means the watermark Width is in pixels. For example, 100px means Width is 100 pixels. If you enter 0px and
+When Height is not 0px, it means the width of the watermark is proportionally scaled based on the original SVG image. When both Width and Height are 0px, it means the width of the watermark is the width of the original SVG image.</li>
 <li>If a string ends with W%, it indicates that the `Width` of a watermark is a percentage of a video's width. For example, `10W%` means that `Width` is 10% of a video's width.</li>
 <li>If a string ends with H%, it indicates that the `Width` of a watermark is a percentage of a video's height. For example, `10H%` means that `Width` is 10% of a video's height.</li>
 <li>If a string ends with S%, it indicates that the `Width` of a watermark is a percentage of a video's short side. For example, `10S%` means that `Width` is 10% of a video's short side.</li>
-<li>If a string ends with L%, it indicates that the `Width` of a watermark is a percentage of the long side of the video. For example, `10L%` means that `Width` is 10% of the long side of the video.</li>
+<li>If a string ends with L%, it indicates that the `Width` of a watermark is a percentage of the long side of a video. For example, `10L%` means that `Width` is 10% of the long side of a video.</li>
 <li>When the string ends with %, it has the same meaning as W%.</li>
 Default value: 10W%.
          * @type {string || null}
@@ -18339,11 +18388,11 @@ Default value: 10W%.
 
         /**
          * Height of a watermark, supporting six formats: px, %, W%, H%, S%, and L%.
-<li>If a string ends with px, the watermark Height is in pixels. For example, 100px means the Height is 100 pixels. If 0px is entered and
+<li>If a string ends with px, it means the watermark Height is in pixels; for example, 100px means the Height is 100 pixels. If 0px is entered and
 When Width is not 0px, it means the height of the watermark is proportionally scaled based on the original SVG image. When both Width and Height are 0px, it means the height of the watermark is the height of the original SVG image.</li>
 <li>If a string ends with W%, it indicates that the `Height` of a watermark is a percentage of a video's width. For example, `10W%` means that `Height` is 10% of a video's width.</li>
 <li>If a string ends with H%, it indicates that the `Height` of a watermark is a percentage of a video's height. For example, `10H%` means that `Height` is 10% of a video's height.</li>
-<li>If a string ends with S%, it indicates that the `Height` of a watermark is a percentage of the video's short side. For example, `10S%` means that `Height` is 10% of the video's short side.</li>
+<li>If a string ends with S%, it indicates that the `Height` of a watermark is a percentage of the video short side. For example, `10S%` means that `Height` is 10% of the video short side.</li>
 <li>If a string ends with L%, it indicates that the `Height` of a watermark is a percentage of the long side of a video. For example, `10L%` means that `Height` is 10% of the long side of a video.</li>
 <li>When the string ends with %, it has the same meaning as H%.</li>
 Default value: 0px.
@@ -18352,10 +18401,10 @@ Default value: 0px.
         this.Height = null;
 
         /**
-         * Watermark period configuration, which is used to configure the periodic display and hiding of watermarks.
-Main usage scenarios: to prevent watermark occlusion in videos, set watermarks in multiple places. These watermarks are displayed and hidden periodically in a fixed sequence.
+         * Watermark cycle configuration, for configuring the periodic display and hiding of watermarks.
+Main usage scenarios: to prevent video occlusion, set watermarks in multiple places in the video. These watermarks are displayed and hidden periodically in a fixed sequence.
 For example, set four watermarks A, B, C, and D at the top-left corner, top-right corner, bottom-right corner, and bottom-left corner of the video respectively. When the video starts, { A displays for 5 seconds -> B displays for 5 seconds -> C displays for 5 seconds -> D displays for 5 seconds } -> A displays for 5 seconds -> B displays for 5 seconds -> ..., and only one watermark is displayed at any time.
-Curly braces {} indicate a long cycle consisting of four watermarks: A, B, C, and D. You can see each long cycle lasts 20 seconds.
+Curly braces {} represent a long cycle consisting of four watermarks: A, B, C, and D. You can see each long cycle lasts 20 seconds.
 You can see that A, B, C, and D are all displayed for 5 seconds and hidden for 15 seconds periodically, and they have a fixed display order.
 This configuration item is used to describe the periodic configuration of each watermark.
          * @type {WatermarkCycleConfigForUpdate || null}
@@ -22304,6 +22353,41 @@ class DescribeAdaptiveDynamicStreamingTemplatesResponse extends  AbstractModel {
                 this.AdaptiveDynamicStreamingTemplateSet.push(obj);
             }
         }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * VideoDepthEstimation response structure.
+ * @class
+ */
+class VideoDepthEstimationResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Task ID.
+         * @type {string || null}
+         */
+        this.TaskId = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.TaskId = 'TaskId' in params ? params.TaskId : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -27815,6 +27899,84 @@ class CreateCLSTopicResponse extends  AbstractModel {
         }
         this.TopicId = 'TopicId' in params ? params.TopicId : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * VideoDepthEstimation request structure.
+ * @class
+ */
+class VideoDepthEstimationRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p><b>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate VOD on or after December 25, 2023, this field must be set to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>
+         * @type {number || null}
+         */
+        this.SubAppId = null;
+
+        /**
+         * Input video URL. Required. Three forms are supported and automatically identified by prefix:
+vod://{FileId} — References a VOD media asset under the current account. The media asset must exist and not be in a disabled state; otherwise, a parameter error will be reported. The source file is not affected.
+http(s)://... — A publicly downloadable video URL, with a maximum length of 8182 characters.
+data:{mime};base64,{payload} — Base64 inline media, suitable for small-sized materials. The maximum size after decoding is 20 MB, and the mime must be a video container type (such as video/mp4 or video/quicktime).
+         * @type {string || null}
+         */
+        this.Url = null;
+
+        /**
+         * Output storage configuration. If not specified, temporary storage is used.
+         * @type {VideoDepthEstimationOutputConfig || null}
+         */
+        this.OutputConfig = null;
+
+        /**
+         * Deduplication identifier. If a request with the same identifier was made within the last three days, the current request will return an error. The maximum length is 50 characters. If this parameter is not specified or is an empty string, no deduplication is performed.
+         * @type {string || null}
+         */
+        this.SessionId = null;
+
+        /**
+         * Source context, used to pass through user request information. The task completion callback will return the value of this field. The maximum length is 1000 characters.
+         * @type {string || null}
+         */
+        this.SessionContext = null;
+
+        /**
+         * Task priority. A larger value indicates a higher priority. The value range is -10 to 10. If not specified, the default value is 0.
+         * @type {number || null}
+         */
+        this.TasksPriority = null;
+
+        /**
+         * Reserved field for special use.
+         * @type {string || null}
+         */
+        this.ExtInfo = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.SubAppId = 'SubAppId' in params ? params.SubAppId : null;
+        this.Url = 'Url' in params ? params.Url : null;
+
+        if (params.OutputConfig) {
+            let obj = new VideoDepthEstimationOutputConfig();
+            obj.deserialize(params.OutputConfig)
+            this.OutputConfig = obj;
+        }
+        this.SessionId = 'SessionId' in params ? params.SessionId : null;
+        this.SessionContext = 'SessionContext' in params ? params.SessionContext : null;
+        this.TasksPriority = 'TasksPriority' in params ? params.TasksPriority : null;
+        this.ExtInfo = 'ExtInfo' in params ? params.ExtInfo : null;
 
     }
 }
@@ -39681,31 +39843,31 @@ class SemanticsSearchResult extends  AbstractModel {
         super();
 
         /**
-         * <p>Media file unique identifier ID.</p>
+         * <p>Unique ID of the media file.</p>
          * @type {string || null}
          */
         this.FileId = null;
 
         /**
-         * <p>Title generated by Intelligent Media Assets for the current clip</p>
+         * <p>Title generated by smart media asset for the current segment.</p>
          * @type {string || null}
          */
         this.Title = null;
 
         /**
-         * <p>Score of the video in this retrieval. A higher score indicates greater similarity to the retrieval value. Value ranges from 0 to 1.</p>
+         * <p>Score of the video in this search. A higher score indicates higher similarity to the search value. Value range: [0,1].</p>
          * @type {number || null}
          */
         this.Score = null;
 
         /**
-         * <p>Start time of the video clip, unit: seconds</p>
+         * <p>Start time of the video segment, in seconds.</p>
          * @type {number || null}
          */
         this.StartTimeOffset = null;
 
         /**
-         * <p>End time of the video segment, unit: seconds</p>
+         * <p>End time of the video segment, in seconds.</p>
          * @type {number || null}
          */
         this.EndTimeOffset = null;
@@ -40065,6 +40227,12 @@ class AigcVideoTaskOutput extends  AbstractModel {
         this.ProcedureTaskIds = null;
 
         /**
+         * <p>Input video duration.</p>
+         * @type {number || null}
+         */
+        this.TotalInputVideoDuration = null;
+
+        /**
          * <p>Usage information of AIGC video tasks.</p>
          * @type {AigcVideoTaskUsage || null}
          */
@@ -40089,6 +40257,7 @@ class AigcVideoTaskOutput extends  AbstractModel {
             }
         }
         this.ProcedureTaskIds = 'ProcedureTaskIds' in params ? params.ProcedureTaskIds : null;
+        this.TotalInputVideoDuration = 'TotalInputVideoDuration' in params ? params.TotalInputVideoDuration : null;
 
         if (params.Usage) {
             let obj = new AigcVideoTaskUsage();
@@ -46538,7 +46707,7 @@ Default value: Chinese mainland.
 <li>Henan: Henan.</li>
 <li>Hubei: Hubei.</li>
 <li>Jiangxi: Jiangxi.</li>
-<li>Hu’nan: Hunan.</li>
+<li>Hu'nan: Hunan.</li>
 <li>Guizhou: Guizhou.</li>
 <li>Yunnan: Yunnan.</li>
 <li>Chongqing: Chongqing.</li>
@@ -50869,7 +51038,7 @@ class SearchMediaBySemanticsResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Media list.</p>
+         * <p>List of media.</p>
          * @type {Array.<SemanticsSearchResult> || null}
          */
         this.SearchResults = null;
@@ -64758,7 +64927,7 @@ class EditMediaFileInfo extends  AbstractModel {
 }
 
 /**
- * Input parameters of an image watermark template
+ * Input parameters of the image watermark template
  * @class
  */
 class ImageWatermarkInputForUpdate extends  AbstractModel {
@@ -64766,7 +64935,7 @@ class ImageWatermarkInputForUpdate extends  AbstractModel {
         super();
 
         /**
-         * Base64-encoded string (https://tools.ietf.org/html/rfc4648) of the watermark image. Supports jpeg and png image formats.
+         * Base64-encoded string (https://tools.ietf.org/html/rfc4648) of the watermark image. jpeg and png image formats are supported.
          * @type {string || null}
          */
         this.ImageContent = null;
@@ -64780,7 +64949,7 @@ class ImageWatermarkInputForUpdate extends  AbstractModel {
         this.Width = null;
 
         /**
-         * Height of a watermark, supporting two formats: % and px.
+         * Height of the watermark. Supports two formats: % and px.
 <li>If a string ends with %, it indicates that the `Height` of a watermark is a percentage of a video's height. For example, `10%` means that `Height` is 10% of a video's height.</li>
 <li>If a string ends with px, it means the watermark Height is in pixels. For example, 100px means the Height is 100 pixels. Value range: 0 or [8, 4096].</li>
          * @type {string || null}
@@ -64789,9 +64958,9 @@ class ImageWatermarkInputForUpdate extends  AbstractModel {
 
         /**
          * Watermark repeat type. Usage scenario: the watermark is a dynamic image. Value range:
-<li>once: The dynamic watermark no longer appears after it is finished playing;</li>
-<li>repeat_last_frame: After the watermark finished playing, stay on the last frame;</li>
-<li>repeat: The watermark loops until the video ends.</li>
+<li>once: The dynamic watermark will no longer appear after it has finished playing;</li>
+<li>repeat_last_frame: After the watermark finishes playing, stay on the last frame;</li>
+<li>repeat: Watermark loops until the video ends.</li>
          * @type {string || null}
          */
         this.RepeatType = null;
@@ -65911,20 +66080,20 @@ class WatermarkCycleConfigForUpdate extends  AbstractModel {
         super();
 
         /**
-         * Playback time point when the watermark first appears in the video. Unit: second.
+         * Playback time point at which a watermark first appears in the video, in seconds.
          * @type {number || null}
          */
         this.StartTime = null;
 
         /**
-         * Duration of watermark display within a watermark cycle, in seconds.
+         * Duration of watermark display in a watermark cycle, in seconds.
          * @type {number || null}
          */
         this.DisplayDuration = null;
 
         /**
          * Duration of a watermark cycle, in seconds.
-0 means a watermark lasts only one watermark cycle (displayed for DisplayDuration seconds in the entire video).
+Set to 0, a watermark will last only one watermark cycle (displayed for DisplayDuration seconds in the entire video).
          * @type {number || null}
          */
         this.CycleDuration = null;
@@ -69822,49 +69991,67 @@ class SearchMediaBySemanticsRequest extends  AbstractModel {
         super();
 
         /**
-         * <p><b>Video-on-demand (VOD) <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate on-demand services from December 25, 2023, if they access resources in on-demand applications (whether the default application or a newly created application), this field must be filled with the app ID.</b></p>
+         * <p><b>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. Customers who activate VOD on or after December 25, 2023 must set this field to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>
          * @type {number || null}
          */
         this.SubAppId = null;
 
         /**
-         * <p>Content to search</p>
+         * <p>Content to search for</p>
          * @type {string || null}
          */
         this.Text = null;
 
         /**
-         * <p>Knowledge base ID. If left empty, the default knowledge base will be used</p>
+         * <p>Image FileId to search for.</p><p>Input restriction: The media asset must be of the <strong>image</strong> type, and this parameter, <code>Text</code>, and <code>Url</code> are <strong>mutually exclusive and only one of them can be specified</strong>.</p>
+         * @type {string || null}
+         */
+        this.FileId = null;
+
+        /**
+         * <p>Image Url to search for.</p><p>Input restriction: The Url must point to an <strong>image</strong>, and this parameter, <code>Text</code>, and <code>FileId</code> are <strong>mutually exclusive and only one of them can be specified</strong>.</p>
+         * @type {string || null}
+         */
+        this.Url = null;
+
+        /**
+         * <p>Knowledge base ID. If this parameter is left empty, the default knowledge base is used.</p>
          * @type {string || null}
          */
         this.KnowledgeBaseId = null;
 
         /**
-         * <p>Number of returned records. Default value: 20.</p><p>Value range: [1, 100]</p>
+         * <p>Number of records to return. Default value: 20.</p><p>Value range: [1, 100]</p>
          * @type {number || null}
          */
         this.Limit = null;
 
         /**
-         * <p>File type. Match any element in the collection: <li>Video: video file</li> <li>Audio: audio file</li> <li>Image: image file</li></p>
+         * <p>File type. Match any element in the set: <li>Video: video file</li> <li>Audio: audio file</li> <li>Image: image file</li></p>
          * @type {Array.<string> || null}
          */
         this.Categories = null;
 
         /**
-         * <p>Tag set, match any element in the collection.</p><p>Input parameter limits: Single tag length limit: 32 characters. Array length limit: 16.</p>
+         * <p>Set of category IDs. Match the categories with the specified IDs and all their subcategories.</p><li>Array length limit: 10.</li>
+         * @type {Array.<number> || null}
+         */
+        this.ClassIds = null;
+
+        /**
+         * <p>Set of tags. Match any element in the set.</p><p>Input restriction: Length limit of a single tag: 32 characters. Array length limit: 16.</p>
          * @type {Array.<string> || null}
          */
         this.Tags = null;
 
         /**
-         * <p>Collection of people, matching recording clips where all input people appear</p><p>Input limit: array length limit: 16</p>
+         * <p>Set of persons. Match segments where all the specified persons appear.</p><p>Input restriction: Array length limit: 16</p>
          * @type {Array.<string> || null}
          */
         this.Persons = null;
 
         /**
-         * <p>Task type to search. Optional values: </p><ul><li>AiAnalysis.DescriptionTask </li><li>SmartSubtitle.AsrFullTextTask</li></ul>
+         * <p>Type of task to search for. Valid values:</p><ul><li>AiAnalysis.DescriptionTask </li><li>SmartSubtitle.AsrFullTextTask</li></ul>
          * @type {Array.<string> || null}
          */
         this.TaskTypes = null;
@@ -69880,9 +70067,12 @@ class SearchMediaBySemanticsRequest extends  AbstractModel {
         }
         this.SubAppId = 'SubAppId' in params ? params.SubAppId : null;
         this.Text = 'Text' in params ? params.Text : null;
+        this.FileId = 'FileId' in params ? params.FileId : null;
+        this.Url = 'Url' in params ? params.Url : null;
         this.KnowledgeBaseId = 'KnowledgeBaseId' in params ? params.KnowledgeBaseId : null;
         this.Limit = 'Limit' in params ? params.Limit : null;
         this.Categories = 'Categories' in params ? params.Categories : null;
+        this.ClassIds = 'ClassIds' in params ? params.ClassIds : null;
         this.Tags = 'Tags' in params ? params.Tags : null;
         this.Persons = 'Persons' in params ? params.Persons : null;
         this.TaskTypes = 'TaskTypes' in params ? params.TaskTypes : null;
@@ -70488,6 +70678,7 @@ module.exports = {
     CreateAigcHunyuan3DTaskRequest: CreateAigcHunyuan3DTaskRequest,
     CreateAigcQuotaResponse: CreateAigcQuotaResponse,
     DescribeProcedureTemplatesRequest: DescribeProcedureTemplatesRequest,
+    VideoDepthEstimationOutputConfig: VideoDepthEstimationOutputConfig,
     AiReviewPornTaskInput: AiReviewPornTaskInput,
     JitterConfigureInfoForUpdate: JitterConfigureInfoForUpdate,
     CloneVoiceAsyncTask: CloneVoiceAsyncTask,
@@ -70689,6 +70880,7 @@ module.exports = {
     ModifyAigcQuotaResponse: ModifyAigcQuotaResponse,
     DescribeAigcWhitelistResponse: DescribeAigcWhitelistResponse,
     DescribeAdaptiveDynamicStreamingTemplatesResponse: DescribeAdaptiveDynamicStreamingTemplatesResponse,
+    VideoDepthEstimationResponse: VideoDepthEstimationResponse,
     MediaMiniProgramReviewInfo: MediaMiniProgramReviewInfo,
     CacheConfigCache: CacheConfigCache,
     DeleteBlindWatermarkTemplateResponse: DeleteBlindWatermarkTemplateResponse,
@@ -70781,6 +70973,7 @@ module.exports = {
     DescribeRebuildMediaTemplatesRequest: DescribeRebuildMediaTemplatesRequest,
     ReviewImageSegmentItem: ReviewImageSegmentItem,
     CreateCLSTopicResponse: CreateCLSTopicResponse,
+    VideoDepthEstimationRequest: VideoDepthEstimationRequest,
     CreateRoundPlayResponse: CreateRoundPlayResponse,
     MediaSubtitleInput: MediaSubtitleInput,
     FileVerifyInfo: FileVerifyInfo,

@@ -15738,7 +15738,7 @@ class DescribeNodeSpecRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>AZ ID. For more information, see https://document.capi.woa.com/document/api/1605/76892.</p>
+         * <p>AZ Id. You can query relevant information through the <a href="https://www.tencentcloud.com/document/product/1596/77929?from_cn_redirect=1">list of AZs</a>.</p>
          * @type {number || null}
          */
         this.ZoneId = null;
@@ -15785,6 +15785,12 @@ class DescribeNodeSpecRequest extends  AbstractModel {
          */
         this.ComputeResourceId = null;
 
+        /**
+         * <p>EMR resource node type</p><p>Valid values:</p><ul><li>common: common node</li><li>native: native node</li></ul>
+         * @type {string || null}
+         */
+        this.NativeNodeType = null;
+
     }
 
     /**
@@ -15802,6 +15808,7 @@ class DescribeNodeSpecRequest extends  AbstractModel {
         this.SceneName = 'SceneName' in params ? params.SceneName : null;
         this.ResourceBaseType = 'ResourceBaseType' in params ? params.ResourceBaseType : null;
         this.ComputeResourceId = 'ComputeResourceId' in params ? params.ComputeResourceId : null;
+        this.NativeNodeType = 'NativeNodeType' in params ? params.NativeNodeType : null;
 
     }
 }

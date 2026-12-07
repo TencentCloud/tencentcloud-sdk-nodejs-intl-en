@@ -186,6 +186,7 @@ const SceneAigcImageTaskOutputFileInfo = models.SceneAigcImageTaskOutputFileInfo
 const CreateAigcHunyuan3DTaskRequest = models.CreateAigcHunyuan3DTaskRequest;
 const CreateAigcQuotaResponse = models.CreateAigcQuotaResponse;
 const DescribeProcedureTemplatesRequest = models.DescribeProcedureTemplatesRequest;
+const VideoDepthEstimationOutputConfig = models.VideoDepthEstimationOutputConfig;
 const AiReviewPornTaskInput = models.AiReviewPornTaskInput;
 const JitterConfigureInfoForUpdate = models.JitterConfigureInfoForUpdate;
 const CloneVoiceAsyncTask = models.CloneVoiceAsyncTask;
@@ -387,6 +388,7 @@ const DeleteProcedureTemplateResponse = models.DeleteProcedureTemplateResponse;
 const ModifyAigcQuotaResponse = models.ModifyAigcQuotaResponse;
 const DescribeAigcWhitelistResponse = models.DescribeAigcWhitelistResponse;
 const DescribeAdaptiveDynamicStreamingTemplatesResponse = models.DescribeAdaptiveDynamicStreamingTemplatesResponse;
+const VideoDepthEstimationResponse = models.VideoDepthEstimationResponse;
 const MediaMiniProgramReviewInfo = models.MediaMiniProgramReviewInfo;
 const CacheConfigCache = models.CacheConfigCache;
 const DeleteBlindWatermarkTemplateResponse = models.DeleteBlindWatermarkTemplateResponse;
@@ -479,6 +481,7 @@ const AiAnalysisTaskHighlightOutput = models.AiAnalysisTaskHighlightOutput;
 const DescribeRebuildMediaTemplatesRequest = models.DescribeRebuildMediaTemplatesRequest;
 const ReviewImageSegmentItem = models.ReviewImageSegmentItem;
 const CreateCLSTopicResponse = models.CreateCLSTopicResponse;
+const VideoDepthEstimationRequest = models.VideoDepthEstimationRequest;
 const CreateRoundPlayResponse = models.CreateRoundPlayResponse;
 const MediaSubtitleInput = models.MediaSubtitleInput;
 const FileVerifyInfo = models.FileVerifyInfo;
@@ -2642,6 +2645,17 @@ Since content generation in AGC is an asynchronous task, real-time usage data ca
     }
 
     /**
+     * This API is used to estimate the depth of a video. It takes a video as input and outputs a grayscale depth video, where white indicates near and black indicates far. The depth values are relative depths normalized within a single video. The output storage is controlled by OutputConfig, and the default temporary storage expires after 7 days. After the task is submitted successfully, a task ID is returned, and the result can be queried through DescribeTaskDetail.
+     * @param {VideoDepthEstimationRequest} req
+     * @param {function(string, VideoDepthEstimationResponse):void} cb
+     * @public
+     */
+    VideoDepthEstimation(req, cb) {
+        let resp = new VideoDepthEstimationResponse();
+        this.request("VideoDepthEstimation", req, resp, cb);
+    }
+
+    /**
      * This API is used to create a CLS log topic under VOD.
      * @param {CreateCLSTopicRequest} req
      * @param {function(string, CreateCLSTopicResponse):void} cb
@@ -4040,7 +4054,7 @@ Use a template to initiate video rebirth.
     }
 
     /**
-     * Use natural language to conduct semantic search on media.
+     * This API is used to perform semantic search on media using natural language.
      * @param {SearchMediaBySemanticsRequest} req
      * @param {function(string, SearchMediaBySemanticsResponse):void} cb
      * @public

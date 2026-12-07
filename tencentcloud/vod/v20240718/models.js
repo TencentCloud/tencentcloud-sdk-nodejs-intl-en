@@ -25,7 +25,7 @@ class CreateIncrementalMigrationStrategyResponse extends  AbstractModel {
         super();
 
         /**
-         * The ID of the incremental migration strategy.
+         * Incremental migration policy ID.
          * @type {string || null}
          */
         this.StrategyId = null;
@@ -52,7 +52,7 @@ class CreateIncrementalMigrationStrategyResponse extends  AbstractModel {
 }
 
 /**
- * Incremental migration strategy information.
+ * Incremental migration policy information.
  * @class
  */
 class IncrementalMigrationStrategyInfo extends  AbstractModel {
@@ -60,37 +60,37 @@ class IncrementalMigrationStrategyInfo extends  AbstractModel {
         super();
 
         /**
-         * The ID of the incremental migration strategy.
+         * Policy ID.
          * @type {string || null}
          */
         this.StrategyId = null;
 
         /**
-         * The name of the incremental migration strategy.
+         * Policy name.
          * @type {string || null}
          */
         this.StrategyName = null;
 
         /**
-         * <b>The ID of [VOD Professional Application](http://tencentcloud.com/document/product/266/67977).</b>
+         * <b>Application ID of the on-demand video Pro Edition with policy enforcement.</b>
          * @type {number || null}
          */
         this.SubAppId = null;
 
         /**
-         * The bucket ID where the strategy takes effect.
+         * Bucket ID for policy enforcement.
          * @type {string || null}
          */
         this.BucketId = null;
 
         /**
-         * Source type.
+         * Origin server type. Valid values: <li>HTTP: HTTP origin.</li>
          * @type {string || null}
          */
         this.OriginType = null;
 
         /**
-         * Incremental migration HTTP origin source configuration.
+         * Origin server configuration.
          * @type {IncrementalMigrationHttpOriginConfig || null}
          */
         this.HttpOriginConfig = null;
@@ -128,19 +128,19 @@ class DeleteIncrementalMigrationStrategyRequest extends  AbstractModel {
         super();
 
         /**
-         * <b>The ID of [VOD Professional Application](http://tencentcloud.com/document/product/266/67977).</b>
+         * <b>Video-on-demand (VOD) [Professional Edition](https://www.tencentcloud.com/document/product/266/115396?from_cn_redirect=1) [application](https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1) ID.</b>
          * @type {number || null}
          */
         this.SubAppId = null;
 
         /**
-         * The bucket ID where the strategy takes effect.
+         * Bucket ID for policy enforcement.
          * @type {string || null}
          */
         this.BucketId = null;
 
         /**
-         * The ID of the incremental migration strategy.
+         * Incremental migration policy ID.
          * @type {string || null}
          */
         this.StrategyId = null;
@@ -162,7 +162,7 @@ class DeleteIncrementalMigrationStrategyRequest extends  AbstractModel {
 }
 
 /**
- * Incremental migration source information.
+ * Incremental migration origin server information.
  * @class
  */
 class IncrementalMigrationHttpOriginInfo extends  AbstractModel {
@@ -170,13 +170,13 @@ class IncrementalMigrationHttpOriginInfo extends  AbstractModel {
         super();
 
         /**
-         * Incremental migration source address information.
+         * Incremental migration origin server address info.
          * @type {IncrementalMigrationHttpEndpointInfo || null}
          */
         this.EndpointInfo = null;
 
         /**
-         * Incremental migration source file information.
+         * Incremental migration origin server file info.
          * @type {IncrementalMigrationOriginFileInfo || null}
          */
         this.FileInfo = null;
@@ -215,40 +215,19 @@ class CreateStorageCredentialsRequest extends  AbstractModel {
         super();
 
         /**
-         * <b>The ID of [VOD Professional Application](http://tencentcloud.com/document/product/266/67977).</b>
+         * <p><b>VOD pro edition <a href="/document/product/266/14574?from_cn_redirect=1">application</a> ID.</b></p>
          * @type {number || null}
          */
         this.SubAppId = null;
 
         /**
-         * The policy string serialized by URL Encode is used as the input parameter Policy. The server will URL Decode the Policy value and grant temporary access credentials according to the parsed policy. Please pass in parameters according to the specification.
-Note:
-1.The policy syntax refers to [Cloud Access Management](/document/product/598/10603).
-2.The policy cannot contain the principal element.
-3.The policy actions include: 
-<li>name/vod:ListObjects;</li>
-<li>name/vod:ListObjectsV2;</li>
-<li>name/vod:HeadObject;</li>
-<li>name/vod:PutObject;</li>
-<li>name/vod:ListParts;</li>
-<li>name/vod:PostObject;</li>
-<li>name/vod:CreateMultipartUpload;</li>
-<li>name/vod:UploadPart;</li>
-<li>name/vod:CompleteMultipartUpload;</li>
-<li>name/vod:AbortMultipartUpload;</li>
-<li>name/vod:ListMultipartUploads;</li>
-<li>name/vod:CopyObject;</li>
-<li>name/vod:RestoreObject;</li>
-<li>name/vod:DeleteObjects;</li>
-<li>name/vod:DeleteObject;</li>
-<li>name/vod:UploadPartCopy.</li>4.The resource format of the policy is `qcs::vod:[region]:uid/[AppID]:prefix//[SubAppId]/[BucketId]/[Path]`, where AppID, SubAppId, BucketId and Path need to be filled in as required.
-
+         * <p>After assembling the policy according to the syntax below, serialize it into a string, then URL Encode it, and use the result as the Policy field input parameter. The server will URL Decode this field and grant temporary access credential permissions according to the parsed policy. Please pass in the parameters according to standards.<br>Note:<br>1. For policy syntax, refer to <a href="/document/product/598/10603">Access Management Policy</a>.<br>2. The policy cannot contain the principal element.<br>3. The action element of the policy only supports: <li>name/vod:PutObject;</li><li>name/vod:ListParts;</li><li>name/vod:PostObject;</li><li>name/vod:InitiateMultipartUpload;</li><li>name/vod:UploadPart;</li><li>name/vod:CompleteMultipartUpload;</li><li>name/vod:AbortMultipartUpload;</li><li>name/vod:ListMultipartUploads;</li>4. The resource element of the policy is filled in the format: <code>qcs::vod:[storage region]:uid/[account AppID]:prefix//[VOD application ID]/[bucket ID]/[storage path]</code>, where the storage region, account AppID, VOD application ID, bucket ID, and storage path should be filled in as needed. Other content cannot be modified. For example: <code>qcs:ap-chongqing:vod::uid/1231456789:prefix//1234567890/2ceds3ew323w3mu/file_path</code>.</p>
          * @type {string || null}
          */
         this.Policy = null;
 
         /**
-         * Specifies the validity period of credentials in seconds. The default value is 1800 seconds and the maximum value is 129600 seconds.
+         * <p>Specify the validity period of the temporary certificate. Unit: seconds.<br>Default: 1800 seconds. Maximum: 129600 seconds.</p>
          * @type {number || null}
          */
         this.DurationSeconds = null;
@@ -270,7 +249,7 @@ Note:
 }
 
 /**
- * Incremental migration source address information.
+ * Incremental migration origin server address info.
  * @class
  */
 class IncrementalMigrationHttpEndpointInfo extends  AbstractModel {
@@ -278,13 +257,13 @@ class IncrementalMigrationHttpEndpointInfo extends  AbstractModel {
         super();
 
         /**
-         * Address information, supporting domain names or IP addresses.
+         * Address information supports IP address.
          * @type {string || null}
          */
         this.Endpoint = null;
 
         /**
-         * Backup address information.
+         * Backup address info.
          * @type {Array.<string> || null}
          */
         this.StandbyEndpointSet = null;
@@ -305,7 +284,7 @@ class IncrementalMigrationHttpEndpointInfo extends  AbstractModel {
 }
 
 /**
- * Incremental migration of origin address prefix configuration.
+ * Incremental migration origin server address prefix configuration.
  * @class
  */
 class IncrementalMigrationOriginPrefixConfig extends  AbstractModel {
@@ -313,7 +292,7 @@ class IncrementalMigrationOriginPrefixConfig extends  AbstractModel {
         super();
 
         /**
-         * Origin address prefix: If you fill in `test/`, the origin-pull address will be `http(s)://<origin domain>/test/<file name>`.
+         * Prefix of the origin server address. For example, if you fill in `test/`, the back-to-source address will be `http(s)://<back-to-source domain name>/test/<file name>`.
          * @type {string || null}
          */
         this.Prefix = null;
@@ -341,13 +320,13 @@ class DescribeIncrementalMigrationStrategyInfosResponse extends  AbstractModel {
         super();
 
         /**
-         * Total count of matched strategies.
+         * Total quantity.
          * @type {number || null}
          */
         this.TotalCount = null;
 
         /**
-         * Information of all matched strategies.
+         * Policy information collection.
          * @type {Array.<IncrementalMigrationStrategyInfo> || null}
          */
         this.StrategyInfoSet = null;
@@ -391,13 +370,13 @@ class IncrementalMigrationHttpHeader extends  AbstractModel {
         super();
 
         /**
-         * Header Key.
+         * Header key.
          * @type {string || null}
          */
         this.Key = null;
 
         /**
-         * Header Value.
+         * Header value.
          * @type {string || null}
          */
         this.Value = null;
@@ -418,7 +397,7 @@ class IncrementalMigrationHttpHeader extends  AbstractModel {
 }
 
 /**
- * Storage information for the professional application.
+ * Storage information of the professional edition application.
  * @class
  */
 class StorageInfo extends  AbstractModel {
@@ -426,37 +405,39 @@ class StorageInfo extends  AbstractModel {
         super();
 
         /**
-         * The ID of bucket.
+         * Bucket ID.
          * @type {string || null}
          */
         this.BucketId = null;
 
         /**
-         * The name of bucket.
+         * Storage name.
          * @type {string || null}
          */
         this.StorageName = null;
 
         /**
-         * The region of storage.
+         * Storage region.
          * @type {string || null}
          */
         this.StorageRegion = null;
 
         /**
-         * The status of the internet access domain name is stored. Valid values: <li>ONLINE: Active;</li> <li>DEPLOYING: In deployment.</li>
+         * Storage state of the public network origin server access domain. Valid values:
+<li>ONLINE: in effect;</li>
+<li>DEPLOYING: Deployment in progress.</li>
          * @type {string || null}
          */
         this.InternetAccessDomainStatus = null;
 
         /**
-         * The internet access domain name of storage.
+         * Access domain of the public network origin server.
          * @type {string || null}
          */
         this.InternetAccessDomain = null;
 
         /**
-         * The creation time of the storage.
+         * Creation time of the storage.
          * @type {string || null}
          */
         this.CreateTime = null;
@@ -489,37 +470,34 @@ class DescribeStorageRequest extends  AbstractModel {
         super();
 
         /**
-         * <b>The ID of [VOD Professional Application](http://tencentcloud.com/document/product/266/67977).</b>
+         * <b>Video-on-demand (VOD) Professional Edition [application](https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1) ID.</b>
          * @type {number || null}
          */
         this.SubAppId = null;
 
         /**
-         * Filter criteria. The maximum number of Filters.Values is `20`. If this parameter is not input, all storage under the current SubAppId will be returned. The detailed filter criteria are as follows:
-<li>BucketId: Filter by the ID of bucket;</li>
-<li>StorageName: Filter by the name of storage.</li>
+         * Filter criteria. The maximum number of Filters.Values is 20. If the length of Filters is 0, perform a paging query for the storage information under sub-app SubAppId. The detailed filter criteria are as follows:
+<li>BucketId<br>   Filter by [<strong>bucket ID</strong>].<br>   Type: String<br>   Required: No</li>
+<li>StorageName<br>   Filter by <strong>storage name</strong>.<br>   Type: String<br>   Required: No</li>
          * @type {Array.<Filter> || null}
          */
         this.Filters = null;
 
         /**
-         * Sort the returned results according to this field. 
-SortBy.Field Values include: 
-<li>UpdateTime: (Default) Create time of the storage.</li>SortBy.Order Values include: 
-<li>Asc: (Default) The order is ascend.</li> 
-
+         * Sorting of returned results. Valid values of SortBy.Field:
+<li>CreateTime: Creation time.</li>If left blank, the default value of SortBy.Field is CreateTime, and the default value of SortBy.Order is Asc.
          * @type {SortBy || null}
          */
         this.SortBy = null;
 
         /**
-         * Offset for paginated queries. Default value: `0`.
+         * Starting offset amount for pagination return. Default value: 0.
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * Limit on paginated queries. Default value: `20`. Maximum value: `1000`.
+         * Number of records returned in pages. Default value is 20. Maximum value is 1000.
          * @type {number || null}
          */
         this.Limit = null;
@@ -564,37 +542,31 @@ class DescribeIncrementalMigrationStrategyInfosRequest extends  AbstractModel {
         super();
 
         /**
-         * <b>The ID of [VOD Professional Application](http://tencentcloud.com/document/product/266/67977).</b>
+         * <b>Video-on-demand (VOD) [Professional Edition](https://www.tencentcloud.com/document/product/266/115396?from_cn_redirect=1) [application](https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1) ID.</b>
          * @type {number || null}
          */
         this.SubAppId = null;
 
         /**
-         * Filter criteria. The maximum number of Filters.Values is `20`. If this parameter is not input, all stategy information under the current SubAppId will be returned. The detailed filter criteria are as follows:
-<li>BucketId: Filter by the ID of bucket;</li>
-<li>StrategyId: Filter by the ID of strategy.</li>
+         * Filter criteria. The maximum of Filters.Values is `20`. If the length of Filters is `0`, there are no filter condition restrictions during queries. Detailed filter criteria: <li>BucketId<br>   Filter by [<strong>bucket id</strong>]<br>   Type: String<br>   Required: No<br></li><li>StrategyId<br>   Filter by [<strong>policy ID</strong>].<br>   Type: String<br>   Required: No</li>
          * @type {Array.<Filter> || null}
          */
         this.Filters = null;
 
         /**
-         * Sort the returned results according to this field. 
-SortBy.Field Values include: 
-<li>UpdateTime: (Default) Update time of the strategy.</li>SortBy.Order Values include: 
-<li>Desc: (Default) The order is descend.</li> 
-
+         * Sorting of returned results. Valid values of SortBy.Field: <li>UpdateTime: Creation time.</li>If left blank, the default value of SortBy.Field is `UpdateTime`, and the default value of SortBy.Order is `Desc`.
          * @type {SortBy || null}
          */
         this.SortBy = null;
 
         /**
-         * Offset for paginated queries. Default value: `0`.
+         * Starting offset amount for pagination return. Default value: `0`.
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * Limit on paginated queries. Default value: `20`. Maximum value: `100`.
+         * Number of records returned in pages. Default value is `20`. Maximum value is `100`.
          * @type {number || null}
          */
         this.Limit = null;
@@ -639,22 +611,22 @@ class IncrementalMigrationHttpHeaderInfo extends  AbstractModel {
         super();
 
         /**
-         * HTTP Header Passthrough Mode. Values valid:
-<li>FOLLOW_ALL: Pass through all header information;<\li>
-<li>FOLLOW_PART: Pass through partial header information;<\li>
-<li>IGNORE_PART: Ignore partial header information.<\li>
+         * Http Header passthrough mode. Valid values:
+<li>FOLLOW_ALL: Pass through ALL header information.</li>
+<li>FOLLOW_PART: Pass through partial header info;</li>
+<li>IGNORE_PART: Ignore partial header information.</li> Parameter required.
          * @type {string || null}
          */
         this.HeaderFollowMode = null;
 
         /**
-         * Header Key Set for Passthrough. This field is required only when the HeaderFollowMode is set to `FOLLOW_PART`.
+         * Header Key collection to be passed through. Padding is required only when HeaderFollowMode takes value `FOLLOW_PART`.
          * @type {Array.<string> || null}
          */
         this.FollowHttpHeaderKeySet = null;
 
         /**
-         * Add Header Key-Value Pair Collection.
+         * Add new collection of key-value pairs for Header.
          * @type {Array.<IncrementalMigrationHttpHeader> || null}
          */
         this.NewHttpHeaderSet = null;
@@ -692,38 +664,37 @@ class ModifyIncrementalMigrationStrategyRequest extends  AbstractModel {
         super();
 
         /**
-         * <b>The ID of [VOD Professional Application](http://tencentcloud.com/document/product/266/67977).</b>
+         * <b>Video-on-demand (VOD) [Professional Edition](https://www.tencentcloud.com/document/product/266/115396?from_cn_redirect=1) [application](https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1) ID.</b>
          * @type {number || null}
          */
         this.SubAppId = null;
 
         /**
-         * The bucket ID where the strategy takes effect.
+         * Bucket ID for policy enforcement.
          * @type {string || null}
          */
         this.BucketId = null;
 
         /**
-         * The ID of the incremental migration strategy.
+         * Incremental migration policy ID.
          * @type {string || null}
          */
         this.StrategyId = null;
 
         /**
-         * The name of the incremental migration strategy.
+         * Policy Name. If not filled or filled with an empty string, do not modify.
          * @type {string || null}
          */
         this.StrategyName = null;
 
         /**
-         * Source type. Valid values: 
-<li>HTTP: (Default) the source type is HTTP.</li>
+         * Origin server type. Valid values: <li>HTTP: HTTP origin.</li> If left blank or filled with an empty string, no modification will be made.
          * @type {string || null}
          */
         this.OriginType = null;
 
         /**
-         * Incremental migration HTTP origin source configuration. If left blank, it will default to no modification.
+         * HTTP origin server configuration, unchanged by default if left blank.
          * @type {IncrementalMigrationHttpOriginConfig || null}
          */
         this.HttpOriginConfig = null;
@@ -761,7 +732,7 @@ class CreateStorageCredentialsResponse extends  AbstractModel {
         super();
 
         /**
-         * Credentials.
+         * <p>Temporary access credentials.</p>
          * @type {Credentials || null}
          */
         this.Credentials = null;
@@ -793,7 +764,7 @@ class CreateStorageCredentialsResponse extends  AbstractModel {
 }
 
 /**
- * Incremental migration of origin fixed file path configuration.
+ * Incremental migration origin server fixed file path configuration.
  * @class
  */
 class IncrementalMigrationOriginFixedFileConfig extends  AbstractModel {
@@ -801,7 +772,7 @@ class IncrementalMigrationOriginFixedFileConfig extends  AbstractModel {
         super();
 
         /**
-         * Fixed file path: If you fill in `example/test.png`, the origin-pull address will be: `http(s)://<origin domain>/example/test.png`.
+         * Fixed file path. For example, if you fill in `example/test.png`, the back-to-source address will be `http(s)://<back-to-source domain name>/example/test.png`.
          * @type {string || null}
          */
         this.FixedFilePath = null;
@@ -821,9 +792,11 @@ class IncrementalMigrationOriginFixedFileConfig extends  AbstractModel {
 }
 
 /**
- * Key-value pair filters for conditional filtering queries, such as filtering ID, name, and status.
-If more than one filter exists, the logical relationship between these filters is `AND`.
-If multiple values exist in one filter, the logical relationship between these values under the same filter is `OR`.
+ * Key-value pair filter, used for conditional filtering queries. For example, filter by ID, name, or status.
+If there are multiple Filters, the logical relationship between them is AND.
+If there are multiple Values in the same Filter, the relationship between the Values under the same Filter is logical OR.
+
+Filter fields are all exact matches.
  * @class
  */
 class Filter extends  AbstractModel {
@@ -831,13 +804,13 @@ class Filter extends  AbstractModel {
         super();
 
         /**
-         * Fields to be filtered.
+         * Fields that need to be filtered.
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * Value of the filtered field.
+         * Filter value of the field.
          * @type {Array.<string> || null}
          */
         this.Values = null;
@@ -886,7 +859,7 @@ class DeleteIncrementalMigrationStrategyResponse extends  AbstractModel {
 }
 
 /**
- * Incremental migration of origin file information.
+ * Incremental migration origin server file info.
  * @class
  */
 class IncrementalMigrationOriginFileInfo extends  AbstractModel {
@@ -900,7 +873,7 @@ class IncrementalMigrationOriginFileInfo extends  AbstractModel {
         this.PrefixConfig = null;
 
         /**
-         * File 	suffix configuration.
+         * File suffix configuration.
          * @type {IncrementalMigrationOriginSuffixConfig || null}
          */
         this.SuffixConfig = null;
@@ -943,7 +916,7 @@ class IncrementalMigrationOriginFileInfo extends  AbstractModel {
 }
 
 /**
- * Credentials.
+ * Temporary access credential.
  * @class
  */
 class Credentials extends  AbstractModel {
@@ -951,25 +924,25 @@ class Credentials extends  AbstractModel {
         super();
 
         /**
-         * Access Key ID.
+         * <p>Access credential ID.</p>
          * @type {string || null}
          */
         this.AccessKeyId = null;
 
         /**
-         * Secret Access Key.
+         * <p>Access credential Key.</p>
          * @type {string || null}
          */
         this.SecretAccessKey = null;
 
         /**
-         * The session token length depends on the binding policy and is no longer than 4096 bytes.
+         * <p>Access credential Token. Its length is related to the bound policy, with a maximum of no more than 4096 bytes.</p>
          * @type {string || null}
          */
         this.SessionToken = null;
 
         /**
-         * The expiration time of the credentials.
+         * <p>Expiration time of the access credential.</p>
          * @type {string || null}
          */
         this.Expiration = null;
@@ -1000,22 +973,23 @@ class CreateStorageRequest extends  AbstractModel {
         super();
 
         /**
-         * <b>The ID of [VOD Professional Application](http://tencentcloud.com/document/product/266/67977).</b>
+         * <b>Video-on-demand (VOD) Professional Edition [application](https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1) ID.</b>
          * @type {number || null}
          */
         this.SubAppId = null;
 
         /**
-         * Storage region, which must be a region supported by the system. All storage regions and the regions where storage buckets have already been enabled can be queried using the [DescribeStorageRegions](https://www.tencentcloud.com/document/product/266/46542) API.
+         * Storage region must be a region supported by the system.
+You can query ALL storage regions and regions of the storage bucket that have already been enabled via the [DescribeStorageRegions](https://www.tencentcloud.com/document/product/266/72480?from_cn_redirect=1) API.
          * @type {string || null}
          */
         this.StorageRegion = null;
 
         /**
-         * The name of the storage.
-<li>Only lowercase English letters, numbers, hyphens "-", and their combinations are supported.</li>
-<li>The storage name cannot start or end with a "-".</li>
-<li>The maximum length of the storage name is 64 characters.</li>
+         * Storage name.
+<li>Only lowercase letters, digits, hyphens "-" and their combinations are supported;</li>
+<li>Storage naming cannot begin or end with "-".</li>
+<li>The maximum length of a storage name is 64 characters.</li>
          * @type {string || null}
          */
         this.StorageName = null;
@@ -1045,13 +1019,13 @@ class DescribeStorageResponse extends  AbstractModel {
         super();
 
         /**
-         * Total count of matched storage.
+         * The number of eligible storage entries.
          * @type {number || null}
          */
         this.TotalCount = null;
 
         /**
-         * Information of all matched storage.
+         * List of eligible storage information.
          * @type {Array.<StorageInfo> || null}
          */
         this.StorageInfoSet = null;
@@ -1115,7 +1089,7 @@ class ModifyIncrementalMigrationStrategyResponse extends  AbstractModel {
 }
 
 /**
- * Incremental migration back-to-source conditions.
+ * Incremental migration origin-pull condition.
  * @class
  */
 class IncrementalMigrationHttpOriginCondition extends  AbstractModel {
@@ -1123,13 +1097,13 @@ class IncrementalMigrationHttpOriginCondition extends  AbstractModel {
         super();
 
         /**
-         * HTTP code to trigger back-to-source conditions. If not filled, the default value is `404`.
+         * HTTP Code that triggers the origin-pull condition. If left blank, the default value is `404`.
          * @type {number || null}
          */
         this.HttpStatusCode = null;
 
         /**
-         * Object key prefix to trigger back-to-source conditions
+         * Object key prefix that triggers the origin-pull condition.
          * @type {string || null}
          */
         this.Prefix = null;
@@ -1158,7 +1132,7 @@ class CreateStorageResponse extends  AbstractModel {
         super();
 
         /**
-         * The unique identifier ID of the storage bucket.
+         * Bucket ID.
          * @type {string || null}
          */
         this.BucketId = null;
@@ -1193,38 +1167,38 @@ class IncrementalMigrationHttpOriginParameter extends  AbstractModel {
         super();
 
         /**
-         * HTTP header passthrough information.
+         * HTTP header transparent transmission info.
          * @type {IncrementalMigrationHttpHeaderInfo || null}
          */
         this.HttpHeaderInfo = null;
 
         /**
-         * Back-to-source protocol. Valid values:
+         * Origin-pull protocol. Valid values:
 <li>HTTP: Force HTTP;</li>
 <li>HTTPS: Force HTTPS;</li>
-<li>FOLLOW: Follow the request protocol.</li>
+<li>FOLLOW: Follow request protocol.</li>If left blank, the default value is `FOLLOW`.
          * @type {string || null}
          */
         this.Protocol = null;
 
         /**
-         * Query string passthrough mode. Valid values
-<li>FOLLOW: Fully passthrough;</li>
-<li>IGNORE: No passthrough at all.</li>
+         * Request parameter passthrough mode. Valid values:
+<li>FOLLOW: All passthrough;</li>
+<li>IGNORE: Ignore, no passthrough for all.</li> Default value `FOLLOW`.
          * @type {string || null}
          */
         this.QueryStringFollowMode = null;
 
         /**
-         * HTTP Code for redirection. Currently, only `301`, `302`, and `307` are supported. The default value is `302`.
+         * HTTP Code for redirection, currently only support `301`, `302` and `307`. Default value is `302`.
          * @type {number || null}
          */
         this.HttpRedirectCode = null;
 
         /**
          * Origin server redirection follow mode. Valid values:
-<li>FOLLOW: Follow origin server redirection;</li>
-<li>IGNORE: Ignore origin server redirection.</li>
+<li>FOLLOW: Follow origin redirection;</li>
+<li>IGNORE: Ignore origin server redirection.</li> Default value `FOLLOW` follows origin server redirection, meaning when the origin server returns `3xx`, it will follow to the corresponding origin server to pull data by default.
          * @type {string || null}
          */
         this.OriginRedirectionFollowMode = null;
@@ -1253,7 +1227,7 @@ class IncrementalMigrationHttpOriginParameter extends  AbstractModel {
 }
 
 /**
- * Incremental migration of origin file suffix configuration.
+ * Incremental file migration origin server file suffix configuration.
  * @class
  */
 class IncrementalMigrationOriginSuffixConfig extends  AbstractModel {
@@ -1261,8 +1235,7 @@ class IncrementalMigrationOriginSuffixConfig extends  AbstractModel {
         super();
 
         /**
-         * File suffix.
-if filled with `.ts`, the origin-pull address will be: `http(s)://<origin domain>/<file name>.ts`.
+         * File suffix. For example, if you fill in `.ts`, the back-to-source address will be `http(s)://<back-to-source domain name>/<file name>.ts`.
          * @type {string || null}
          */
         this.Suffix = null;
@@ -1282,7 +1255,7 @@ if filled with `.ts`, the origin-pull address will be: `http(s)://<origin domain
 }
 
 /**
- * Configuration of the origin for incremental migration back-to-source.
+ * Incremental migration origin server configuration.
  * @class
  */
 class IncrementalMigrationHttpOriginConfig extends  AbstractModel {
@@ -1290,27 +1263,27 @@ class IncrementalMigrationHttpOriginConfig extends  AbstractModel {
         super();
 
         /**
-         * Origin information for back-to-source.
+         * Origin server information.
          * @type {IncrementalMigrationHttpOriginInfo || null}
          */
         this.OriginInfo = null;
 
         /**
-         * Back-to-source parameters.
+         * Origin parameters.
          * @type {IncrementalMigrationHttpOriginParameter || null}
          */
         this.OriginParameter = null;
 
         /**
-         * Back-to-source mode. Valid values:
-<li>SYNC: Synchronous back-to-source;</li>
-<li>ASYNC: Asynchronous back-to-source.</li>
+         * Origin-pull mode. Valid values:
+<li>SYNC: Sync origin-pull;</li>
+<li>ASYNC: asynchronous origin-pull.</li>If left blank, the default value is `SYNC` sync origin-pull.
          * @type {string || null}
          */
         this.Mode = null;
 
         /**
-         * Back-to-source conditions.
+         * Origin-pull condition.
          * @type {IncrementalMigrationHttpOriginCondition || null}
          */
         this.OriginCondition = null;
@@ -1348,7 +1321,7 @@ class IncrementalMigrationHttpOriginConfig extends  AbstractModel {
 }
 
 /**
- * Sort by criterion
+ * Attribute for sorting.
  * @class
  */
 class SortBy extends  AbstractModel {
@@ -1356,13 +1329,15 @@ class SortBy extends  AbstractModel {
         super();
 
         /**
-         * Sort by field
+         * Order field.
          * @type {string || null}
          */
         this.Field = null;
 
         /**
-         * Sorting order. Valid values: Asc (ascending), Desc (descending)
+         * Sorting method. Optional values:
+<li>Asc: ascending order;</li>
+<li>Desc: descending order.</li>
          * @type {string || null}
          */
         this.Order = null;
@@ -1391,32 +1366,32 @@ class CreateIncrementalMigrationStrategyRequest extends  AbstractModel {
         super();
 
         /**
-         * <b>The ID of [VOD Professional Application](http://tencentcloud.com/document/product/266/67977).</b>
+         * <b>Video-on-demand (VOD) [Professional Edition](https://www.tencentcloud.com/document/product/266/115396?from_cn_redirect=1) [application](https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1) ID.</b>
          * @type {number || null}
          */
         this.SubAppId = null;
 
         /**
-         * The bucket ID where the strategy takes effect.
+         * Bucket ID for policy enforcement.
          * @type {string || null}
          */
         this.BucketId = null;
 
         /**
-         * Incremental migration strategy name. The name length should not exceed 100 characters. Allowed characters include: Chinese characters, English characters, `0-9`,` _` and ` -`.
+         * Incremental migration strategy name. Name length not exceeding 100 characters. Allowed characters: `Chinese, English, 0-9, _, -`.
          * @type {string || null}
          */
         this.StrategyName = null;
 
         /**
-         * Source type. Valid values: 
-<li>HTTP: the source type is HTTP.</li>
+         * Origin server type. Valid values:
+<li>HTTP: HTTP source.</li>
          * @type {string || null}
          */
         this.OriginType = null;
 
         /**
-         * Incremental migration HTTP origin source configuration. This field is required when the OriginType value is `HTTP`.
+         * Incremental migration HTTP origin server configuration. Required when OriginType takes value `HTTP`.
          * @type {IncrementalMigrationHttpOriginConfig || null}
          */
         this.HttpOriginConfig = null;

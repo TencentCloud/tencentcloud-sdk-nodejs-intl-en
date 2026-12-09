@@ -64,7 +64,7 @@ const AddProjectUserRoleResponse = models.AddProjectUserRoleResponse;
 const ModifyDimensionWeightResponse = models.ModifyDimensionWeightResponse;
 const BatchResumeIntegrationTasksResponse = models.BatchResumeIntegrationTasksResponse;
 const DescribeFieldBasicInfoResponse = models.DescribeFieldBasicInfoResponse;
-const DescribeStatisticInstanceStatusTrendOpsResponse = models.DescribeStatisticInstanceStatusTrendOpsResponse;
+const ColumnItem = models.ColumnItem;
 const RuleGroupExecResult = models.RuleGroupExecResult;
 const AlarmEventInfo = models.AlarmEventInfo;
 const BytesSpeed = models.BytesSpeed;
@@ -88,6 +88,7 @@ const Workflow = models.Workflow;
 const DescribeRuleExecResultsRequest = models.DescribeRuleExecResultsRequest;
 const InstanceDownloadLogInfo = models.InstanceDownloadLogInfo;
 const EventCaseDTO = models.EventCaseDTO;
+const TableScoreStatisticsInfo = models.TableScoreStatisticsInfo;
 const InstanceOpsDto = models.InstanceOpsDto;
 const SubmitWorkflowResponse = models.SubmitWorkflowResponse;
 const TriggerEventRequest = models.TriggerEventRequest;
@@ -133,9 +134,7 @@ const AgentStatus = models.AgentStatus;
 const DescribeInstanceLogDetailRequest = models.DescribeInstanceLogDetailRequest;
 const BatchSuspendIntegrationTasksRequest = models.BatchSuspendIntegrationTasksRequest;
 const DeleteDsFolderResponse = models.DeleteDsFolderResponse;
-const DescribeDrInstancePageResponse = models.DescribeDrInstancePageResponse;
 const MoveTasksToFolderRequest = models.MoveTasksToFolderRequest;
-const OrderFields = models.OrderFields;
 const MoveTasksToFolderResponse = models.MoveTasksToFolderResponse;
 const UpdateWorkflowOwnerRequest = models.UpdateWorkflowOwnerRequest;
 const DescribeSchedulerTaskTypeCntResponse = models.DescribeSchedulerTaskTypeCntResponse;
@@ -144,7 +143,7 @@ const DimensionScoreInfo = models.DimensionScoreInfo;
 const DescribeTaskScriptResponse = models.DescribeTaskScriptResponse;
 const InstancePageVO = models.InstancePageVO;
 const CollectionInstanceOpsDto = models.CollectionInstanceOpsDto;
-const DrInstanceOpsDtoPage = models.DrInstanceOpsDtoPage;
+const OrderFields = models.OrderFields;
 const TableLineageInfo = models.TableLineageInfo;
 const DescribeSchedulerInstanceStatusResponse = models.DescribeSchedulerInstanceStatusResponse;
 const CountOpsInstanceStateRequest = models.CountOpsInstanceStateRequest;
@@ -249,7 +248,6 @@ const DescribeWorkflowTaskCountRequest = models.DescribeWorkflowTaskCountRequest
 const DescribeInstanceListRequest = models.DescribeInstanceListRequest;
 const ModifyWorkflowScheduleResponse = models.ModifyWorkflowScheduleResponse;
 const DeleteCustomFunctionRequest = models.DeleteCustomFunctionRequest;
-const DrInstanceOpsDto = models.DrInstanceOpsDto;
 const InstanceLogInfo = models.InstanceLogInfo;
 const GetFileInfoRequest = models.GetFileInfoRequest;
 const TableLineageBaseInfo = models.TableLineageBaseInfo;
@@ -265,7 +263,7 @@ const ScreenTaskInfo = models.ScreenTaskInfo;
 const TableConfig = models.TableConfig;
 const FilterOptional = models.FilterOptional;
 const TaskInstanceCountDto = models.TaskInstanceCountDto;
-const TableScoreStatisticsInfo = models.TableScoreStatisticsInfo;
+const LogDiagnosisRules = models.LogDiagnosisRules;
 const BatchForceSuccessIntegrationTaskInstancesResponse = models.BatchForceSuccessIntegrationTaskInstancesResponse;
 const InstanceLifeCycleOpsDto = models.InstanceLifeCycleOpsDto;
 const AlarmReceiverInfo = models.AlarmReceiverInfo;
@@ -346,7 +344,7 @@ const DescribeIntegrationNodeRequest = models.DescribeIntegrationNodeRequest;
 const SetTaskAlarmNewResponse = models.SetTaskAlarmNewResponse;
 const GetOfflineDIInstanceListResponse = models.GetOfflineDIInstanceListResponse;
 const DescribeDatasourceResponse = models.DescribeDatasourceResponse;
-const BatchOperationOpsDto = models.BatchOperationOpsDto;
+const DescribeStatisticInstanceStatusTrendOpsRequest = models.DescribeStatisticInstanceStatusTrendOpsRequest;
 const RuleExecConfig = models.RuleExecConfig;
 const SuspendIntegrationTaskResponse = models.SuspendIntegrationTaskResponse;
 const ListInstancesRequest = models.ListInstancesRequest;
@@ -374,7 +372,7 @@ const ScriptRequestInfo = models.ScriptRequestInfo;
 const DescribeOrganizationalFunctionsResponse = models.DescribeOrganizationalFunctionsResponse;
 const CollectionFolderOpsDto = models.CollectionFolderOpsDto;
 const FreezeTasksByWorkflowIdsRequest = models.FreezeTasksByWorkflowIdsRequest;
-const DescribeTaskByCycleReportResponse = models.DescribeTaskByCycleReportResponse;
+const SubmitCustomFunctionRequest = models.SubmitCustomFunctionRequest;
 const BatchDeleteOpsTasksResponse = models.BatchDeleteOpsTasksResponse;
 const CheckIntegrationTaskNameExistsResponse = models.CheckIntegrationTaskNameExistsResponse;
 const BatchOperateResultOpsDto = models.BatchOperateResultOpsDto;
@@ -499,7 +497,7 @@ const LinkOpsDto = models.LinkOpsDto;
 const DlcMergeManifestsInfo = models.DlcMergeManifestsInfo;
 const DescribeWorkflowListByProjectIdRequest = models.DescribeWorkflowListByProjectIdRequest;
 const AlarmIndicatorInfo = models.AlarmIndicatorInfo;
-const ColumnItem = models.ColumnItem;
+const DescribeStatisticInstanceStatusTrendOpsResponse = models.DescribeStatisticInstanceStatusTrendOpsResponse;
 const TableMeta = models.TableMeta;
 const RegisterEventResponse = models.RegisterEventResponse;
 const CountOpsInstanceStateResponse = models.CountOpsInstanceStateResponse;
@@ -543,7 +541,6 @@ const DeleteOfflineTaskResponse = models.DeleteOfflineTaskResponse;
 const IntegrationInstanceLog = models.IntegrationInstanceLog;
 const EventDsDto = models.EventDsDto;
 const IntegrationStatisticsTrendResult = models.IntegrationStatisticsTrendResult;
-const DescribeDrInstancePageRequest = models.DescribeDrInstancePageRequest;
 const RuntimeInstanceCntTop = models.RuntimeInstanceCntTop;
 const ColumnMeta = models.ColumnMeta;
 const GenHiveTableDDLSqlResponse = models.GenHiveTableDDLSqlResponse;
@@ -575,7 +572,6 @@ const DescribeTaskByStatusReportRequest = models.DescribeTaskByStatusReportReque
 const ModifyExecStrategyRequest = models.ModifyExecStrategyRequest;
 const BatchForceSuccessIntegrationTaskInstancesRequest = models.BatchForceSuccessIntegrationTaskInstancesRequest;
 const DescribeRealTimeTaskInstanceNodeInfoResponse = models.DescribeRealTimeTaskInstanceNodeInfoResponse;
-const DescribeTaskByCycleReportRequest = models.DescribeTaskByCycleReportRequest;
 const DescribeInstanceLogDetailResponse = models.DescribeInstanceLogDetailResponse;
 const DescribeApproveListRequest = models.DescribeApproveListRequest;
 const DescribeBatchOperateTaskRequest = models.DescribeBatchOperateTaskRequest;
@@ -594,7 +590,7 @@ const CreateCustomFunctionRequest = models.CreateCustomFunctionRequest;
 const DescribeTableBasicInfoRequest = models.DescribeTableBasicInfoRequest;
 const DescribeDatasourceRequest = models.DescribeDatasourceRequest;
 const RuleExecStat = models.RuleExecStat;
-const DescribeStatisticInstanceStatusTrendOpsRequest = models.DescribeStatisticInstanceStatusTrendOpsRequest;
+const BatchOperationOpsDto = models.BatchOperationOpsDto;
 const DescribeEventCasesResponse = models.DescribeEventCasesResponse;
 const DescribeTableSchemaInfoResponse = models.DescribeTableSchemaInfoResponse;
 const DiagnoseProResponse = models.DiagnoseProResponse;
@@ -735,7 +731,6 @@ const RuleGroupPage = models.RuleGroupPage;
 const DescribeApproveListResponse = models.DescribeApproveListResponse;
 const DescribeIntegrationTasksRequest = models.DescribeIntegrationTasksRequest;
 const BatchMakeUpIntegrationTasksResponse = models.BatchMakeUpIntegrationTasksResponse;
-const SubmitCustomFunctionRequest = models.SubmitCustomFunctionRequest;
 const TaskLockStatus = models.TaskLockStatus;
 const EventCaseConsumeLogOptDto = models.EventCaseConsumeLogOptDto;
 
@@ -880,17 +875,6 @@ class WedataClient extends AbstractClient {
     BatchStopOpsTasks(req, cb) {
         let resp = new BatchStopOpsTasksResponse();
         this.request("BatchStopOpsTasks", req, resp, cb);
-    }
-
-    /**
-     * Task Status Cycle Growth Trend
-     * @param {DescribeTaskByCycleReportRequest} req
-     * @param {function(string, DescribeTaskByCycleReportResponse):void} cb
-     * @public
-     */
-    DescribeTaskByCycleReport(req, cb) {
-        let resp = new DescribeTaskByCycleReportResponse();
-        this.request("DescribeTaskByCycleReport", req, resp, cb);
     }
 
     /**
@@ -2694,17 +2678,6 @@ Register Event Listener
     }
 
     /**
-     * Data Quality Overview Page Trend Change Interface
-     * @param {DescribeTrendStatRequest} req
-     * @param {function(string, DescribeTrendStatResponse):void} cb
-     * @public
-     */
-    DescribeTrendStat(req, cb) {
-        let resp = new DescribeTrendStatResponse();
-        this.request("DescribeTrendStat", req, resp, cb);
-    }
-
-    /**
      * Retrieve Data Table Information
      * @param {DescribeTableInfoListRequest} req
      * @param {function(string, DescribeTableInfoListResponse):void} cb
@@ -3194,14 +3167,14 @@ This API is used to submit tasks. This API is deprecated. Use the CreateTaskVers
     }
 
     /**
-     * Viewing Rule Template List
-     * @param {DescribeRuleTemplatesRequest} req
-     * @param {function(string, DescribeRuleTemplatesResponse):void} cb
+     * Data Quality Overview Page Trend Change Interface
+     * @param {DescribeTrendStatRequest} req
+     * @param {function(string, DescribeTrendStatResponse):void} cb
      * @public
      */
-    DescribeRuleTemplates(req, cb) {
-        let resp = new DescribeRuleTemplatesResponse();
-        this.request("DescribeRuleTemplates", req, resp, cb);
+    DescribeTrendStat(req, cb) {
+        let resp = new DescribeTrendStatResponse();
+        this.request("DescribeTrendStat", req, resp, cb);
     }
 
     /**
@@ -3359,14 +3332,14 @@ This API is used to submit tasks. This API is deprecated. Use the CreateTaskVers
     }
 
     /**
-     * Paginated Query of Trial Run Instance List
-     * @param {DescribeDrInstancePageRequest} req
-     * @param {function(string, DescribeDrInstancePageResponse):void} cb
+     * Viewing Rule Template List
+     * @param {DescribeRuleTemplatesRequest} req
+     * @param {function(string, DescribeRuleTemplatesResponse):void} cb
      * @public
      */
-    DescribeDrInstancePage(req, cb) {
-        let resp = new DescribeDrInstancePageResponse();
-        this.request("DescribeDrInstancePage", req, resp, cb);
+    DescribeRuleTemplates(req, cb) {
+        let resp = new DescribeRuleTemplatesResponse();
+        this.request("DescribeRuleTemplates", req, resp, cb);
     }
 
 

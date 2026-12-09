@@ -966,6 +966,34 @@ class DescribeSignListStatus extends  AbstractModel {
          */
         this.CreateTime = null;
 
+        /**
+         * Qualification ID for Mainland China SMS. This field is not currently supported by this API and can be ignored.
+Note: Not applicable to Global SMS. The default value is 0.
+         * @type {number || null}
+         */
+        this.QualificationId = null;
+
+        /**
+         * Qualification name for Mainland China SMS. This field is not currently supported by this API and can be ignored.
+Note: Not applicable to Global SMS. The default value is an empty string.
+         * @type {string || null}
+         */
+        this.QualificationName = null;
+
+        /**
+         * Qualification status for Mainland China SMS. Valid values:
+0: under review;
+1: approved;
+2: rejected;
+3: pending resubmission after supplementation;
+4: under review after modification;
+5: rejected after modification.
+This field is not currently supported by this API and can be ignored.
+Note: Not applicable to Global SMS. The default value is 0.
+         * @type {number || null}
+         */
+        this.QualificationStatusCode = null;
+
     }
 
     /**
@@ -981,6 +1009,9 @@ class DescribeSignListStatus extends  AbstractModel {
         this.ReviewReply = 'ReviewReply' in params ? params.ReviewReply : null;
         this.SignName = 'SignName' in params ? params.SignName : null;
         this.CreateTime = 'CreateTime' in params ? params.CreateTime : null;
+        this.QualificationId = 'QualificationId' in params ? params.QualificationId : null;
+        this.QualificationName = 'QualificationName' in params ? params.QualificationName : null;
+        this.QualificationStatusCode = 'QualificationStatusCode' in params ? params.QualificationStatusCode : null;
 
     }
 }
@@ -1902,13 +1933,13 @@ class PhoneNumberInfo extends  AbstractModel {
         this.PhoneNumber = null;
 
         /**
-         * Country or region code such as CN and US. If the country or region code cannot be identified, `DEF` will be returned by default.
+         * Country or region code such as SG and US. If the country or region code cannot be identified, `DEF` will be returned by default.
          * @type {string || null}
          */
         this.IsoCode = null;
 
         /**
-         * Country code or region name such as China. For more information, see [Global SMS Price Overview](https://www.tencentcloud.com/document/product/382/8414?pg=#3c47bbea-5699-48a6-83d3-6b97cf2a23bc)
+         * Country code or region name such as Singapore. For more information, see [Global SMS Price Overview](https://www.tencentcloud.com/document/product/382/8414?pg=#3c47bbea-5699-48a6-83d3-6b97cf2a23bc)
          * @type {string || null}
          */
         this.IsoName = null;

@@ -17,24 +17,30 @@
 const AbstractModel = require("../../common/abstract_model");
 
 /**
- * List filter criteria of a project. The Values of the same condition are connected with each other by OR.
+ * RevealDatabaseCredential request structure.
  * @class
  */
-class ProjectFilter extends  AbstractModel {
+class RevealDatabaseCredentialRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Filter field. ProjectId, Name, Status, Provider</p>
+         * <p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
          * @type {string || null}
          */
-        this.Name = null;
+        this.ZoneId = null;
 
         /**
-         * <p>Filter value</p>
-         * @type {Array.<string> || null}
+         * <p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. The database must be READY.</p>
+         * @type {string || null}
          */
-        this.Values = null;
+        this.DatabaseId = null;
+
+        /**
+         * <p>Credential scope. Only `authenticator` is accepted. Default value: `authenticator`.</p><p>Only `authenticator` is accepted. If not specified, `authenticator` is used by default.</p>
+         * @type {string || null}
+         */
+        this.Scope = null;
 
     }
 
@@ -45,127 +51,9 @@ class ProjectFilter extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Name = 'Name' in params ? params.Name : null;
-        this.Values = 'Values' in params ? params.Values : null;
-
-    }
-}
-
-/**
- * Last deployment of the project
- * @class
- */
-class ProjectDeployment extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>Deployment ID</p>
-         * @type {string || null}
-         */
-        this.DeploymentId = null;
-
-        /**
-         * <p>Project ID</p>
-         * @type {string || null}
-         */
-        this.ProjectId = null;
-
-        /**
-         * <p>Deployment state</p>
-         * @type {string || null}
-         */
-        this.Status = null;
-
-        /**
-         * <p>Build duration, in milliseconds.</p>
-         * @type {string || null}
-         */
-        this.BuildCost = null;
-
-        /**
-         * <p>Trigger source.</p>
-         * @type {string || null}
-         */
-        this.ViaMeta = null;
-
-        /**
-         * <p>Environment slug</p>
-         * @type {string || null}
-         */
-        this.Env = null;
-
-        /**
-         * <p>Branch</p>
-         * @type {string || null}
-         */
-        this.RepoBranch = null;
-
-        /**
-         * <p>Submit hash</p>
-         * @type {string || null}
-         */
-        this.RepoCommitHash = null;
-
-        /**
-         * <p>Commit description</p>
-         * @type {string || null}
-         */
-        this.RepoCommitMsg = null;
-
-        /**
-         * <p>Preview address</p>
-         * @type {string || null}
-         */
-        this.PreviewUrl = null;
-
-        /**
-         * <p>Address of a cover</p>
-         * @type {string || null}
-         */
-        this.CoverUrl = null;
-
-        /**
-         * <p>Creation time.</p>
-         * @type {string || null}
-         */
-        this.CreatedOn = null;
-
-        /**
-         * <p>Update time.</p>
-         * @type {string || null}
-         */
-        this.ModifiedOn = null;
-
-        /**
-         * <p>Repository address used for this deployment</p>
-         * @type {string || null}
-         */
-        this.DplRepoUrl = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.DeploymentId = 'DeploymentId' in params ? params.DeploymentId : null;
-        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
-        this.Status = 'Status' in params ? params.Status : null;
-        this.BuildCost = 'BuildCost' in params ? params.BuildCost : null;
-        this.ViaMeta = 'ViaMeta' in params ? params.ViaMeta : null;
-        this.Env = 'Env' in params ? params.Env : null;
-        this.RepoBranch = 'RepoBranch' in params ? params.RepoBranch : null;
-        this.RepoCommitHash = 'RepoCommitHash' in params ? params.RepoCommitHash : null;
-        this.RepoCommitMsg = 'RepoCommitMsg' in params ? params.RepoCommitMsg : null;
-        this.PreviewUrl = 'PreviewUrl' in params ? params.PreviewUrl : null;
-        this.CoverUrl = 'CoverUrl' in params ? params.CoverUrl : null;
-        this.CreatedOn = 'CreatedOn' in params ? params.CreatedOn : null;
-        this.ModifiedOn = 'ModifiedOn' in params ? params.ModifiedOn : null;
-        this.DplRepoUrl = 'DplRepoUrl' in params ? params.DplRepoUrl : null;
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+        this.Scope = 'Scope' in params ? params.Scope : null;
 
     }
 }
@@ -248,90 +136,30 @@ class DeleteProjectRequest extends  AbstractModel {
 }
 
 /**
- * CreateDeployment request structure.
+ * RotateDatabaseCredential response structure.
  * @class
  */
-class CreateDeploymentRequest extends  AbstractModel {
+class RotateDatabaseCredentialResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * <p>ID of the database whose credential has been rotated.</p>
          * @type {string || null}
          */
-        this.ZoneId = null;
+        this.DatabaseId = null;
 
         /**
-         * <p>Project ID</p>
+         * <p>Scope of this rotation, which is the same as the requested value.</p>
          * @type {string || null}
          */
-        this.ProjectId = null;
+        this.CredentialType = null;
 
         /**
-         * <p>Trigger source. Github, ReDeploy, Api, Webhook, Upload, Coding, Gitee, Gitlab</p>
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
          * @type {string || null}
          */
-        this.ViaMeta = null;
-
-        /**
-         * <p>Environment slug. Production, Preview, or custom environment</p>
-         * @type {string || null}
-         */
-        this.Env = null;
-
-        /**
-         * <p>Code source. For upload artifact, pass Upload.</p>
-         * @type {string || null}
-         */
-        this.Provider = null;
-
-        /**
-         * <p>Artifact type. Zip or Folder</p>
-         * @type {string || null}
-         */
-        this.DistType = null;
-
-        /**
-         * <p>Object path of the uploaded artifact in the temporary bucket</p>
-         * @type {string || null}
-         */
-        this.TempBucketPath = null;
-
-        /**
-         * <p>Build branch</p>
-         * @type {string || null}
-         */
-        this.RepoBranch = null;
-
-        /**
-         * <p>Submit hash</p>
-         * @type {string || null}
-         */
-        this.RepoCommitHash = null;
-
-        /**
-         * <p>Commit description</p>
-         * @type {string || null}
-         */
-        this.RepoCommitMsg = null;
-
-        /**
-         * <p>Build source</p>
-         * @type {string || null}
-         */
-        this.BuildFrom = null;
-
-        /**
-         * <p>Template ID</p>
-         * @type {string || null}
-         */
-        this.TemplateId = null;
-
-        /**
-         * <p>Build specification. The current server still reads from edgeone.json. This field is reserved for now.</p>
-         * @type {string || null}
-         */
-        this.CiSpec = null;
+        this.RequestId = null;
 
     }
 
@@ -342,91 +170,45 @@ class CreateDeploymentRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
-        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
-        this.ViaMeta = 'ViaMeta' in params ? params.ViaMeta : null;
-        this.Env = 'Env' in params ? params.Env : null;
-        this.Provider = 'Provider' in params ? params.Provider : null;
-        this.DistType = 'DistType' in params ? params.DistType : null;
-        this.TempBucketPath = 'TempBucketPath' in params ? params.TempBucketPath : null;
-        this.RepoBranch = 'RepoBranch' in params ? params.RepoBranch : null;
-        this.RepoCommitHash = 'RepoCommitHash' in params ? params.RepoCommitHash : null;
-        this.RepoCommitMsg = 'RepoCommitMsg' in params ? params.RepoCommitMsg : null;
-        this.BuildFrom = 'BuildFrom' in params ? params.BuildFrom : null;
-        this.TemplateId = 'TemplateId' in params ? params.TemplateId : null;
-        this.CiSpec = 'CiSpec' in params ? params.CiSpec : null;
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+        this.CredentialType = 'CredentialType' in params ? params.CredentialType : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
 
 /**
- * DescribeDeployments request structure.
+ * DescribeDatabases request structure.
  * @class
  */
-class DescribeDeploymentsRequest extends  AbstractModel {
+class DescribeDatabasesRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project ID</p>
-         * @type {string || null}
+         * <p>Page number, starting from 1. Ignored if PageSize is not specified.</p>
+         * @type {number || null}
          */
-        this.ProjectId = null;
+        this.PageNumber = null;
 
         /**
-         * <p>Query by deployment ID</p>
-         * @type {Array.<string> || null}
+         * <p>Number of items per page, from 1 to 100. If not specified, all items are returned.</p>
+         * @type {number || null}
          */
-        this.DeploymentIds = null;
+        this.PageSize = null;
 
         /**
-         * <p>Filter conditions.</p>
-         * @type {Array.<DeploymentFilter> || null}
+         * <p>Filter condition. An object.</p>
+         * @type {DatabaseFilter || null}
          */
         this.Filters = null;
 
-        /**
-         * <p>Offset</p>
-         * @type {number || null}
-         */
-        this.Offset = null;
-
-        /**
-         * <p>Number of items per page. Maximum value: 100.</p>
-         * @type {number || null}
-         */
-        this.Limit = null;
-
-        /**
-         * <p>CreatedOn or ModifiedOn</p>
-         * @type {string || null}
-         */
-        this.OrderBy = null;
-
-        /**
-         * <p>Asc or Desc</p>
-         * @type {string || null}
-         */
-        this.OrderType = null;
-
-        /**
-         * <p>Start time.</p>
-         * @type {string || null}
-         */
-        this.StartTime = null;
-
-        /**
-         * <p>End time.</p>
-         * @type {string || null}
-         */
-        this.EndTime = null;
-
     }
 
     /**
@@ -437,207 +219,14 @@ class DescribeDeploymentsRequest extends  AbstractModel {
             return;
         }
         this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
-        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
-        this.DeploymentIds = 'DeploymentIds' in params ? params.DeploymentIds : null;
+        this.PageNumber = 'PageNumber' in params ? params.PageNumber : null;
+        this.PageSize = 'PageSize' in params ? params.PageSize : null;
 
         if (params.Filters) {
-            this.Filters = new Array();
-            for (let z in params.Filters) {
-                let obj = new DeploymentFilter();
-                obj.deserialize(params.Filters[z]);
-                this.Filters.push(obj);
-            }
+            let obj = new DatabaseFilter();
+            obj.deserialize(params.Filters)
+            this.Filters = obj;
         }
-        this.Offset = 'Offset' in params ? params.Offset : null;
-        this.Limit = 'Limit' in params ? params.Limit : null;
-        this.OrderBy = 'OrderBy' in params ? params.OrderBy : null;
-        this.OrderType = 'OrderType' in params ? params.OrderType : null;
-        this.StartTime = 'StartTime' in params ? params.StartTime : null;
-        this.EndTime = 'EndTime' in params ? params.EndTime : null;
-
-    }
-}
-
-/**
- * Environment.
- * @class
- */
-class Environment extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>Environment identifier. It cannot be changed after creation.</p>
-         * @type {string || null}
-         */
-        this.Slug = null;
-
-        /**
-         * <p>Environment name.</p>
-         * @type {string || null}
-         */
-        this.Name = null;
-
-        /**
-         * <p>Production,Preview,Custom</p>
-         * @type {string || null}
-         */
-        this.Type = null;
-
-        /**
-         * <p>Associate a branch. Wildcards are supported.</p>
-         * @type {Array.<string> || null}
-         */
-        this.Branches = null;
-
-        /**
-         * <p>Whether to deploy automatically. Production is always true</p>
-         * @type {boolean || null}
-         */
-        this.AutoDeploy = null;
-
-        /**
-         * <p>Bound custom domain name</p>
-         * @type {Array.<string> || null}
-         */
-        this.CustomDomains = null;
-
-        /**
-         * <p>Environment variable.</p>
-         * @type {Array.<EnvironmentEnvVar> || null}
-         */
-        this.EnvVars = null;
-
-        /**
-         * <p>Creation time.</p>
-         * @type {string || null}
-         */
-        this.CreatedOn = null;
-
-        /**
-         * <p>Update time.</p>
-         * @type {string || null}
-         */
-        this.ModifiedOn = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.Slug = 'Slug' in params ? params.Slug : null;
-        this.Name = 'Name' in params ? params.Name : null;
-        this.Type = 'Type' in params ? params.Type : null;
-        this.Branches = 'Branches' in params ? params.Branches : null;
-        this.AutoDeploy = 'AutoDeploy' in params ? params.AutoDeploy : null;
-        this.CustomDomains = 'CustomDomains' in params ? params.CustomDomains : null;
-
-        if (params.EnvVars) {
-            this.EnvVars = new Array();
-            for (let z in params.EnvVars) {
-                let obj = new EnvironmentEnvVar();
-                obj.deserialize(params.EnvVars[z]);
-                this.EnvVars.push(obj);
-            }
-        }
-        this.CreatedOn = 'CreatedOn' in params ? params.CreatedOn : null;
-        this.ModifiedOn = 'ModifiedOn' in params ? params.ModifiedOn : null;
-
-    }
-}
-
-/**
- * DescribeProjects request structure.
- * @class
- */
-class DescribeProjectsRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>Makers site ID</p>
-         * @type {string || null}
-         */
-        this.ZoneId = null;
-
-        /**
-         * <p>Page number offset, starting from 0. The backend skips Offset * Limit entries</p>
-         * @type {number || null}
-         */
-        this.Offset = null;
-
-        /**
-         * <p>Number of items per page. Maximum value: 100.</p>
-         * @type {number || null}
-         */
-        this.Limit = null;
-
-        /**
-         * <p>Filter criteria. Name parameter values: ProjectId, Name, Status, Provider</p>
-         * @type {Array.<ProjectFilter> || null}
-         */
-        this.Filters = null;
-
-        /**
-         * <p>Query by project ID</p>
-         * @type {Array.<string> || null}
-         */
-        this.ProjectIds = null;
-
-        /**
-         * <p>Sorting field. CreatedOn, ModifiedOn. Default: CreatedOn</p>
-         * @type {string || null}
-         */
-        this.OrderBy = null;
-
-        /**
-         * <p>Sorting order. Asc, Desc, ASC, DESC. Default: DESC</p>
-         * @type {string || null}
-         */
-        this.OrderType = null;
-
-        /**
-         * <p>Source. Only return the Upload project on drop</p>
-         * @type {string || null}
-         */
-        this.Source = null;
-
-        /**
-         * <p>Fuzzy search by project name</p>
-         * @type {string || null}
-         */
-        this.Query = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
-        this.Offset = 'Offset' in params ? params.Offset : null;
-        this.Limit = 'Limit' in params ? params.Limit : null;
-
-        if (params.Filters) {
-            this.Filters = new Array();
-            for (let z in params.Filters) {
-                let obj = new ProjectFilter();
-                obj.deserialize(params.Filters[z]);
-                this.Filters.push(obj);
-            }
-        }
-        this.ProjectIds = 'ProjectIds' in params ? params.ProjectIds : null;
-        this.OrderBy = 'OrderBy' in params ? params.OrderBy : null;
-        this.OrderType = 'OrderType' in params ? params.OrderType : null;
-        this.Source = 'Source' in params ? params.Source : null;
-        this.Query = 'Query' in params ? params.Query : null;
 
     }
 }
@@ -685,18 +274,24 @@ class CosCredentials extends  AbstractModel {
 }
 
 /**
- * Custom domain name
+ * DescribeProjectDatabases request structure.
  * @class
  */
-class CustomDomainItem extends  AbstractModel {
+class DescribeProjectDatabasesRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Domain name.</p>
+         * <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
          * @type {string || null}
          */
-        this.Domain = null;
+        this.ZoneId = null;
+
+        /**
+         * <p>Project ID.</p><p>Project ID.</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
 
     }
 
@@ -707,30 +302,49 @@ class CustomDomainItem extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Domain = 'Domain' in params ? params.Domain : null;
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
 
     }
 }
 
 /**
- * DescribeEnvironments response structure.
+ * BindDatabase response structure.
  * @class
  */
-class DescribeEnvironmentsResponse extends  AbstractModel {
+class BindDatabaseResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Total.</p>
-         * @type {number || null}
+         * <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID, starting with pgbind-.</p>
+         * @type {string || null}
          */
-        this.TotalCount = null;
+        this.BindingId = null;
 
         /**
-         * <p>Environment list</p>
-         * @type {Array.<Environment> || null}
+         * <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+         * @type {string || null}
          */
-        this.Environments = null;
+        this.DatabaseId = null;
+
+        /**
+         * <p>Project ID.</p><p>Project ID.</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Prefix of the bound environment variable.</p><p>Alias.</p>
+         * @type {string || null}
+         */
+        this.Alias = null;
+
+        /**
+         * <p>Creation time.</p><p>Creation time in ISO 8601 format.</p>
+         * @type {string || null}
+         */
+        this.CreatedOn = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -747,223 +361,12 @@ class DescribeEnvironmentsResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
-
-        if (params.Environments) {
-            this.Environments = new Array();
-            for (let z in params.Environments) {
-                let obj = new Environment();
-                obj.deserialize(params.Environments[z]);
-                this.Environments.push(obj);
-            }
-        }
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * ModifyZoneCustomDomainEnv request structure.
- * @class
- */
-class ModifyZoneCustomDomainEnvRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>Site ID</p>
-         * @type {string || null}
-         */
-        this.ZoneId = null;
-
-        /**
-         * <p>Project ID</p>
-         * @type {string || null}
-         */
-        this.ProjectId = null;
-
-        /**
-         * <p>Domain name.</p>
-         * @type {string || null}
-         */
-        this.Domain = null;
-
-        /**
-         * <p>Target environment slug</p>
-         * @type {string || null}
-         */
-        this.Env = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.BindingId = 'BindingId' in params ? params.BindingId : null;
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
         this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
-        this.Domain = 'Domain' in params ? params.Domain : null;
-        this.Env = 'Env' in params ? params.Env : null;
-
-    }
-}
-
-/**
- * DescribeProjects response structure.
- * @class
- */
-class DescribeProjectsResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>Total.</p>
-         * @type {number || null}
-         */
-        this.TotalCount = null;
-
-        /**
-         * <p>Project list</p>
-         * @type {Array.<Project> || null}
-         */
-        this.Projects = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
-
-        if (params.Projects) {
-            this.Projects = new Array();
-            for (let z in params.Projects) {
-                let obj = new Project();
-                obj.deserialize(params.Projects[z]);
-                this.Projects.push(obj);
-            }
-        }
+        this.Alias = 'Alias' in params ? params.Alias : null;
+        this.CreatedOn = 'CreatedOn' in params ? params.CreatedOn : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * Domain name ownership verification info
- * @class
- */
-class OwnershipVerification extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>DNS verification</p>
-         * @type {DnsVerification || null}
-         */
-        this.DnsVerification = null;
-
-        /**
-         * <p>File verification</p>
-         * @type {FileVerification || null}
-         */
-        this.FileVerification = null;
-
-        /**
-         * <p>NS verification</p>
-         * @type {NsVerification || null}
-         */
-        this.NsVerification = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-
-        if (params.DnsVerification) {
-            let obj = new DnsVerification();
-            obj.deserialize(params.DnsVerification)
-            this.DnsVerification = obj;
-        }
-
-        if (params.FileVerification) {
-            let obj = new FileVerification();
-            obj.deserialize(params.FileVerification)
-            this.FileVerification = obj;
-        }
-
-        if (params.NsVerification) {
-            let obj = new NsVerification();
-            obj.deserialize(params.NsVerification)
-            this.NsVerification = obj;
-        }
-
-    }
-}
-
-/**
- * ModifyProjectEnvs request structure.
- * @class
- */
-class ModifyProjectEnvsRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>Makers site ID</p>
-         * @type {string || null}
-         */
-        this.ZoneId = null;
-
-        /**
-         * <p>Project ID</p>
-         * @type {string || null}
-         */
-        this.ProjectId = null;
-
-        /**
-         * <p>Environment variable to write to</p>
-         * @type {Array.<EnvVar> || null}
-         */
-        this.EnvVars = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
-        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
-
-        if (params.EnvVars) {
-            this.EnvVars = new Array();
-            for (let z in params.EnvVars) {
-                let obj = new EnvVar();
-                obj.deserialize(params.EnvVars[z]);
-                this.EnvVars.push(obj);
-            }
-        }
 
     }
 }
@@ -1018,140 +421,6 @@ class CustomDomainInput extends  AbstractModel {
 }
 
 /**
- * DeleteProjectEnvs request structure.
- * @class
- */
-class DeleteProjectEnvsRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>Makers site ID</p>
-         * @type {string || null}
-         */
-        this.ZoneId = null;
-
-        /**
-         * <p>Project ID</p>
-         * @type {string || null}
-         */
-        this.ProjectId = null;
-
-        /**
-         * <p>Environment variables to delete. Pass Key (or Id). Value is required but not used for matching.</p>
-         * @type {Array.<EnvVar> || null}
-         */
-        this.EnvVars = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
-        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
-
-        if (params.EnvVars) {
-            this.EnvVars = new Array();
-            for (let z in params.EnvVars) {
-                let obj = new EnvVar();
-                obj.deserialize(params.EnvVars[z]);
-                this.EnvVars.push(obj);
-            }
-        }
-
-    }
-}
-
-/**
- * DeleteProjectEnvs response structure.
- * @class
- */
-class DeleteProjectEnvsResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * ModifyProject response structure.
- * @class
- */
-class ModifyProjectResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * NS ownership verification info. Makers is currently always null.
- * @class
- */
-class NsVerification extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>NS server</p>
-         * @type {Array.<string> || null}
-         */
-        this.NameServers = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.NameServers = 'NameServers' in params ? params.NameServers : null;
-
-    }
-}
-
-/**
  * File ownership verification info
  * @class
  */
@@ -1187,356 +456,26 @@ class FileVerification extends  AbstractModel {
 }
 
 /**
- * Deployment record
+ * DescribeProjectDatabases response structure.
  * @class
  */
-class Deployment extends  AbstractModel {
+class DescribeProjectDatabasesResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Deployment ID</p>
-         * @type {string || null}
+         * <p>Undeleted databases bound to the project.</p><p>Bound databases</p>
+         * @type {Array.<ProjectDatabase> || null}
          */
-        this.DeploymentId = null;
+        this.Databases = null;
 
         /**
-         * <p>Project ID</p>
-         * @type {string || null}
-         */
-        this.ProjectId = null;
-
-        /**
-         * <p>Success,Failed,Process,Invalid,Pending,Timeout,Cancelled</p>
-         * @type {string || null}
-         */
-        this.Status = null;
-
-        /**
-         * <p>Original status before deployment removal</p>
-         * @type {string || null}
-         */
-        this.OriginalStatus = null;
-
-        /**
-         * <p>Build exit code. 0 indicates success</p>
-         * @type {number || null}
-         */
-        this.Code = null;
-
-        /**
-         * <p>Build duration, in milliseconds.</p>
-         * @type {string || null}
-         */
-        this.BuildCost = null;
-
-        /**
-         * <p>Trigger source. Github, ReDeploy, Api, Coding, Gitee, Upload, Gitlab</p>
-         * @type {string || null}
-         */
-        this.ViaMeta = null;
-
-        /**
-         * <p>Environment slug</p>
-         * @type {string || null}
-         */
-        this.Env = null;
-
-        /**
-         * <p>Branch</p>
-         * @type {string || null}
-         */
-        this.RepoBranch = null;
-
-        /**
-         * <p>Submit hash</p>
-         * @type {string || null}
-         */
-        this.RepoCommitHash = null;
-
-        /**
-         * <p>Commit description</p>
-         * @type {string || null}
-         */
-        this.RepoCommitMsg = null;
-
-        /**
-         * <p>Access address of this deployment</p>
-         * @type {string || null}
-         */
-        this.PreviewUrl = null;
-
-        /**
-         * <p>Default domain address of the project</p>
-         * @type {string || null}
-         */
-        this.ProjectUrl = null;
-
-        /**
-         * <p>Whether it is the current production version</p>
-         * @type {boolean || null}
-         */
-        this.UsedInProd = null;
-
-        /**
-         * <p>Address of a cover</p>
-         * @type {string || null}
-         */
-        this.CoverUrl = null;
-
-        /**
-         * <p>Routing configuration, JSON string</p>
-         * @type {string || null}
-         */
-        this.MetaData = null;
-
-        /**
-         * <p>Repository address used for this deployment</p>
-         * @type {string || null}
-         */
-        this.DplRepoUrl = null;
-
-        /**
-         * <p>Creation time.</p>
-         * @type {string || null}
-         */
-        this.CreatedOn = null;
-
-        /**
-         * <p>Update time.</p>
-         * @type {string || null}
-         */
-        this.ModifiedOn = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.DeploymentId = 'DeploymentId' in params ? params.DeploymentId : null;
-        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
-        this.Status = 'Status' in params ? params.Status : null;
-        this.OriginalStatus = 'OriginalStatus' in params ? params.OriginalStatus : null;
-        this.Code = 'Code' in params ? params.Code : null;
-        this.BuildCost = 'BuildCost' in params ? params.BuildCost : null;
-        this.ViaMeta = 'ViaMeta' in params ? params.ViaMeta : null;
-        this.Env = 'Env' in params ? params.Env : null;
-        this.RepoBranch = 'RepoBranch' in params ? params.RepoBranch : null;
-        this.RepoCommitHash = 'RepoCommitHash' in params ? params.RepoCommitHash : null;
-        this.RepoCommitMsg = 'RepoCommitMsg' in params ? params.RepoCommitMsg : null;
-        this.PreviewUrl = 'PreviewUrl' in params ? params.PreviewUrl : null;
-        this.ProjectUrl = 'ProjectUrl' in params ? params.ProjectUrl : null;
-        this.UsedInProd = 'UsedInProd' in params ? params.UsedInProd : null;
-        this.CoverUrl = 'CoverUrl' in params ? params.CoverUrl : null;
-        this.MetaData = 'MetaData' in params ? params.MetaData : null;
-        this.DplRepoUrl = 'DplRepoUrl' in params ? params.DplRepoUrl : null;
-        this.CreatedOn = 'CreatedOn' in params ? params.CreatedOn : null;
-        this.ModifiedOn = 'ModifiedOn' in params ? params.ModifiedOn : null;
-
-    }
-}
-
-/**
- * DeleteProjectCustomDomains response structure.
- * @class
- */
-class DeleteProjectCustomDomainsResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * DescribeProjectEnvs response structure.
- * @class
- */
-class DescribeProjectEnvsResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>Environment variable.</p>
-         * @type {Array.<EnvVar> || null}
-         */
-        this.EnvVars = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-
-        if (params.EnvVars) {
-            this.EnvVars = new Array();
-            for (let z in params.EnvVars) {
-                let obj = new EnvVar();
-                obj.deserialize(params.EnvVars[z]);
-                this.EnvVars.push(obj);
-            }
-        }
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * DescribeDeploymentLog request structure.
- * @class
- */
-class DescribeDeploymentLogRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>Makers site ID</p>
-         * @type {string || null}
-         */
-        this.ZoneId = null;
-
-        /**
-         * <p>Project ID</p>
-         * @type {string || null}
-         */
-        this.ProjectId = null;
-
-        /**
-         * <p>Deployment ID</p>
-         * @type {string || null}
-         */
-        this.DeploymentId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
-        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
-        this.DeploymentId = 'DeploymentId' in params ? params.DeploymentId : null;
-
-    }
-}
-
-/**
- * DescribeDeploymentLog response structure.
- * @class
- */
-class DescribeDeploymentLogResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>Build log address</p>
-         * @type {string || null}
-         */
-        this.LogUrl = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.LogUrl = 'LogUrl' in params ? params.LogUrl : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * Switch configuration
- * @class
- */
-class SwitchConfig extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>on or off</p>
-         * @type {string || null}
-         */
-        this.Switch = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.Switch = 'Switch' in params ? params.Switch : null;
-
-    }
-}
-
-/**
- * DescribeZoneCustomDomains response structure.
- * @class
- */
-class DescribeZoneCustomDomainsResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>Total.</p>
+         * <p>Total number of matched entries.</p><p>Total number of entries</p>
          * @type {number || null}
          */
         this.TotalCount = null;
 
         /**
-         * <p>Domain name list.</p>
-         * @type {Array.<ZoneDomain> || null}
-         */
-        this.PagesDomains = null;
-
-        /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
          * @type {string || null}
          */
@@ -1551,88 +490,46 @@ class DescribeZoneCustomDomainsResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
 
-        if (params.PagesDomains) {
-            this.PagesDomains = new Array();
-            for (let z in params.PagesDomains) {
-                let obj = new ZoneDomain();
-                obj.deserialize(params.PagesDomains[z]);
-                this.PagesDomains.push(obj);
+        if (params.Databases) {
+            this.Databases = new Array();
+            for (let z in params.Databases) {
+                let obj = new ProjectDatabase();
+                obj.deserialize(params.Databases[z]);
+                this.Databases.push(obj);
             }
         }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
 
 /**
- * ModifyProject request structure.
+ * RevertDeployment request structure.
  * @class
  */
-class ModifyProjectRequest extends  AbstractModel {
+class RevertDeploymentRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * <p>Makers site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project ID</p>
+         * <p>Project ID.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
 
         /**
-         * <p>Project name.</p>
+         * <p>Target deployment ID. It must be a deployment whose Env is Production and Status is Success.</p>
          * @type {string || null}
          */
-        this.Name = null;
-
-        /**
-         * <p>Project root directory</p>
-         * @type {string || null}
-         */
-        this.RootDir = null;
-
-        /**
-         * <p>Build artifact directory</p>
-         * @type {string || null}
-         */
-        this.OutputDir = null;
-
-        /**
-         * <p>Build command</p>
-         * @type {string || null}
-         */
-        this.BuildCmd = null;
-
-        /**
-         * <p>Installation command</p>
-         * @type {string || null}
-         */
-        this.InstallCmd = null;
-
-        /**
-         * <p>Framework</p>
-         * @type {string || null}
-         */
-        this.Framework = null;
-
-        /**
-         * <p>Address of a cover</p>
-         * @type {string || null}
-         */
-        this.CoverUrl = null;
-
-        /**
-         * <p>Node.js version</p>
-         * @type {string || null}
-         */
-        this.NodeJsVersion = null;
+        this.DeploymentId = null;
 
     }
 
@@ -1645,43 +542,36 @@ class ModifyProjectRequest extends  AbstractModel {
         }
         this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
         this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
-        this.Name = 'Name' in params ? params.Name : null;
-        this.RootDir = 'RootDir' in params ? params.RootDir : null;
-        this.OutputDir = 'OutputDir' in params ? params.OutputDir : null;
-        this.BuildCmd = 'BuildCmd' in params ? params.BuildCmd : null;
-        this.InstallCmd = 'InstallCmd' in params ? params.InstallCmd : null;
-        this.Framework = 'Framework' in params ? params.Framework : null;
-        this.CoverUrl = 'CoverUrl' in params ? params.CoverUrl : null;
-        this.NodeJsVersion = 'NodeJsVersion' in params ? params.NodeJsVersion : null;
+        this.DeploymentId = 'DeploymentId' in params ? params.DeploymentId : null;
 
     }
 }
 
 /**
- * ModifyZoneCustomDomainEnv response structure.
+ * UnbindDatabase request structure.
  * @class
  */
-class ModifyZoneCustomDomainEnvResponse extends  AbstractModel {
+class UnbindDatabaseRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Domain name.</p>
+         * <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
          * @type {string || null}
          */
-        this.Domain = null;
+        this.ZoneId = null;
 
         /**
-         * <p>Environment slug after toggling</p>
+         * <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID</p>
          * @type {string || null}
          */
-        this.Env = null;
+        this.DatabaseId = null;
 
         /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * <p>Project ID.</p><p>Project ID</p>
          * @type {string || null}
          */
-        this.RequestId = null;
+        this.ProjectId = null;
 
     }
 
@@ -1692,65 +582,9 @@ class ModifyZoneCustomDomainEnvResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Domain = 'Domain' in params ? params.Domain : null;
-        this.Env = 'Env' in params ? params.Env : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * Variable in the environment.
- * @class
- */
-class EnvironmentEnvVar extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>Variable ID</p>
-         * @type {number || null}
-         */
-        this.Id = null;
-
-        /**
-         * <p>Variable name</p>
-         * @type {string || null}
-         */
-        this.Key = null;
-
-        /**
-         * <p>Variable value</p>
-         * @type {string || null}
-         */
-        this.Value = null;
-
-        /**
-         * <p>Remarks.</p>
-         * @type {string || null}
-         */
-        this.Comment = null;
-
-        /**
-         * <p>Effective environment slug</p>
-         * @type {Array.<string> || null}
-         */
-        this.Env = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.Id = 'Id' in params ? params.Id : null;
-        this.Key = 'Key' in params ? params.Key : null;
-        this.Value = 'Value' in params ? params.Value : null;
-        this.Comment = 'Comment' in params ? params.Comment : null;
-        this.Env = 'Env' in params ? params.Env : null;
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
 
     }
 }
@@ -2081,83 +915,6 @@ class Project extends  AbstractModel {
 }
 
 /**
- * CreateProject response structure.
- * @class
- */
-class CreateProjectResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>Project ID</p>
-         * @type {string || null}
-         */
-        this.ProjectId = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * CreateZoneCustomDomain response structure.
- * @class
- */
-class CreateZoneCustomDomainResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>Domain name.</p>
-         * @type {string || null}
-         */
-        this.Domain = null;
-
-        /**
-         * <p>Domain configuration ID</p>
-         * @type {string || null}
-         */
-        this.Id = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.Domain = 'Domain' in params ? params.Domain : null;
-        this.Id = 'Id' in params ? params.Id : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
  * DNS ownership verification record
  * @class
  */
@@ -2200,6 +957,1346 @@ class DnsVerification extends  AbstractModel {
 }
 
 /**
+ * DeleteTokens request structure.
+ * @class
+ */
+class DeleteTokensRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>List of Token IDs to delete.</p>
+         * @type {Array.<string> || null}
+         */
+        this.TokenIds = null;
+
+        /**
+         * <p>Tenant ID. If this parameter is passed, all sub-tokens under this tenant will be invalidated.</p>
+         * @type {string || null}
+         */
+        this.TenantId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.TokenIds = 'TokenIds' in params ? params.TokenIds : null;
+        this.TenantId = 'TenantId' in params ? params.TenantId : null;
+
+    }
+}
+
+/**
+ * Last deployment of the project
+ * @class
+ */
+class ProjectDeployment extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Deployment ID</p>
+         * @type {string || null}
+         */
+        this.DeploymentId = null;
+
+        /**
+         * <p>Project ID</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Deployment state</p>
+         * @type {string || null}
+         */
+        this.Status = null;
+
+        /**
+         * <p>Build duration, in milliseconds.</p>
+         * @type {string || null}
+         */
+        this.BuildCost = null;
+
+        /**
+         * <p>Trigger source.</p>
+         * @type {string || null}
+         */
+        this.ViaMeta = null;
+
+        /**
+         * <p>Environment slug</p>
+         * @type {string || null}
+         */
+        this.Env = null;
+
+        /**
+         * <p>Branch</p>
+         * @type {string || null}
+         */
+        this.RepoBranch = null;
+
+        /**
+         * <p>Submit hash</p>
+         * @type {string || null}
+         */
+        this.RepoCommitHash = null;
+
+        /**
+         * <p>Commit description</p>
+         * @type {string || null}
+         */
+        this.RepoCommitMsg = null;
+
+        /**
+         * <p>Preview address</p>
+         * @type {string || null}
+         */
+        this.PreviewUrl = null;
+
+        /**
+         * <p>Address of a cover</p>
+         * @type {string || null}
+         */
+        this.CoverUrl = null;
+
+        /**
+         * <p>Creation time.</p>
+         * @type {string || null}
+         */
+        this.CreatedOn = null;
+
+        /**
+         * <p>Update time.</p>
+         * @type {string || null}
+         */
+        this.ModifiedOn = null;
+
+        /**
+         * <p>Repository address used for this deployment</p>
+         * @type {string || null}
+         */
+        this.DplRepoUrl = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.DeploymentId = 'DeploymentId' in params ? params.DeploymentId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.BuildCost = 'BuildCost' in params ? params.BuildCost : null;
+        this.ViaMeta = 'ViaMeta' in params ? params.ViaMeta : null;
+        this.Env = 'Env' in params ? params.Env : null;
+        this.RepoBranch = 'RepoBranch' in params ? params.RepoBranch : null;
+        this.RepoCommitHash = 'RepoCommitHash' in params ? params.RepoCommitHash : null;
+        this.RepoCommitMsg = 'RepoCommitMsg' in params ? params.RepoCommitMsg : null;
+        this.PreviewUrl = 'PreviewUrl' in params ? params.PreviewUrl : null;
+        this.CoverUrl = 'CoverUrl' in params ? params.CoverUrl : null;
+        this.CreatedOn = 'CreatedOn' in params ? params.CreatedOn : null;
+        this.ModifiedOn = 'ModifiedOn' in params ? params.ModifiedOn : null;
+        this.DplRepoUrl = 'DplRepoUrl' in params ? params.DplRepoUrl : null;
+
+    }
+}
+
+/**
+ * CreateDatabase request structure.
+ * @class
+ */
+class CreateDatabaseRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Database name, 1–31 characters, starting with a lowercase letter, containing only lowercase letters, digits, or underscores, and not a reserved word.</p><p>Database name. Maximum length: 31. It must match ^[a-z][a-z0-9_]{0,30}$ and cannot be a reserved word.</p>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Database region: ap-guangzhou or ap-singapore. It cannot be replaced by the common parameter Region.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore.</p>
+         * @type {string || null}
+         */
+        this.DatabaseRegion = null;
+
+        /**
+         * <p>ID of the project to bind. If omitted, no project is bound.</p><p>Project ID. If not specified, no project is bound. If specified, the project is bound after the database becomes READY, and the alias defaults to Name.</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Binding alias. It takes effect only when ProjectId is specified. It defaults to Name and must be unique within the same project.</p><p>It takes effect only when ProjectId is also passed in. Default value: Name. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within the same project.</p>
+         * @type {string || null}
+         */
+        this.Alias = null;
+
+        /**
+         * <p>Display name. Maximum length: 128. It defaults to Name.</p><p>Display name. Maximum length: 128. It defaults to Name.</p>
+         * @type {string || null}
+         */
+        this.DisplayName = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.Name = 'Name' in params ? params.Name : null;
+        this.DatabaseRegion = 'DatabaseRegion' in params ? params.DatabaseRegion : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.Alias = 'Alias' in params ? params.Alias : null;
+        this.DisplayName = 'DisplayName' in params ? params.DisplayName : null;
+
+    }
+}
+
+/**
+ * DescribeEnvironments request structure.
+ * @class
+ */
+class DescribeEnvironmentsRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Project ID</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+
+    }
+}
+
+/**
+ * CreateProject request structure.
+ * @class
+ */
+class CreateProjectRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Project name.</p>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Creation source. Valid values: Template, Custom, CLI, and Guest.</p>
+         * @type {string || null}
+         */
+        this.Channel = null;
+
+        /**
+         * <p>Code source. Valid values: Upload, Github, Gitee, Gitlab, and Coding.</p>
+         * @type {string || null}
+         */
+        this.Provider = null;
+
+        /**
+         * <p>Access party identifier.</p>
+         * @type {string || null}
+         */
+        this.Source = null;
+
+        /**
+         * <p>Acceleration region. Valid values: mainland, overseas, and global.</p>
+         * @type {string || null}
+         */
+        this.Area = null;
+
+        /**
+         * <p>Node.js version. Valid values: 14.21.3, 16.20.2, 18.20.4, 20.18.0, 22.11.0, 22.17.1, 22.21.1, 24.5.0, 24.11.0, and 24.18.0.</p>
+         * @type {string || null}
+         */
+        this.NodeJsVersion = null;
+
+        /**
+         * <p>Project root directory.</p>
+         * @type {string || null}
+         */
+        this.RootDir = null;
+
+        /**
+         * <p>Build artifact directory.</p>
+         * @type {string || null}
+         */
+        this.OutputDir = null;
+
+        /**
+         * <p>Build command.</p>
+         * @type {string || null}
+         */
+        this.BuildCmd = null;
+
+        /**
+         * <p>Install command.</p>
+         * @type {string || null}
+         */
+        this.InstallCmd = null;
+
+        /**
+         * <p>Framework.</p>
+         * @type {string || null}
+         */
+        this.Framework = null;
+
+        /**
+         * <p>Template ID.</p>
+         * @type {string || null}
+         */
+        this.TemplateId = null;
+
+        /**
+         * <p>Repository URL.</p>
+         * @type {string || null}
+         */
+        this.RepoUrl = null;
+
+        /**
+         * <p>Repository owner.</p>
+         * @type {string || null}
+         */
+        this.RepoOwner = null;
+
+        /**
+         * <p>Repository name.</p>
+         * @type {string || null}
+         */
+        this.RepoName = null;
+
+        /**
+         * <p>Production branch.</p>
+         * @type {string || null}
+         */
+        this.RepoBranch = null;
+
+        /**
+         * <p>Initial environment variable.</p>
+         * @type {Array.<EnvVar> || null}
+         */
+        this.EnvVars = null;
+
+        /**
+         * <p>Coding namespace. Used when Provider is Coding.</p>
+         * @type {string || null}
+         */
+        this.Namespace = null;
+
+        /**
+         * <p>Coding project ID. Used when Provider is Coding.</p>
+         * @type {number || null}
+         */
+        this.CodingProjectId = null;
+
+        /**
+         * <p>Build specification.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul>
+         * @type {string || null}
+         */
+        this.BuildMachine = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.Name = 'Name' in params ? params.Name : null;
+        this.Channel = 'Channel' in params ? params.Channel : null;
+        this.Provider = 'Provider' in params ? params.Provider : null;
+        this.Source = 'Source' in params ? params.Source : null;
+        this.Area = 'Area' in params ? params.Area : null;
+        this.NodeJsVersion = 'NodeJsVersion' in params ? params.NodeJsVersion : null;
+        this.RootDir = 'RootDir' in params ? params.RootDir : null;
+        this.OutputDir = 'OutputDir' in params ? params.OutputDir : null;
+        this.BuildCmd = 'BuildCmd' in params ? params.BuildCmd : null;
+        this.InstallCmd = 'InstallCmd' in params ? params.InstallCmd : null;
+        this.Framework = 'Framework' in params ? params.Framework : null;
+        this.TemplateId = 'TemplateId' in params ? params.TemplateId : null;
+        this.RepoUrl = 'RepoUrl' in params ? params.RepoUrl : null;
+        this.RepoOwner = 'RepoOwner' in params ? params.RepoOwner : null;
+        this.RepoName = 'RepoName' in params ? params.RepoName : null;
+        this.RepoBranch = 'RepoBranch' in params ? params.RepoBranch : null;
+
+        if (params.EnvVars) {
+            this.EnvVars = new Array();
+            for (let z in params.EnvVars) {
+                let obj = new EnvVar();
+                obj.deserialize(params.EnvVars[z]);
+                this.EnvVars.push(obj);
+            }
+        }
+        this.Namespace = 'Namespace' in params ? params.Namespace : null;
+        this.CodingProjectId = 'CodingProjectId' in params ? params.CodingProjectId : null;
+        this.BuildMachine = 'BuildMachine' in params ? params.BuildMachine : null;
+
+    }
+}
+
+/**
+ * Sub-API Token
+ * @class
+ */
+class TenantTokenData extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Token ID</p>
+         * @type {string || null}
+         */
+        this.TokenId = null;
+
+        /**
+         * <p>Token in plaintext. The CLI in the sandbox uses it to call the Token gateway.</p>
+         * @type {string || null}
+         */
+        this.Token = null;
+
+        /**
+         * <p>Token name.</p>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Token type. It is always tenant.</p>
+         * @type {string || null}
+         */
+        this.Type = null;
+
+        /**
+         * <p>Last active time, in Unix seconds. It is empty if never used.</p>
+         * @type {number || null}
+         */
+        this.Active = null;
+
+        /**
+         * <p>Expiration time, in Unix seconds.</p>
+         * @type {number || null}
+         */
+        this.Expired = null;
+
+        /**
+         * <p>Creation time.</p>
+         * @type {string || null}
+         */
+        this.CreatedOn = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.TokenId = 'TokenId' in params ? params.TokenId : null;
+        this.Token = 'Token' in params ? params.Token : null;
+        this.Name = 'Name' in params ? params.Name : null;
+        this.Type = 'Type' in params ? params.Type : null;
+        this.Active = 'Active' in params ? params.Active : null;
+        this.Expired = 'Expired' in params ? params.Expired : null;
+        this.CreatedOn = 'CreatedOn' in params ? params.CreatedOn : null;
+
+    }
+}
+
+/**
+ * CreateDatabase response structure.
+ * @class
+ */
+class CreateDatabaseResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>ID of the platform-hosted PostgreSQL database.</p><p>ID of the platform-hosted PostgreSQL database, consisting of "makers-" plus 8 lowercase letters or digits.</p>
+         * @type {string || null}
+         */
+        this.DatabaseId = null;
+
+        /**
+         * <p>Database name.</p><p>Database name</p>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Display name of the database.</p><p>Display name</p>
+         * @type {string || null}
+         */
+        this.DisplayName = null;
+
+        /**
+         * <p>Active plan. Quotas are calculated based on this plan.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+         * @type {string || null}
+         */
+        this.Plan = null;
+
+        /**
+         * <p>Region where the database resides, not the region for common request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+         * @type {string || null}
+         */
+        this.Region = null;
+
+        /**
+         * <p>Workspace to which the database belongs.</p><p>Site to which the database belongs</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED</p>
+         * @type {string || null}
+         */
+        this.Status = null;
+
+        /**
+         * <p>Error code for database creation failure, for example, ProvisionFailed. It is null on success.</p><p>Error code. It is null on success</p>
+         * @type {string || null}
+         */
+        this.FailureCode = null;
+
+        /**
+         * <p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the read fails.</p><p>It is true when the storage quota is reached and the database is set to read-only. It is false when the query fails.</p>
+         * @type {boolean || null}
+         */
+        this.StorageOverLimit = null;
+
+        /**
+         * <p>Data API hostname. It is not returned when unavailable.</p><p>Data API hostname. It is not returned when the region is unknown.</p>
+         * @type {string || null}
+         */
+        this.DataApiHost = null;
+
+        /**
+         * <p>Data API URL. It is not returned when unavailable.</p><p>Data API URL, https://{DataApiHost}/rest/v1. It is not returned when the region is unknown.</p>
+         * @type {string || null}
+         */
+        this.DataApiUrl = null;
+
+        /**
+         * <p>Public Data API key, starting with pk_. It is not returned when unavailable.</p><p>Public Data API key, starting with pk_. It is not returned when it is not in the ledger. The sk_ key is only issued in RevealDatabaseCredential.</p>
+         * @type {string || null}
+         */
+        this.PublishableKey = null;
+
+        /**
+         * <p>Creation time.</p><p>Creation time in ISO 8601 format</p>
+         * @type {string || null}
+         */
+        this.CreatedOn = null;
+
+        /**
+         * <p>Last modification time.</p><p>Last modification time in ISO 8601 format</p>
+         * @type {string || null}
+         */
+        this.ModifiedOn = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+        this.Name = 'Name' in params ? params.Name : null;
+        this.DisplayName = 'DisplayName' in params ? params.DisplayName : null;
+        this.Plan = 'Plan' in params ? params.Plan : null;
+        this.Region = 'Region' in params ? params.Region : null;
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.FailureCode = 'FailureCode' in params ? params.FailureCode : null;
+        this.StorageOverLimit = 'StorageOverLimit' in params ? params.StorageOverLimit : null;
+        this.DataApiHost = 'DataApiHost' in params ? params.DataApiHost : null;
+        this.DataApiUrl = 'DataApiUrl' in params ? params.DataApiUrl : null;
+        this.PublishableKey = 'PublishableKey' in params ? params.PublishableKey : null;
+        this.CreatedOn = 'CreatedOn' in params ? params.CreatedOn : null;
+        this.ModifiedOn = 'ModifiedOn' in params ? params.ModifiedOn : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * CreateZoneCustomDomain request structure.
+ * @class
+ */
+class CreateZoneCustomDomainRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Site ID</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Project ID</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Custom domain name</p>
+         * @type {string || null}
+         */
+        this.Domain = null;
+
+        /**
+         * <p>Environment slug. If not passed, it is determined by the backend.</p>
+         * @type {string || null}
+         */
+        this.Env = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.Domain = 'Domain' in params ? params.Domain : null;
+        this.Env = 'Env' in params ? params.Env : null;
+
+    }
+}
+
+/**
+ * CreateDeployment request structure.
+ * @class
+ */
+class CreateDeploymentRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Project ID</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Trigger source. Github, ReDeploy, Api, Webhook, Upload, Coding, Gitee, Gitlab</p>
+         * @type {string || null}
+         */
+        this.ViaMeta = null;
+
+        /**
+         * <p>Environment slug. Production, Preview, or custom environment</p>
+         * @type {string || null}
+         */
+        this.Env = null;
+
+        /**
+         * <p>Code source. For upload artifact, pass Upload.</p>
+         * @type {string || null}
+         */
+        this.Provider = null;
+
+        /**
+         * <p>Artifact type. Zip or Folder</p>
+         * @type {string || null}
+         */
+        this.DistType = null;
+
+        /**
+         * <p>Object path of the uploaded artifact in the temporary bucket</p>
+         * @type {string || null}
+         */
+        this.TempBucketPath = null;
+
+        /**
+         * <p>Build branch</p>
+         * @type {string || null}
+         */
+        this.RepoBranch = null;
+
+        /**
+         * <p>Submit hash</p>
+         * @type {string || null}
+         */
+        this.RepoCommitHash = null;
+
+        /**
+         * <p>Commit description</p>
+         * @type {string || null}
+         */
+        this.RepoCommitMsg = null;
+
+        /**
+         * <p>Build source</p>
+         * @type {string || null}
+         */
+        this.BuildFrom = null;
+
+        /**
+         * <p>Template ID</p>
+         * @type {string || null}
+         */
+        this.TemplateId = null;
+
+        /**
+         * <p>Build specification. The current server still reads from edgeone.json. This field is reserved for now.</p>
+         * @type {string || null}
+         */
+        this.CiSpec = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.ViaMeta = 'ViaMeta' in params ? params.ViaMeta : null;
+        this.Env = 'Env' in params ? params.Env : null;
+        this.Provider = 'Provider' in params ? params.Provider : null;
+        this.DistType = 'DistType' in params ? params.DistType : null;
+        this.TempBucketPath = 'TempBucketPath' in params ? params.TempBucketPath : null;
+        this.RepoBranch = 'RepoBranch' in params ? params.RepoBranch : null;
+        this.RepoCommitHash = 'RepoCommitHash' in params ? params.RepoCommitHash : null;
+        this.RepoCommitMsg = 'RepoCommitMsg' in params ? params.RepoCommitMsg : null;
+        this.BuildFrom = 'BuildFrom' in params ? params.BuildFrom : null;
+        this.TemplateId = 'TemplateId' in params ? params.TemplateId : null;
+        this.CiSpec = 'CiSpec' in params ? params.CiSpec : null;
+
+    }
+}
+
+/**
+ * DescribeDatabaseBindings request structure.
+ * @class
+ */
+class DescribeDatabaseBindingsRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Database ID.</p>
+         * @type {string || null}
+         */
+        this.DatabaseId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+
+    }
+}
+
+/**
+ * DescribeDatabaseQuota request structure.
+ * @class
+ */
+class DescribeDatabaseQuotaRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+
+    }
+}
+
+/**
+ * DeleteProjectEnvs request structure.
+ * @class
+ */
+class DeleteProjectEnvsRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Project ID</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Environment variables to delete. Pass Key (or Id). Value is required but not used for matching.</p>
+         * @type {Array.<EnvVar> || null}
+         */
+        this.EnvVars = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+
+        if (params.EnvVars) {
+            this.EnvVars = new Array();
+            for (let z in params.EnvVars) {
+                let obj = new EnvVar();
+                obj.deserialize(params.EnvVars[z]);
+                this.EnvVars.push(obj);
+            }
+        }
+
+    }
+}
+
+/**
+ * DeleteProjectEnvs response structure.
+ * @class
+ */
+class DeleteProjectEnvsResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DescribeDatabaseQuota response structure.
+ * @class
+ */
+class DescribeDatabaseQuotaResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Echoes the input plan. Default value: plan-free.</p>
+         * @type {string || null}
+         */
+        this.Plan = null;
+
+        /**
+         * <p>Maximum number of databases for this plan. For allowlisted AppIds, the value is 9007199254740991, indicating no upper limit.</p>
+         * @type {number || null}
+         */
+        this.Limit = null;
+
+        /**
+         * <p>Number of undeleted databases under this AppId.</p>
+         * @type {number || null}
+         */
+        this.Used = null;
+
+        /**
+         * <p>Maximum storage per database for the plan (MB).</p><p>Default value: 100.</p><p>Free: 100, Pro: 8192, Business: 153600.</p>
+         * @type {number || null}
+         */
+        this.StorageQuotaMb = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Plan = 'Plan' in params ? params.Plan : null;
+        this.Limit = 'Limit' in params ? params.Limit : null;
+        this.Used = 'Used' in params ? params.Used : null;
+        this.StorageQuotaMb = 'StorageQuotaMb' in params ? params.StorageQuotaMb : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * CreateTenantToken request structure.
+ * @class
+ */
+class CreateTenantTokenRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Token name, 1 to 128 characters.</p>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Tenant ID, up to 64 characters. Sub-tokens can only access projects created with the same TenantId.</p>
+         * @type {string || null}
+         */
+        this.TenantId = null;
+
+        /**
+         * <p>Validity period, starting from the time of issuance.</p><p>Value range: [10, 315360000].</p><p>Unit: second</p>
+         * @type {number || null}
+         */
+        this.Expired = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.Name = 'Name' in params ? params.Name : null;
+        this.TenantId = 'TenantId' in params ? params.TenantId : null;
+        this.Expired = 'Expired' in params ? params.Expired : null;
+
+    }
+}
+
+/**
+ * DescribeProjectEnvs response structure.
+ * @class
+ */
+class DescribeProjectEnvsResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Environment variable.</p>
+         * @type {Array.<EnvVar> || null}
+         */
+        this.EnvVars = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.EnvVars) {
+            this.EnvVars = new Array();
+            for (let z in params.EnvVars) {
+                let obj = new EnvVar();
+                obj.deserialize(params.EnvVars[z]);
+                this.EnvVars.push(obj);
+            }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DeleteDatabase response structure.
+ * @class
+ */
+class DeleteDatabaseResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID</p>
+         * @type {string || null}
+         */
+        this.DatabaseId = null;
+
+        /**
+         * <p>DELETED on success.</p><p>DELETED on success</p>
+         * @type {string || null}
+         */
+        this.Status = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DescribeCosTempToken request structure.
+ * @class
+ */
+class DescribeCosTempTokenRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Project name. The temporary path is concatenated based on it.</p>
+         * @type {string || null}
+         */
+        this.ProjectName = null;
+
+        /**
+         * <p>Project ID. Used to reverse-check the project name when ProjectName is not passed in.</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.ProjectName = 'ProjectName' in params ? params.ProjectName : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+
+    }
+}
+
+/**
+ * Switch configuration
+ * @class
+ */
+class SwitchConfig extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>on or off</p>
+         * @type {string || null}
+         */
+        this.Switch = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Switch = 'Switch' in params ? params.Switch : null;
+
+    }
+}
+
+/**
+ * ModifyDatabaseBinding request structure.
+ * @class
+ */
+class ModifyDatabaseBindingRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
+         * @type {string || null}
+         */
+        this.DatabaseId = null;
+
+        /**
+         * <p>Project ID.</p><p>Project ID</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project.</p><p>New environment variable prefix. ^[A-Za-z][A-Za-z0-9_]{0,62}$, unique within a project</p>
+         * @type {string || null}
+         */
+        this.Alias = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.Alias = 'Alias' in params ? params.Alias : null;
+
+    }
+}
+
+/**
+ * DescribeDatabaseObjects request structure.
+ * @class
+ */
+class DescribeDatabaseObjectsRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Database ID. The database must be READY.</p>
+         * @type {string || null}
+         */
+        this.DatabaseId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+
+    }
+}
+
+/**
+ * BlockProject response structure.
+ * @class
+ */
+class BlockProjectResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * CreateProject response structure.
+ * @class
+ */
+class CreateProjectResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Project ID.</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * DeleteProject response structure.
  * @class
  */
@@ -2228,10 +2325,754 @@ class DeleteProjectResponse extends  AbstractModel {
 }
 
 /**
- * DescribeDeployments response structure.
+ * ModifyZoneCustomDomainEnv request structure.
  * @class
  */
-class DescribeDeploymentsResponse extends  AbstractModel {
+class ModifyZoneCustomDomainEnvRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Site ID</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Project ID</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Domain name.</p>
+         * @type {string || null}
+         */
+        this.Domain = null;
+
+        /**
+         * <p>Target environment slug</p>
+         * @type {string || null}
+         */
+        this.Env = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.Domain = 'Domain' in params ? params.Domain : null;
+        this.Env = 'Env' in params ? params.Env : null;
+
+    }
+}
+
+/**
+ * Tables or views under public.
+ * @class
+ */
+class DatabaseTable extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Table name.</p>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>BASE TABLE, VIEW, etc.</p>
+         * @type {string || null}
+         */
+        this.Type = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Name = 'Name' in params ? params.Name : null;
+        this.Type = 'Type' in params ? params.Type : null;
+
+    }
+}
+
+/**
+ * RevertDeployment response structure.
+ * @class
+ */
+class RevertDeploymentResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>ID of the production deployment after the switch</p>
+         * @type {string || null}
+         */
+        this.DeploymentId = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.DeploymentId = 'DeploymentId' in params ? params.DeploymentId : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * CreateTenantToken response structure.
+ * @class
+ */
+class CreateTenantTokenResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Issued sub-token</p>
+         * @type {TenantTokenData || null}
+         */
+        this.TokenData = null;
+
+        /**
+         * <p>AppId of the account</p>
+         * @type {number || null}
+         */
+        this.AppId = null;
+
+        /**
+         * <p>Uin of the root account</p>
+         * @type {string || null}
+         */
+        this.Uin = null;
+
+        /**
+         * <p>Uin of the caller sub-account</p>
+         * @type {string || null}
+         */
+        this.SubAccountUin = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.TokenData) {
+            let obj = new TenantTokenData();
+            obj.deserialize(params.TokenData)
+            this.TokenData = obj;
+        }
+        this.AppId = 'AppId' in params ? params.AppId : null;
+        this.Uin = 'Uin' in params ? params.Uin : null;
+        this.SubAccountUin = 'SubAccountUin' in params ? params.SubAccountUin : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DescribeDatabaseDetail request structure.
+ * @class
+ */
+class DescribeDatabaseDetailRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID, consisting of "makers-" plus 8 lowercase letters or digits.</p>
+         * @type {string || null}
+         */
+        this.DatabaseId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+
+    }
+}
+
+/**
+ * Databases bound to the project
+ * @class
+ */
+class ProjectDatabase extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Binding record ID, starting with pgbind-.</p>
+         * @type {string || null}
+         */
+        this.BindingId = null;
+
+        /**
+         * <p>Database ID</p>
+         * @type {string || null}
+         */
+        this.DatabaseId = null;
+
+        /**
+         * <p>Database name</p>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Display name</p>
+         * @type {string || null}
+         */
+        this.DisplayName = null;
+
+        /**
+         * <p>Database status</p>
+         * @type {string || null}
+         */
+        this.Status = null;
+
+        /**
+         * <p>Indicates whether the database is set to read-only because the storage limit is exceeded.</p>
+         * @type {boolean || null}
+         */
+        this.StorageOverLimit = null;
+
+        /**
+         * <p>Environment variable prefix</p>
+         * @type {string || null}
+         */
+        this.Alias = null;
+
+        /**
+         * <p>Data API address. This parameter is not returned if it does not exist.</p>
+         * @type {string || null}
+         */
+        this.DataApiUrl = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.BindingId = 'BindingId' in params ? params.BindingId : null;
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+        this.Name = 'Name' in params ? params.Name : null;
+        this.DisplayName = 'DisplayName' in params ? params.DisplayName : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.StorageOverLimit = 'StorageOverLimit' in params ? params.StorageOverLimit : null;
+        this.Alias = 'Alias' in params ? params.Alias : null;
+        this.DataApiUrl = 'DataApiUrl' in params ? params.DataApiUrl : null;
+
+    }
+}
+
+/**
+ * DescribeDeployments request structure.
+ * @class
+ */
+class DescribeDeploymentsRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Project ID</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Query by deployment ID</p>
+         * @type {Array.<string> || null}
+         */
+        this.DeploymentIds = null;
+
+        /**
+         * <p>Filter conditions.</p>
+         * @type {Array.<DeploymentFilter> || null}
+         */
+        this.Filters = null;
+
+        /**
+         * <p>Offset</p>
+         * @type {number || null}
+         */
+        this.Offset = null;
+
+        /**
+         * <p>Number of items per page. Maximum value: 100.</p>
+         * @type {number || null}
+         */
+        this.Limit = null;
+
+        /**
+         * <p>CreatedOn or ModifiedOn</p>
+         * @type {string || null}
+         */
+        this.OrderBy = null;
+
+        /**
+         * <p>Asc or Desc</p>
+         * @type {string || null}
+         */
+        this.OrderType = null;
+
+        /**
+         * <p>Start time.</p>
+         * @type {string || null}
+         */
+        this.StartTime = null;
+
+        /**
+         * <p>End time.</p>
+         * @type {string || null}
+         */
+        this.EndTime = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.DeploymentIds = 'DeploymentIds' in params ? params.DeploymentIds : null;
+
+        if (params.Filters) {
+            this.Filters = new Array();
+            for (let z in params.Filters) {
+                let obj = new DeploymentFilter();
+                obj.deserialize(params.Filters[z]);
+                this.Filters.push(obj);
+            }
+        }
+        this.Offset = 'Offset' in params ? params.Offset : null;
+        this.Limit = 'Limit' in params ? params.Limit : null;
+        this.OrderBy = 'OrderBy' in params ? params.OrderBy : null;
+        this.OrderType = 'OrderType' in params ? params.OrderType : null;
+        this.StartTime = 'StartTime' in params ? params.StartTime : null;
+        this.EndTime = 'EndTime' in params ? params.EndTime : null;
+
+    }
+}
+
+/**
+ * Environment.
+ * @class
+ */
+class Environment extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Environment identifier. It cannot be changed after creation.</p>
+         * @type {string || null}
+         */
+        this.Slug = null;
+
+        /**
+         * <p>Environment name.</p>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Production,Preview,Custom</p>
+         * @type {string || null}
+         */
+        this.Type = null;
+
+        /**
+         * <p>Associate a branch. Wildcards are supported.</p>
+         * @type {Array.<string> || null}
+         */
+        this.Branches = null;
+
+        /**
+         * <p>Whether to deploy automatically. Production is always true</p>
+         * @type {boolean || null}
+         */
+        this.AutoDeploy = null;
+
+        /**
+         * <p>Bound custom domain name</p>
+         * @type {Array.<string> || null}
+         */
+        this.CustomDomains = null;
+
+        /**
+         * <p>Environment variable.</p>
+         * @type {Array.<EnvironmentEnvVar> || null}
+         */
+        this.EnvVars = null;
+
+        /**
+         * <p>Creation time.</p>
+         * @type {string || null}
+         */
+        this.CreatedOn = null;
+
+        /**
+         * <p>Update time.</p>
+         * @type {string || null}
+         */
+        this.ModifiedOn = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Slug = 'Slug' in params ? params.Slug : null;
+        this.Name = 'Name' in params ? params.Name : null;
+        this.Type = 'Type' in params ? params.Type : null;
+        this.Branches = 'Branches' in params ? params.Branches : null;
+        this.AutoDeploy = 'AutoDeploy' in params ? params.AutoDeploy : null;
+        this.CustomDomains = 'CustomDomains' in params ? params.CustomDomains : null;
+
+        if (params.EnvVars) {
+            this.EnvVars = new Array();
+            for (let z in params.EnvVars) {
+                let obj = new EnvironmentEnvVar();
+                obj.deserialize(params.EnvVars[z]);
+                this.EnvVars.push(obj);
+            }
+        }
+        this.CreatedOn = 'CreatedOn' in params ? params.CreatedOn : null;
+        this.ModifiedOn = 'ModifiedOn' in params ? params.ModifiedOn : null;
+
+    }
+}
+
+/**
+ * Custom domain name
+ * @class
+ */
+class CustomDomainItem extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Domain name.</p>
+         * @type {string || null}
+         */
+        this.Domain = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Domain = 'Domain' in params ? params.Domain : null;
+
+    }
+}
+
+/**
+ * DescribeDatabaseObjects response structure.
+ * @class
+ */
+class DescribeDatabaseObjectsResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Database ID.</p>
+         * @type {string || null}
+         */
+        this.DatabaseId = null;
+
+        /**
+         * <p>Tables and views under public.</p>
+         * @type {Array.<DatabaseTable> || null}
+         */
+        this.Tables = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+
+        if (params.Tables) {
+            this.Tables = new Array();
+            for (let z in params.Tables) {
+                let obj = new DatabaseTable();
+                obj.deserialize(params.Tables[z]);
+                this.Tables.push(obj);
+            }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * BlockProject request structure.
+ * @class
+ */
+class BlockProjectRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Project ID</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Operation type. Currently, Ban indicates banning a project, and Normal indicates unbanning a project.</p><p>Valid values:</p><ul><li>Ban: Ban a project</li><li>Normal: Unban a project</li></ul>
+         * @type {string || null}
+         */
+        this.Status = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.Status = 'Status' in params ? params.Status : null;
+
+    }
+}
+
+/**
+ * Projects bound to the database.
+ * @class
+ */
+class DatabaseBinding extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Binding record ID.</p>
+         * @type {string || null}
+         */
+        this.BindingId = null;
+
+        /**
+         * <p>Project ID.</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Environment variable prefix.</p>
+         * @type {string || null}
+         */
+        this.Alias = null;
+
+        /**
+         * <p>Binding time in ISO 8601 format.</p>
+         * @type {string || null}
+         */
+        this.CreatedOn = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.BindingId = 'BindingId' in params ? params.BindingId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.Alias = 'Alias' in params ? params.Alias : null;
+        this.CreatedOn = 'CreatedOn' in params ? params.CreatedOn : null;
+
+    }
+}
+
+/**
+ * CancelDeployment request structure.
+ * @class
+ */
+class CancelDeploymentRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Project ID.</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Deployment ID. Only deployments in Pending or Process status can be canceled.</p>
+         * @type {string || null}
+         */
+        this.DeploymentId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.DeploymentId = 'DeploymentId' in params ? params.DeploymentId : null;
+
+    }
+}
+
+/**
+ * ModifyProjectEnvs request structure.
+ * @class
+ */
+class ModifyProjectEnvsRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Project ID</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Environment variable to write to</p>
+         * @type {Array.<EnvVar> || null}
+         */
+        this.EnvVars = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+
+        if (params.EnvVars) {
+            this.EnvVars = new Array();
+            for (let z in params.EnvVars) {
+                let obj = new EnvVar();
+                obj.deserialize(params.EnvVars[z]);
+                this.EnvVars.push(obj);
+            }
+        }
+
+    }
+}
+
+/**
+ * DescribeEnvironments response structure.
+ * @class
+ */
+class DescribeEnvironmentsResponse extends  AbstractModel {
     constructor(){
         super();
 
@@ -2242,10 +3083,10 @@ class DescribeDeploymentsResponse extends  AbstractModel {
         this.TotalCount = null;
 
         /**
-         * <p>Deployment list</p>
-         * @type {Array.<Deployment> || null}
+         * <p>Environment list</p>
+         * @type {Array.<Environment> || null}
          */
-        this.Deployments = null;
+        this.Environments = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -2264,12 +3105,12 @@ class DescribeDeploymentsResponse extends  AbstractModel {
         }
         this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
 
-        if (params.Deployments) {
-            this.Deployments = new Array();
-            for (let z in params.Deployments) {
-                let obj = new Deployment();
-                obj.deserialize(params.Deployments[z]);
-                this.Deployments.push(obj);
+        if (params.Environments) {
+            this.Environments = new Array();
+            for (let z in params.Environments) {
+                let obj = new Environment();
+                obj.deserialize(params.Environments[z]);
+                this.Environments.push(obj);
             }
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
@@ -2278,30 +3119,18 @@ class DescribeDeploymentsResponse extends  AbstractModel {
 }
 
 /**
- * DescribeZoneCustomDomains request structure.
+ * NS ownership verification info. Makers is currently always null.
  * @class
  */
-class DescribeZoneCustomDomainsRequest extends  AbstractModel {
+class NsVerification extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Makers site ID</p>
-         * @type {string || null}
+         * <p>NS server</p>
+         * @type {Array.<string> || null}
          */
-        this.ZoneId = null;
-
-        /**
-         * <p>Project ID</p>
-         * @type {string || null}
-         */
-        this.ProjectId = null;
-
-        /**
-         * <p>Only query these domain names. If not passed, return the domain name under the project.</p>
-         * @type {Array.<CustomDomainInput> || null}
-         */
-        this.CustomDomains = null;
+        this.NameServers = null;
 
     }
 
@@ -2312,46 +3141,24 @@ class DescribeZoneCustomDomainsRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
-        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
-
-        if (params.CustomDomains) {
-            this.CustomDomains = new Array();
-            for (let z in params.CustomDomains) {
-                let obj = new CustomDomainInput();
-                obj.deserialize(params.CustomDomains[z]);
-                this.CustomDomains.push(obj);
-            }
-        }
+        this.NameServers = 'NameServers' in params ? params.NameServers : null;
 
     }
 }
 
 /**
- * DescribeProjectEnvs request structure.
+ * DeleteProjectCustomDomains response structure.
  * @class
  */
-class DescribeProjectEnvsRequest extends  AbstractModel {
+class DeleteProjectCustomDomainsResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
          * @type {string || null}
          */
-        this.ZoneId = null;
-
-        /**
-         * <p>Project ID</p>
-         * @type {string || null}
-         */
-        this.ProjectId = null;
-
-        /**
-         * <p>Only return the variables of the environment slug</p>
-         * @type {string || null}
-         */
-        this.Env = null;
+        this.RequestId = null;
 
     }
 
@@ -2362,9 +3169,7 @@ class DescribeProjectEnvsRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
-        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
-        this.Env = 'Env' in params ? params.Env : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -2405,24 +3210,24 @@ class CreateDeploymentResponse extends  AbstractModel {
 }
 
 /**
- * Project deployment region
+ * DeleteDatabase request structure.
  * @class
  */
-class Regions extends  AbstractModel {
+class DeleteDatabaseRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Chinese mainland</p>
-         * @type {Array.<string> || null}
+         * <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+         * @type {string || null}
          */
-        this.Mainland = null;
+        this.ZoneId = null;
 
         /**
-         * <p>Overseas region</p>
-         * @type {Array.<string> || null}
+         * <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
+         * @type {string || null}
          */
-        this.Overseas = null;
+        this.DatabaseId = null;
 
     }
 
@@ -2433,31 +3238,103 @@ class Regions extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Mainland = 'Mainland' in params ? params.Mainland : null;
-        this.Overseas = 'Overseas' in params ? params.Overseas : null;
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
 
     }
 }
 
 /**
- * Deployment list filter criteria
+ * Platform-managed PostgreSQL database
  * @class
  */
-class DeploymentFilter extends  AbstractModel {
+class Database extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Filter field. ProjectId, DeploymentId, Name, Status, StartTime, EndTime, RepoBranch</p>
+         * <p>ID of the platform-managed PostgreSQL database, in the format of "makers-" plus 8 lowercase letters or digits.</p>
+         * @type {string || null}
+         */
+        this.DatabaseId = null;
+
+        /**
+         * <p>Database name</p>
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * <p>Filter value</p>
-         * @type {Array.<string> || null}
+         * <p>Display name</p>
+         * @type {string || null}
          */
-        this.Values = null;
+        this.DisplayName = null;
+
+        /**
+         * <p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+         * @type {string || null}
+         */
+        this.Plan = null;
+
+        /**
+         * <p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+         * @type {string || null}
+         */
+        this.Region = null;
+
+        /**
+         * <p>Site to which the database belongs</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p>
+         * @type {string || null}
+         */
+        this.Status = null;
+
+        /**
+         * <p>Failure code. Empty when the operation succeeds.</p>
+         * @type {string || null}
+         */
+        this.FailureCode = null;
+
+        /**
+         * <p>Whether the database is set to read-only when the storage quota is reached. If the query fails, this parameter is set to false.</p>
+         * @type {boolean || null}
+         */
+        this.StorageOverLimit = null;
+
+        /**
+         * <p>Data API hostname. This parameter is not returned if the region is unknown.</p>
+         * @type {string || null}
+         */
+        this.DataApiHost = null;
+
+        /**
+         * <p>Data API URL, in the format of https://{DataApiHost}/rest/v1. This parameter is not returned if the region is unknown.</p>
+         * @type {string || null}
+         */
+        this.DataApiUrl = null;
+
+        /**
+         * <p>Public Data API key, starting with pk_. This parameter is not returned if it is not available in the ledger. The sk_ key is issued only in RevealDatabaseCredential.</p>
+         * @type {string || null}
+         */
+        this.PublishableKey = null;
+
+        /**
+         * <p>Creation time in ISO 8601 format.</p>
+         * @type {string || null}
+         */
+        this.CreatedOn = null;
+
+        /**
+         * <p>Last modified time in ISO 8601 format.</p>
+         * @type {string || null}
+         */
+        this.ModifiedOn = null;
 
     }
 
@@ -2468,8 +3345,118 @@ class DeploymentFilter extends  AbstractModel {
         if (!params) {
             return;
         }
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
         this.Name = 'Name' in params ? params.Name : null;
-        this.Values = 'Values' in params ? params.Values : null;
+        this.DisplayName = 'DisplayName' in params ? params.DisplayName : null;
+        this.Plan = 'Plan' in params ? params.Plan : null;
+        this.Region = 'Region' in params ? params.Region : null;
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.FailureCode = 'FailureCode' in params ? params.FailureCode : null;
+        this.StorageOverLimit = 'StorageOverLimit' in params ? params.StorageOverLimit : null;
+        this.DataApiHost = 'DataApiHost' in params ? params.DataApiHost : null;
+        this.DataApiUrl = 'DataApiUrl' in params ? params.DataApiUrl : null;
+        this.PublishableKey = 'PublishableKey' in params ? params.PublishableKey : null;
+        this.CreatedOn = 'CreatedOn' in params ? params.CreatedOn : null;
+        this.ModifiedOn = 'ModifiedOn' in params ? params.ModifiedOn : null;
+
+    }
+}
+
+/**
+ * Variable in the environment.
+ * @class
+ */
+class EnvironmentEnvVar extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Variable ID</p>
+         * @type {number || null}
+         */
+        this.Id = null;
+
+        /**
+         * <p>Variable name</p>
+         * @type {string || null}
+         */
+        this.Key = null;
+
+        /**
+         * <p>Variable value</p>
+         * @type {string || null}
+         */
+        this.Value = null;
+
+        /**
+         * <p>Remarks.</p>
+         * @type {string || null}
+         */
+        this.Comment = null;
+
+        /**
+         * <p>Effective environment slug</p>
+         * @type {Array.<string> || null}
+         */
+        this.Env = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Id = 'Id' in params ? params.Id : null;
+        this.Key = 'Key' in params ? params.Key : null;
+        this.Value = 'Value' in params ? params.Value : null;
+        this.Comment = 'Comment' in params ? params.Comment : null;
+        this.Env = 'Env' in params ? params.Env : null;
+
+    }
+}
+
+/**
+ * CreateZoneCustomDomain response structure.
+ * @class
+ */
+class CreateZoneCustomDomainResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Domain name.</p>
+         * @type {string || null}
+         */
+        this.Domain = null;
+
+        /**
+         * <p>Domain configuration ID</p>
+         * @type {string || null}
+         */
+        this.Id = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Domain = 'Domain' in params ? params.Domain : null;
+        this.Id = 'Id' in params ? params.Id : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -2624,36 +3611,60 @@ class ZoneDomain extends  AbstractModel {
 }
 
 /**
- * HSTS configuration
+ * ExecuteDatabaseStatement response structure.
  * @class
  */
-class HstsConfig extends  AbstractModel {
+class ExecuteDatabaseStatementResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>on or off</p>
+         * <p>ID of the platform-managed PostgreSQL database.</p>
          * @type {string || null}
          */
-        this.Switch = null;
+        this.DatabaseId = null;
 
         /**
-         * <p>Valid period in seconds.</p>
+         * <p>Actual execution scope. ADMIN is returned.</p>
+         * @type {string || null}
+         */
+        this.Scope = null;
+
+        /**
+         * <p>PostgreSQL command tag of the last statement.</p>
+         * @type {string || null}
+         */
+        this.Command = null;
+
+        /**
+         * <p>Number of rows affected or returned by the last statement.</p>
          * @type {number || null}
          */
-        this.MaxAge = null;
+        this.RowCount = null;
 
         /**
-         * <p>on or off</p>
+         * <p>Row results of the last statement, as a JSON array string.</p>
          * @type {string || null}
          */
-        this.IncludeSubDomains = null;
+        this.Rows = null;
 
         /**
-         * <p>on or off</p>
+         * <p>Indicates whether the results of the last statement are truncated.</p>
+         * @type {boolean || null}
+         */
+        this.Truncated = null;
+
+        /**
+         * <p>JSON array string of row-by-row results. The decoded Rows is an array.</p>
          * @type {string || null}
          */
-        this.Preload = null;
+        this.Results = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
 
     }
 
@@ -2664,33 +3675,37 @@ class HstsConfig extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Switch = 'Switch' in params ? params.Switch : null;
-        this.MaxAge = 'MaxAge' in params ? params.MaxAge : null;
-        this.IncludeSubDomains = 'IncludeSubDomains' in params ? params.IncludeSubDomains : null;
-        this.Preload = 'Preload' in params ? params.Preload : null;
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+        this.Scope = 'Scope' in params ? params.Scope : null;
+        this.Command = 'Command' in params ? params.Command : null;
+        this.RowCount = 'RowCount' in params ? params.RowCount : null;
+        this.Rows = 'Rows' in params ? params.Rows : null;
+        this.Truncated = 'Truncated' in params ? params.Truncated : null;
+        this.Results = 'Results' in params ? params.Results : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
 
 /**
- * Environment variables returned in the project list, only keys and values
+ * CancelDeployment response structure.
  * @class
  */
-class ProjectEnvVar extends  AbstractModel {
+class CancelDeploymentResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Variable name</p>
+         * <p>ID of the canceled deployment</p>
          * @type {string || null}
          */
-        this.Key = null;
+        this.DeploymentId = null;
 
         /**
-         * <p>Variable value</p>
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
          * @type {string || null}
          */
-        this.Value = null;
+        this.RequestId = null;
 
     }
 
@@ -2701,43 +3716,87 @@ class ProjectEnvVar extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Key = 'Key' in params ? params.Key : null;
-        this.Value = 'Value' in params ? params.Value : null;
+        this.DeploymentId = 'DeploymentId' in params ? params.DeploymentId : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
 
 /**
- * CreateZoneCustomDomain request structure.
+ * DescribeDatabases response structure.
  * @class
  */
-class CreateZoneCustomDomainRequest extends  AbstractModel {
+class DescribeDatabasesResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Site ID</p>
+         * <p>Database list</p>
+         * @type {Array.<Database> || null}
+         */
+        this.Databases = null;
+
+        /**
+         * <p>Total number of filtered entries, ignoring pagination</p>
+         * @type {number || null}
+         */
+        this.TotalCount = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.Databases) {
+            this.Databases = new Array();
+            for (let z in params.Databases) {
+                let obj = new Database();
+                obj.deserialize(params.Databases[z]);
+                this.Databases.push(obj);
+            }
+        }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * RotateDatabaseCredential request structure.
+ * @class
+ */
+class RotateDatabaseCredentialRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Workspace ID. It must belong to the current account.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project ID</p>
+         * <p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p>
          * @type {string || null}
          */
-        this.ProjectId = null;
+        this.DatabaseId = null;
 
         /**
-         * <p>Custom domain name</p>
+         * <p>PUBLISHABLE_KEY: rotates only the PublishableKey. SECRET_KEY: rotates only the SecretKey. ALL: rotates both keys. No default value.</p>
          * @type {string || null}
          */
-        this.Domain = null;
-
-        /**
-         * <p>Environment slug. If not passed, it is determined by the backend.</p>
-         * @type {string || null}
-         */
-        this.Env = null;
+        this.CredentialType = null;
 
     }
 
@@ -2749,44 +3808,8 @@ class CreateZoneCustomDomainRequest extends  AbstractModel {
             return;
         }
         this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
-        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
-        this.Domain = 'Domain' in params ? params.Domain : null;
-        this.Env = 'Env' in params ? params.Env : null;
-
-    }
-}
-
-/**
- * DescribeEnvironments request structure.
- * @class
- */
-class DescribeEnvironmentsRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>Makers site ID</p>
-         * @type {string || null}
-         */
-        this.ZoneId = null;
-
-        /**
-         * <p>Project ID</p>
-         * @type {string || null}
-         */
-        this.ProjectId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
-        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+        this.CredentialType = 'CredentialType' in params ? params.CredentialType : null;
 
     }
 }
@@ -2855,7 +3878,1498 @@ class ModifyProjectEnvsResponse extends  AbstractModel {
 }
 
 /**
- * Environment variable. An empty or default Env array means global. When writing, it unfolds to all current environments of the project.
+ * DescribeDatabaseBindings response structure.
+ * @class
+ */
+class DescribeDatabaseBindingsResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Binding list.</p>
+         * @type {Array.<DatabaseBinding> || null}
+         */
+        this.Bindings = null;
+
+        /**
+         * <p>Total quantity.</p>
+         * @type {number || null}
+         */
+        this.TotalCount = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.Bindings) {
+            this.Bindings = new Array();
+            for (let z in params.Bindings) {
+                let obj = new DatabaseBinding();
+                obj.deserialize(params.Bindings[z]);
+                this.Bindings.push(obj);
+            }
+        }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * List filter criteria of a project. The Values of the same condition are connected with each other by OR.
+ * @class
+ */
+class ProjectFilter extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Filter field. ProjectId, Name, Status, Provider</p>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Filter value</p>
+         * @type {Array.<string> || null}
+         */
+        this.Values = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Name = 'Name' in params ? params.Name : null;
+        this.Values = 'Values' in params ? params.Values : null;
+
+    }
+}
+
+/**
+ * BindDatabase request structure.
+ * @class
+ */
+class BindDatabaseRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. Only READY databases can be bound.</p>
+         * @type {string || null}
+         */
+        this.DatabaseId = null;
+
+        /**
+         * <p>Project ID.</p><p>Project ID. It must be in the same site as the database.</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project. Default value: MY_PG.</p><p>Environment variable prefix. Default value: MY_PG. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within a project.</p>
+         * @type {string || null}
+         */
+        this.Alias = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.Alias = 'Alias' in params ? params.Alias : null;
+
+    }
+}
+
+/**
+ * Domain name ownership verification info
+ * @class
+ */
+class OwnershipVerification extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>DNS verification</p>
+         * @type {DnsVerification || null}
+         */
+        this.DnsVerification = null;
+
+        /**
+         * <p>File verification</p>
+         * @type {FileVerification || null}
+         */
+        this.FileVerification = null;
+
+        /**
+         * <p>NS verification</p>
+         * @type {NsVerification || null}
+         */
+        this.NsVerification = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.DnsVerification) {
+            let obj = new DnsVerification();
+            obj.deserialize(params.DnsVerification)
+            this.DnsVerification = obj;
+        }
+
+        if (params.FileVerification) {
+            let obj = new FileVerification();
+            obj.deserialize(params.FileVerification)
+            this.FileVerification = obj;
+        }
+
+        if (params.NsVerification) {
+            let obj = new NsVerification();
+            obj.deserialize(params.NsVerification)
+            this.NsVerification = obj;
+        }
+
+    }
+}
+
+/**
+ * ExecuteDatabaseStatement request structure.
+ * @class
+ */
+class ExecuteDatabaseStatementRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p>
+         * @type {string || null}
+         */
+        this.DatabaseId = null;
+
+        /**
+         * <p>Only ADMIN is supported. The lowercase admin is compatible for backward compatibility.</p>
+         * @type {string || null}
+         */
+        this.Scope = null;
+
+        /**
+         * <p>SQL statement to execute, up to 10,000 characters. When executed through the console, each statement has a timeout of 15 seconds and returns up to 200 rows.</p>
+         * @type {string || null}
+         */
+        this.SQL = null;
+
+        /**
+         * <p>Binding parameters, as a JSON array string. Only one SQL statement is allowed when this parameter is used.</p>
+         * @type {string || null}
+         */
+        this.Parameters = null;
+
+        /**
+         * <p>Workspace ID. It must belong to the current account.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+        this.Scope = 'Scope' in params ? params.Scope : null;
+        this.SQL = 'SQL' in params ? params.SQL : null;
+        this.Parameters = 'Parameters' in params ? params.Parameters : null;
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+
+    }
+}
+
+/**
+ * Project deployment region
+ * @class
+ */
+class Regions extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Chinese mainland</p>
+         * @type {Array.<string> || null}
+         */
+        this.Mainland = null;
+
+        /**
+         * <p>Overseas region</p>
+         * @type {Array.<string> || null}
+         */
+        this.Overseas = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Mainland = 'Mainland' in params ? params.Mainland : null;
+        this.Overseas = 'Overseas' in params ? params.Overseas : null;
+
+    }
+}
+
+/**
+ * DescribeProjects request structure.
+ * @class
+ */
+class DescribeProjectsRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Page number offset, starting from 0. The backend skips Offset * Limit entries</p>
+         * @type {number || null}
+         */
+        this.Offset = null;
+
+        /**
+         * <p>Number of items per page. Maximum value: 100.</p>
+         * @type {number || null}
+         */
+        this.Limit = null;
+
+        /**
+         * <p>Filter criteria. Name parameter values: ProjectId, Name, Status, Provider</p>
+         * @type {Array.<ProjectFilter> || null}
+         */
+        this.Filters = null;
+
+        /**
+         * <p>Query by project ID</p>
+         * @type {Array.<string> || null}
+         */
+        this.ProjectIds = null;
+
+        /**
+         * <p>Sorting field. CreatedOn, ModifiedOn. Default: CreatedOn</p>
+         * @type {string || null}
+         */
+        this.OrderBy = null;
+
+        /**
+         * <p>Sorting order. Asc, Desc, ASC, DESC. Default: DESC</p>
+         * @type {string || null}
+         */
+        this.OrderType = null;
+
+        /**
+         * <p>Source. Only return the Upload project on drop</p>
+         * @type {string || null}
+         */
+        this.Source = null;
+
+        /**
+         * <p>Fuzzy search by project name</p>
+         * @type {string || null}
+         */
+        this.Query = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.Offset = 'Offset' in params ? params.Offset : null;
+        this.Limit = 'Limit' in params ? params.Limit : null;
+
+        if (params.Filters) {
+            this.Filters = new Array();
+            for (let z in params.Filters) {
+                let obj = new ProjectFilter();
+                obj.deserialize(params.Filters[z]);
+                this.Filters.push(obj);
+            }
+        }
+        this.ProjectIds = 'ProjectIds' in params ? params.ProjectIds : null;
+        this.OrderBy = 'OrderBy' in params ? params.OrderBy : null;
+        this.OrderType = 'OrderType' in params ? params.OrderType : null;
+        this.Source = 'Source' in params ? params.Source : null;
+        this.Query = 'Query' in params ? params.Query : null;
+
+    }
+}
+
+/**
+ * DescribeProjects response structure.
+ * @class
+ */
+class DescribeProjectsResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Total.</p>
+         * @type {number || null}
+         */
+        this.TotalCount = null;
+
+        /**
+         * <p>Project list</p>
+         * @type {Array.<Project> || null}
+         */
+        this.Projects = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+
+        if (params.Projects) {
+            this.Projects = new Array();
+            for (let z in params.Projects) {
+                let obj = new Project();
+                obj.deserialize(params.Projects[z]);
+                this.Projects.push(obj);
+            }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DeleteTokens response structure.
+ * @class
+ */
+class DeleteTokensResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Number of deleted tokens.</p>
+         * @type {number || null}
+         */
+        this.DeleteCount = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.DeleteCount = 'DeleteCount' in params ? params.DeleteCount : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * ModifyProject response structure.
+ * @class
+ */
+class ModifyProjectResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Deployment record
+ * @class
+ */
+class Deployment extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Deployment ID</p>
+         * @type {string || null}
+         */
+        this.DeploymentId = null;
+
+        /**
+         * <p>Project ID</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Success,Failed,Process,Invalid,Pending,Timeout,Cancelled</p>
+         * @type {string || null}
+         */
+        this.Status = null;
+
+        /**
+         * <p>Original status before deployment removal</p>
+         * @type {string || null}
+         */
+        this.OriginalStatus = null;
+
+        /**
+         * <p>Build exit code. 0 indicates success</p>
+         * @type {number || null}
+         */
+        this.Code = null;
+
+        /**
+         * <p>Build duration, in milliseconds.</p>
+         * @type {string || null}
+         */
+        this.BuildCost = null;
+
+        /**
+         * <p>Trigger source. Github, ReDeploy, Api, Coding, Gitee, Upload, Gitlab</p>
+         * @type {string || null}
+         */
+        this.ViaMeta = null;
+
+        /**
+         * <p>Environment slug</p>
+         * @type {string || null}
+         */
+        this.Env = null;
+
+        /**
+         * <p>Branch</p>
+         * @type {string || null}
+         */
+        this.RepoBranch = null;
+
+        /**
+         * <p>Submit hash</p>
+         * @type {string || null}
+         */
+        this.RepoCommitHash = null;
+
+        /**
+         * <p>Commit description</p>
+         * @type {string || null}
+         */
+        this.RepoCommitMsg = null;
+
+        /**
+         * <p>Access address of this deployment</p>
+         * @type {string || null}
+         */
+        this.PreviewUrl = null;
+
+        /**
+         * <p>Default domain address of the project</p>
+         * @type {string || null}
+         */
+        this.ProjectUrl = null;
+
+        /**
+         * <p>Whether it is the current production version</p>
+         * @type {boolean || null}
+         */
+        this.UsedInProd = null;
+
+        /**
+         * <p>Address of a cover</p>
+         * @type {string || null}
+         */
+        this.CoverUrl = null;
+
+        /**
+         * <p>Routing configuration, JSON string</p>
+         * @type {string || null}
+         */
+        this.MetaData = null;
+
+        /**
+         * <p>Repository address used for this deployment</p>
+         * @type {string || null}
+         */
+        this.DplRepoUrl = null;
+
+        /**
+         * <p>Creation time.</p>
+         * @type {string || null}
+         */
+        this.CreatedOn = null;
+
+        /**
+         * <p>Update time.</p>
+         * @type {string || null}
+         */
+        this.ModifiedOn = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.DeploymentId = 'DeploymentId' in params ? params.DeploymentId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.OriginalStatus = 'OriginalStatus' in params ? params.OriginalStatus : null;
+        this.Code = 'Code' in params ? params.Code : null;
+        this.BuildCost = 'BuildCost' in params ? params.BuildCost : null;
+        this.ViaMeta = 'ViaMeta' in params ? params.ViaMeta : null;
+        this.Env = 'Env' in params ? params.Env : null;
+        this.RepoBranch = 'RepoBranch' in params ? params.RepoBranch : null;
+        this.RepoCommitHash = 'RepoCommitHash' in params ? params.RepoCommitHash : null;
+        this.RepoCommitMsg = 'RepoCommitMsg' in params ? params.RepoCommitMsg : null;
+        this.PreviewUrl = 'PreviewUrl' in params ? params.PreviewUrl : null;
+        this.ProjectUrl = 'ProjectUrl' in params ? params.ProjectUrl : null;
+        this.UsedInProd = 'UsedInProd' in params ? params.UsedInProd : null;
+        this.CoverUrl = 'CoverUrl' in params ? params.CoverUrl : null;
+        this.MetaData = 'MetaData' in params ? params.MetaData : null;
+        this.DplRepoUrl = 'DplRepoUrl' in params ? params.DplRepoUrl : null;
+        this.CreatedOn = 'CreatedOn' in params ? params.CreatedOn : null;
+        this.ModifiedOn = 'ModifiedOn' in params ? params.ModifiedOn : null;
+
+    }
+}
+
+/**
+ * HSTS configuration
+ * @class
+ */
+class HstsConfig extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>on or off</p>
+         * @type {string || null}
+         */
+        this.Switch = null;
+
+        /**
+         * <p>Valid period in seconds.</p>
+         * @type {number || null}
+         */
+        this.MaxAge = null;
+
+        /**
+         * <p>on or off</p>
+         * @type {string || null}
+         */
+        this.IncludeSubDomains = null;
+
+        /**
+         * <p>on or off</p>
+         * @type {string || null}
+         */
+        this.Preload = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Switch = 'Switch' in params ? params.Switch : null;
+        this.MaxAge = 'MaxAge' in params ? params.MaxAge : null;
+        this.IncludeSubDomains = 'IncludeSubDomains' in params ? params.IncludeSubDomains : null;
+        this.Preload = 'Preload' in params ? params.Preload : null;
+
+    }
+}
+
+/**
+ * DescribeDeploymentLog request structure.
+ * @class
+ */
+class DescribeDeploymentLogRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Project ID</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Deployment ID</p>
+         * @type {string || null}
+         */
+        this.DeploymentId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.DeploymentId = 'DeploymentId' in params ? params.DeploymentId : null;
+
+    }
+}
+
+/**
+ * DescribeDeploymentLog response structure.
+ * @class
+ */
+class DescribeDeploymentLogResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Build log address</p>
+         * @type {string || null}
+         */
+        this.LogUrl = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.LogUrl = 'LogUrl' in params ? params.LogUrl : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DescribeZoneCustomDomains response structure.
+ * @class
+ */
+class DescribeZoneCustomDomainsResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Total.</p>
+         * @type {number || null}
+         */
+        this.TotalCount = null;
+
+        /**
+         * <p>Domain name list.</p>
+         * @type {Array.<ZoneDomain> || null}
+         */
+        this.PagesDomains = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+
+        if (params.PagesDomains) {
+            this.PagesDomains = new Array();
+            for (let z in params.PagesDomains) {
+                let obj = new ZoneDomain();
+                obj.deserialize(params.PagesDomains[z]);
+                this.PagesDomains.push(obj);
+            }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * ModifyProject request structure.
+ * @class
+ */
+class ModifyProjectRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Project ID.</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Project name.</p>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Project root directory.</p>
+         * @type {string || null}
+         */
+        this.RootDir = null;
+
+        /**
+         * <p>Build artifact directory.</p>
+         * @type {string || null}
+         */
+        this.OutputDir = null;
+
+        /**
+         * <p>Build command.</p>
+         * @type {string || null}
+         */
+        this.BuildCmd = null;
+
+        /**
+         * <p>Install command.</p>
+         * @type {string || null}
+         */
+        this.InstallCmd = null;
+
+        /**
+         * <p>Framework.</p>
+         * @type {string || null}
+         */
+        this.Framework = null;
+
+        /**
+         * <p>Cover URL.</p>
+         * @type {string || null}
+         */
+        this.CoverUrl = null;
+
+        /**
+         * <p>Node.js version.</p>
+         * @type {string || null}
+         */
+        this.NodeJsVersion = null;
+
+        /**
+         * <p>Build specification.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul>
+         * @type {string || null}
+         */
+        this.BuildMachine = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.Name = 'Name' in params ? params.Name : null;
+        this.RootDir = 'RootDir' in params ? params.RootDir : null;
+        this.OutputDir = 'OutputDir' in params ? params.OutputDir : null;
+        this.BuildCmd = 'BuildCmd' in params ? params.BuildCmd : null;
+        this.InstallCmd = 'InstallCmd' in params ? params.InstallCmd : null;
+        this.Framework = 'Framework' in params ? params.Framework : null;
+        this.CoverUrl = 'CoverUrl' in params ? params.CoverUrl : null;
+        this.NodeJsVersion = 'NodeJsVersion' in params ? params.NodeJsVersion : null;
+        this.BuildMachine = 'BuildMachine' in params ? params.BuildMachine : null;
+
+    }
+}
+
+/**
+ * ModifyZoneCustomDomainEnv response structure.
+ * @class
+ */
+class ModifyZoneCustomDomainEnvResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Domain name.</p>
+         * @type {string || null}
+         */
+        this.Domain = null;
+
+        /**
+         * <p>Environment slug after toggling</p>
+         * @type {string || null}
+         */
+        this.Env = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Domain = 'Domain' in params ? params.Domain : null;
+        this.Env = 'Env' in params ? params.Env : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Filtering conditions for the database list.
+ * @class
+ */
+class DatabaseFilter extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Database name prefix match, with LIKE wildcards escaped. Maximum length: 64.</p>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Exact match. Valid values: CREATING, READY, MIGRATING, DELETING, and FAILED. DELETED is not accepted.</p>
+         * @type {string || null}
+         */
+        this.Status = null;
+
+        /**
+         * <p>Exact match by database region. Valid values: ap-guangzhou and ap-singapore.</p>
+         * @type {string || null}
+         */
+        this.Region = null;
+
+        /**
+         * <p>Exact match by site. Maximum length: 64.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Name = 'Name' in params ? params.Name : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.Region = 'Region' in params ? params.Region : null;
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+
+    }
+}
+
+/**
+ * RevealDatabaseCredential response structure.
+ * @class
+ */
+class RevealDatabaseCredentialResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+         * @type {string || null}
+         */
+        this.DatabaseId = null;
+
+        /**
+         * <p>Fixed to authenticator.</p><p>Fixed authenticator.</p>
+         * @type {string || null}
+         */
+        this.Scope = null;
+
+        /**
+         * <p>Public key of the Data API, starting with pk_. If it does not exist, this parameter is not returned.</p><p>Starts with pk_. If it does not exist in the ledger, this parameter is not returned.</p>
+         * @type {string || null}
+         */
+        this.PublishableKey = null;
+
+        /**
+         * <p>Used only on the server, starting with sk_. If it does not exist, this parameter is not returned.</p><p>Starts with sk_. Can only be placed on the server. If it does not exist in the ledger, this parameter is not returned.</p>
+         * @type {string || null}
+         */
+        this.SecretKey = null;
+
+        /**
+         * <p>Hostname of the Data API. If it is unavailable, this parameter is not returned.</p><p>Hostname of the Data API.</p>
+         * @type {string || null}
+         */
+        this.DataApiHost = null;
+
+        /**
+         * <p>Address of the Data API. If it is unavailable, this parameter is not returned.</p><p>https://{DataApiHost}/rest/v1</p>
+         * @type {string || null}
+         */
+        this.DataApiUrl = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+        this.Scope = 'Scope' in params ? params.Scope : null;
+        this.PublishableKey = 'PublishableKey' in params ? params.PublishableKey : null;
+        this.SecretKey = 'SecretKey' in params ? params.SecretKey : null;
+        this.DataApiHost = 'DataApiHost' in params ? params.DataApiHost : null;
+        this.DataApiUrl = 'DataApiUrl' in params ? params.DataApiUrl : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DescribeDeployments response structure.
+ * @class
+ */
+class DescribeDeploymentsResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Total.</p>
+         * @type {number || null}
+         */
+        this.TotalCount = null;
+
+        /**
+         * <p>Deployment list</p>
+         * @type {Array.<Deployment> || null}
+         */
+        this.Deployments = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+
+        if (params.Deployments) {
+            this.Deployments = new Array();
+            for (let z in params.Deployments) {
+                let obj = new Deployment();
+                obj.deserialize(params.Deployments[z]);
+                this.Deployments.push(obj);
+            }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DescribeZoneCustomDomains request structure.
+ * @class
+ */
+class DescribeZoneCustomDomainsRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Project ID</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Only query these domain names. If not passed, return the domain name under the project.</p>
+         * @type {Array.<CustomDomainInput> || null}
+         */
+        this.CustomDomains = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+
+        if (params.CustomDomains) {
+            this.CustomDomains = new Array();
+            for (let z in params.CustomDomains) {
+                let obj = new CustomDomainInput();
+                obj.deserialize(params.CustomDomains[z]);
+                this.CustomDomains.push(obj);
+            }
+        }
+
+    }
+}
+
+/**
+ * DescribeProjectEnvs request structure.
+ * @class
+ */
+class DescribeProjectEnvsRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Project ID</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Only return the variables of the environment slug</p>
+         * @type {string || null}
+         */
+        this.Env = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.Env = 'Env' in params ? params.Env : null;
+
+    }
+}
+
+/**
+ * DescribeDatabaseDetail response structure.
+ * @class
+ */
+class DescribeDatabaseDetailResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>ID of the platform-hosted PostgreSQL database.</p><p>ID of the platform-hosted PostgreSQL database. It consists of "makers-" plus 8 lowercase letters or digits.</p>
+         * @type {string || null}
+         */
+        this.DatabaseId = null;
+
+        /**
+         * <p>Database name.</p><p>Database name.</p>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Display name of the database.</p><p>Display name.</p>
+         * @type {string || null}
+         */
+        this.DisplayName = null;
+
+        /**
+         * <p>Active plan. Quotas are calculated based on this plan.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+         * @type {string || null}
+         */
+        this.Plan = null;
+
+        /**
+         * <p>Region where the database resides, not the region for common request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+         * @type {string || null}
+         */
+        this.Region = null;
+
+        /**
+         * <p>Workspace to which the database belongs.</p><p>Site to which the database belongs.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p>
+         * @type {string || null}
+         */
+        this.Status = null;
+
+        /**
+         * <p>Failure code for database creation, for example, ProvisionFailed. It is null when the creation succeeds.</p><p>Failure code. It is empty when the operation succeeds.</p>
+         * @type {string || null}
+         */
+        this.FailureCode = null;
+
+        /**
+         * <p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the query fails.</p><p>It is true when the storage reaches the quota and the database is set to read-only. It is false when the query fails.</p>
+         * @type {boolean || null}
+         */
+        this.StorageOverLimit = null;
+
+        /**
+         * <p>Data API hostname. It is not returned when unavailable.</p><p>Data API hostname. It is not returned when the region is unknown.</p>
+         * @type {string || null}
+         */
+        this.DataApiHost = null;
+
+        /**
+         * <p>Data API URL. It is not returned when unavailable.</p><p>Data API URL, https://{DataApiHost}/rest/v1. It is not returned when the region is unknown.</p>
+         * @type {string || null}
+         */
+        this.DataApiUrl = null;
+
+        /**
+         * <p>Public Data API key, starting with pk_. It is not returned when unavailable.</p><p>Public Data API key, starting with pk_. It is not returned when it is not in the ledger. The sk_ key is only issued in RevealDatabaseCredential.</p>
+         * @type {string || null}
+         */
+        this.PublishableKey = null;
+
+        /**
+         * <p>Creation time.</p><p>Creation time in ISO 8601 format.</p>
+         * @type {string || null}
+         */
+        this.CreatedOn = null;
+
+        /**
+         * <p>Last modification time.</p><p>Last modification time in ISO 8601 format.</p>
+         * @type {string || null}
+         */
+        this.ModifiedOn = null;
+
+        /**
+         * <p>Actual disk usage of the database in bytes. It is returned only when the database is READY and the usage is read. The default value is not equal to 0.</p>
+         * @type {number || null}
+         */
+        this.StorageUsedBytes = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+        this.Name = 'Name' in params ? params.Name : null;
+        this.DisplayName = 'DisplayName' in params ? params.DisplayName : null;
+        this.Plan = 'Plan' in params ? params.Plan : null;
+        this.Region = 'Region' in params ? params.Region : null;
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.FailureCode = 'FailureCode' in params ? params.FailureCode : null;
+        this.StorageOverLimit = 'StorageOverLimit' in params ? params.StorageOverLimit : null;
+        this.DataApiHost = 'DataApiHost' in params ? params.DataApiHost : null;
+        this.DataApiUrl = 'DataApiUrl' in params ? params.DataApiUrl : null;
+        this.PublishableKey = 'PublishableKey' in params ? params.PublishableKey : null;
+        this.CreatedOn = 'CreatedOn' in params ? params.CreatedOn : null;
+        this.ModifiedOn = 'ModifiedOn' in params ? params.ModifiedOn : null;
+        this.StorageUsedBytes = 'StorageUsedBytes' in params ? params.StorageUsedBytes : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Environment variables returned in the project list, only keys and values
+ * @class
+ */
+class ProjectEnvVar extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Variable name</p>
+         * @type {string || null}
+         */
+        this.Key = null;
+
+        /**
+         * <p>Variable value</p>
+         * @type {string || null}
+         */
+        this.Value = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Key = 'Key' in params ? params.Key : null;
+        this.Value = 'Value' in params ? params.Value : null;
+
+    }
+}
+
+/**
+ * UnbindDatabase response structure.
+ * @class
+ */
+class UnbindDatabaseResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID.</p>
+         * @type {string || null}
+         */
+        this.BindingId = null;
+
+        /**
+         * <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+         * @type {string || null}
+         */
+        this.DatabaseId = null;
+
+        /**
+         * <p>Project ID.</p><p>Project ID.</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.BindingId = 'BindingId' in params ? params.BindingId : null;
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * ModifyDatabaseBinding response structure.
+ * @class
+ */
+class ModifyDatabaseBindingResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID.</p>
+         * @type {string || null}
+         */
+        this.BindingId = null;
+
+        /**
+         * <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+         * @type {string || null}
+         */
+        this.DatabaseId = null;
+
+        /**
+         * <p>Project ID.</p><p>Project ID.</p>
+         * @type {string || null}
+         */
+        this.ProjectId = null;
+
+        /**
+         * <p>Bound environment variable prefix.</p><p>Alias.</p>
+         * @type {string || null}
+         */
+        this.Alias = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.BindingId = 'BindingId' in params ? params.BindingId : null;
+        this.DatabaseId = 'DatabaseId' in params ? params.DatabaseId : null;
+        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
+        this.Alias = 'Alias' in params ? params.Alias : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Environment variables. If Env is omitted or an empty array, it indicates global. When writing, it is expanded to all current environments of the project.
  * @class
  */
 class EnvVar extends  AbstractModel {
@@ -2863,31 +5377,31 @@ class EnvVar extends  AbstractModel {
         super();
 
         /**
-         * <p>Variable name, up to 255 characters</p>
+         * <p>Variable name, up to 255 characters.</p>
          * @type {string || null}
          */
         this.Key = null;
 
         /**
-         * <p>Variable value, up to 1000</p>
+         * <p>Variable value, up to 1000 characters.</p>
          * @type {string || null}
          */
         this.Value = null;
 
         /**
-         * <p>Variable ID. It is not passed in upon creation.</p>
+         * <p>Variable ID. Do not pass this parameter when creating.</p>
          * @type {number || null}
          */
         this.Id = null;
 
         /**
-         * <p>Remark. Up to 255 characters</p>
+         * <p>Remarks, up to 255 characters.</p>
          * @type {string || null}
          */
         this.Comment = null;
 
         /**
-         * <p>Effective environment slug, for example, Production, Preview. Multi-line environments with the same Key must not overlap</p>
+         * <p>slug of the effective environment, such as Production and Preview. Environments of multiple rows with the same Key cannot overlap.</p>
          * @type {Array.<string> || null}
          */
         this.Env = null;
@@ -2911,174 +5425,24 @@ class EnvVar extends  AbstractModel {
 }
 
 /**
- * DescribeCosTempToken request structure.
+ * Deployment list filter criteria
  * @class
  */
-class DescribeCosTempTokenRequest extends  AbstractModel {
+class DeploymentFilter extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Makers site ID</p>
-         * @type {string || null}
-         */
-        this.ZoneId = null;
-
-        /**
-         * <p>Project name. The temporary path is concatenated based on it.</p>
-         * @type {string || null}
-         */
-        this.ProjectName = null;
-
-        /**
-         * <p>Project ID. Used to reverse-check the project name when ProjectName is not passed in.</p>
-         * @type {string || null}
-         */
-        this.ProjectId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
-        this.ProjectName = 'ProjectName' in params ? params.ProjectName : null;
-        this.ProjectId = 'ProjectId' in params ? params.ProjectId : null;
-
-    }
-}
-
-/**
- * CreateProject request structure.
- * @class
- */
-class CreateProjectRequest extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * <p>Makers site ID</p>
-         * @type {string || null}
-         */
-        this.ZoneId = null;
-
-        /**
-         * <p>Project name.</p>
+         * <p>Filter field. ProjectId, DeploymentId, Name, Status, StartTime, EndTime, RepoBranch</p>
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * <p>Create Source. Template, Custom, CLI, Guest</p>
-         * @type {string || null}
+         * <p>Filter value</p>
+         * @type {Array.<string> || null}
          */
-        this.Channel = null;
-
-        /**
-         * <p>Code source. Upload, Github, Gitee, Gitlab, Coding</p>
-         * @type {string || null}
-         */
-        this.Provider = null;
-
-        /**
-         * <p>Accessing party identifier.</p>
-         * @type {string || null}
-         */
-        this.Source = null;
-
-        /**
-         * <p>Acceleration region. mainland, overseas, global</p>
-         * @type {string || null}
-         */
-        this.Area = null;
-
-        /**
-         * <p>Node.js version. 14.21.3, 16.20.2, 18.20.4, 20.18.0, 22.11.0, 22.17.1, 22.21.1, 24.5.0, 24.11.0, 24.18.0</p>
-         * @type {string || null}
-         */
-        this.NodeJsVersion = null;
-
-        /**
-         * <p>Project root directory</p>
-         * @type {string || null}
-         */
-        this.RootDir = null;
-
-        /**
-         * <p>Build artifact directory</p>
-         * @type {string || null}
-         */
-        this.OutputDir = null;
-
-        /**
-         * <p>Build command</p>
-         * @type {string || null}
-         */
-        this.BuildCmd = null;
-
-        /**
-         * <p>Installation command</p>
-         * @type {string || null}
-         */
-        this.InstallCmd = null;
-
-        /**
-         * <p>Framework</p>
-         * @type {string || null}
-         */
-        this.Framework = null;
-
-        /**
-         * <p>Template ID</p>
-         * @type {string || null}
-         */
-        this.TemplateId = null;
-
-        /**
-         * <p>Repository address</p>
-         * @type {string || null}
-         */
-        this.RepoUrl = null;
-
-        /**
-         * <p>Repository owner</p>
-         * @type {string || null}
-         */
-        this.RepoOwner = null;
-
-        /**
-         * <p>Repository name</p>
-         * @type {string || null}
-         */
-        this.RepoName = null;
-
-        /**
-         * <p>Production branch</p>
-         * @type {string || null}
-         */
-        this.RepoBranch = null;
-
-        /**
-         * <p>Initial environment variable.</p>
-         * @type {Array.<EnvVar> || null}
-         */
-        this.EnvVars = null;
-
-        /**
-         * <p>Coding namespace. Used when the Provider is Coding.</p>
-         * @type {string || null}
-         */
-        this.Namespace = null;
-
-        /**
-         * <p>Coding project ID. Used when the Provider is Coding</p>
-         * @type {number || null}
-         */
-        this.CodingProjectId = null;
+        this.Values = null;
 
     }
 
@@ -3089,91 +5453,109 @@ class CreateProjectRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
         this.Name = 'Name' in params ? params.Name : null;
-        this.Channel = 'Channel' in params ? params.Channel : null;
-        this.Provider = 'Provider' in params ? params.Provider : null;
-        this.Source = 'Source' in params ? params.Source : null;
-        this.Area = 'Area' in params ? params.Area : null;
-        this.NodeJsVersion = 'NodeJsVersion' in params ? params.NodeJsVersion : null;
-        this.RootDir = 'RootDir' in params ? params.RootDir : null;
-        this.OutputDir = 'OutputDir' in params ? params.OutputDir : null;
-        this.BuildCmd = 'BuildCmd' in params ? params.BuildCmd : null;
-        this.InstallCmd = 'InstallCmd' in params ? params.InstallCmd : null;
-        this.Framework = 'Framework' in params ? params.Framework : null;
-        this.TemplateId = 'TemplateId' in params ? params.TemplateId : null;
-        this.RepoUrl = 'RepoUrl' in params ? params.RepoUrl : null;
-        this.RepoOwner = 'RepoOwner' in params ? params.RepoOwner : null;
-        this.RepoName = 'RepoName' in params ? params.RepoName : null;
-        this.RepoBranch = 'RepoBranch' in params ? params.RepoBranch : null;
-
-        if (params.EnvVars) {
-            this.EnvVars = new Array();
-            for (let z in params.EnvVars) {
-                let obj = new EnvVar();
-                obj.deserialize(params.EnvVars[z]);
-                this.EnvVars.push(obj);
-            }
-        }
-        this.Namespace = 'Namespace' in params ? params.Namespace : null;
-        this.CodingProjectId = 'CodingProjectId' in params ? params.CodingProjectId : null;
+        this.Values = 'Values' in params ? params.Values : null;
 
     }
 }
 
 module.exports = {
-    ProjectFilter: ProjectFilter,
-    ProjectDeployment: ProjectDeployment,
+    RevealDatabaseCredentialRequest: RevealDatabaseCredentialRequest,
     DeleteProjectCustomDomainsRequest: DeleteProjectCustomDomainsRequest,
     DeleteProjectRequest: DeleteProjectRequest,
-    CreateDeploymentRequest: CreateDeploymentRequest,
-    DescribeDeploymentsRequest: DescribeDeploymentsRequest,
-    Environment: Environment,
-    DescribeProjectsRequest: DescribeProjectsRequest,
+    RotateDatabaseCredentialResponse: RotateDatabaseCredentialResponse,
+    DescribeDatabasesRequest: DescribeDatabasesRequest,
     CosCredentials: CosCredentials,
-    CustomDomainItem: CustomDomainItem,
-    DescribeEnvironmentsResponse: DescribeEnvironmentsResponse,
-    ModifyZoneCustomDomainEnvRequest: ModifyZoneCustomDomainEnvRequest,
-    DescribeProjectsResponse: DescribeProjectsResponse,
-    OwnershipVerification: OwnershipVerification,
-    ModifyProjectEnvsRequest: ModifyProjectEnvsRequest,
+    DescribeProjectDatabasesRequest: DescribeProjectDatabasesRequest,
+    BindDatabaseResponse: BindDatabaseResponse,
     CustomDomainInput: CustomDomainInput,
+    FileVerification: FileVerification,
+    DescribeProjectDatabasesResponse: DescribeProjectDatabasesResponse,
+    RevertDeploymentRequest: RevertDeploymentRequest,
+    UnbindDatabaseRequest: UnbindDatabaseRequest,
+    DescribeCosTempTokenResponse: DescribeCosTempTokenResponse,
+    Project: Project,
+    DnsVerification: DnsVerification,
+    DeleteTokensRequest: DeleteTokensRequest,
+    ProjectDeployment: ProjectDeployment,
+    CreateDatabaseRequest: CreateDatabaseRequest,
+    DescribeEnvironmentsRequest: DescribeEnvironmentsRequest,
+    CreateProjectRequest: CreateProjectRequest,
+    TenantTokenData: TenantTokenData,
+    CreateDatabaseResponse: CreateDatabaseResponse,
+    CreateZoneCustomDomainRequest: CreateZoneCustomDomainRequest,
+    CreateDeploymentRequest: CreateDeploymentRequest,
+    DescribeDatabaseBindingsRequest: DescribeDatabaseBindingsRequest,
+    DescribeDatabaseQuotaRequest: DescribeDatabaseQuotaRequest,
     DeleteProjectEnvsRequest: DeleteProjectEnvsRequest,
     DeleteProjectEnvsResponse: DeleteProjectEnvsResponse,
-    ModifyProjectResponse: ModifyProjectResponse,
-    NsVerification: NsVerification,
-    FileVerification: FileVerification,
-    Deployment: Deployment,
-    DeleteProjectCustomDomainsResponse: DeleteProjectCustomDomainsResponse,
+    DescribeDatabaseQuotaResponse: DescribeDatabaseQuotaResponse,
+    CreateTenantTokenRequest: CreateTenantTokenRequest,
     DescribeProjectEnvsResponse: DescribeProjectEnvsResponse,
+    DeleteDatabaseResponse: DeleteDatabaseResponse,
+    DescribeCosTempTokenRequest: DescribeCosTempTokenRequest,
+    SwitchConfig: SwitchConfig,
+    ModifyDatabaseBindingRequest: ModifyDatabaseBindingRequest,
+    DescribeDatabaseObjectsRequest: DescribeDatabaseObjectsRequest,
+    BlockProjectResponse: BlockProjectResponse,
+    CreateProjectResponse: CreateProjectResponse,
+    DeleteProjectResponse: DeleteProjectResponse,
+    ModifyZoneCustomDomainEnvRequest: ModifyZoneCustomDomainEnvRequest,
+    DatabaseTable: DatabaseTable,
+    RevertDeploymentResponse: RevertDeploymentResponse,
+    CreateTenantTokenResponse: CreateTenantTokenResponse,
+    DescribeDatabaseDetailRequest: DescribeDatabaseDetailRequest,
+    ProjectDatabase: ProjectDatabase,
+    DescribeDeploymentsRequest: DescribeDeploymentsRequest,
+    Environment: Environment,
+    CustomDomainItem: CustomDomainItem,
+    DescribeDatabaseObjectsResponse: DescribeDatabaseObjectsResponse,
+    BlockProjectRequest: BlockProjectRequest,
+    DatabaseBinding: DatabaseBinding,
+    CancelDeploymentRequest: CancelDeploymentRequest,
+    ModifyProjectEnvsRequest: ModifyProjectEnvsRequest,
+    DescribeEnvironmentsResponse: DescribeEnvironmentsResponse,
+    NsVerification: NsVerification,
+    DeleteProjectCustomDomainsResponse: DeleteProjectCustomDomainsResponse,
+    CreateDeploymentResponse: CreateDeploymentResponse,
+    DeleteDatabaseRequest: DeleteDatabaseRequest,
+    Database: Database,
+    EnvironmentEnvVar: EnvironmentEnvVar,
+    CreateZoneCustomDomainResponse: CreateZoneCustomDomainResponse,
+    ZoneDomain: ZoneDomain,
+    ExecuteDatabaseStatementResponse: ExecuteDatabaseStatementResponse,
+    CancelDeploymentResponse: CancelDeploymentResponse,
+    DescribeDatabasesResponse: DescribeDatabasesResponse,
+    RotateDatabaseCredentialRequest: RotateDatabaseCredentialRequest,
+    ForceRedirectConfig: ForceRedirectConfig,
+    ModifyProjectEnvsResponse: ModifyProjectEnvsResponse,
+    DescribeDatabaseBindingsResponse: DescribeDatabaseBindingsResponse,
+    ProjectFilter: ProjectFilter,
+    BindDatabaseRequest: BindDatabaseRequest,
+    OwnershipVerification: OwnershipVerification,
+    ExecuteDatabaseStatementRequest: ExecuteDatabaseStatementRequest,
+    Regions: Regions,
+    DescribeProjectsRequest: DescribeProjectsRequest,
+    DescribeProjectsResponse: DescribeProjectsResponse,
+    DeleteTokensResponse: DeleteTokensResponse,
+    ModifyProjectResponse: ModifyProjectResponse,
+    Deployment: Deployment,
+    HstsConfig: HstsConfig,
     DescribeDeploymentLogRequest: DescribeDeploymentLogRequest,
     DescribeDeploymentLogResponse: DescribeDeploymentLogResponse,
-    SwitchConfig: SwitchConfig,
     DescribeZoneCustomDomainsResponse: DescribeZoneCustomDomainsResponse,
     ModifyProjectRequest: ModifyProjectRequest,
     ModifyZoneCustomDomainEnvResponse: ModifyZoneCustomDomainEnvResponse,
-    EnvironmentEnvVar: EnvironmentEnvVar,
-    DescribeCosTempTokenResponse: DescribeCosTempTokenResponse,
-    Project: Project,
-    CreateProjectResponse: CreateProjectResponse,
-    CreateZoneCustomDomainResponse: CreateZoneCustomDomainResponse,
-    DnsVerification: DnsVerification,
-    DeleteProjectResponse: DeleteProjectResponse,
+    DatabaseFilter: DatabaseFilter,
+    RevealDatabaseCredentialResponse: RevealDatabaseCredentialResponse,
     DescribeDeploymentsResponse: DescribeDeploymentsResponse,
     DescribeZoneCustomDomainsRequest: DescribeZoneCustomDomainsRequest,
     DescribeProjectEnvsRequest: DescribeProjectEnvsRequest,
-    CreateDeploymentResponse: CreateDeploymentResponse,
-    Regions: Regions,
-    DeploymentFilter: DeploymentFilter,
-    ZoneDomain: ZoneDomain,
-    HstsConfig: HstsConfig,
+    DescribeDatabaseDetailResponse: DescribeDatabaseDetailResponse,
     ProjectEnvVar: ProjectEnvVar,
-    CreateZoneCustomDomainRequest: CreateZoneCustomDomainRequest,
-    DescribeEnvironmentsRequest: DescribeEnvironmentsRequest,
-    ForceRedirectConfig: ForceRedirectConfig,
-    ModifyProjectEnvsResponse: ModifyProjectEnvsResponse,
+    UnbindDatabaseResponse: UnbindDatabaseResponse,
+    ModifyDatabaseBindingResponse: ModifyDatabaseBindingResponse,
     EnvVar: EnvVar,
-    DescribeCosTempTokenRequest: DescribeCosTempTokenRequest,
-    CreateProjectRequest: CreateProjectRequest,
+    DeploymentFilter: DeploymentFilter,
 
 }

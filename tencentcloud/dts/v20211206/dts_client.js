@@ -33,9 +33,11 @@ const ModifySubscribeNameRequest = models.ModifySubscribeNameRequest;
 const OffsetTimeMap = models.OffsetTimeMap;
 const SkipCheckItemResponse = models.SkipCheckItemResponse;
 const ResumeSyncJobRequest = models.ResumeSyncJobRequest;
+const ModifySubscribeObjectsRequest = models.ModifySubscribeObjectsRequest;
 const PartitionAssignment = models.PartitionAssignment;
 const ResizeSyncJobResponse = models.ResizeSyncJobResponse;
 const StopMigrateJobResponse = models.StopMigrateJobResponse;
+const DescribeMigrateAccountListResponse = models.DescribeMigrateAccountListResponse;
 const CreateSubscribeCheckJobRequest = models.CreateSubscribeCheckJobRequest;
 const ResumeMigrateJobResponse = models.ResumeMigrateJobResponse;
 const DifferenceItem = models.DifferenceItem;
@@ -153,13 +155,14 @@ const DescribeMigrateDBInstancesRequest = models.DescribeMigrateDBInstancesReque
 const CheckStepInfo = models.CheckStepInfo;
 const ProcessStepTip = models.ProcessStepTip;
 const ModifyCompareTaskRequest = models.ModifyCompareTaskRequest;
-const OpFilter = models.OpFilter;
+const AccountOption = models.AccountOption;
 const RecoverSyncJobRequest = models.RecoverSyncJobRequest;
 const Database = models.Database;
 const Column = models.Column;
 const JobItem = models.JobItem;
 const DestroyIsolatedSubscribeResponse = models.DestroyIsolatedSubscribeResponse;
 const ModifiedSubscribeObject = models.ModifiedSubscribeObject;
+const SourceAccountItem = models.SourceAccountItem;
 const DescribeCompareTasksResponse = models.DescribeCompareTasksResponse;
 const ResumeSubscribeResponse = models.ResumeSubscribeResponse;
 const DescribeSyncJobsRequest = models.DescribeSyncJobsRequest;
@@ -167,14 +170,15 @@ const SyncDetailInfo = models.SyncDetailInfo;
 const DescribeConsumerGroupsResponse = models.DescribeConsumerGroupsResponse;
 const ModifyMigrateRateLimitRequest = models.ModifyMigrateRateLimitRequest;
 const CompareTableItem = models.CompareTableItem;
+const SkipDdlOnError = models.SkipDdlOnError;
 const ConfigureSyncJobResponse = models.ConfigureSyncJobResponse;
 const CompareViewItem = models.CompareViewItem;
 const StepInfo = models.StepInfo;
 const SubscribeObject = models.SubscribeObject;
 const ResumeMigrateJobRequest = models.ResumeMigrateJobRequest;
 const PauseSyncJobResponse = models.PauseSyncJobResponse;
+const DescribeMigrateAccountListRequest = models.DescribeMigrateAccountListRequest;
 const DescribeSubscribeCheckJobRequest = models.DescribeSubscribeCheckJobRequest;
-const ModifySubscribeObjectsRequest = models.ModifySubscribeObjectsRequest;
 const View = models.View;
 const MonitorInfo = models.MonitorInfo;
 const DescribeOffsetByTimeRequest = models.DescribeOffsetByTimeRequest;
@@ -189,6 +193,8 @@ const CheckStep = models.CheckStep;
 const CompareTaskItem = models.CompareTaskItem;
 const ModifyMigrateJobSpecResponse = models.ModifyMigrateJobSpecResponse;
 const CreateSyncJobResponse = models.CreateSyncJobResponse;
+const RateLimit = models.RateLimit;
+const OpFilter = models.OpFilter;
 const CreateCompareTaskRequest = models.CreateCompareTaskRequest;
 const ErrInfo = models.ErrInfo;
 const StartCompareRequest = models.StartCompareRequest;
@@ -255,6 +261,17 @@ class DtsClient extends AbstractClient {
     ResumeSubscribe(req, cb) {
         let resp = new ResumeSubscribeResponse();
         this.request("ResumeSubscribe", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query all accounts and permissions of an instance.
+     * @param {DescribeMigrateAccountListRequest} req
+     * @param {function(string, DescribeMigrateAccountListResponse):void} cb
+     * @public
+     */
+    DescribeMigrateAccountList(req, cb) {
+        let resp = new DescribeMigrateAccountListResponse();
+        this.request("DescribeMigrateAccountList", req, resp, cb);
     }
 
     /**

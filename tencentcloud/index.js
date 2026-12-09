@@ -127,6 +127,7 @@ module.exports = {
     tdmysql: require("./tdmysql"),
     tem: require("./tem"),
     teo: require("./teo"),
+    thpc: require("./thpc"),
     tione: require("./tione"),
     tiw: require("./tiw"),
     tke: require("./tke"),

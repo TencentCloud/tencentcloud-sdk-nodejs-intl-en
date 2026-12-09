@@ -16,59 +16,103 @@
  */
 const models = require("./models");
 const AbstractClient = require('../../common/abstract_client')
-const ProjectFilter = models.ProjectFilter;
-const ProjectDeployment = models.ProjectDeployment;
+const RevealDatabaseCredentialRequest = models.RevealDatabaseCredentialRequest;
 const DeleteProjectCustomDomainsRequest = models.DeleteProjectCustomDomainsRequest;
 const DeleteProjectRequest = models.DeleteProjectRequest;
-const CreateDeploymentRequest = models.CreateDeploymentRequest;
-const DescribeDeploymentsRequest = models.DescribeDeploymentsRequest;
-const Environment = models.Environment;
-const DescribeProjectsRequest = models.DescribeProjectsRequest;
+const RotateDatabaseCredentialResponse = models.RotateDatabaseCredentialResponse;
+const DescribeDatabasesRequest = models.DescribeDatabasesRequest;
 const CosCredentials = models.CosCredentials;
-const CustomDomainItem = models.CustomDomainItem;
-const DescribeEnvironmentsResponse = models.DescribeEnvironmentsResponse;
-const ModifyZoneCustomDomainEnvRequest = models.ModifyZoneCustomDomainEnvRequest;
-const DescribeProjectsResponse = models.DescribeProjectsResponse;
-const OwnershipVerification = models.OwnershipVerification;
-const ModifyProjectEnvsRequest = models.ModifyProjectEnvsRequest;
+const DescribeProjectDatabasesRequest = models.DescribeProjectDatabasesRequest;
+const BindDatabaseResponse = models.BindDatabaseResponse;
 const CustomDomainInput = models.CustomDomainInput;
+const FileVerification = models.FileVerification;
+const DescribeProjectDatabasesResponse = models.DescribeProjectDatabasesResponse;
+const RevertDeploymentRequest = models.RevertDeploymentRequest;
+const UnbindDatabaseRequest = models.UnbindDatabaseRequest;
+const DescribeCosTempTokenResponse = models.DescribeCosTempTokenResponse;
+const Project = models.Project;
+const DnsVerification = models.DnsVerification;
+const DeleteTokensRequest = models.DeleteTokensRequest;
+const ProjectDeployment = models.ProjectDeployment;
+const CreateDatabaseRequest = models.CreateDatabaseRequest;
+const DescribeEnvironmentsRequest = models.DescribeEnvironmentsRequest;
+const CreateProjectRequest = models.CreateProjectRequest;
+const TenantTokenData = models.TenantTokenData;
+const CreateDatabaseResponse = models.CreateDatabaseResponse;
+const CreateZoneCustomDomainRequest = models.CreateZoneCustomDomainRequest;
+const CreateDeploymentRequest = models.CreateDeploymentRequest;
+const DescribeDatabaseBindingsRequest = models.DescribeDatabaseBindingsRequest;
+const DescribeDatabaseQuotaRequest = models.DescribeDatabaseQuotaRequest;
 const DeleteProjectEnvsRequest = models.DeleteProjectEnvsRequest;
 const DeleteProjectEnvsResponse = models.DeleteProjectEnvsResponse;
-const ModifyProjectResponse = models.ModifyProjectResponse;
-const NsVerification = models.NsVerification;
-const FileVerification = models.FileVerification;
-const Deployment = models.Deployment;
-const DeleteProjectCustomDomainsResponse = models.DeleteProjectCustomDomainsResponse;
+const DescribeDatabaseQuotaResponse = models.DescribeDatabaseQuotaResponse;
+const CreateTenantTokenRequest = models.CreateTenantTokenRequest;
 const DescribeProjectEnvsResponse = models.DescribeProjectEnvsResponse;
+const DeleteDatabaseResponse = models.DeleteDatabaseResponse;
+const DescribeCosTempTokenRequest = models.DescribeCosTempTokenRequest;
+const SwitchConfig = models.SwitchConfig;
+const ModifyDatabaseBindingRequest = models.ModifyDatabaseBindingRequest;
+const DescribeDatabaseObjectsRequest = models.DescribeDatabaseObjectsRequest;
+const BlockProjectResponse = models.BlockProjectResponse;
+const CreateProjectResponse = models.CreateProjectResponse;
+const DeleteProjectResponse = models.DeleteProjectResponse;
+const ModifyZoneCustomDomainEnvRequest = models.ModifyZoneCustomDomainEnvRequest;
+const DatabaseTable = models.DatabaseTable;
+const RevertDeploymentResponse = models.RevertDeploymentResponse;
+const CreateTenantTokenResponse = models.CreateTenantTokenResponse;
+const DescribeDatabaseDetailRequest = models.DescribeDatabaseDetailRequest;
+const ProjectDatabase = models.ProjectDatabase;
+const DescribeDeploymentsRequest = models.DescribeDeploymentsRequest;
+const Environment = models.Environment;
+const CustomDomainItem = models.CustomDomainItem;
+const DescribeDatabaseObjectsResponse = models.DescribeDatabaseObjectsResponse;
+const BlockProjectRequest = models.BlockProjectRequest;
+const DatabaseBinding = models.DatabaseBinding;
+const CancelDeploymentRequest = models.CancelDeploymentRequest;
+const ModifyProjectEnvsRequest = models.ModifyProjectEnvsRequest;
+const DescribeEnvironmentsResponse = models.DescribeEnvironmentsResponse;
+const NsVerification = models.NsVerification;
+const DeleteProjectCustomDomainsResponse = models.DeleteProjectCustomDomainsResponse;
+const CreateDeploymentResponse = models.CreateDeploymentResponse;
+const DeleteDatabaseRequest = models.DeleteDatabaseRequest;
+const Database = models.Database;
+const EnvironmentEnvVar = models.EnvironmentEnvVar;
+const CreateZoneCustomDomainResponse = models.CreateZoneCustomDomainResponse;
+const ZoneDomain = models.ZoneDomain;
+const ExecuteDatabaseStatementResponse = models.ExecuteDatabaseStatementResponse;
+const CancelDeploymentResponse = models.CancelDeploymentResponse;
+const DescribeDatabasesResponse = models.DescribeDatabasesResponse;
+const RotateDatabaseCredentialRequest = models.RotateDatabaseCredentialRequest;
+const ForceRedirectConfig = models.ForceRedirectConfig;
+const ModifyProjectEnvsResponse = models.ModifyProjectEnvsResponse;
+const DescribeDatabaseBindingsResponse = models.DescribeDatabaseBindingsResponse;
+const ProjectFilter = models.ProjectFilter;
+const BindDatabaseRequest = models.BindDatabaseRequest;
+const OwnershipVerification = models.OwnershipVerification;
+const ExecuteDatabaseStatementRequest = models.ExecuteDatabaseStatementRequest;
+const Regions = models.Regions;
+const DescribeProjectsRequest = models.DescribeProjectsRequest;
+const DescribeProjectsResponse = models.DescribeProjectsResponse;
+const DeleteTokensResponse = models.DeleteTokensResponse;
+const ModifyProjectResponse = models.ModifyProjectResponse;
+const Deployment = models.Deployment;
+const HstsConfig = models.HstsConfig;
 const DescribeDeploymentLogRequest = models.DescribeDeploymentLogRequest;
 const DescribeDeploymentLogResponse = models.DescribeDeploymentLogResponse;
-const SwitchConfig = models.SwitchConfig;
 const DescribeZoneCustomDomainsResponse = models.DescribeZoneCustomDomainsResponse;
 const ModifyProjectRequest = models.ModifyProjectRequest;
 const ModifyZoneCustomDomainEnvResponse = models.ModifyZoneCustomDomainEnvResponse;
-const EnvironmentEnvVar = models.EnvironmentEnvVar;
-const DescribeCosTempTokenResponse = models.DescribeCosTempTokenResponse;
-const Project = models.Project;
-const CreateProjectResponse = models.CreateProjectResponse;
-const CreateZoneCustomDomainResponse = models.CreateZoneCustomDomainResponse;
-const DnsVerification = models.DnsVerification;
-const DeleteProjectResponse = models.DeleteProjectResponse;
+const DatabaseFilter = models.DatabaseFilter;
+const RevealDatabaseCredentialResponse = models.RevealDatabaseCredentialResponse;
 const DescribeDeploymentsResponse = models.DescribeDeploymentsResponse;
 const DescribeZoneCustomDomainsRequest = models.DescribeZoneCustomDomainsRequest;
 const DescribeProjectEnvsRequest = models.DescribeProjectEnvsRequest;
-const CreateDeploymentResponse = models.CreateDeploymentResponse;
-const Regions = models.Regions;
-const DeploymentFilter = models.DeploymentFilter;
-const ZoneDomain = models.ZoneDomain;
-const HstsConfig = models.HstsConfig;
+const DescribeDatabaseDetailResponse = models.DescribeDatabaseDetailResponse;
 const ProjectEnvVar = models.ProjectEnvVar;
-const CreateZoneCustomDomainRequest = models.CreateZoneCustomDomainRequest;
-const DescribeEnvironmentsRequest = models.DescribeEnvironmentsRequest;
-const ForceRedirectConfig = models.ForceRedirectConfig;
-const ModifyProjectEnvsResponse = models.ModifyProjectEnvsResponse;
+const UnbindDatabaseResponse = models.UnbindDatabaseResponse;
+const ModifyDatabaseBindingResponse = models.ModifyDatabaseBindingResponse;
 const EnvVar = models.EnvVar;
-const DescribeCosTempTokenRequest = models.DescribeCosTempTokenRequest;
-const CreateProjectRequest = models.CreateProjectRequest;
+const DeploymentFilter = models.DeploymentFilter;
 
 
 /**
@@ -82,6 +126,83 @@ class MakersClient extends AbstractClient {
     }
     
     /**
+     * Bind a custom domain name to a specified environment of a project.
+     * @param {CreateZoneCustomDomainRequest} req
+     * @param {function(string, CreateZoneCustomDomainResponse):void} cb
+     * @public
+     */
+    CreateZoneCustomDomain(req, cb) {
+        let resp = new CreateZoneCustomDomainResponse();
+        this.request("CreateZoneCustomDomain", req, resp, cb);
+    }
+
+    /**
+     * This API is used to list tables and views under the public schema. The database must be in the READY state.
+     * @param {DescribeDatabaseObjectsRequest} req
+     * @param {function(string, DescribeDatabaseObjectsResponse):void} cb
+     * @public
+     */
+    DescribeDatabaseObjects(req, cb) {
+        let resp = new DescribeDatabaseObjectsResponse();
+        this.request("DescribeDatabaseObjects", req, resp, cb);
+    }
+
+    /**
+     * This API is used to deliver the pk_, sk_, and address of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
+     * @param {RevealDatabaseCredentialRequest} req
+     * @param {function(string, RevealDatabaseCredentialResponse):void} cb
+     * @public
+     */
+    RevealDatabaseCredential(req, cb) {
+        let resp = new RevealDatabaseCredentialResponse();
+        this.request("RevealDatabaseCredential", req, resp, cb);
+    }
+
+    /**
+     * Queries the custom and preset domain names of a project under a site.
+     * @param {DescribeZoneCustomDomainsRequest} req
+     * @param {function(string, DescribeZoneCustomDomainsResponse):void} cb
+     * @public
+     */
+    DescribeZoneCustomDomains(req, cb) {
+        let resp = new DescribeZoneCustomDomainsResponse();
+        this.request("DescribeZoneCustomDomains", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create a deployment. When uploading an artifact, pass Upload for ViaMeta and Provider, and pass the path of the uploaded object for TempBucketPath.
+     * @param {CreateDeploymentRequest} req
+     * @param {function(string, CreateDeploymentResponse):void} cb
+     * @public
+     */
+    CreateDeployment(req, cb) {
+        let resp = new CreateDeploymentResponse();
+        this.request("CreateDeployment", req, resp, cb);
+    }
+
+    /**
+     * Unbind a custom domain name from a project by domain name.
+     * @param {DeleteProjectCustomDomainsRequest} req
+     * @param {function(string, DeleteProjectCustomDomainsResponse):void} cb
+     * @public
+     */
+    DeleteProjectCustomDomains(req, cb) {
+        let resp = new DeleteProjectCustomDomainsResponse();
+        this.request("DeleteProjectCustomDomains", req, resp, cb);
+    }
+
+    /**
+     * This API is used to update the key information PUBLISHABLE_KEY and SECRET_KEY. The old keys become invalid immediately after the update. The project needs to be redeployed to use the new keys, and access will be interrupted during the process.
+     * @param {RotateDatabaseCredentialRequest} req
+     * @param {function(string, RotateDatabaseCredentialResponse):void} cb
+     * @public
+     */
+    RotateDatabaseCredential(req, cb) {
+        let resp = new RotateDatabaseCredentialResponse();
+        this.request("RotateDatabaseCredential", req, resp, cb);
+    }
+
+    /**
      * Write environment variables based on the passed-in EnvVars.
      * @param {ModifyProjectEnvsRequest} req
      * @param {function(string, ModifyProjectEnvsResponse):void} cb
@@ -93,14 +214,102 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * Bind a custom domain name to a specified environment of a project.
-     * @param {CreateZoneCustomDomainRequest} req
-     * @param {function(string, CreateZoneCustomDomainResponse):void} cb
+     * This API is used to modify the alias of an existing binding. If the alias remains unchanged, the operation succeeds directly. If the binding does not exist, ResourceNotFound is returned.
+     * @param {ModifyDatabaseBindingRequest} req
+     * @param {function(string, ModifyDatabaseBindingResponse):void} cb
      * @public
      */
-    CreateZoneCustomDomain(req, cb) {
-        let resp = new CreateZoneCustomDomainResponse();
-        this.request("CreateZoneCustomDomain", req, resp, cb);
+    ModifyDatabaseBinding(req, cb) {
+        let resp = new ModifyDatabaseBindingResponse();
+        this.request("ModifyDatabaseBinding", req, resp, cb);
+    }
+
+    /**
+     * Query project environment variables. If Env is not specified, return all application scopes.
+     * @param {DescribeProjectEnvsRequest} req
+     * @param {function(string, DescribeProjectEnvsResponse):void} cb
+     * @public
+     */
+    DescribeProjectEnvs(req, cb) {
+        let resp = new DescribeProjectEnvsResponse();
+        this.request("DescribeProjectEnvs", req, resp, cb);
+    }
+
+    /**
+     * This API is used to cancel a deployment in the Pending or Process state.
+     * @param {CancelDeploymentRequest} req
+     * @param {function(string, CancelDeploymentResponse):void} cb
+     * @public
+     */
+    CancelDeployment(req, cb) {
+        let resp = new CancelDeploymentResponse();
+        this.request("CancelDeployment", req, resp, cb);
+    }
+
+    /**
+     * Get the COS bucket, region, target path, and temporary key for uploading artifacts.
+     * @param {DescribeCosTempTokenRequest} req
+     * @param {function(string, DescribeCosTempTokenResponse):void} cb
+     * @public
+     */
+    DescribeCosTempToken(req, cb) {
+        let resp = new DescribeCosTempTokenResponse();
+        this.request("DescribeCosTempToken", req, resp, cb);
+    }
+
+    /**
+     * This API is used to perform PostgreSQL database management operations through the customer's own admin account.
+     * @param {ExecuteDatabaseStatementRequest} req
+     * @param {function(string, ExecuteDatabaseStatementResponse):void} cb
+     * @public
+     */
+    ExecuteDatabaseStatement(req, cb) {
+        let resp = new ExecuteDatabaseStatementResponse();
+        this.request("ExecuteDatabaseStatement", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify the project name and build configuration. Fields that are not passed retain their original values.
+     * @param {ModifyProjectRequest} req
+     * @param {function(string, ModifyProjectResponse):void} cb
+     * @public
+     */
+    ModifyProject(req, cb) {
+        let resp = new ModifyProjectResponse();
+        this.request("ModifyProject", req, resp, cb);
+    }
+
+    /**
+     * This API is used to issue a sub-API token for a tenant (Type is tenant). A sub-token can only access projects with the same TenantId. A tenant can have only one sub-token. Issuing it again renews the same token with the new Expired value and returns the same token. You can delete it by TenantId using the DeleteTokens API.
+     * @param {CreateTenantTokenRequest} req
+     * @param {function(string, CreateTenantTokenResponse):void} cb
+     * @public
+     */
+    CreateTenantToken(req, cb) {
+        let resp = new CreateTenantTokenResponse();
+        this.request("CreateTenantToken", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create a platform-managed PostgreSQL database. It is synchronous, and Status is READY when successful. Use DatabaseRegion for the database region instead of the common Region parameter. You can optionally bind it to a project after it is ready.
+     * @param {CreateDatabaseRequest} req
+     * @param {function(string, CreateDatabaseResponse):void} cb
+     * @public
+     */
+    CreateDatabase(req, cb) {
+        let resp = new CreateDatabaseResponse();
+        this.request("CreateDatabase", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the account database quota. Used counts the undeleted databases by AppId. Limit is determined by the input parameter Plan, and defaults to plan-free.
+     * @param {DescribeDatabaseQuotaRequest} req
+     * @param {function(string, DescribeDatabaseQuotaResponse):void} cb
+     * @public
+     */
+    DescribeDatabaseQuota(req, cb) {
+        let resp = new DescribeDatabaseQuotaResponse();
+        this.request("DescribeDatabaseQuota", req, resp, cb);
     }
 
     /**
@@ -126,17 +335,6 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to query projects under a site by page. Offset is the page number offset, and the backend skips Offset * Limit items.
-     * @param {DescribeProjectsRequest} req
-     * @param {function(string, DescribeProjectsResponse):void} cb
-     * @public
-     */
-    DescribeProjects(req, cb) {
-        let resp = new DescribeProjectsResponse();
-        this.request("DescribeProjects", req, resp, cb);
-    }
-
-    /**
      * Query environments in a project, including built-in Production, Preview, and custom environments.
      * @param {DescribeEnvironmentsRequest} req
      * @param {function(string, DescribeEnvironmentsResponse):void} cb
@@ -148,7 +346,106 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to create a project. When uploading an artifact, pass Upload for Provider and Custom for Channel.
+     * This API is used to bind a READY database to a project in the same site. In the next deployment, {Alias}_URL, {Alias}_PUBLISHABLE_KEY, and {Alias}_SECRET_KEY are injected by alias. The default alias is MY_PG.
+     * @param {BindDatabaseRequest} req
+     * @param {function(string, BindDatabaseResponse):void} cb
+     * @public
+     */
+    BindDatabase(req, cb) {
+        let resp = new BindDatabaseResponse();
+        this.request("BindDatabase", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query a single platform-managed PostgreSQL. If it does not exist or does not belong to the current account, InvalidParameter is returned.
+     * @param {DescribeDatabaseDetailRequest} req
+     * @param {function(string, DescribeDatabaseDetailResponse):void} cb
+     * @public
+     */
+    DescribeDatabaseDetail(req, cb) {
+        let resp = new DescribeDatabaseDetailResponse();
+        this.request("DescribeDatabaseDetail", req, resp, cb);
+    }
+
+    /**
+     * Return the access address of the build log.
+     * @param {DescribeDeploymentLogRequest} req
+     * @param {function(string, DescribeDeploymentLogResponse):void} cb
+     * @public
+     */
+    DescribeDeploymentLog(req, cb) {
+        let resp = new DescribeDeploymentLogResponse();
+        this.request("DescribeDeploymentLog", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete a binding between a database and a project. It does not delete the database or the project. If the binding does not exist, ResourceNotFound is returned.
+     * @param {UnbindDatabaseRequest} req
+     * @param {function(string, UnbindDatabaseResponse):void} cb
+     * @public
+     */
+    UnbindDatabase(req, cb) {
+        let resp = new UnbindDatabaseResponse();
+        this.request("UnbindDatabase", req, resp, cb);
+    }
+
+    /**
+     * This API is used to ban or unban projects and domains under the specified site of the current account. Status supports Ban or Normal.
+     * @param {BlockProjectRequest} req
+     * @param {function(string, BlockProjectResponse):void} cb
+     * @public
+     */
+    BlockProject(req, cb) {
+        let resp = new BlockProjectResponse();
+        this.request("BlockProject", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete a platform-managed PostgreSQL database. If the database is already in the DELETED state, the API returns success directly. If the database is in the MIGRATING state, the API rejects the request.
+     * @param {DeleteDatabaseRequest} req
+     * @param {function(string, DeleteDatabaseResponse):void} cb
+     * @public
+     */
+    DeleteDatabase(req, cb) {
+        let resp = new DeleteDatabaseResponse();
+        this.request("DeleteDatabase", req, resp, cb);
+    }
+
+    /**
+     * This API is used to list the undeleted databases under the specified AppId in descending order by creation time. If PageSize is not specified, all databases are returned.
+     * @param {DescribeDatabasesRequest} req
+     * @param {function(string, DescribeDatabasesResponse):void} cb
+     * @public
+     */
+    DescribeDatabases(req, cb) {
+        let resp = new DescribeDatabasesResponse();
+        this.request("DescribeDatabases", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query projects under a site by page. Offset is the page number offset, and the backend skips Offset * Limit items.
+     * @param {DescribeProjectsRequest} req
+     * @param {function(string, DescribeProjectsResponse):void} cb
+     * @public
+     */
+    DescribeProjects(req, cb) {
+        let resp = new DescribeProjectsResponse();
+        this.request("DescribeProjects", req, resp, cb);
+    }
+
+    /**
+     * This API is used to switch the production environment to a specified historical deployment. The default domain and the Production custom domain point to it, and it is set as the current production version. You can only switch to a deployment whose Env is Production and Status is Success. Otherwise, ResourceNotFound is returned.
+     * @param {RevertDeploymentRequest} req
+     * @param {function(string, RevertDeploymentResponse):void} cb
+     * @public
+     */
+    RevertDeployment(req, cb) {
+        let resp = new RevertDeploymentResponse();
+        this.request("RevertDeployment", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create a project. When uploading artifacts, pass `Upload` for `Provider` and `Custom` for `Channel`.
      * @param {CreateProjectRequest} req
      * @param {function(string, CreateProjectResponse):void} cb
      * @public
@@ -170,14 +467,14 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * Query project environment variables. If Env is not specified, return all application scopes.
-     * @param {DescribeProjectEnvsRequest} req
-     * @param {function(string, DescribeProjectEnvsResponse):void} cb
+     * This API is used to list the databases bound to a project in descending order by binding time. Deleted databases are not displayed.
+     * @param {DescribeProjectDatabasesRequest} req
+     * @param {function(string, DescribeProjectDatabasesResponse):void} cb
      * @public
      */
-    DescribeProjectEnvs(req, cb) {
-        let resp = new DescribeProjectEnvsResponse();
-        this.request("DescribeProjectEnvs", req, resp, cb);
+    DescribeProjectDatabases(req, cb) {
+        let resp = new DescribeProjectDatabasesResponse();
+        this.request("DescribeProjectDatabases", req, resp, cb);
     }
 
     /**
@@ -192,69 +489,25 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * Queries the custom and preset domain names of a project under a site.
-     * @param {DescribeZoneCustomDomainsRequest} req
-     * @param {function(string, DescribeZoneCustomDomainsResponse):void} cb
+     * This API is used to list the projects bound to a database in descending order by binding time.
+     * @param {DescribeDatabaseBindingsRequest} req
+     * @param {function(string, DescribeDatabaseBindingsResponse):void} cb
      * @public
      */
-    DescribeZoneCustomDomains(req, cb) {
-        let resp = new DescribeZoneCustomDomainsResponse();
-        this.request("DescribeZoneCustomDomains", req, resp, cb);
+    DescribeDatabaseBindings(req, cb) {
+        let resp = new DescribeDatabaseBindingsResponse();
+        this.request("DescribeDatabaseBindings", req, resp, cb);
     }
 
     /**
-     * Modify the project name and build configuration. Fields not passed retain their original values.
-     * @param {ModifyProjectRequest} req
-     * @param {function(string, ModifyProjectResponse):void} cb
+     * This API is used to delete an API token by TokenId, or invalidate all sub-tokens under a tenant by TenantId. At least one of TokenIds and TenantId must be passed. If no matching token is found, FailedOperation is returned.
+     * @param {DeleteTokensRequest} req
+     * @param {function(string, DeleteTokensResponse):void} cb
      * @public
      */
-    ModifyProject(req, cb) {
-        let resp = new ModifyProjectResponse();
-        this.request("ModifyProject", req, resp, cb);
-    }
-
-    /**
-     * This API is used to create a deployment. When uploading an artifact, pass Upload for ViaMeta and Provider, and pass the path of the uploaded object for TempBucketPath.
-     * @param {CreateDeploymentRequest} req
-     * @param {function(string, CreateDeploymentResponse):void} cb
-     * @public
-     */
-    CreateDeployment(req, cb) {
-        let resp = new CreateDeploymentResponse();
-        this.request("CreateDeployment", req, resp, cb);
-    }
-
-    /**
-     * Return the access address of the build log.
-     * @param {DescribeDeploymentLogRequest} req
-     * @param {function(string, DescribeDeploymentLogResponse):void} cb
-     * @public
-     */
-    DescribeDeploymentLog(req, cb) {
-        let resp = new DescribeDeploymentLogResponse();
-        this.request("DescribeDeploymentLog", req, resp, cb);
-    }
-
-    /**
-     * Unbind a custom domain name from a project by domain name.
-     * @param {DeleteProjectCustomDomainsRequest} req
-     * @param {function(string, DeleteProjectCustomDomainsResponse):void} cb
-     * @public
-     */
-    DeleteProjectCustomDomains(req, cb) {
-        let resp = new DeleteProjectCustomDomainsResponse();
-        this.request("DeleteProjectCustomDomains", req, resp, cb);
-    }
-
-    /**
-     * Get the COS bucket, region, target path, and temporary key for uploading artifacts.
-     * @param {DescribeCosTempTokenRequest} req
-     * @param {function(string, DescribeCosTempTokenResponse):void} cb
-     * @public
-     */
-    DescribeCosTempToken(req, cb) {
-        let resp = new DescribeCosTempTokenResponse();
-        this.request("DescribeCosTempToken", req, resp, cb);
+    DeleteTokens(req, cb) {
+        let resp = new DeleteTokensResponse();
+        this.request("DeleteTokens", req, resp, cb);
     }
 
 

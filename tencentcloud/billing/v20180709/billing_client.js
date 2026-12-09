@@ -451,7 +451,7 @@ Note: The API request may fail due to network instability or other exceptions. I
     }
 
     /**
-     * This API is used to query vouchers.
+     * This API is used to query voucher information for the past two years.
      * @param {DescribeVoucherInfoRequest} req
      * @param {function(string, DescribeVoucherInfoResponse):void} cb
      * @public
@@ -578,7 +578,7 @@ Note:
     }
 
     /**
-     * This API is used to query voucher usage details.
+     * This API is used to query voucher usage records for the past two years.
      * @param {DescribeVoucherUsageDetailsRequest} req
      * @param {function(string, DescribeVoucherUsageDetailsResponse):void} cb
      * @public

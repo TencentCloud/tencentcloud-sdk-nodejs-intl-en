@@ -66115,7 +66115,7 @@ Set to 0, a watermark will last only one watermark cycle (displayed for DisplayD
 }
 
 /**
- * Video screenshot at specified time task information. This structure is only used for tasks initiated by the 2017 SnapshotByTimeOffset API (https://www.tencentcloud.com/document/product/266/8102?from_cn_redirect=1).
+ * Video screenshot at specified time task information. This structure is only used for tasks initiated by the 2017 SnapshotByTimeOffset API.
  * @class
  */
 class SnapshotByTimeOffsetTask2017 extends  AbstractModel {

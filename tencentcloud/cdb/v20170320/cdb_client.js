@@ -21,6 +21,7 @@ const DescribeTableColumnsResponse = models.DescribeTableColumnsResponse;
 const CdbZoneSellConf = models.CdbZoneSellConf;
 const CreateDBImportJobRequest = models.CreateDBImportJobRequest;
 const DescribeDatabasesRequest = models.DescribeDatabasesRequest;
+const ModifyDBInstanceReadOnlyStatusResponse = models.ModifyDBInstanceReadOnlyStatusResponse;
 const CreateCdbProxyRequest = models.CreateCdbProxyRequest;
 const CreateCdbProxyResponse = models.CreateCdbProxyResponse;
 const InstanceRollbackRangeTime = models.InstanceRollbackRangeTime;
@@ -183,7 +184,7 @@ const StartCpuExpandResponse = models.StartCpuExpandResponse;
 const CreateCloneInstanceResponse = models.CreateCloneInstanceResponse;
 const DescribeCdbZoneConfigRequest = models.DescribeCdbZoneConfigRequest;
 const ResetPasswordRequest = models.ResetPasswordRequest;
-const DeviceCpuInfo = models.DeviceCpuInfo;
+const OpenDBInstanceGTIDRequest = models.OpenDBInstanceGTIDRequest;
 const DescribeAsyncRequestInfoRequest = models.DescribeAsyncRequestInfoRequest;
 const BalanceRoGroupLoadRequest = models.BalanceRoGroupLoadRequest;
 const DescribeBackupOverviewResponse = models.DescribeBackupOverviewResponse;
@@ -388,7 +389,7 @@ const ModifyBackupEncryptionStatusRequest = models.ModifyBackupEncryptionStatusR
 const DescribeRollbackTaskDetailResponse = models.DescribeRollbackTaskDetailResponse;
 const CreateDBInstanceHourRequest = models.CreateDBInstanceHourRequest;
 const DescribeAuditRuleTemplatesResponse = models.DescribeAuditRuleTemplatesResponse;
-const RollbackInstancesInfo = models.RollbackInstancesInfo;
+const ModifyDBInstanceReadOnlyStatusRequest = models.ModifyDBInstanceReadOnlyStatusRequest;
 const CreateCloneInstanceRequest = models.CreateCloneInstanceRequest;
 const ClusterInfo = models.ClusterInfo;
 const CloseCDBProxyRequest = models.CloseCDBProxyRequest;
@@ -423,7 +424,7 @@ const ColumnPrivilege = models.ColumnPrivilege;
 const DescribeUploadedFilesResponse = models.DescribeUploadedFilesResponse;
 const DescribeDBPriceRequest = models.DescribeDBPriceRequest;
 const CreateBackupResponse = models.CreateBackupResponse;
-const OpenDBInstanceGTIDRequest = models.OpenDBInstanceGTIDRequest;
+const DeviceCpuInfo = models.DeviceCpuInfo;
 const OpenDBInstanceEncryptionResponse = models.OpenDBInstanceEncryptionResponse;
 const CdbZoneDataResult = models.CdbZoneDataResult;
 const SqlFileInfo = models.SqlFileInfo;
@@ -450,6 +451,7 @@ const DescribeSlowLogDataRequest = models.DescribeSlowLogDataRequest;
 const ReleaseIsolatedDBInstancesResponse = models.ReleaseIsolatedDBInstancesResponse;
 const DeleteAuditLogFileRequest = models.DeleteAuditLogFileRequest;
 const Parameter = models.Parameter;
+const RollbackInstancesInfo = models.RollbackInstancesInfo;
 const DeleteTimeWindowRequest = models.DeleteTimeWindowRequest;
 const SwitchCDBProxyResponse = models.SwitchCDBProxyResponse;
 const RestartDBInstancesRequest = models.RestartDBInstancesRequest;
@@ -2096,6 +2098,17 @@ This API is used to query audit rules in current region.
     CreateCdbProxy(req, cb) {
         let resp = new CreateCdbProxyResponse();
         this.request("CreateCdbProxy", req, resp, cb);
+    }
+
+    /**
+     * This API is used to set a MySQL cloud database instance to read-only.
+     * @param {ModifyDBInstanceReadOnlyStatusRequest} req
+     * @param {function(string, ModifyDBInstanceReadOnlyStatusResponse):void} cb
+     * @public
+     */
+    ModifyDBInstanceReadOnlyStatus(req, cb) {
+        let resp = new ModifyDBInstanceReadOnlyStatusResponse();
+        this.request("ModifyDBInstanceReadOnlyStatus", req, resp, cb);
     }
 
     /**

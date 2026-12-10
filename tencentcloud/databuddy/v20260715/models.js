@@ -28380,7 +28380,7 @@ class FileArrivalConfig extends  AbstractModel {
         this.CosRegion = null;
 
         /**
-         * <p>File storage path</p><p>Example: cosn://dlc-sh-store-139153****/test/</p>
+         * <p>File storage path</p><p>Example: cosn://dlc-sh-store-139153**** /test/</p>
          * @type {string || null}
          */
         this.FileStoragePath = null;

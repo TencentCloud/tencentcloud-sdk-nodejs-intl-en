@@ -15518,6 +15518,12 @@ class ModelUsageSummary extends  AbstractModel {
         this.CallCount = null;
 
         /**
+         * <p>Total model PU consumption (sum of PU consumption within the aggregate dimension)</p>
+         * @type {number || null}
+         */
+        this.ConsumptionPU = null;
+
+        /**
          * <p>Whether it is the default knowledge base</p>
          * @type {boolean || null}
          */
@@ -15530,16 +15536,10 @@ class ModelUsageSummary extends  AbstractModel {
         this.ModelName = null;
 
         /**
-         * <p>MODEL domain consumption measurement list (authoritative field): lists each measurement category by unit + label. When unit=TOKEN, label is case-sensitive for Token subcategories (input/output/avg_*/cache_*), with an empty label indicating total_tokens; unit=PAGE_COUNT refers to the model's consumed page count</p>
+         * <p>MODEL domain consumption measurement list (authoritative field): lists each measurement category by unit + label. When unit=TOKEN, label is case-sensitive for Token subcategories (input, output, avg, cache), with an empty label indicating total_tokens; unit=PAGE_COUNT refers to the model's consumed page count</p>
          * @type {Array.<ResourceConsumption> || null}
          */
         this.ResourceConsumptionList = null;
-
-        /**
-         * <p>Total model PU consumption (sum of PU consumption within the aggregate dimension)</p>
-         * @type {number || null}
-         */
-        this.ConsumptionPU = null;
 
     }
 
@@ -15551,6 +15551,7 @@ class ModelUsageSummary extends  AbstractModel {
             return;
         }
         this.CallCount = 'CallCount' in params ? params.CallCount : null;
+        this.ConsumptionPU = 'ConsumptionPU' in params ? params.ConsumptionPU : null;
         this.IsDefaultKB = 'IsDefaultKB' in params ? params.IsDefaultKB : null;
         this.ModelName = 'ModelName' in params ? params.ModelName : null;
 
@@ -15562,7 +15563,6 @@ class ModelUsageSummary extends  AbstractModel {
                 this.ResourceConsumptionList.push(obj);
             }
         }
-        this.ConsumptionPU = 'ConsumptionPU' in params ? params.ConsumptionPU : null;
 
     }
 }
@@ -16638,7 +16638,7 @@ class AgentModelConfig extends  AbstractModel {
 }
 
 /**
- * Model invocation details
+ * Model call details
  * @class
  */
 class ModelUsageDetail extends  AbstractModel {
@@ -16646,13 +16646,31 @@ class ModelUsageDetail extends  AbstractModel {
         super();
 
         /**
-         * <p>Invocation type, originating from billing scene_billing (corresponding to filter.call_type)</p>
+         * <p>API Key alias or masked value; returning the plaintext key is prohibited</p>
+         * @type {string || null}
+         */
+        this.ApiKeyDisplay = null;
+
+        /**
+         * <p>Billing mode; Can be unspecified for non-model APIs or historical data; Postpaid billing does not generate PU</p>
+         * @type {number || null}
+         */
+        this.BillingType = null;
+
+        /**
+         * <p>Call type, sourced from billing scene_billing (corresponding to filter.call_type)</p>
          * @type {string || null}
          */
         this.CallType = null;
 
         /**
-         * <p>Whether it is the default knowledge base. It is only meaningful for the business where ResourceType=5 (knowledge base capacity)</p>
+         * <p>PU consumed by this call</p>
+         * @type {number || null}
+         */
+        this.ConsumptionPU = null;
+
+        /**
+         * <p>Whether it is the default knowledge base. This is meaningful only when ResourceType=5 (knowledge base capacity)</p>
          * @type {boolean || null}
          */
         this.IsDefaultKB = null;
@@ -16664,16 +16682,10 @@ class ModelUsageDetail extends  AbstractModel {
         this.ModelName = null;
 
         /**
-         * <p>List of consumption measurements for a single call in the MODEL field (authoritative field): lists each measurement type by unit + label. When unit=TOKEN, label is case-sensitive for Token subcategories (input/output/avg_*/cache_*), and being empty indicates total_tokens; unit=PAGE_COUNT refers to the number of pages consumed by the model</p>
+         * <p>Consumption metering list for a single call in the MODEL domain (authoritative field): Lists each metering category by unit + label. When unit=TOKEN, label distinguishes token subcategories (input, output, avg, cache), and an empty label indicates total_tokens; unit=PAGE_COUNT indicates the number of pages consumed by the model</p>
          * @type {Array.<ResourceConsumption> || null}
          */
         this.ResourceConsumptionList = null;
-
-        /**
-         * <p>PU consumption of this call</p>
-         * @type {number || null}
-         */
-        this.ConsumptionPU = null;
 
     }
 
@@ -16684,7 +16696,10 @@ class ModelUsageDetail extends  AbstractModel {
         if (!params) {
             return;
         }
+        this.ApiKeyDisplay = 'ApiKeyDisplay' in params ? params.ApiKeyDisplay : null;
+        this.BillingType = 'BillingType' in params ? params.BillingType : null;
         this.CallType = 'CallType' in params ? params.CallType : null;
+        this.ConsumptionPU = 'ConsumptionPU' in params ? params.ConsumptionPU : null;
         this.IsDefaultKB = 'IsDefaultKB' in params ? params.IsDefaultKB : null;
         this.ModelName = 'ModelName' in params ? params.ModelName : null;
 
@@ -16696,7 +16711,6 @@ class ModelUsageDetail extends  AbstractModel {
                 this.ResourceConsumptionList.push(obj);
             }
         }
-        this.ConsumptionPU = 'ConsumptionPU' in params ? params.ConsumptionPU : null;
 
     }
 }

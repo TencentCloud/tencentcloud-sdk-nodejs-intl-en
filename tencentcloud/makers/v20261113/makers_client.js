@@ -21,96 +21,135 @@ const DeleteProjectCustomDomainsRequest = models.DeleteProjectCustomDomainsReque
 const DeleteProjectRequest = models.DeleteProjectRequest;
 const RotateDatabaseCredentialResponse = models.RotateDatabaseCredentialResponse;
 const DescribeDatabasesRequest = models.DescribeDatabasesRequest;
-const CosCredentials = models.CosCredentials;
+const CloudFunctionProjectRequestCountItem = models.CloudFunctionProjectRequestCountItem;
 const DescribeProjectDatabasesRequest = models.DescribeProjectDatabasesRequest;
 const BindDatabaseResponse = models.BindDatabaseResponse;
 const CustomDomainInput = models.CustomDomainInput;
-const FileVerification = models.FileVerification;
+const DescribeZoneL7AnalysisDataResponse = models.DescribeZoneL7AnalysisDataResponse;
+const DescribeTimingFunctionAnalysisDataResponse = models.DescribeTimingFunctionAnalysisDataResponse;
+const DescribeAgentMetricsByZoneRequest = models.DescribeAgentMetricsByZoneRequest;
 const DescribeProjectDatabasesResponse = models.DescribeProjectDatabasesResponse;
+const DescribeTimingFunctionAnalysisDataRequest = models.DescribeTimingFunctionAnalysisDataRequest;
 const RevertDeploymentRequest = models.RevertDeploymentRequest;
+const AgentMetricChart = models.AgentMetricChart;
 const UnbindDatabaseRequest = models.UnbindDatabaseRequest;
 const DescribeCosTempTokenResponse = models.DescribeCosTempTokenResponse;
 const Project = models.Project;
+const DescribeTimingFunctionRequestCountDataResponse = models.DescribeTimingFunctionRequestCountDataResponse;
 const DnsVerification = models.DnsVerification;
 const DeleteTokensRequest = models.DeleteTokensRequest;
-const ProjectDeployment = models.ProjectDeployment;
+const ModifyDatabaseBindingResponse = models.ModifyDatabaseBindingResponse;
+const CreateZoneCustomDomainRequest = models.CreateZoneCustomDomainRequest;
 const CreateDatabaseRequest = models.CreateDatabaseRequest;
 const DescribeEnvironmentsRequest = models.DescribeEnvironmentsRequest;
+const AgentOverviewItem = models.AgentOverviewItem;
+const DescribeCosTempTokenRequest = models.DescribeCosTempTokenRequest;
 const CreateProjectRequest = models.CreateProjectRequest;
 const TenantTokenData = models.TenantTokenData;
 const CreateDatabaseResponse = models.CreateDatabaseResponse;
-const CreateZoneCustomDomainRequest = models.CreateZoneCustomDomainRequest;
-const CreateDeploymentRequest = models.CreateDeploymentRequest;
+const ProjectDeployment = models.ProjectDeployment;
+const CosCredentials = models.CosCredentials;
+const CloudFunctionMetricsSeries = models.CloudFunctionMetricsSeries;
 const DescribeDatabaseBindingsRequest = models.DescribeDatabaseBindingsRequest;
+const CloudFunctionProjectRequestCountScope = models.CloudFunctionProjectRequestCountScope;
+const L7AnalysisDataItem = models.L7AnalysisDataItem;
+const AgentMetricPoint = models.AgentMetricPoint;
 const DescribeDatabaseQuotaRequest = models.DescribeDatabaseQuotaRequest;
+const CloudFunctionStatusCodePoint = models.CloudFunctionStatusCodePoint;
 const DeleteProjectEnvsRequest = models.DeleteProjectEnvsRequest;
 const DeleteProjectEnvsResponse = models.DeleteProjectEnvsResponse;
 const DescribeDatabaseQuotaResponse = models.DescribeDatabaseQuotaResponse;
 const CreateTenantTokenRequest = models.CreateTenantTokenRequest;
 const DescribeProjectEnvsResponse = models.DescribeProjectEnvsResponse;
 const DeleteDatabaseResponse = models.DeleteDatabaseResponse;
-const DescribeCosTempTokenRequest = models.DescribeCosTempTokenRequest;
+const DescribeCloudFunctionProjectRequestCountRequest = models.DescribeCloudFunctionProjectRequestCountRequest;
 const SwitchConfig = models.SwitchConfig;
 const ModifyDatabaseBindingRequest = models.ModifyDatabaseBindingRequest;
 const DescribeDatabaseObjectsRequest = models.DescribeDatabaseObjectsRequest;
+const MetricTypeValue = models.MetricTypeValue;
 const BlockProjectResponse = models.BlockProjectResponse;
+const BlobTimeSeriesItem = models.BlobTimeSeriesItem;
+const CloudFunctionMetricsScope = models.CloudFunctionMetricsScope;
+const FileVerification = models.FileVerification;
 const CreateProjectResponse = models.CreateProjectResponse;
+const TimingDetail = models.TimingDetail;
 const DeleteProjectResponse = models.DeleteProjectResponse;
-const ModifyZoneCustomDomainEnvRequest = models.ModifyZoneCustomDomainEnvRequest;
+const DescribeCloudFunctionMetricsRequest = models.DescribeCloudFunctionMetricsRequest;
 const DatabaseTable = models.DatabaseTable;
+const CloudFunctionMemDurationPoint = models.CloudFunctionMemDurationPoint;
 const RevertDeploymentResponse = models.RevertDeploymentResponse;
 const CreateTenantTokenResponse = models.CreateTenantTokenResponse;
 const DescribeDatabaseDetailRequest = models.DescribeDatabaseDetailRequest;
+const DescribeCloudFunctionMetricsResponse = models.DescribeCloudFunctionMetricsResponse;
 const ProjectDatabase = models.ProjectDatabase;
+const CloudFunctionRequestCountPoint = models.CloudFunctionRequestCountPoint;
 const DescribeDeploymentsRequest = models.DescribeDeploymentsRequest;
 const Environment = models.Environment;
+const AgentZoneProjectMetric = models.AgentZoneProjectMetric;
 const CustomDomainItem = models.CustomDomainItem;
 const DescribeDatabaseObjectsResponse = models.DescribeDatabaseObjectsResponse;
+const CloudFunctionMaxAvgPoint = models.CloudFunctionMaxAvgPoint;
 const BlockProjectRequest = models.BlockProjectRequest;
 const DatabaseBinding = models.DatabaseBinding;
 const CancelDeploymentRequest = models.CancelDeploymentRequest;
+const CloudFunctionPathTopItem = models.CloudFunctionPathTopItem;
 const ModifyProjectEnvsRequest = models.ModifyProjectEnvsRequest;
 const DescribeEnvironmentsResponse = models.DescribeEnvironmentsResponse;
 const NsVerification = models.NsVerification;
+const DescribeBlobStatsResponse = models.DescribeBlobStatsResponse;
 const DeleteProjectCustomDomainsResponse = models.DeleteProjectCustomDomainsResponse;
 const CreateDeploymentResponse = models.CreateDeploymentResponse;
+const CreateDeploymentRequest = models.CreateDeploymentRequest;
 const DeleteDatabaseRequest = models.DeleteDatabaseRequest;
 const Database = models.Database;
 const EnvironmentEnvVar = models.EnvironmentEnvVar;
 const CreateZoneCustomDomainResponse = models.CreateZoneCustomDomainResponse;
+const ModifyZoneCustomDomainEnvRequest = models.ModifyZoneCustomDomainEnvRequest;
+const DescribeTimingL7StatusCategoryDataResponse = models.DescribeTimingL7StatusCategoryDataResponse;
 const ZoneDomain = models.ZoneDomain;
 const ExecuteDatabaseStatementResponse = models.ExecuteDatabaseStatementResponse;
+const CloudFunctionErrorRatePoint = models.CloudFunctionErrorRatePoint;
 const CancelDeploymentResponse = models.CancelDeploymentResponse;
 const DescribeDatabasesResponse = models.DescribeDatabasesResponse;
 const RotateDatabaseCredentialRequest = models.RotateDatabaseCredentialRequest;
 const ForceRedirectConfig = models.ForceRedirectConfig;
 const ModifyProjectEnvsResponse = models.ModifyProjectEnvsResponse;
+const ProjectEnvVar = models.ProjectEnvVar;
 const DescribeDatabaseBindingsResponse = models.DescribeDatabaseBindingsResponse;
 const ProjectFilter = models.ProjectFilter;
 const BindDatabaseRequest = models.BindDatabaseRequest;
 const OwnershipVerification = models.OwnershipVerification;
+const CloudFunctionMetricsData = models.CloudFunctionMetricsData;
 const ExecuteDatabaseStatementRequest = models.ExecuteDatabaseStatementRequest;
+const DescribeZoneL7AnalysisDataRequest = models.DescribeZoneL7AnalysisDataRequest;
 const Regions = models.Regions;
 const DescribeProjectsRequest = models.DescribeProjectsRequest;
+const GroupedTypeValueItem = models.GroupedTypeValueItem;
 const DescribeProjectsResponse = models.DescribeProjectsResponse;
 const DeleteTokensResponse = models.DeleteTokensResponse;
 const ModifyProjectResponse = models.ModifyProjectResponse;
 const Deployment = models.Deployment;
+const AnalysisFilter = models.AnalysisFilter;
 const HstsConfig = models.HstsConfig;
 const DescribeDeploymentLogRequest = models.DescribeDeploymentLogRequest;
 const DescribeDeploymentLogResponse = models.DescribeDeploymentLogResponse;
+const BlobStoragePoint = models.BlobStoragePoint;
 const DescribeZoneCustomDomainsResponse = models.DescribeZoneCustomDomainsResponse;
 const ModifyProjectRequest = models.ModifyProjectRequest;
 const ModifyZoneCustomDomainEnvResponse = models.ModifyZoneCustomDomainEnvResponse;
 const DatabaseFilter = models.DatabaseFilter;
+const DescribeBlobStatsRequest = models.DescribeBlobStatsRequest;
+const CloudFunctionProjectRequestCountData = models.CloudFunctionProjectRequestCountData;
 const RevealDatabaseCredentialResponse = models.RevealDatabaseCredentialResponse;
+const DescribeTimingFunctionRequestCountDataRequest = models.DescribeTimingFunctionRequestCountDataRequest;
 const DescribeDeploymentsResponse = models.DescribeDeploymentsResponse;
 const DescribeZoneCustomDomainsRequest = models.DescribeZoneCustomDomainsRequest;
 const DescribeProjectEnvsRequest = models.DescribeProjectEnvsRequest;
+const DescribeAgentMetricsByZoneResponse = models.DescribeAgentMetricsByZoneResponse;
 const DescribeDatabaseDetailResponse = models.DescribeDatabaseDetailResponse;
-const ProjectEnvVar = models.ProjectEnvVar;
+const DescribeTimingL7StatusCategoryDataRequest = models.DescribeTimingL7StatusCategoryDataRequest;
 const UnbindDatabaseResponse = models.UnbindDatabaseResponse;
-const ModifyDatabaseBindingResponse = models.ModifyDatabaseBindingResponse;
+const DescribeCloudFunctionProjectRequestCountResponse = models.DescribeCloudFunctionProjectRequestCountResponse;
 const EnvVar = models.EnvVar;
 const DeploymentFilter = models.DeploymentFilter;
 
@@ -148,6 +187,17 @@ class MakersClient extends AbstractClient {
     }
 
     /**
+     * This API is used to query the time series curves of L7 status code request counts for the five categories 1XX, 2XX, 3XX, 4XX, and 5XX under a site or a specified project.
+     * @param {DescribeTimingL7StatusCategoryDataRequest} req
+     * @param {function(string, DescribeTimingL7StatusCategoryDataResponse):void} cb
+     * @public
+     */
+    DescribeTimingL7StatusCategoryData(req, cb) {
+        let resp = new DescribeTimingL7StatusCategoryDataResponse();
+        this.request("DescribeTimingL7StatusCategoryData", req, resp, cb);
+    }
+
+    /**
      * This API is used to deliver the pk_, sk_, and address of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
      * @param {RevealDatabaseCredentialRequest} req
      * @param {function(string, RevealDatabaseCredentialResponse):void} cb
@@ -167,6 +217,17 @@ class MakersClient extends AbstractClient {
     DescribeZoneCustomDomains(req, cb) {
         let resp = new DescribeZoneCustomDomainsResponse();
         this.request("DescribeZoneCustomDomains", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query site-level Agent invocations, model invocations, error rate, average latency, Token consumption KPI overview, time series charts, and paginated details by project.
+     * @param {DescribeAgentMetricsByZoneRequest} req
+     * @param {function(string, DescribeAgentMetricsByZoneResponse):void} cb
+     * @public
+     */
+    DescribeAgentMetricsByZone(req, cb) {
+        let resp = new DescribeAgentMetricsByZoneResponse();
+        this.request("DescribeAgentMetricsByZone", req, resp, cb);
     }
 
     /**
@@ -236,6 +297,17 @@ class MakersClient extends AbstractClient {
     }
 
     /**
+     * This API is used to query the read/write request count, upstream/downstream traffic time series, and storage capacity snapshot curves of Blobs under a site or a specified project.
+     * @param {DescribeBlobStatsRequest} req
+     * @param {function(string, DescribeBlobStatsResponse):void} cb
+     * @public
+     */
+    DescribeBlobStats(req, cb) {
+        let resp = new DescribeBlobStatsResponse();
+        this.request("DescribeBlobStats", req, resp, cb);
+    }
+
+    /**
      * This API is used to cancel a deployment in the Pending or Process state.
      * @param {CancelDeploymentRequest} req
      * @param {function(string, CancelDeploymentResponse):void} cb
@@ -244,6 +316,17 @@ class MakersClient extends AbstractClient {
     CancelDeployment(req, cb) {
         let resp = new CancelDeploymentResponse();
         this.request("CancelDeployment", req, resp, cb);
+    }
+
+    /**
+     * Return the access address of the build log.
+     * @param {DescribeDeploymentLogRequest} req
+     * @param {function(string, DescribeDeploymentLogResponse):void} cb
+     * @public
+     */
+    DescribeDeploymentLog(req, cb) {
+        let resp = new DescribeDeploymentLogResponse();
+        this.request("DescribeDeploymentLog", req, resp, cb);
     }
 
     /**
@@ -302,6 +385,17 @@ class MakersClient extends AbstractClient {
     }
 
     /**
+     * This API is used to query the invocation count, execution duration, memory usage, resource usage, status code distribution, error rate, and Top path time series data of cloud functions or agents.
+     * @param {DescribeCloudFunctionMetricsRequest} req
+     * @param {function(string, DescribeCloudFunctionMetricsResponse):void} cb
+     * @public
+     */
+    DescribeCloudFunctionMetrics(req, cb) {
+        let resp = new DescribeCloudFunctionMetricsResponse();
+        this.request("DescribeCloudFunctionMetrics", req, resp, cb);
+    }
+
+    /**
      * This API is used to query the account database quota. Used counts the undeleted databases by AppId. Limit is determined by the input parameter Plan, and defaults to plan-free.
      * @param {DescribeDatabaseQuotaRequest} req
      * @param {function(string, DescribeDatabaseQuotaResponse):void} cb
@@ -332,6 +426,17 @@ class MakersClient extends AbstractClient {
     DeleteProjectEnvs(req, cb) {
         let resp = new DeleteProjectEnvsResponse();
         this.request("DeleteProjectEnvs", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query site-level L7 access time series data (traffic, number of requests, and bandwidth) for Makers. Usage of wildcard domains and non-wildcard domains is automatically merged in the backend.
+     * @param {DescribeZoneL7AnalysisDataRequest} req
+     * @param {function(string, DescribeZoneL7AnalysisDataResponse):void} cb
+     * @public
+     */
+    DescribeZoneL7AnalysisData(req, cb) {
+        let resp = new DescribeZoneL7AnalysisDataResponse();
+        this.request("DescribeZoneL7AnalysisData", req, resp, cb);
     }
 
     /**
@@ -368,14 +473,25 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * Return the access address of the build log.
-     * @param {DescribeDeploymentLogRequest} req
-     * @param {function(string, DescribeDeploymentLogResponse):void} cb
+     * This API is used to query the three time series curves of total requests, successful executions, and abnormal executions of edge functions under a site or project.
+     * @param {DescribeTimingFunctionRequestCountDataRequest} req
+     * @param {function(string, DescribeTimingFunctionRequestCountDataResponse):void} cb
      * @public
      */
-    DescribeDeploymentLog(req, cb) {
-        let resp = new DescribeDeploymentLogResponse();
-        this.request("DescribeDeploymentLog", req, resp, cb);
+    DescribeTimingFunctionRequestCountData(req, cb) {
+        let resp = new DescribeTimingFunctionRequestCountDataResponse();
+        this.request("DescribeTimingFunctionRequestCountData", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the total number of cloud function or Agent requests for each project under a site within a specified time range, and return up to 1,000 projects in descending order by request count.
+     * @param {DescribeCloudFunctionProjectRequestCountRequest} req
+     * @param {function(string, DescribeCloudFunctionProjectRequestCountResponse):void} cb
+     * @public
+     */
+    DescribeCloudFunctionProjectRequestCount(req, cb) {
+        let resp = new DescribeCloudFunctionProjectRequestCountResponse();
+        this.request("DescribeCloudFunctionProjectRequestCount", req, resp, cb);
     }
 
     /**
@@ -508,6 +624,17 @@ class MakersClient extends AbstractClient {
     DeleteTokens(req, cb) {
         let resp = new DeleteTokensResponse();
         this.request("DeleteTokens", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the execution count, CPU time, wall-clock time, and quantile time series data of edge functions under a site or project.
+     * @param {DescribeTimingFunctionAnalysisDataRequest} req
+     * @param {function(string, DescribeTimingFunctionAnalysisDataResponse):void} cb
+     * @public
+     */
+    DescribeTimingFunctionAnalysisData(req, cb) {
+        let resp = new DescribeTimingFunctionAnalysisDataResponse();
+        this.request("DescribeTimingFunctionAnalysisData", req, resp, cb);
     }
 
 

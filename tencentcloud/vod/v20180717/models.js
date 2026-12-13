@@ -935,6 +935,18 @@ class AigcImageTaskOutput extends  AbstractModel {
          */
         this.FileInfos = null;
 
+        /**
+         * <p>Usage of AIGC image generation tasks.</p>
+         * @type {AigcImageTaskUsage || null}
+         */
+        this.Usage = null;
+
+        /**
+         * <p>Average usage of AIGC image generation tasks.</p>
+         * @type {AigcImageTaskSvgUsage || null}
+         */
+        this.SvgUsage = null;
+
     }
 
     /**
@@ -952,6 +964,18 @@ class AigcImageTaskOutput extends  AbstractModel {
                 obj.deserialize(params.FileInfos[z]);
                 this.FileInfos.push(obj);
             }
+        }
+
+        if (params.Usage) {
+            let obj = new AigcImageTaskUsage();
+            obj.deserialize(params.Usage)
+            this.Usage = obj;
+        }
+
+        if (params.SvgUsage) {
+            let obj = new AigcImageTaskSvgUsage();
+            obj.deserialize(params.SvgUsage)
+            this.SvgUsage = obj;
         }
 
     }
@@ -2945,6 +2969,48 @@ class DeleteLLMComprehendTemplateRequest extends  AbstractModel {
         }
         this.Definition = 'Definition' in params ? params.Definition : null;
         this.SubAppId = 'SubAppId' in params ? params.SubAppId : null;
+
+    }
+}
+
+/**
+ * Usage of AIGC image generation tasks.
+ * @class
+ */
+class AigcImageTaskUsage extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Number of tokens in the input text.</p>
+         * @type {number || null}
+         */
+        this.InputTextTokens = null;
+
+        /**
+         * <p>Number of tokens in the input image.</p>
+         * @type {number || null}
+         */
+        this.InputImageTokens = null;
+
+        /**
+         * <p>Number of tokens in the output image.</p>
+         * @type {number || null}
+         */
+        this.OutputImageTokens = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.InputTextTokens = 'InputTextTokens' in params ? params.InputTextTokens : null;
+        this.InputImageTokens = 'InputImageTokens' in params ? params.InputImageTokens : null;
+        this.OutputImageTokens = 'OutputImageTokens' in params ? params.OutputImageTokens : null;
 
     }
 }
@@ -45841,6 +45907,13 @@ class TranscodeTaskInput extends  AbstractModel {
          */
         this.SubtitleInfoSet = null;
 
+        /**
+         * <p>The save path of the output file.</p>
+<p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a>.</p>
+         * @type {string || null}
+         */
+        this.OutputObjectPath = null;
+
     }
 
     /**
@@ -45913,6 +45986,7 @@ class TranscodeTaskInput extends  AbstractModel {
                 this.SubtitleInfoSet.push(obj);
             }
         }
+        this.OutputObjectPath = 'OutputObjectPath' in params ? params.OutputObjectPath : null;
 
     }
 }
@@ -52587,6 +52661,13 @@ class AdaptiveDynamicStreamingTaskInput extends  AbstractModel {
          */
         this.DrmInfo = null;
 
+        /**
+         * <p>The save path of the output file.</p>
+<p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a>.</p>
+         * @type {string || null}
+         */
+        this.OutputObjectPath = null;
+
     }
 
     /**
@@ -52640,6 +52721,7 @@ class AdaptiveDynamicStreamingTaskInput extends  AbstractModel {
             obj.deserialize(params.DrmInfo)
             this.DrmInfo = obj;
         }
+        this.OutputObjectPath = 'OutputObjectPath' in params ? params.OutputObjectPath : null;
 
     }
 }
@@ -66488,71 +66570,42 @@ class DescribeAnimatedGraphicsTemplatesResponse extends  AbstractModel {
 }
 
 /**
- * Copyright Watermark Extraction Task.
+ * SVG usage of AIGC image generation tasks.
  * @class
  */
-class ExtractCopyRightWatermarkTask extends  AbstractModel {
+class AigcImageTaskSvgUsage extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Task ID.
-         * @type {string || null}
-         */
-        this.TaskId = null;
-
-        /**
-         * Task status. Valid values:
-<li>PROCESSING: Processing;</li>
-<li>FINISH: completed</li>
-         * @type {string || null}
-         */
-        this.Status = null;
-
-        /**
-         * Error code. 0 indicates success, and other values indicate failure:
-<li>40000: invalid input parameters. Check the input parameters;</li>
-<li>60000: Source file error (for example, video data damage). Confirm whether the source file is normal;</li>
-<li>70000: internal service error. Retry is recommended.</li>
+         * <p>Number of input tokens for this task.</p>
          * @type {number || null}
          */
-        this.ErrCode = null;
+        this.InputTokens = null;
 
         /**
-         * Error message.
+         * <p>Name of the model used for this task.</p>
          * @type {string || null}
          */
-        this.Message = null;
+        this.Model = null;
 
         /**
-         * Error code. An empty string indicates success, and other values indicate failure. For values, see [Video Processing Error Codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
-         * @type {string || null}
+         * <p>Number of output tokens for this task.</p>
+         * @type {number || null}
          */
-        this.ErrCodeExt = null;
+        this.OutputTokens = null;
 
         /**
-         * Input information of the copyright watermark extraction task.
-         * @type {ExtractCopyRightWatermarkTaskInput || null}
+         * <p>Number of reasoning tokens for this task.</p>
+         * @type {number || null}
          */
-        this.Input = null;
+        this.ReasoningTokens = null;
 
         /**
-         * Output information of the copyright watermark extraction task.
-         * @type {ExtractCopyRightWatermarkTaskOutput || null}
+         * <p>Total number of tokens for this task.</p>
+         * @type {number || null}
          */
-        this.Output = null;
-
-        /**
-         * An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
-         * @type {string || null}
-         */
-        this.SessionId = null;
-
-        /**
-         * Source context, which is used to pass through the user request information. The callback for task flow status changes will return the value of this field. The maximum length is 1,000 characters.
-         * @type {string || null}
-         */
-        this.SessionContext = null;
+        this.TotalTokens = null;
 
     }
 
@@ -66563,25 +66616,11 @@ class ExtractCopyRightWatermarkTask extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.TaskId = 'TaskId' in params ? params.TaskId : null;
-        this.Status = 'Status' in params ? params.Status : null;
-        this.ErrCode = 'ErrCode' in params ? params.ErrCode : null;
-        this.Message = 'Message' in params ? params.Message : null;
-        this.ErrCodeExt = 'ErrCodeExt' in params ? params.ErrCodeExt : null;
-
-        if (params.Input) {
-            let obj = new ExtractCopyRightWatermarkTaskInput();
-            obj.deserialize(params.Input)
-            this.Input = obj;
-        }
-
-        if (params.Output) {
-            let obj = new ExtractCopyRightWatermarkTaskOutput();
-            obj.deserialize(params.Output)
-            this.Output = obj;
-        }
-        this.SessionId = 'SessionId' in params ? params.SessionId : null;
-        this.SessionContext = 'SessionContext' in params ? params.SessionContext : null;
+        this.InputTokens = 'InputTokens' in params ? params.InputTokens : null;
+        this.Model = 'Model' in params ? params.Model : null;
+        this.OutputTokens = 'OutputTokens' in params ? params.OutputTokens : null;
+        this.ReasoningTokens = 'ReasoningTokens' in params ? params.ReasoningTokens : null;
+        this.TotalTokens = 'TotalTokens' in params ? params.TotalTokens : null;
 
     }
 }
@@ -69466,6 +69505,105 @@ class CreateReviewTemplateResponse extends  AbstractModel {
 }
 
 /**
+ * Copyright Watermark Extraction Task.
+ * @class
+ */
+class ExtractCopyRightWatermarkTask extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Task ID.
+         * @type {string || null}
+         */
+        this.TaskId = null;
+
+        /**
+         * Task status. Valid values:
+<li>PROCESSING: Processing;</li>
+<li>FINISH: completed</li>
+         * @type {string || null}
+         */
+        this.Status = null;
+
+        /**
+         * Error code. 0 indicates success, and other values indicate failure:
+<li>40000: invalid input parameters. Check the input parameters;</li>
+<li>60000: Source file error (for example, video data damage). Confirm whether the source file is normal;</li>
+<li>70000: internal service error. Retry is recommended.</li>
+         * @type {number || null}
+         */
+        this.ErrCode = null;
+
+        /**
+         * Error message.
+         * @type {string || null}
+         */
+        this.Message = null;
+
+        /**
+         * Error code. An empty string indicates success, and other values indicate failure. For values, see [Video Processing Error Codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
+         * @type {string || null}
+         */
+        this.ErrCodeExt = null;
+
+        /**
+         * Input information of the copyright watermark extraction task.
+         * @type {ExtractCopyRightWatermarkTaskInput || null}
+         */
+        this.Input = null;
+
+        /**
+         * Output information of the copyright watermark extraction task.
+         * @type {ExtractCopyRightWatermarkTaskOutput || null}
+         */
+        this.Output = null;
+
+        /**
+         * An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+         * @type {string || null}
+         */
+        this.SessionId = null;
+
+        /**
+         * Source context, which is used to pass through the user request information. The callback for task flow status changes will return the value of this field. The maximum length is 1,000 characters.
+         * @type {string || null}
+         */
+        this.SessionContext = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.TaskId = 'TaskId' in params ? params.TaskId : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.ErrCode = 'ErrCode' in params ? params.ErrCode : null;
+        this.Message = 'Message' in params ? params.Message : null;
+        this.ErrCodeExt = 'ErrCodeExt' in params ? params.ErrCodeExt : null;
+
+        if (params.Input) {
+            let obj = new ExtractCopyRightWatermarkTaskInput();
+            obj.deserialize(params.Input)
+            this.Input = obj;
+        }
+
+        if (params.Output) {
+            let obj = new ExtractCopyRightWatermarkTaskOutput();
+            obj.deserialize(params.Output)
+            this.Output = obj;
+        }
+        this.SessionId = 'SessionId' in params ? params.SessionId : null;
+        this.SessionContext = 'SessionContext' in params ? params.SessionContext : null;
+
+    }
+}
+
+/**
  * CreateSceneAigcVideoTask request structure.
  * @class
  */
@@ -70556,6 +70694,7 @@ module.exports = {
     CreateImageProcessingTemplateRequest: CreateImageProcessingTemplateRequest,
     ModifyDefaultStorageRegionRequest: ModifyDefaultStorageRegionRequest,
     DeleteLLMComprehendTemplateRequest: DeleteLLMComprehendTemplateRequest,
+    AigcImageTaskUsage: AigcImageTaskUsage,
     CloneCDNDomainRequest: CloneCDNDomainRequest,
     AigcHunyuan3DOutputConfig: AigcHunyuan3DOutputConfig,
     QualityInspectTaskOutput: QualityInspectTaskOutput,
@@ -71626,7 +71765,7 @@ module.exports = {
     DeleteAnimatedGraphicsTemplateRequest: DeleteAnimatedGraphicsTemplateRequest,
     DeleteSnapshotByTimeOffsetTemplateRequest: DeleteSnapshotByTimeOffsetTemplateRequest,
     DescribeAnimatedGraphicsTemplatesResponse: DescribeAnimatedGraphicsTemplatesResponse,
-    ExtractCopyRightWatermarkTask: ExtractCopyRightWatermarkTask,
+    AigcImageTaskSvgUsage: AigcImageTaskSvgUsage,
     MediaAiAnalysisFrameTagItem: MediaAiAnalysisFrameTagItem,
     DeleteKnowledgeBaseRequest: DeleteKnowledgeBaseRequest,
     QualityInspectItem: QualityInspectItem,
@@ -71678,6 +71817,7 @@ module.exports = {
     EditMediaTaskOutput: EditMediaTaskOutput,
     HighlightSegmentItem: HighlightSegmentItem,
     CreateReviewTemplateResponse: CreateReviewTemplateResponse,
+    ExtractCopyRightWatermarkTask: ExtractCopyRightWatermarkTask,
     CreateSceneAigcVideoTaskRequest: CreateSceneAigcVideoTaskRequest,
     DeleteWatermarkTemplateResponse: DeleteWatermarkTemplateResponse,
     DeleteQualityInspectTemplateRequest: DeleteQualityInspectTemplateRequest,

@@ -100,19 +100,19 @@ class AsymmetricRsaDecryptRequest extends  AbstractModel {
         super();
 
         /**
-         * Unique CMK ID
+         * <p>Unique identifier of the CMK</p>
          * @type {string || null}
          */
         this.KeyId = null;
 
         /**
-         * Base64-encoded ciphertext encrypted with `PublicKey`
+         * <p>Ciphertext encrypted with PublicKey, Base64-encoded</p>
          * @type {string || null}
          */
         this.Ciphertext = null;
 
         /**
-         * Corresponding algorithm when a public key is used for encryption. Valid values: RSAES_PKCS1_V1_5, RSAES_OAEP_SHA_1, RSAES_OAEP_SHA_256
+         * <p>Algorithm used for public key encryption. Currently supported algorithms: RSAES_PKCS1_V1_5, RSAES_OAEP_SHA_1, and RSAES_OAEP_SHA_256</p>
          * @type {string || null}
          */
         this.Algorithm = null;
@@ -251,7 +251,7 @@ class CreateKeyRequest extends  AbstractModel {
         this.Description = null;
 
         /**
-         * <p>Specifies the purpose of the key. The default value is "ENCRYPT_DECRYPT", which indicates creating a symmetric encryption/decryption key. Other supported purposes: "ASYMMETRIC_DECRYPT_RSA_2048" indicates creating an RSA2048 asymmetric key for encryption/decryption; "ASYMMETRIC_DECRYPT_RSA_3072" indicates creating an RSA3072 asymmetric key for encryption/decryption; "ASYMMETRIC_DECRYPT_RSA_4096" indicates creating an RSA4096 asymmetric key for encryption/decryption; "ASYMMETRIC_DECRYPT_SM2" indicates creating an SM2 asymmetric key for encryption/decryption; "ASYMMETRIC_SIGN_VERIFY_SM2" indicates creating an SM2 asymmetric key for signature generation and verification; "ASYMMETRIC_SIGN_VERIFY_ECC" indicates creating an ECC asymmetric key for signature generation and verification; "ASYMMETRIC_SIGN_VERIFY_RSA_2048" indicates creating an RSA_2048 asymmetric key for signature generation and verification; "ASYMMETRIC_SIGN_VERIFY_RSA_3072" indicates creating an RSA_3072 asymmetric key for signature generation and verification; <br>"ASYMMETRIC_SIGN_VERIFY_RSA_4096" indicates creating an RSA_4096 asymmetric key for signature generation and verification; "ASYMMETRIC_SIGN_VERIFY_ECDSA384" indicates creating an ECDSA384 asymmetric key for signature generation and verification. For the complete list of key purposes and supported algorithms, call the ListAlgorithms API.</p>
+         * <p>Specifies the purpose of the key. The default value is "ENCRYPT_DECRYPT", which indicates creating a symmetric encryption/decryption key. Other supported purposes: "ASYMMETRIC_DECRYPT_RSA_2048" indicates creating an RSA2048 asymmetric key for encryption/decryption, "ASYMMETRIC_DECRYPT_RSA_3072" indicates creating an RSA3072 asymmetric key for encryption/decryption, "ASYMMETRIC_DECRYPT_RSA_4096" indicates creating an RSA4096 asymmetric key for encryption/decryption, "ASYMMETRIC_DECRYPT_SM2" indicates creating an SM2 asymmetric key for encryption/decryption, "ASYMMETRIC_SIGN_VERIFY_SM2" indicates creating an SM2 asymmetric key for signing and verification, "ASYMMETRIC_SIGN_VERIFY_ECC" indicates creating an ECC asymmetric key for signing and verification, "ASYMMETRIC_SIGN_VERIFY_RSA_2048" indicates creating an RSA_2048 asymmetric key for signing and verification, "ASYMMETRIC_SIGN_VERIFY_RSA_3072" indicates creating an RSA_3072 asymmetric key for signing and verification, "ASYMMETRIC_SIGN_VERIFY_RSA_4096" indicates creating an RSA_4096 asymmetric key for signing and verification, "ASYMMETRIC_SIGN_VERIFY_ECDSA384" indicates creating an ECDSA384 asymmetric key for signing and verification, <br>"ASYMMETRIC_SIGN_VERIFY_EC_SECP256K1" indicates creating an ECC_SECG_P256K1 asymmetric key for signing and verification, <br>"ASYMMETRIC_SIGN_VERIFY_EC_P521" indicates creating an ECC_NIST_P521 asymmetric key for signing and verification, <br>"ASYMMETRIC_SIGN_VERIFY_ED25519" indicates creating an ED25519 asymmetric key for signing and verification, <br>"ASYMMETRIC_SIGN_VERIFY_ML_DSA_44" indicates creating an ML_DSA_44 asymmetric key for signing and verification, <br>"ASYMMETRIC_SIGN_VERIFY_ML_DSA_65" indicates creating an ML_DSA_65 asymmetric key for signing and verification, <br>"ASYMMETRIC_SIGN_VERIFY_ML_DSA_87" indicates creating an ML_DSA_87 asymmetric key for signing and verification. For the complete list of supported key purposes and algorithms, call the ListAlgorithms API.</p>
          * @type {string || null}
          */
         this.KeyUsage = null;
@@ -269,7 +269,7 @@ class CreateKeyRequest extends  AbstractModel {
         this.Tags = null;
 
         /**
-         * <p>HSM cluster ID corresponding to KMS Advanced Edition (valid only for KMS exclusive/managed service instances).</p>
+         * <p>HSM cluster ID corresponding to KMS Advanced Edition (valid only for KMS Exclusive/Managed service instances). You can obtain it by calling the API to query the HSM cluster list or view it in the console.</p>
          * @type {string || null}
          */
         this.HsmClusterId = null;
@@ -647,13 +647,13 @@ class DescribeDataKeysRequest extends  AbstractModel {
         super();
 
         /**
-         * Specifies the ID list of datakeys to query. supports up to 100 DataKey ids in a batch query.
+         * <p>List of DataKey IDs to query. A maximum of 100 DataKeyIds are supported for a batch query. You can obtain the IDs by calling the data key list API or viewing them in the console.</p>
          * @type {Array.<string> || null}
          */
         this.DataKeyIds = null;
 
         /**
-         * Trusted service member account information. valid at that time when the current account is admin or delegated admin.
+         * <p>Member account information of the trusted service. This parameter is valid only when the current account is an administrator or delegated administrator.</p>
          * @type {MemberAccount || null}
          */
         this.MemberAccount = null;
@@ -954,13 +954,13 @@ class AsymmetricRsaDecryptResponse extends  AbstractModel {
         super();
 
         /**
-         * Unique CMK ID
+         * <p>Unique identifier of the CMK</p>
          * @type {string || null}
          */
         this.KeyId = null;
 
         /**
-         * Base64-encoded plaintext after decryption
+         * <p>Decrypted plaintext, Base64-encoded</p>
          * @type {string || null}
          */
         this.Plaintext = null;
@@ -1225,67 +1225,67 @@ class GenerateDataKeyRequest extends  AbstractModel {
         super();
 
         /**
-         * Globally unique CMK ID
+         * <p>Globally unique identifier of the CMK</p>
          * @type {string || null}
          */
         this.KeyId = null;
 
         /**
-         * Specifies the encryption algorithm and size of the `DataKey`. Valid values: AES_128, AES_256. Either `KeySpec` or `NumberOfBytes` must be specified.
+         * <p>Specifies the encryption algorithm and size for generating the data key. Valid values: AES_128 and AES_256. Either KeySpec or NumberOfBytes must be specified.</p>
          * @type {string || null}
          */
         this.KeySpec = null;
 
         /**
-         * Length of the `DataKey`. If both `NumberOfBytes` and `KeySpec` are specified, `NumberOfBytes` will prevail. Minimum value: 1; maximum value: 1024. Either `KeySpec` or `NumberOfBytes` must be specified.
+         * <p>Length of the generated data key. If both NumberOfBytes and KeySpec are specified, NumberOfBytes prevails. The minimum value is 1, and the maximum value is 1024. Either KeySpec or NumberOfBytes must be specified.</p>
          * @type {number || null}
          */
         this.NumberOfBytes = null;
 
         /**
-         * JSON string of key-value pair. If this field is used, the same string should be entered when the returned `DataKey` is decrypted.
+         * <p>json string of key/value pairs. If this field is used, the same string must be provided when decrypting the returned DataKey.</p>
          * @type {string || null}
          */
         this.EncryptionContext = null;
 
         /**
-         * PEM-encoded public key (2048-bit RSA/SM2 key), which can be used to encrypt the `Plaintext` returned. If this field is left empty, the `Plaintext` will not be encrypted.
+         * <p>Public key string in PEM format. RSA2048, RSA3072, RSA4096, and SM2 public keys are supported. It is used to encrypt the Plaintext value in the returned data. If this parameter is left empty, the Plaintext value will not be encrypted.</p>
          * @type {string || null}
          */
         this.EncryptionPublicKey = null;
 
         /**
-         * Asymmetric encryption algorithm. Valid values: `SM2` (C1C3C2 ciphertext is returned), `SM2_C1C3C2_ASN1` (C1C3C2 ASN1 ciphertext is returned), `RSAES_PKCS1_V1_5`, `RSAES_OAEP_SHA_1`, and `RSAES_OAEP_SHA_256`. This field is used in combination with `EncryptionPublicKey` for encryption. If it is left empty, an SM2 public key will be used by default.
+         * <p>Asymmetric encryption algorithm, used together with EncryptionPublicKey to encrypt the returned data. Currently supported algorithms: SM2 (returns ciphertext in C1C3C2 format), SM2_C1C3C2_ASN1 (returns ciphertext in C1C3C2 ASN1 format), RSAES_PKCS1_V1_5, RSAES_OAEP_SHA_1, and RSAES_OAEP_SHA_256. If this parameter is left empty, SM2 is used by default.</p>
          * @type {string || null}
          */
         this.EncryptionAlgorithm = null;
 
         /**
-         * Indicates whether the data generated key is managed by KMS. 1 means the key is managed and saved by KMS. 0 means the key is not managed by KMS.
+         * <p>Indicates whether the generated data key is hosted by KMS. 1: Hosted by KMS. 0: Not hosted by KMS.</p>
          * @type {number || null}
          */
         this.IsHostedByKms = null;
 
         /**
-         * Name of the data key. required when IsHostedByKms is 1. optional when IsHostedByKms is 0 as KMS does not manage it.
+         * <p>Name of the data key. This parameter is required when IsHostedByKms is set to 1. When IsHostedByKms is set to 0, this parameter is optional and KMS does not host the key.</p>
          * @type {string || null}
          */
         this.DataKeyName = null;
 
         /**
-         * Describes the data key. maximum 100 bytes.
+         * <p>Description of the data key, up to 100 bytes</p>
          * @type {string || null}
          */
         this.Description = null;
 
         /**
-         * HSM cluster ID corresponding to the KMS exclusive edition. if HsmClusterId is specified, it indicates the root key is in this cluster and verifies whether KeyId corresponds to HsmClusterId.
+         * <p>HSM cluster ID corresponding to KMS Exclusive Edition. If HsmClusterId is specified, it indicates that the root key is in this cluster, and the system will verify whether KeyId corresponds to HsmClusterId.</p>
          * @type {string || null}
          */
         this.HsmClusterId = null;
 
         /**
-         * Tag list. valid at that time when parameter IsHostedByKms=1 and the data key is hosted by kms.
+         * <p>List of tags. This parameter is valid only when IsHostedByKms=1 and the data key is hosted by kms.</p>
          * @type {Array.<Tag> || null}
          */
         this.Tags = null;
@@ -1572,13 +1572,13 @@ class DescribeKeysRequest extends  AbstractModel {
         super();
 
         /**
-         * List of IDs of the CMKs to be queried in batches. Up to 100 `KeyId` values are supported in one query.
+         * <p>List of CMK IDs to query. A maximum of 100 KeyIds are supported for a batch query. You can obtain the IDs by calling the API to query the CMK list or viewing them in the CMK list in the console.</p>
          * @type {Array.<string> || null}
          */
         this.KeyIds = null;
 
         /**
-         * Trusted service member account information. valid at that time when the current account is admin or delegated admin.
+         * <p>Member account information of the trusted service. This parameter is valid only when the current account is an administrator or delegated administrator.</p>
          * @type {MemberAccount || null}
          */
         this.MemberAccount = null;
@@ -1612,7 +1612,7 @@ class GetPublicKeyRequest extends  AbstractModel {
         super();
 
         /**
-         * Unique CMK ID.
+         * <p>Unique identifier of the CMK.</p>
          * @type {string || null}
          */
         this.KeyId = null;
@@ -1752,7 +1752,7 @@ class DescribeDataKeysResponse extends  AbstractModel {
         super();
 
         /**
-         * Response data key attribute information list.
+         * <p>Returns a list of data key attribute information</p>
          * @type {Array.<DataKeyMetadata> || null}
          */
         this.DataKeyMetadatas = null;
@@ -1823,25 +1823,25 @@ class GetParametersForImportResponse extends  AbstractModel {
         super();
 
         /**
-         * Unique ID of a CMK, which is used to specify the CMK into which to import key material.
+         * <p>Unique identifier of the CMK, used to specify the target CMK for importing key material.</p>
          * @type {string || null}
          */
         this.KeyId = null;
 
         /**
-         * The token required for importing key material, which is used as a parameter for `ImportKeyMaterial`.
+         * <p>token required for importing key material, used as a parameter of ImportKeyMaterial.</p>
          * @type {string || null}
          */
         this.ImportToken = null;
 
         /**
-         * The Base64-encoded RSA public key used to encrypt key material before importing it with `ImportKeyMaterial`.
+         * <p>RSA public key used to encrypt key material, Base64-encoded. Use the public key decoded from the Base64-encoded PublicKey to encrypt the imported key material, and then use the ciphertext as a parameter of ImportKeyMaterial.</p>
          * @type {string || null}
          */
         this.PublicKey = null;
 
         /**
-         * Validity period of the token and public key. A token and public key can only be imported when they are valid. If they are expired, you will need to call the `GetParametersForImport` API again to get a new token and public key.
+         * <p>Validity period of the export token and public key. After this period, the key material cannot be imported, and you need to call GetParametersForImport again to obtain new ones.</p>
          * @type {number || null}
          */
         this.ParametersValidTo = null;
@@ -1879,14 +1879,13 @@ class DecryptResponse extends  AbstractModel {
         super();
 
         /**
-         * Globally unique CMK ID
+         * <p>Globally unique identifier of the CMK</p>
          * @type {string || null}
          */
         this.KeyId = null;
 
         /**
-         * If `EncryptionPublicKey` is left empty, a Base64-encoded ciphertext will be returned. To get the plaintext, you need to decode the ciphertext first.
-If `EncryptionPublicKey` is specified, this field will return the Base64-encoded ciphertext encrypted with the specified public key. To get the plaintext, you need to decode the ciphertext and upload the corresponding private key.
+         * <p>If EncryptionPublicKey is not provided when calling this API, the value of this field is Base64-encoded plaintext. You need to perform Base64 decoding to obtain the plaintext.<br>If EncryptionPublicKey is provided when calling this API, the value of this field is the Base64-encoded ciphertext encrypted with the EncryptionPublicKey public key. You need to perform Base64 decoding first, and then use the private key corresponding to the uploaded public key for further decryption to obtain the plaintext.</p>
          * @type {string || null}
          */
         this.Plaintext = null;
@@ -2221,7 +2220,7 @@ class EnableWhiteBoxKeysRequest extends  AbstractModel {
         super();
 
         /**
-         * List of globally unique white-box key IDs. Note: you should make sure that all provided `KeyId` values are in valid format, unique, and actually exist. Up to 50 ones are allowed.
+         * <p>List of globally unique identifiers of white-box keys. Note: Ensure that all provided KeyIds are in valid format, not duplicated, no more than 50 in number, and all exist.</p>
          * @type {Array.<string> || null}
          */
         this.KeyIds = null;
@@ -2319,7 +2318,7 @@ class DescribeKeysResponse extends  AbstractModel {
         super();
 
         /**
-         * The attribute information list returned.
+         * <p>List of returned attribute information</p>
          * @type {Array.<KeyMetadata> || null}
          */
         this.KeyMetadatas = null;
@@ -2390,13 +2389,13 @@ class ListDataKeysResponse extends  AbstractModel {
         super();
 
         /**
-         * Specifies the list array of data key ids.
+         * <p>Array of data key Id lists</p>
          * @type {Array.<DataKey> || null}
          */
         this.DataKeys = null;
 
         /**
-         * Total number of data keys.
+         * <p>Total number of data keys</p>
          * @type {number || null}
          */
         this.TotalCount = null;
@@ -2489,13 +2488,13 @@ class ListKeysResponse extends  AbstractModel {
         super();
 
         /**
-         * CMK list array.
+         * <p>Array of CMK list</p>
          * @type {Array.<Key> || null}
          */
         this.Keys = null;
 
         /**
-         * Total number of CMKs
+         * <p>Total number of CMKs</p>
          * @type {number || null}
          */
         this.TotalCount = null;
@@ -2539,13 +2538,13 @@ class TagFilter extends  AbstractModel {
         super();
 
         /**
-         * Tag key
+         * <p>Tag key.</p>
          * @type {string || null}
          */
         this.TagKey = null;
 
         /**
-         * Tag value
+         * <p>Tag value.</p>
          * @type {Array.<string> || null}
          */
         this.TagValue = null;
@@ -2898,7 +2897,7 @@ class VerifyByAsymmetricKeyRequest extends  AbstractModel {
         this.Message = null;
 
         /**
-         * <p>Signature algorithm. Supported algorithms: SM2DSA, ECC_P256_R1, ECDSA384_SHA384, RSA_PSS_SHA_256, RSA_PKCS1_SHA_256, RSA_PSS_SHA_384, RSA_PKCS1_SHA_384, RSA_PSS_SHA_512, RSA_PKCS1_SHA_512, etc. For more supported algorithms, query them through the ListAlgorithms API.</p>
+         * <p>Signature algorithm. Supported algorithms: SM2DSA, ECC_P256_R1, ECDSA384_SHA384, RSA_PSS_SHA_256, RSA_PKCS1_SHA_256, RSA_PSS_SHA_384, RSA_PKCS1_SHA_384, RSA_PSS_SHA_512, RSA_PKCS1_SHA_512, ECC_SECG_P256K1, ECC_NIST_P521, ED25519, ML_DSA_SHAKE_256 (ML-DSA signature algorithm), and more. For more supported algorithms, call the ListAlgorithms API.</p>
          * @type {string || null}
          */
         this.Algorithm = null;
@@ -2964,44 +2963,43 @@ class ImportDataKeyRequest extends  AbstractModel {
         super();
 
         /**
-         * Name of the data key.
+         * <p>Name of the data key</p>
          * @type {string || null}
          */
         this.DataKeyName = null;
 
         /**
-         * If the imported key is plaintext data key, it is the base64 plaintext data key after conversion. if the imported key is ciphertext data key, it is the ciphertext data key generated by the KMS GenerateDataKey interface.
+         * <p>If a plaintext data key is imported, this parameter is the Base64-converted plaintext data key. If a ciphertext data key is imported, this parameter is the ciphertext data key generated by the KMS GenerateDataKey API.</p>
          * @type {string || null}
          */
         this.ImportKeyMaterial = null;
 
         /**
-         * 1: ciphertext import (data key generated by KMS api) 2: plaintext import.
+         * <p>1: Ciphertext import (ciphertext data key generated by the KMS API). 2: Plaintext import.</p>
          * @type {number || null}
          */
         this.ImportType = null;
 
         /**
-         * Describes the data key. maximum 100 bytes.
+         * <p>Description of the data key, up to 100 bytes</p>
          * @type {string || null}
          */
         this.Description = null;
 
         /**
-         * When importing an encrypted data key, no need to input the root key. if the input is provided, validate whether the KeyId matches the one in the ciphertext.
-When importing plaintext data key, KeyId cannot be empty. the data key is encrypted with the specified root key.
+         * <p>When importing a ciphertext data key, you do not need to pass in the root key. If it is passed in, the system checks whether this KeyId is consistent with that in the ciphertext.<br>When importing a plaintext data key, KeyId cannot be empty, and the data key is encrypted with the specified root key.</p>
          * @type {string || null}
          */
         this.KeyId = null;
 
         /**
-         * HSM cluster ID corresponding to the KMS exclusive edition. if HsmClusterId is specified, it indicates the root key is in this cluster and verifies whether KeyId corresponds to HsmClusterId.
+         * <p>HSM cluster ID corresponding to KMS Exclusive Edition. If HsmClusterId is specified, it indicates that the root key is in this cluster, and the system will verify whether KeyId corresponds to HsmClusterId. You can obtain HsmClusterId by calling the API to query the HSM cluster list or view it in the console.</p>
          * @type {string || null}
          */
         this.HsmClusterId = null;
 
         /**
-         * Tag list
+         * <p>Tag list.</p>
          * @type {Array.<Tag> || null}
          */
         this.Tags = null;
@@ -3097,7 +3095,7 @@ class ListKeyDetailRequest extends  AbstractModel {
         this.TagFilters = null;
 
         /**
-         * <p>HSM Cluster ID corresponding to the KMS advanced edition (only applicable to KMS exclusive/managed service instances). When specifying a cluster ID, query the key list within the specified cluster. When specifying default, query the key list of the public cloud shared version. If empty, query all key lists by default, including cluster and non-cluster.</p>
+         * <p>HSM cluster ID corresponding to KMS Advanced Edition (only valid for KMS Exclusive Edition/Managed Edition service instances). If a cluster ID is specified, the key list of the cluster is queried. If "default" is specified, the key list of the public cloud shared edition is queried. If it is empty, all key lists including cluster and non-cluster are queried by default. You can obtain it by calling the API to query the HSM cluster list or view it on the cluster page in the console.</p>
          * @type {string || null}
          */
         this.HsmClusterId = null;
@@ -3318,16 +3316,28 @@ class ExclusiveHSM extends  AbstractModel {
         super();
 
         /**
-         * Dedicated cluster Id.
+         * <p>Dedicated cluster Id</p>
          * @type {string || null}
          */
         this.HsmClusterId = null;
 
         /**
-         * Dedicated cluster name.
+         * <p>Dedicated cluster name</p>
          * @type {string || null}
          */
         this.HsmClusterName = null;
+
+        /**
+         * <p>Usage of the root key</p><p>Unit: count</p>
+         * @type {number || null}
+         */
+        this.CmkUserCount = null;
+
+        /**
+         * <p>Quota of root keys</p><p>Unit: count</p>
+         * @type {number || null}
+         */
+        this.CmkLimit = null;
 
     }
 
@@ -3340,6 +3350,8 @@ class ExclusiveHSM extends  AbstractModel {
         }
         this.HsmClusterId = 'HsmClusterId' in params ? params.HsmClusterId : null;
         this.HsmClusterName = 'HsmClusterName' in params ? params.HsmClusterName : null;
+        this.CmkUserCount = 'CmkUserCount' in params ? params.CmkUserCount : null;
+        this.CmkLimit = 'CmkLimit' in params ? params.CmkLimit : null;
 
     }
 }
@@ -3421,38 +3433,37 @@ class GenerateDataKeyResponse extends  AbstractModel {
         super();
 
         /**
-         * Globally unique CMK ID
+         * <p>Globally unique identifier of the CMK</p>
          * @type {string || null}
          */
         this.KeyId = null;
 
         /**
-         * If `EncryptionPublicKey` is left empty, a Base64-encoded ciphertext will be returned. To get the plaintext, you need to decode the ciphertext first.
-If `EncryptionPublicKey` is specified, this field will return the Base64-encoded ciphertext encrypted with the specified public key. To get the plaintext, you need to decode the ciphertext and upload the corresponding private key.
+         * <p>If EncryptionPublicKey is not provided when calling this API, the value of this field is the Base64-encoded plaintext of the generated data key DataKey. You need to perform Base64 decoding to obtain the plaintext of DataKey.<br>If EncryptionPublicKey is provided when calling this API, the value of this field is the Base64-encoded ciphertext encrypted with the EncryptionPublicKey public key. You need to perform Base64 decoding first, and then use the private key corresponding to the uploaded public key for further decryption to obtain the plaintext of DataKey.</p>
          * @type {string || null}
          */
         this.Plaintext = null;
 
         /**
-         * Ciphertext of the data key, which should be kept by yourself. KMS does not host user data keys. You can call the `Decrypt` API to get the plaintext of the data key from `CiphertextBlob`.
+         * <p>Ciphertext of the encrypted data key DataKey. You need to store the ciphertext yourself, as KMS does not host user data keys. You can obtain the plaintext of DataKey from CiphertextBlob by calling the Decrypt API.</p>
          * @type {string || null}
          */
         this.CiphertextBlob = null;
 
         /**
-         * Globally unique id of the data key, returned when KMS hosting is enabled.
+         * <p>Globally unique identifier of DataKey, returned when KMS hosts the data key.</p>
          * @type {string || null}
          */
         this.DataKeyId = null;
 
         /**
-         * Response code of the Tag operation. 0: success; 1: internal error; 2: business processing error.
+         * <p>Return code of the tag operation. 0: success; 1: internal error; 2: business processing error</p>
          * @type {number || null}
          */
         this.TagCode = null;
 
         /**
-         * Response of the Tag operation.
+         * <p>Return message of the tag operation</p>
          * @type {string || null}
          */
         this.TagMsg = null;
@@ -3589,7 +3600,7 @@ class GetDataKeyPlaintextResponse extends  AbstractModel {
         super();
 
         /**
-         * If EncryptionPublicKey is not provided during the call, the field value is the plaintext encoded in Base64, and the Base64 decoding is required to obtain the plaintext. If EncryptionPublicKey is provided during the call, the field value is the ciphertext asymmetrically encrypted with the EncryptionPublicKey and encoded in Base64. After Base64 decoding, the private key corresponding to the user-uploaded public key is used for further decryption to obtain the plaintext.
+         * <p>If EncryptionPublicKey is not provided when calling this API, the value of this field is Base64-encoded plaintext. You need to perform Base64 decoding to obtain the plaintext. If EncryptionPublicKey is provided when calling this API, the value of this field is the Base64-encoded ciphertext encrypted with the EncryptionPublicKey public key. You need to perform Base64 decoding first, and then use the private key corresponding to the uploaded public key for further decryption to obtain the plaintext.</p>
          * @type {string || null}
          */
         this.Plaintext = null;
@@ -3760,19 +3771,19 @@ class GetParametersForImportRequest extends  AbstractModel {
         super();
 
         /**
-         * Unique ID of a CMK. The CMK for which to get the key parameters must be of the `EXTERNAL` type, i.e., Type = 2 when the CMK is created by the `CreateKey` API.
+         * <p>Unique identifier of the CMK. The CMK for which key parameters are obtained must be of the EXTERNAL type, that is, a CMK with Type=2 specified when calling CreateKey.</p>
          * @type {string || null}
          */
         this.KeyId = null;
 
         /**
-         * Specifies the algorithm for key material encryption. Currently, `RSAES_PKCS1_V1_5`, `RSAES_OAEP_SHA_1`, and `RSAES_OAEP_SHA_256` are supported.
+         * <p>Specifies the algorithm for encrypting key material. Currently supported algorithms: RSAES_PKCS1_V1_5, RSAES_OAEP_SHA_1, and RSAES_OAEP_SHA_256</p>
          * @type {string || null}
          */
         this.WrappingAlgorithm = null;
 
         /**
-         * Specifies the type of wrapping key. Currently, only `RSA_2048` is supported.
+         * <p>Specifies the type of the key material to encrypt. Currently, only RSA_2048 is supported.</p>
          * @type {string || null}
          */
         this.WrappingKeySpec = null;
@@ -3991,19 +4002,19 @@ class GetDataKeyPlaintextRequest extends  AbstractModel {
         super();
 
         /**
-         * Unique id of a data key.
+         * <p>Unique identifier of the data key</p>
          * @type {string || null}
          */
         this.DataKeyId = null;
 
         /**
-         * PEM formatted public key string, supporting RSA2048 and SM2 public keys, and used to encrypt the plaintext value in the returned data. If it is empty, plaintext value will not be encrypted.
+         * <p>Public key string in PEM format. RSA2048 and SM2 public keys are supported. It is used to encrypt the Plaintext value in the returned data. If this parameter is left empty, the Plaintext value will not be encrypted.</p>
          * @type {string || null}
          */
         this.EncryptionPublicKey = null;
 
         /**
-         * Asymmetric encryption algorithm, used in conjunction with EncryptionPublicKey to encrypt the returned data. It currently supports SM2 (returns ciphertext in C1C3C2 format), SM2_C1C3C2_ASN1 (returns ciphertext in C1C3C2 ASN1 format), RSAES_PKCS1_V1_5, RSAES_OAEP_SHA_1, and RSAES_OAEP_SHA_256. If it is empty, the default value SM2 is used.
+         * <p>Asymmetric encryption algorithm, used together with EncryptionPublicKey to encrypt the returned data. Currently supported algorithms: SM2 (returns ciphertext in C1C3C2 format), SM2_C1C3C2_ASN1 (returns ciphertext in C1C3C2 ASN1 format), RSAES_PKCS1_V1_5, RSAES_OAEP_SHA_1, and RSAES_OAEP_SHA_256. If this parameter is left empty, SM2 is used by default.</p>
          * @type {string || null}
          */
         this.EncryptionAlgorithm = null;
@@ -4073,7 +4084,7 @@ class DeleteImportedKeyMaterialRequest extends  AbstractModel {
         super();
 
         /**
-         * Specifies the EXTERNAL CMK for which to delete the key material.
+         * <p>Specifies the EXTERNAL CMK whose key material is to be deleted. You can obtain the CMK by calling the key list API or viewing it in the CMK list in the console.</p>
          * @type {string || null}
          */
         this.KeyId = null;
@@ -4129,25 +4140,25 @@ class ImportDataKeyResponse extends  AbstractModel {
         super();
 
         /**
-         * Globally unique CMK id.
+         * <p>Globally unique identifier of the CMK</p>
          * @type {string || null}
          */
         this.KeyId = null;
 
         /**
-         * Globally unique id of DataKey. no. show on portal/domestic and international sites.
+         * <p>Globally unique identifier of DataKey</p>
          * @type {string || null}
          */
         this.DataKeyId = null;
 
         /**
-         * Response code of the Tag operation. 0: success; 1: internal error; 2: business processing error.
+         * <p>Return code of the tag operation. 0: success; 1: internal error; 2: business processing error</p>
          * @type {number || null}
          */
         this.TagCode = null;
 
         /**
-         * Response of the Tag operation.
+         * <p>Return message of the tag operation</p>
          * @type {string || null}
          */
         this.TagMsg = null;
@@ -4335,6 +4346,12 @@ class GetServiceStatusResponse extends  AbstractModel {
         this.MultiAccountUsedCount = null;
 
         /**
+         * <p>Number of expansion packages for the root key</p><p>Unit: count</p>
+         * @type {number || null}
+         */
+        this.CmkExtPackCount = null;
+
+        /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
          * @type {string || null}
          */
@@ -4398,6 +4415,7 @@ class GetServiceStatusResponse extends  AbstractModel {
         this.ResourceRegion = 'ResourceRegion' in params ? params.ResourceRegion : null;
         this.MultiAccountLimit = 'MultiAccountLimit' in params ? params.MultiAccountLimit : null;
         this.MultiAccountUsedCount = 'MultiAccountUsedCount' in params ? params.MultiAccountUsedCount : null;
+        this.CmkExtPackCount = 'CmkExtPackCount' in params ? params.CmkExtPackCount : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -4412,13 +4430,13 @@ class DeviceFingerprint extends  AbstractModel {
         super();
 
         /**
-         * Fingerprint information collected by device fingerprint collector. Its format must be in the following regular expression: ^[0-9a-f]{8}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{16}$
+         * <p>Fingerprint information, collected by the device fingerprint collection tool. The format must meet the regular expression: ^[0-9a-f]{8}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{16}$</p>
          * @type {string || null}
          */
         this.Identity = null;
 
         /**
-         * Description information, such as IP and device name, with a maximum of 1024 bytes.
+         * <p>Description, such as IP and device name. A maximum of 1,024 bytes.</p>
          * @type {string || null}
          */
         this.Description = null;
@@ -4559,25 +4577,25 @@ class ListDataKeysRequest extends  AbstractModel {
         super();
 
         /**
-         * Meaning matches the Offset in SQL queries, indicates the retrieval starts from the Offset-th element in a sequentially arranged array, defaults to 0.
+         * <p>Same meaning as Offset in SQL queries. Indicates that this retrieval starts from the Offset-th element of the array arranged in a certain order. The default value is 0.</p>
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * Specifies the maximum number of elements to retrieve, same as the Limit in SQL queries. default value is 10. maximum value is 200.
+         * <p>Same meaning as Limit in SQL queries. Indicates that a maximum of Limit elements are obtained this time. The default value is 10, and the maximum value is 200.</p>
          * @type {number || null}
          */
         this.Limit = null;
 
         /**
-         * Filter criteria based on the creator role. default 0 means data key created by oneself, 1 means data key automatically created by other cloud services.
+         * <p>Filter by creator role. The default value 0 indicates data keys created by the user, and 1 indicates data keys automatically created by other authorized cloud products.</p>
          * @type {number || null}
          */
         this.Role = null;
 
         /**
-         * HSM cluster ID corresponding to KMS advanced edition (only applicable to KMS exclusive/managed service instance).
+         * <p>HSM cluster ID corresponding to KMS Advanced Edition (valid only for KMS Exclusive/Managed service instances). You can obtain it by calling the API to query the HSM cluster list or view it on the cluster page in the console.</p>
          * @type {string || null}
          */
         this.HsmClusterId = null;
@@ -4678,7 +4696,7 @@ class ListDataKeyDetailRequest extends  AbstractModel {
         this.Origin = null;
 
         /**
-         * <p>HSM Cluster ID corresponding to the KMS advanced edition. When specifying a cluster ID, query the key list within the specified cluster. When specifying default, query the key list of the public cloud shared version. If empty, query all key lists by default, including cluster and non-cluster.</p>
+         * <p>HSM cluster ID corresponding to KMS Advanced Edition. If a cluster ID is specified, the key list of the cluster is queried. If "default" is specified, the key list of the public cloud shared edition is queried. If it is empty, all key lists including cluster and non-cluster are queried by default. You can obtain it by calling the API to query the HSM cluster list or view it on the cluster page in the console.</p>
          * @type {string || null}
          */
         this.HsmClusterId = null;
@@ -4827,25 +4845,25 @@ class ListKeysRequest extends  AbstractModel {
         super();
 
         /**
-         * This parameter has the same meaning of the `Offset` in an SQL query, indicating that this acquisition starts from the "No. Offset value" element of the array arranged in a certain order. The default value is 0
+         * <p>Same meaning as Offset in SQL queries. Indicates that this retrieval starts from the Offset-th element of the array arranged in a certain order. The default value is 0.</p>
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * This parameter has the same meaning of the `Limit` in an SQL query, indicating that up to `Limit` value elements can be obtained in this request. The default value is 10 and the maximum value is 200
+         * <p>Same meaning as Limit in SQL queries. Indicates that a maximum of Limit elements are obtained this time. The default value is 10, and the maximum value is 200.</p>
          * @type {number || null}
          */
         this.Limit = null;
 
         /**
-         * Filter by creator role. 0 (default value): the CMK is created by the user; 1: the CMK is created automatically by an authorized Tencent Cloud service
+         * <p>Filter by creator role. The default value 0 indicates CMKs created by the user, and 1 indicates CMKs automatically created by other authorized cloud products.</p>
          * @type {number || null}
          */
         this.Role = null;
 
         /**
-         * ID of the HSM cluster. This field is only valid for Exclusive and Managed KMS instances.
+         * <p>HSM cluster ID corresponding to KMS Advanced Edition (valid only for KMS Exclusive/Managed service instances). You can obtain it by calling the API to query the HSM cluster list or view it on the cluster page in the console.</p>
          * @type {string || null}
          */
         this.HsmClusterId = null;
@@ -4876,7 +4894,7 @@ class DescribeWhiteBoxDecryptKeyRequest extends  AbstractModel {
         super();
 
         /**
-         * Globally unique white-box key ID
+         * <p>Globally unique identifier of the white-box key</p>
          * @type {string || null}
          */
         this.KeyId = null;
@@ -5233,25 +5251,25 @@ class DecryptRequest extends  AbstractModel {
         super();
 
         /**
-         * The ciphertext data to be decrypted.
+         * <p>Ciphertext data to be decrypted</p>
          * @type {string || null}
          */
         this.CiphertextBlob = null;
 
         /**
-         * JSON string of key-value pair. If this parameter is specified for `Encrypt`, the same parameter needs to be provided when the `Decrypt` API is called. The maximum length is 1,024 bytes.
+         * <p>json string of key/value pairs. If this parameter is specified in Encrypt, the same parameter must be provided when calling the Decrypt API. A maximum of 1,024 characters is supported.</p>
          * @type {string || null}
          */
         this.EncryptionContext = null;
 
         /**
-         * PEM-encoded public key (2048-bit RSA/SM2 key), which can be used to encrypt the `Plaintext` returned. If this field is left empty, the `Plaintext` will not be encrypted.
+         * <p>Public key string in PEM format. RSA2048, RSA3072, RSA4096, and SM2 public keys are supported. It is used to encrypt the Plaintext value in the returned data. If this parameter is left empty, the Plaintext value will not be encrypted.</p>
          * @type {string || null}
          */
         this.EncryptionPublicKey = null;
 
         /**
-         * Asymmetric encryption algorithm. Valid values: `SM2` (C1C3C2 ciphertext is returned), `SM2_C1C3C2_ASN1` (C1C3C2 ASN1 ciphertext is returned), `RSAES_PKCS1_V1_5`, `RSAES_OAEP_SHA_1`, and `RSAES_OAEP_SHA_256`. This field is used in combination with `EncryptionPublicKey` for encryption. If it is left empty, an SM2 public key will be used by default.
+         * <p>Asymmetric encryption algorithm, used together with EncryptionPublicKey to encrypt the returned data. Currently supported algorithms: SM2 (returns ciphertext in C1C3C2 format), SM2_C1C3C2_ASN1 (returns ciphertext in C1C3C2 ASN1 format), RSAES_PKCS1_V1_5, RSAES_OAEP_SHA_1, and RSAES_OAEP_SHA_256. If this parameter is left empty, SM2 is used by default.</p>
          * @type {string || null}
          */
         this.EncryptionAlgorithm = null;
@@ -5723,7 +5741,7 @@ class SignByAsymmetricKeyRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Signature algorithm. Supported algorithms: SM2DSA, ECC_P256_R1, ECDSA384_SHA384, RSA_PSS_SHA_256, RSA_PKCS1_SHA_256, RSA_PSS_SHA_384, RSA_PKCS1_SHA_384, RSA_PSS_SHA_512, RSA_PKCS1_SHA_512, etc. For more supported algorithms, query them through the ListAlgorithms API.</p>
+         * <p>Signature algorithm. Supported algorithms: SM2DSA, ECC_P256_R1, ECDSA384_SHA384, RSA_PSS_SHA_256, RSA_PKCS1_SHA_256, RSA_PSS_SHA_384, RSA_PKCS1_SHA_384, RSA_PSS_SHA_512, RSA_PKCS1_SHA_512, ECC_SECG_P256K1, ECC_NIST_P521, ED25519, ML_DSA_SHAKE_256 (signature verification algorithm for ML-DSA), and more. For more supported algorithms, call the ListAlgorithms API.</p>
          * @type {string || null}
          */
         this.Algorithm = null;
@@ -5741,7 +5759,7 @@ class SignByAsymmetricKeyRequest extends  AbstractModel {
         this.KeyId = null;
 
         /**
-         * <p>Message type: RAW or DIGEST. If not specified, RAW is used by default, indicating the message original text.</p>
+         * <p>Message type: RAW, DIGEST, EXTERNAL_MU. EXTERNAL_MU is a 64-byte external μ signature. The calculation method of EXTERNAL_MU is as follows:<br>M′ = 0x00 || 0x00 || M<br>μ = SHAKE256(SHAKE256(pk_raw, 64) || 0x00 || 0x00 || M, 64) </p><p>The two zero bytes represent the domain separator and the length of the empty context respectively. M is the message bytes. pk_raw is the pkEncode(ρ, t1) output of FIPS 204, that is, the complete 32-byte ρ concatenated with the canonical packed encoding of all t1 polynomials. It is the complete raw public key bytes extracted from the SPKI. || represents byte concatenation, and SHAKE256(X, 64) means outputting 64 bytes. If not passed, the default is RAW, indicating the original message.</p>
          * @type {string || null}
          */
         this.MessageType = null;
@@ -6296,19 +6314,19 @@ class GetPublicKeyResponse extends  AbstractModel {
         super();
 
         /**
-         * Unique CMK ID.
+         * <p>Unique identifier of the CMK.</p>
          * @type {string || null}
          */
         this.KeyId = null;
 
         /**
-         * Base64-encoded public key content.
+         * <p>Base64-encoded public key content.</p>
          * @type {string || null}
          */
         this.PublicKey = null;
 
         /**
-         * Public key content in PEM format.
+         * <p>Public key content in PEM format.</p>
          * @type {string || null}
          */
         this.PublicKeyPem = null;
@@ -6415,7 +6433,7 @@ class DescribeWhiteBoxDecryptKeyResponse extends  AbstractModel {
         super();
 
         /**
-         * Base64-encoded white-box decryption key
+         * <p>White-box decryption key, Base64-encoded</p>
          * @type {string || null}
          */
         this.DecryptKey = null;

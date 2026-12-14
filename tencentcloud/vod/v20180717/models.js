@@ -372,25 +372,25 @@ class CreateAigcVideoRedrawTaskRequest extends  AbstractModel {
         super();
 
         /**
-         * <p><b>Video-on-demand (VOD) <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate on-demand services from December 25, 2023, this field must be filled in as the app ID when accessing resources in on-demand applications (whether default or newly created).</b></p>
+         * <p><b>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activated VOD after December 25, 2023, this field must be set to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>
          * @type {number || null}
          */
         this.SubAppId = null;
 
         /**
-         * <p>File information of the input video for the AIGC video conversion task. The input video duration must be less than 90 seconds, and the size must be within 2 GB.</p>
+         * <p>Input video file information of the AIGC video stylization task. The input video must be shorter than 90 seconds and smaller than 2 GB.</p>
          * @type {AigcVideoRedrawTaskInputFileInfo || null}
          */
         this.FileInfo = null;
 
         /**
-         * <p>AIGC video redrawing task parameter information.</p>
+         * <p>Parameter information of the AIGC video stylization task.</p>
          * @type {AigcVideoRedrawTaskInfo || null}
          */
         this.TaskInfo = null;
 
         /**
-         * <p>Configuration of the output media file for an AIGC video conversion task.</p>
+         * <p>Output media file configuration of the AIGC video stylization task.</p>
          * @type {AigcVideoRedrawOutputConfig || null}
          */
         this.OutputConfig = null;
@@ -402,19 +402,19 @@ class CreateAigcVideoRedrawTaskRequest extends  AbstractModel {
         this.SessionId = null;
 
         /**
-         * <p>Source context. This is used to pass user request information. The audio and video quality revival complete callback returns the value of this field. The maximum length is 1000 characters.</p>
+         * <p>Source context, used to pass through user request information. The value of this field will be returned in the audio/video remastering completion callback. Maximum length: 1,000 characters.</p>
          * @type {string || null}
          */
         this.SessionContext = null;
 
         /**
-         * <p>Task priority. The higher the value, the higher the priority. The value range is from -10 to 10. If this is not specified, the default value is 0.</p>
+         * <p>Task priority. A larger value indicates a higher priority. The value range is -10 to 10. If not specified, the default value is 0.</p>
          * @type {number || null}
          */
         this.TasksPriority = null;
 
         /**
-         * <p>Reserved field, used for special purpose.</p>
+         * <p>Reserved field for special use.</p>
          * @type {string || null}
          */
         this.ExtInfo = null;
@@ -551,15 +551,15 @@ class SnapshotByTimeOffset2017 extends  AbstractModel {
         super();
 
         /**
-         * Error code.
-<li>0: success;</li>
-<li>Other value: failure.</li>
+         * Error code
+<li>0: Success;</li>
+<li>Other values: Failure.</li>
          * @type {number || null}
          */
         this.ErrCode = null;
 
         /**
-         * Screenshot time, in ms.
+         * The specific time point of the screenshot, in milliseconds.
          * @type {number || null}
          */
         this.TimeOffset = null;
@@ -3306,13 +3306,13 @@ class CreateAigcAdvancedCustomElementRequest extends  AbstractModel {
         this.ElementVoiceId = null;
 
         /**
-         * <p>Entity reference video, used to set the entity and its details via video.</p><ul><li>videos with audio can be uploaded. If the video contains voice, it triggers timbre customization (customize + add to timbre library + bind with entity).</li><li>The current parameter is required when referencing a video, and invalid when referencing an image.</li><li>Carried in key:value format, as follows:<br><pre><code>{  "refer_videos":[    {      "video_url":"video_url_1"    }  ]}</code></pre>● video format supports only MP4/MOV<br>● Only 1080p videos with duration between 3s and 8s and an aspect ratio of 16:9 or 9:16 are supported<br>● Up to 1 video can be uploaded, with a video size no more than 200MB<br>● The video_url parameter value cannot be empty</li></ul>
+         * <p>Entity reference video, used to set the entity and its details via video.</p><ul><li>videos with audio can be uploaded. If the video contains voice, it triggers timbre customization (customize + add to timbre library + bind with entity).</li><li>The current parameter is required when referencing a video, and invalid when referencing an image.</li><li>Carried in key:value format, as follows:<br><pre><code>{  "refer_videos":[    {      "video_url":"video_url_1"    }  ]}</code></pre> video format supports only MP4/MOV<br> Only 1080p videos with duration between 3s and 8s and an aspect ratio of 16:9 or 9:16 are supported<br> Up to 1 video can be uploaded, with a video size no more than 200MB<br> The video_url parameter value cannot be empty</li></ul>
          * @type {string || null}
          */
         this.ElementVideoList = null;
 
         /**
-         * <p>Subject reference image. You can set the subject and its details through multiple images.</p><ul><li>Including a front reference image and other angle or close-up reference images, where:<ul><li>At least 1 front reference image is required, defined by the frontal_image parameter.</li><li>1–3 other reference images are required. They must have differences from the front reference image and are defined by the image_url parameter.</li></ul></li><li>Carried in key:value format as follows:<br><pre><code>{  "frontal_image":"image_url_0",  "refer_images":[    {      "image_url":"image_url_1"    },    {      "image_url":"image_url_2"    },    {      "image_url":"image_url_3"    }  ]}</code></pre></li></ul>
+         * <p>Subject reference image. You can set the subject and its details through multiple images.</p><ul><li>Including a front reference image and other angle or close-up reference images, where:<ul><li>At least 1 front reference image is required, defined by the frontal_image parameter.</li><li>1-3 other reference images are required. They must have differences from the front reference image and are defined by the image_url parameter.</li></ul></li><li>Carried in key:value format as follows:<br><pre><code>{  "frontal_image":"image_url_0",  "refer_images":[    {      "image_url":"image_url_1"    },    {      "image_url":"image_url_2"    },    {      "image_url":"image_url_3"    }  ]}</code></pre></li></ul>
          * @type {string || null}
          */
         this.ElementImageList = null;
@@ -4016,7 +4016,7 @@ class MPSEmbedSubtitleTemplate extends  AbstractModel {
 }
 
 /**
- * Video image sprite task. This structure is only used for tasks initiated by the 2017 capture CSS sprites API.
+ * Video sprite capture task. This structure is only used for tasks initiated by the 2017 version of the sprite capture API.
  * @class
  */
 class CreateImageSpriteTask2017 extends  AbstractModel {
@@ -4024,13 +4024,13 @@ class CreateImageSpriteTask2017 extends  AbstractModel {
         super();
 
         /**
-         * <p>Screenshot image sprite task ID.</p>
+         * <p>Sprite capture task ID.</p>
          * @type {string || null}
          */
         this.TaskId = null;
 
         /**
-         * <p>Error code</p><li>0: Successful;</li><li>Other values: Failed.</li>
+         * <p>Error code</p><li>0: Success;</li><li>Other values: Failure.</li>
          * @type {number || null}
          */
         this.ErrCode = null;
@@ -4042,31 +4042,31 @@ class CreateImageSpriteTask2017 extends  AbstractModel {
         this.Message = null;
 
         /**
-         * <p>Capture the file ID of CSS sprites.</p>
+         * <p>Sprite capture file ID.</p>
          * @type {string || null}
          */
         this.FileId = null;
 
         /**
-         * <p>Image sprite specification. See <a href="https://www.tencentcloud.com/document/product/266/33480?from_cn_redirect=1#.E9.9B.AA.E7.A2.A7.E5.9B.BE.E6.A8.A1.E6.9D.BF">image sprite screenshot template</a>.</p>
+         * <p>Sprite specification. See <a href="https://www.tencentcloud.com/document/product/266/33480?from_cn_redirect=1#.E9.9B.AA.E7.A2.A7.E5.9B.BE.E6.A8.A1.E6.9D.BF">sprite capture template</a>.</p>
          * @type {number || null}
          */
         this.Definition = null;
 
         /**
-         * <p>Total number of small images in the sprite sheet.</p>
+         * <p>Total number of sprite sub-images.</p>
          * @type {number || null}
          */
         this.TotalCount = null;
 
         /**
-         * <p>Capture the domain names or IP addresses output by CSS sprites.</p>
+         * <p>Address of the sprite capture output.</p>
          * @type {Array.<string> || null}
          */
         this.ImageSpriteUrlSet = null;
 
         /**
-         * <p>Sprite sheet sub-image position and temporal relationship WebVtt file address.</p>
+         * <p>Address of the WebVtt file that describes the relationship between sprite sub-image positions and time.</p>
          * @type {string || null}
          */
         this.WebVttUrl = null;
@@ -4918,6 +4918,58 @@ class QualityEnhanceTask extends  AbstractModel {
         }
         this.SessionId = 'SessionId' in params ? params.SessionId : null;
         this.SessionContext = 'SessionContext' in params ? params.SessionContext : null;
+
+    }
+}
+
+/**
+ * Mini Program Audio and Video review overview meta information
+ * @class
+ */
+class MediaMiniProgramReviewElem extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Audio and video moderation type. 
+<li>Porn: The visual involves offensive content,</li>
+<li>Porn.Ocr: The text involves offensive content,</li>
+<li>Porn.Asr: Sound involves offensive content,</li>
+<li>Terrorism: The visual involves unsafe information,</li>
+<li>Political: The visual involves inappropriate information,</li>
+<li>Political.Ocr: The text involves inappropriate information,</li>
+<li>Political.Asr: The sound involves inappropriate information.</li>
+         * @type {string || null}
+         */
+        this.Type = null;
+
+        /**
+         * Audio/video moderation feedback.
+<li>pass: confirm normal,</li>
+<li>block: confirmed violation,</li>
+<li>review: suspected violation.</li>
+         * @type {string || null}
+         */
+        this.Suggestion = null;
+
+        /**
+         * Confidence of the audio/video moderation result. Value range: 0-100.
+         * @type {number || null}
+         */
+        this.Confidence = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Type = 'Type' in params ? params.Type : null;
+        this.Suggestion = 'Suggestion' in params ? params.Suggestion : null;
+        this.Confidence = 'Confidence' in params ? params.Confidence : null;
 
     }
 }
@@ -6242,7 +6294,7 @@ class AudioTransform extends  AbstractModel {
 }
 
 /**
- * Video transcoding task information. This structure is only used for tasks initiated via the 2017 video transcoding API.
+ * Video transcoding task information. This structure is only used for tasks initiated by the 2017 API version.
  * @class
  */
 class TranscodeTask2017 extends  AbstractModel {
@@ -6256,9 +6308,9 @@ class TranscodeTask2017 extends  AbstractModel {
         this.TaskId = null;
 
         /**
-         * Error code.
-<li>0: success;</li>
-<li>Other value: failure.</li>
+         * Error code
+<li>0: Success;</li>
+<li>Other values: Failure.</li>
          * @type {number || null}
          */
         this.ErrCode = null;
@@ -6270,7 +6322,7 @@ class TranscodeTask2017 extends  AbstractModel {
         this.Message = null;
 
         /**
-         * Transcoded file ID.
+         * ID of the transcoded file.
          * @type {string || null}
          */
         this.FileId = null;
@@ -6288,7 +6340,7 @@ class TranscodeTask2017 extends  AbstractModel {
         this.Duration = null;
 
         /**
-         * Address of a cover.
+         * Cover URL.
          * @type {string || null}
          */
         this.CoverUrl = null;
@@ -6941,6 +6993,12 @@ class CloneVoiceSyncRequest extends  AbstractModel {
         this.SubAppId = null;
 
         /**
+         * <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li>MiniMax</li><li>ElevenLabs</li></ul>
+         * @type {string || null}
+         */
+        this.ModelName = null;
+
+        /**
          * <p>Base64-encoded audio for cloning.</p>
          * @type {string || null}
          */
@@ -6980,6 +7038,7 @@ class CloneVoiceSyncRequest extends  AbstractModel {
             return;
         }
         this.SubAppId = 'SubAppId' in params ? params.SubAppId : null;
+        this.ModelName = 'ModelName' in params ? params.ModelName : null;
         this.AudioData = 'AudioData' in params ? params.AudioData : null;
         this.AudioUrl = 'AudioUrl' in params ? params.AudioUrl : null;
         this.AudioFileId = 'AudioFileId' in params ? params.AudioFileId : null;
@@ -11026,7 +11085,7 @@ class AigcUsageDataItem extends  AbstractModel {
 }
 
 /**
- * For description of the returned file result in an MPS video processing task.
+ * Describes the returned file result of an MPS video processing task.
  * @class
  */
 class MPSOutputFile extends  AbstractModel {
@@ -11034,25 +11093,19 @@ class MPSOutputFile extends  AbstractModel {
         super();
 
         /**
-         * File type. Used to identify the specific return file in the execution results of MPS video processing tasks.
-Parameter Value: <li>AiAnalysis.DeLogo.Video: video file generated after erasure in an intelligent erasure task, stored in the original file type by default;</li><li>AiAnalysis.DeLogo.OriginSubtitle: subtitle file extracted from video in an intelligent erasure task;</li><li>AiAnalysis.DeLogo.TranslateSubtitle: translation file of the subtitle extracted from video in an intelligent erasure task.</li><li>MediaProcess.Transcode.Video: enhanced audio/video file in an audio and video enhancement task, stored as a transcoded file type by default.</li>
-<li>AiAnalysis.HorizontalToVerticalTask.Video: Video file generated in a horizontal to vertical task. It is stored as an intelligent media type by default.</li>
-<li>AiAnalysis.VideoRemakeTaskk.Video: Video file generated in the intelligent deduplication task, stored as an intelligent media type by default.</li>
-<li>AiAnalysis.SegmentTask.Video: Video file generated in the intelligent splitting task, stored as an intelligent media type by default.</li>
-<li>SmartErase.Video: Video file generated in the intelligent erasure task, stored as an intelligent media type by default.</li>
-
+         * <p>File type, used to identify the specific returned file in the MPS video processing task execution result.<br>Valid values:<li>AiAnalysis.DeLogo.Video: Video file generated in the smart erasure task, stored in the original file type by default;</li><li>AiAnalysis.DeLogo.OriginSubtitle: Subtitle file extracted from frames in the smart erasure task;</li><li>AiAnalysis.DeLogo.TranslateSubtitle: Translated subtitle file extracted from frames in the smart erasure task.</li><li>MediaProcess.Transcode.Video: Enhanced audio/video file in the audio/video enhancement task, stored in the transcoded file type by default.</li></p><li>AiAnalysis.HorizontalToVerticalTask.Video: Video file generated in the horizontal-to-vertical task, stored in the smart media file type by default.</li><li>AiAnalysis.VideoRemakeTask.Video: Video file generated in the smart deduplication task, stored in the smart media file type by default.</li><li>AiAnalysis.SegmentTask.Video: Video file generated in the smart segmentation task, stored in the smart media file type by default.</li><li>SmartErase.Video: Video file generated in the smart erasure task, stored in the smart media file type by default.</li>
          * @type {string || null}
          */
         this.FileType = null;
 
         /**
-         * Storage format. Used to represent the storage format of the result file. Valid values: <li> Permanent: retained permanently;</li><li> Temporary: temporary storage.</li>
+         * Storage type, indicating the storage type of the result file. Valid values:<li>Permanent: Permanent storage;</li><li>Temporary: Temporary storage.</li>
          * @type {string || null}
          */
         this.StorageMode = null;
 
         /**
-         * Media file ID. Valid when `Type` is `Permanent`. It indicates that the result file is stored as a media asset on the VOD platform, and the field value is the `FileId` of the media asset.
+         * Media file ID, valid when Type is Permanent, indicating that the result file is stored as a video asset in the VOD platform. The field value is the FileId of the video asset.
          * @type {string || null}
          */
         this.FileId = null;
@@ -11064,13 +11117,13 @@ Parameter Value: <li>AiAnalysis.DeLogo.Video: video file generated after erasure
         this.Url = null;
 
         /**
-         * Transcoding specification ID. Valid when FileType is equal to MediaProcess.Transcode.Video. A value of 0 represents the original file.
+         * Transcoding specification ID, valid when FileType is MediaProcess.Transcode.Video. A value of 0 indicates the original file. 
          * @type {string || null}
          */
         this.Definition = null;
 
         /**
-         * Expiration time. Valid when StorageMode is Temporary. It indicates the expiration time of the Url in seconds.
+         * Expiration time, valid when StorageMode is Temporary, indicating the expiration time of the Url, in seconds.
          * @type {number || null}
          */
         this.ExpiredTime = null;
@@ -11300,7 +11353,7 @@ class RemoveWatermarkTask extends  AbstractModel {
 }
 
 /**
- * Audio/Video processing task information
+ * Audio/video processing task information
  * @class
  */
 class ProcedureTask extends  AbstractModel {
@@ -11308,51 +11361,51 @@ class ProcedureTask extends  AbstractModel {
         super();
 
         /**
-         * Media processing task ID.
+         * Audio/video processing task ID.
          * @type {string || null}
          */
         this.TaskId = null;
 
         /**
          * Task flow status. Valid values:
-<li>PROCESSING: Processing;</li>
+<li>PROCESSING: processing;</li>
 <li>FINISH: completed</li>
          * @type {string || null}
          */
         this.Status = null;
 
         /**
-         * Deprecated. Please use the ErrCode of each specific task.
+         * Deprecated. Use ErrCode of each specific task instead.
          * @type {number || null}
          */
         this.ErrCode = null;
 
         /**
-         * Deprecated. Please use the Message of each specific task.
+         * Deprecated. Use Message of each specific task instead.
          * @type {string || null}
          */
         this.Message = null;
 
         /**
          * Media file ID
-<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field represents the FileId of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
-<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field represents the Id of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
+<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field indicates the FileId of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
+<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field indicates the Id of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
          * @type {string || null}
          */
         this.FileId = null;
 
         /**
          * Media file name
-<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field represents BasicInfo.Name of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
-<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field represents the Name of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
+<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field indicates the BasicInfo.Name of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
+<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field indicates the Name of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
          * @type {string || null}
          */
         this.FileName = null;
 
         /**
-         * Media file address
-<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field represents BasicInfo.MediaUrl of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
-<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field represents the Url of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
+         * Media file URL
+<li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field indicates the BasicInfo.MediaUrl of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
+<li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field indicates the Url of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
          * @type {string || null}
          */
         this.FileUrl = null;
@@ -11364,25 +11417,25 @@ class ProcedureTask extends  AbstractModel {
         this.MetaData = null;
 
         /**
-         * Execution status and results of the audio/video processing task.
+         * Execution status and result of the audio/video processing task.
          * @type {Array.<MediaProcessTaskResult> || null}
          */
         this.MediaProcessResultSet = null;
 
         /**
-         * Execution status and results of a video moderation task.
+         * Execution status and result of the audio/video moderation task.
          * @type {Array.<AiContentReviewResult> || null}
          */
         this.AiContentReviewResultSet = null;
 
         /**
-         * Execution status and results of an audio/video content analysis task.
+         * Execution status and result of the audio/video content analysis task.
          * @type {Array.<AiAnalysisResult> || null}
          */
         this.AiAnalysisResultSet = null;
 
         /**
-         * Execution status and results of an audio/video content recognition task.
+         * Execution status and result of the audio/video content recognition task.
          * @type {Array.<AiRecognitionResult> || null}
          */
         this.AiRecognitionResultSet = null;
@@ -11394,10 +11447,10 @@ class ProcedureTask extends  AbstractModel {
         this.TasksPriority = null;
 
         /**
-         * Task flow status change notification mode.
-<li>Finish: Initiate an event notification only when all task flows are completed;</li>
-<li>Change: As long as the state of each subtask in the task flow changes, an event notification will be sent;</li>
-<li>None: non-acceptance of the task flow callback.</li>
+         * Notification mode for task flow status changes.
+<li>Finish: An event notification is sent only when the entire task flow is completed;</li>
+<li>Change: An event notification is sent whenever the status of any subtask in the task flow changes;</li>
+<li>None: Do not accept callbacks for this task flow.</li>
          * @type {string || null}
          */
         this.TasksNotifyMode = null;
@@ -11409,21 +11462,21 @@ class ProcedureTask extends  AbstractModel {
         this.SessionContext = null;
 
         /**
-         * An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+         * Deduplication identifier. If a request with the same identifier was made within the last seven days, this request will return an error. The maximum length is 50 characters. An empty or null value indicates that no deduplication is performed.
          * @type {string || null}
          */
         this.SessionId = null;
 
         /**
-         * Operator. Value range:
-<li>System: indicates a system trigger.</li>
+         * Operator. Valid values:
+<li>System: Indicates that the task is triggered by the system.</li>
          * @type {string || null}
          */
         this.Operator = null;
 
         /**
          * Operation type. Valid values:
-<li>TSC: indicates usage of top speed Codec for smart bitrate reduction.</li>
+<li>TSC: Indicates that the top speed codec is used for intelligent bitrate reduction.</li>
          * @type {string || null}
          */
         this.OperationType = null;
@@ -12015,7 +12068,7 @@ class RefreshUrlCacheResponse extends  AbstractModel {
 }
 
 /**
- * Video splicing task information. This structure is only used for tasks initiated via the 2017 video splicing API.
+ * Video splicing task information. This structure is only used for tasks initiated by the 2017 version of the video splicing API.
  * @class
  */
 class ConcatTask2017 extends  AbstractModel {
@@ -12029,7 +12082,7 @@ class ConcatTask2017 extends  AbstractModel {
         this.TaskId = null;
 
         /**
-         * Source file information for video splicing.
+         * Video splicing source file information.
          * @type {Array.<ConcatFileInfo2017> || null}
          */
         this.FileInfoSet = null;
@@ -12313,7 +12366,7 @@ class CreateKnowledgeBaseResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>ID of the knowledge base after successful creation.</p>
+         * <p>ID of the created knowledge base.</p>
          * @type {string || null}
          */
         this.KnowledgeBaseId = null;
@@ -13052,7 +13105,7 @@ class CreateKnowledgeBaseRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Video-on-demand (VOD) <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate VOD services from December 25, 2023, this field must be filled in with the app ID when accessing resources in VOD applications (whether the default application or a newly created application).</p>
+         * <p>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activated VOD on or after December 25, 2023, this field must be set to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</p>
          * @type {number || null}
          */
         this.SubAppId = null;
@@ -13069,6 +13122,18 @@ class CreateKnowledgeBaseRequest extends  AbstractModel {
          */
         this.Description = null;
 
+        /**
+         * <p>Index type of the knowledge base.</p><p>Valid values:</p><ul><li>Semantic: Semantic index</li><li>DNA: DNA index</li></ul><p>Default value: Semantic</p>
+         * @type {string || null}
+         */
+        this.IndexType = null;
+
+        /**
+         * <p>Media types allowed for ingestion.</p><p>Valid values:</p><ul><li>Video: Video</li><li>Image: Image</li></ul><p>Default value: Video</p>
+         * @type {string || null}
+         */
+        this.MediaType = null;
+
     }
 
     /**
@@ -13081,6 +13146,8 @@ class CreateKnowledgeBaseRequest extends  AbstractModel {
         this.SubAppId = 'SubAppId' in params ? params.SubAppId : null;
         this.Name = 'Name' in params ? params.Name : null;
         this.Description = 'Description' in params ? params.Description : null;
+        this.IndexType = 'IndexType' in params ? params.IndexType : null;
+        this.MediaType = 'MediaType' in params ? params.MediaType : null;
 
     }
 }
@@ -14644,40 +14711,36 @@ class AigcAudioTaskInput extends  AbstractModel {
 }
 
 /**
- * Mini Program Audio and Video review overview meta information
+ * 
  * @class
  */
-class MediaMiniProgramReviewElem extends  AbstractModel {
+class AigcModelQuotaWithUsage extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Audio and video moderation type. 
-<li>Porn: The visual involves offensive content,</li>
-<li>Porn.Ocr: The text involves offensive content,</li>
-<li>Porn.Asr: Sound involves offensive content,</li>
-<li>Terrorism: The visual involves unsafe information,</li>
-<li>Political: The visual involves inappropriate information,</li>
-<li>Political.Ocr: The text involves inappropriate information,</li>
-<li>Political.Asr: The sound involves inappropriate information.</li>
+         * 
          * @type {string || null}
          */
-        this.Type = null;
+        this.ModelName = null;
 
         /**
-         * Audio/video moderation feedback.
-<li>pass: confirm normal,</li>
-<li>block: confirmed violation,</li>
-<li>review: suspected violation.</li>
+         * 
          * @type {string || null}
          */
-        this.Suggestion = null;
+        this.ModelVersion = null;
 
         /**
-         * Confidence of the audio/video moderation result. Value range: 0-100.
+         * 
          * @type {number || null}
          */
-        this.Confidence = null;
+        this.QuotaLimit = null;
+
+        /**
+         * 
+         * @type {number || null}
+         */
+        this.Usage = null;
 
     }
 
@@ -14688,9 +14751,10 @@ class MediaMiniProgramReviewElem extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Type = 'Type' in params ? params.Type : null;
-        this.Suggestion = 'Suggestion' in params ? params.Suggestion : null;
-        this.Confidence = 'Confidence' in params ? params.Confidence : null;
+        this.ModelName = 'ModelName' in params ? params.ModelName : null;
+        this.ModelVersion = 'ModelVersion' in params ? params.ModelVersion : null;
+        this.QuotaLimit = 'QuotaLimit' in params ? params.QuotaLimit : null;
+        this.Usage = 'Usage' in params ? params.Usage : null;
 
     }
 }
@@ -15099,7 +15163,7 @@ class EditMediaResponse extends  AbstractModel {
 }
 
 /**
- * Output parameter settings for asynchronous dubbing.
+ * Asynchronous dubbing output parameter settings
  * @class
  */
 class TextToSpeechAsyncOutputOption extends  AbstractModel {
@@ -15107,7 +15171,7 @@ class TextToSpeechAsyncOutputOption extends  AbstractModel {
         super();
 
         /**
-         * <p>Output type of the synthesis result. </p><p>Enumeration values: </p><ul><li>fileId: Generate a new VOD file ID, </li><li>url: Audio URL, valid for 24 hours.</li></ul>
+         * <p>Output type of the composite result</p><p>Valid values:</p><ul><li>fileId: Generate a new VOD fileId</li><li>url: Audio url, valid for 24 hours</li></ul>
          * @type {string || null}
          */
         this.Type = null;
@@ -19631,7 +19695,7 @@ class DeleteCLSTopicResponse extends  AbstractModel {
 }
 
 /**
- * Output media file configuration for scenario-based AIGC video tasks.
+ * Output media file configuration for AIGC scenario-based video generation tasks.
  * @class
  */
 class SceneAigcVideoOutputConfig extends  AbstractModel {
@@ -19639,42 +19703,48 @@ class SceneAigcVideoOutputConfig extends  AbstractModel {
         super();
 
         /**
-         * Storage mode. Valid values: <li>Permanent: retained permanently. The generated image file will be stored in VOD, and the FileId can be obtained from the event notification;</li> <li>Temporary: temporary storage. The generated image file will not be stored in VOD, and a temporary access URL can be obtained from the event notification;</li>
+         * Storage mode. Valid values: <li>Permanent: Permanent storage. The generated image files will be stored in VOD, and the FileId can be obtained in the event notification.</li> <li>Temporary: Temporary storage. The generated image files will not be stored in VOD, and the temporary access URL can be obtained in the event notification.</li>
 Default value: Temporary
          * @type {string || null}
          */
         this.StorageMode = null;
 
         /**
-         * Output filename. It can contain up to 64 characters. By default, the system specifies the filename.
+         * Output file name, up to 64 characters. By default, the system generates the file name.
          * @type {string || null}
          */
         this.MediaName = null;
 
         /**
-         * Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
-<li>Default value: 0, indicate other categories.</li>
+         * Category ID, used for category management of media. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+<li>Default value: 0, which indicates other categories.</li>
          * @type {number || null}
          */
         this.ClassId = null;
 
         /**
-         * Expiry date of the output file. The file will be deleted after this time. The default is permanent with no expiration. The format follows the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+         * Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The format follows the ISO 8601 standard. For details, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
          * @type {string || null}
          */
         this.ExpireTime = null;
 
         /**
-         * Aspect ratio of the generated video. Input format: W:H. Only valid for product image scenarios. Options: 16:9, 9:16.
+         * Specifies the aspect ratio of the generated video. The input format is W:H. This parameter is only valid for the product image generation scenario. Valid values: 16:9 and 9:16.
          * @type {string || null}
          */
         this.AspectRatio = null;
 
         /**
-         * Duration of the generated video. Available values: 4, 6, 8 seconds.
+         * Duration of the generated video. Valid values: 4, 6, and 8 seconds.
          * @type {number || null}
          */
         this.Duration = null;
+
+        /**
+         * <p>Resolution. This parameter is only valid for character scenarios. Valid values:</p><ul><li>When Model is character_scene_standard, 480P, 720P, 1080P, and 4K are supported.</li><li>When Model is character_scene_mini, 480P and 720P are supported.</li><li>When Model is character_scene_fast, 720P is supported.</li></ul>
+         * @type {string || null}
+         */
+        this.Resolution = null;
 
     }
 
@@ -19691,6 +19761,7 @@ Default value: Temporary
         this.ExpireTime = 'ExpireTime' in params ? params.ExpireTime : null;
         this.AspectRatio = 'AspectRatio' in params ? params.AspectRatio : null;
         this.Duration = 'Duration' in params ? params.Duration : null;
+        this.Resolution = 'Resolution' in params ? params.Resolution : null;
 
     }
 }
@@ -19914,9 +19985,9 @@ class VideoTrackItem extends  AbstractModel {
 
         /**
          * Media material source of the video clip, which can be:
-<li>Media file ID of on-demand video;</li>
+<li>VOD media file ID.</li>
 <li>Download URL of other media files.</li>
-Note: When using the download URL of another media file as the material source, and access control (such as anti-hotlinking) is enabled, the URL needs to carry access control parameters (such as a hotlink protection signature).
+Note: When you use the download URL of other media files as the material source and access control (such as hotlink protection) is enabled, you need to include access control parameters (such as the hotlink protection signature) in the URL.
          * @type {string || null}
          */
         this.SourceMedia = null;
@@ -19928,75 +19999,75 @@ Note: When using the download URL of another media file as the material source, 
         this.SourceMediaStartTime = null;
 
         /**
-         * Video segment duration in seconds. The default value is the length of the video material itself, which means the entire material is captured. If the source file is an image, Duration must be greater than 0.
+         * Duration of the video clip, in seconds. By default, the length of the video material itself is used, indicating that the entire material is captured. If the source file is an image, Duration must be greater than 0.
          * @type {number || null}
          */
         this.Duration = null;
 
         /**
          * Target duration of the video clip, in seconds.
-<li>If TargetDuration is not specified or set to 0, it means the target duration is the same as Duration;</li>
-<li>When TargetDuration is set to a value more than 0, the video clip will be fast-forwarded or slowed down so that the duration of the output segment equals TargetDuration.</li>
+<li>When TargetDuration is not specified or is set to 0, the target duration is the same as Duration.</li>
+<li>When TargetDuration is set to a value greater than 0, the video clip will be sped up or slowed down so that the duration of the output clip equals TargetDuration.</li>
          * @type {number || null}
          */
         this.TargetDuration = null;
 
         /**
          * Video origin position. Valid values:
-<li>Center: The coordinate origin is the central position, such as the center of the canvas.</li>
+<li>Center: The coordinate origin is the center position, such as the center of the canvas.</li>
 Default value: Center.
          * @type {string || null}
          */
         this.CoordinateOrigin = null;
 
         /**
-         * Horizontal position of the origin point of a video clip relative to the origin of the canvas. Supports two formats: % and px.
-<li>When the string ends with %, it means the video clip XPos is at a position of the specified percentage of the canvas width. For example, 10% means XPos is at 10% of the canvas width.</li>
-<li>If a string ends with px, it means the unit of the video clip XPos is pixel. For example, 100px means XPos is 100 pixels.</li>
+         * Horizontal distance between the origin of the video clip and the origin of the canvas. Supports two formats: % and px.
+<li>When the string ends with %, it indicates that XPos of the video clip is at the specified percentage of the canvas width. For example, 10% means XPos is 10% of the canvas width.</li>
+<li>When the string ends with px, it indicates that the unit of XPos of the video clip is pixel. For example, 100px means XPos is 100 pixels.</li>
 Default value: 0px.
          * @type {string || null}
          */
         this.XPos = null;
 
         /**
-         * Vertical position of the origin point of a video clip relative to the origin of the canvas. Supports % and px.
-<li>If a string ends with %, it indicates that the `YPos` of a video clip is at a specified percentage of the canvas height. For example, `10%` means that `YPos` is at 10% of the canvas height.</li>
-<li>If a string ends with px, it means the unit of the video clip YPos is pixel. For example, 100px means YPos is 100 pixels.</li>
+         * Vertical distance between the origin of the video clip and the origin of the canvas. Supports two formats: % and px.
+<li>When the string ends with %, it indicates that YPos of the video clip is at the specified percentage of the canvas height. For example, 10% means YPos is 10% of the canvas height.</li>
+<li>When the string ends with px, it indicates that the unit of YPos of the video clip is pixel. For example, 100px means YPos is 100 pixels.</li>
 Default value: 0px.
          * @type {string || null}
          */
         this.YPos = null;
 
         /**
-         * Width of a video clip, supporting two formats: % and px.
-<li>If a string ends with %, it indicates that the `Width` of a video clip is a percentage of the canvas width. For example, `10%` means that `Width` is 10% of the canvas width.</li>
-<li>If a string ends with px, it means the video clip Width unit is pixel. For example, 100px means the Width is 100 pixels.</li>
-<li>If both Width and Height are empty, the width and height of the video footage itself will be used.</li>
-<li>If Width is empty but Height is not empty, the width will be proportionally scaled.</li>
-<li>If Width is not empty but Height is empty, the height will be proportionally scaled.</li>
+         * Width of the video clip. Supports two formats: % and px.
+<li>When the string ends with %, it indicates that Width of the video clip is a percentage of the canvas width. For example, 10% means Width is 10% of the canvas width.</li>
+<li>When the string ends with px, it indicates that the unit of Width of the video clip is pixel. For example, 100px means Width is 100 pixels.</li>
+<li>When both Width and Height are empty, the Width and Height of the video material itself are used.</li>
+<li>When Width is empty and Height is not empty, Width is scaled proportionally.</li>
+<li>When Width is not empty and Height is empty, Height is scaled proportionally.</li>
          * @type {string || null}
          */
         this.Width = null;
 
         /**
-         * Height of a video clip, supporting two formats: % and px.
-<li>If a string ends with %, it indicates that the `Height` of a video clip is a percentage of the canvas height. For example, `10%` means that `Height` is 10% of the canvas height.</li>
-</li><li>If a string ends with px, it means the video clip Height unit is pixel. For example, 100px means the Height is 100 pixels.</li>
-<li>If both Width and Height are empty, the width and height of the video footage itself will be used.</li>
-<li>If Width is empty but Height is not empty, the width will be proportionally scaled.</li>
-<li>If Width is not empty but Height is empty, the height will be proportionally scaled.</li>
+         * Height of the video clip. Supports two formats: % and px.
+<li>When the string ends with %, it indicates that Height of the video clip is a percentage of the canvas height. For example, 10% means Height is 10% of the canvas height;
+</li><li>When the string ends with px, it indicates that the unit of Height of the video clip is pixel. For example, 100px means Height is 100 pixels.</li>
+<li>When both Width and Height are empty, the Width and Height of the video material itself are used.</li>
+<li>When Width is empty and Height is not empty, Width is scaled proportionally.</li>
+<li>When Width is not empty and Height is empty, Height is scaled proportionally.</li>
          * @type {string || null}
          */
         this.Height = null;
 
         /**
-         * Perform operations on audio, such as muting.
+         * Performs operations on the audio, such as muting.
          * @type {Array.<AudioTransform> || null}
          */
         this.AudioOperations = null;
 
         /**
-         * Operation performed on the image, such as image rotation.
+         * Performs operations on the image, such as image rotation.
          * @type {Array.<ImageTransform> || null}
          */
         this.ImageOperations = null;
@@ -26168,7 +26239,7 @@ class CreateSuperPlayerConfigResponse extends  AbstractModel {
 }
 
 /**
- * Output media file information.
+ * Information about the output media file.
  * @class
  */
 class ComposeMediaOutput extends  AbstractModel {
@@ -26176,51 +26247,51 @@ class ComposeMediaOutput extends  AbstractModel {
         super();
 
         /**
-         * Filename, up to 64 characters.
+         * File name, up to 64 characters.
          * @type {string || null}
          */
         this.FileName = null;
 
         /**
-         * Description. The maximum length is 128 characters.
+         * Description, up to 128 characters.
          * @type {string || null}
          */
         this.Description = null;
 
         /**
-         * Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [create category](https://www.tencentcloud.com/document/product/266/7812) API.
-<li>Default value: 0, indicate other categories.</li>
+         * Category ID, used for category management of media. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+<li>Default value: 0, indicating other categories.</li>
          * @type {number || null}
          */
         this.ClassId = null;
 
         /**
-         * Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format follows the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+         * Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The time is in the ISO 8601 format. For more information, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
          * @type {string || null}
          */
         this.ExpireTime = null;
 
         /**
-         * Muxing format. Available values: mp4 and mp3. Among them, mp3 is for audio-only files.
+         * Container format. Valid values: mp4 and mp3. mp3 is a pure audio file.
          * @type {string || null}
          */
         this.Container = null;
 
         /**
-         * Output video information.
+         * Information about the output video.
          * @type {OutputVideoStream || null}
          */
         this.VideoStream = null;
 
         /**
-         * Output audio content.
+         * Information about the output audio.
          * @type {OutputAudioStream || null}
          */
         this.AudioStream = null;
 
         /**
-         * Indicates whether to remove video data. Available values:
-<li>`0`: reserved</li>
+         * Indicates whether to remove video data. Valid values:
+<li>0: Keep</li>
 <li>1: Remove</li>
 Default value: 0.
          * @type {number || null}
@@ -26228,8 +26299,8 @@ Default value: 0.
         this.RemoveVideo = null;
 
         /**
-         * Indicates whether to remove audio data. Available values:
-<li>`0`: reserved</li>
+         * Indicates whether to remove audio data. Valid values:
+<li>0: Keep</li>
 <li>1: Remove</li>
 Default value: 0.
          * @type {number || null}
@@ -26877,7 +26948,7 @@ class ModifyWordSampleRequest extends  AbstractModel {
 }
 
 /**
- * Edit video task information.
+ * Video editing task information
  * @class
  */
 class EditMediaTask extends  AbstractModel {
@@ -26892,23 +26963,23 @@ class EditMediaTask extends  AbstractModel {
 
         /**
          * Task flow status. Valid values:
-<li>PROCESSING: Processing;</li>
+<li>PROCESSING: in progress;</li>
 <li>FINISH: completed</li>
          * @type {string || null}
          */
         this.Status = null;
 
         /**
-         * Error code. 0 indicates success. Other values indicate failure:
-<li>40000: invalid parameters. Check the input parameters;</li>
-<li>60000: Source file error (for example, video data corruption). Confirm whether the source file is normal;</li>
-<li>70000: internal service error. Retry is recommended.</li>
+         * Error code. 0 indicates success, and other values indicate failure:
+<li>40000: Invalid input parameter. Check the input parameter;</li>
+<li>60000: Source file error (for example, video data is corrupted). Check whether the source file is normal;</li>
+<li>70000: Internal service error. Retry is recommended.</li>
          * @type {number || null}
          */
         this.ErrCode = null;
 
         /**
-         * Error code. An empty string indicates that the task is successful, and other values indicate that the task has failed. For specific values, see [Video Processing Error Codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
+         * Error code. An empty string indicates success, and other values indicate failure. For valid values, see [Video processing error codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
          * @type {string || null}
          */
         this.ErrCodeExt = null;
@@ -26920,13 +26991,13 @@ class EditMediaTask extends  AbstractModel {
         this.Message = null;
 
         /**
-         * Video editing task progress, in the range of [0,100].
+         * Editing video task progress. Value range: [0-100].
          * @type {number || null}
          */
         this.Progress = null;
 
         /**
-         * Input for a video editing task.
+         * Input of the video editing task.
          * @type {EditMediaTaskInput || null}
          */
         this.Input = null;
@@ -26944,19 +27015,19 @@ class EditMediaTask extends  AbstractModel {
         this.MetaData = null;
 
         /**
-         * Task ID of the task type Procedure. If a task flow template (ProcedureName) is specified when initiating a video editing (https://www.tencentcloud.com/document/api/266/34783?from_cn_redirect=1) task, the task is initiated when the task flow template specifies one or more of MediaProcessTask, AiAnalysisTask, and AiRecognitionTask.
+         * Task ID of a task whose task type is `Procedure`. This task is initiated if a task flow template (`ProcedureName`) is specified when initiating the [EditVideo](https://www.tencentcloud.com/document/api/266/34783?from_cn_redirect=1) task, and the task flow template specifies one or more of `MediaProcessTask`, `AiAnalysisTask`, and `AiRecognitionTask`.
          * @type {string || null}
          */
         this.ProcedureTaskId = null;
 
         /**
-         * Task ID of the `ReviewAudioVideo` task type. If a task flow template (`ProcedureName`) is specified when initiating a video editing task (https://www.tencentcloud.com/document/api/266/34783?from_cn_redirect=1), the task is initiated when the task flow template specifies `ReviewAudioVideoTask`.
+         * Task ID of a task whose task type is `ReviewAudioVideo`. This task is initiated if a task flow template (`ProcedureName`) is specified when initiating the [EditVideo](https://www.tencentcloud.com/document/api/266/34783?from_cn_redirect=1) task, and the task flow template specifies `ReviewAudioVideoTask`.
          * @type {string || null}
          */
         this.ReviewAudioVideoTaskId = null;
 
         /**
-         * An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+         * Deduplication identifier. If a request with the same identifier was made within the last seven days, the current request will return an error. The maximum length is 50 characters. An empty string or no value indicates no deduplication.
          * @type {string || null}
          */
         this.SessionId = null;
@@ -29124,6 +29195,73 @@ class CloneVoiceSyncResponse extends  AbstractModel {
 }
 
 /**
+ * Input information of the video splitting task
+ * @class
+ */
+class SplitMediaTaskInput extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Video ID.
+         * @type {string || null}
+         */
+        this.FileId = null;
+
+        /**
+         * Offset time of the start of video splitting, in seconds.
+<li>If not specified or set to 0, the transcoded video starts from the beginning of the original video;</li>
+<li>When the value is greater than 0 (assuming n), the transcoded video starts from the nth second of the original video;</li>
+<li>When the value is less than 0 (assuming -n), the transcoded video starts from n seconds before the end of the original video.</li>
+         * @type {number || null}
+         */
+        this.StartTimeOffset = null;
+
+        /**
+         * Offset time of the end of video splitting, in seconds.
+<li>If not specified or set to 0, the transcoded video continues to the end of the original video;</li>
+<li>When the value is greater than 0 (assuming n), the transcoded video ends at the nth second of the original video;</li>
+<li>When the value is less than 0 (assuming -n), the transcoded video ends n seconds before the end of the original video.</li>
+         * @type {number || null}
+         */
+        this.EndTimeOffset = null;
+
+        /**
+         * Name of the [task flow](https://www.tencentcloud.com/document/product/266/33475?from_cn_redirect=1#.E4.BB.BB.E5.8A.A1.E6.B5.81), which is required if you want to execute a task flow on the generated new video.
+         * @type {string || null}
+         */
+        this.ProcedureName = null;
+
+        /**
+         * Video splitting output information.
+         * @type {SplitMediaOutputConfig || null}
+         */
+        this.OutputConfig = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.FileId = 'FileId' in params ? params.FileId : null;
+        this.StartTimeOffset = 'StartTimeOffset' in params ? params.StartTimeOffset : null;
+        this.EndTimeOffset = 'EndTimeOffset' in params ? params.EndTimeOffset : null;
+        this.ProcedureName = 'ProcedureName' in params ? params.ProcedureName : null;
+
+        if (params.OutputConfig) {
+            let obj = new SplitMediaOutputConfig();
+            obj.deserialize(params.OutputConfig)
+            this.OutputConfig = obj;
+        }
+
+    }
+}
+
+/**
  * ImportMediaKnowledge response structure.
  * @class
  */
@@ -31194,6 +31332,12 @@ class DesignVoiceAsyncRequest extends  AbstractModel {
         this.SubAppId = null;
 
         /**
+         * <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+         * @type {string || null}
+         */
+        this.ModelName = null;
+
+        /**
          * <p>Voice settings</p>
          * @type {VoiceSettings || null}
          */
@@ -31234,6 +31378,7 @@ class DesignVoiceAsyncRequest extends  AbstractModel {
         }
         this.Prompt = 'Prompt' in params ? params.Prompt : null;
         this.SubAppId = 'SubAppId' in params ? params.SubAppId : null;
+        this.ModelName = 'ModelName' in params ? params.ModelName : null;
 
         if (params.VoiceSettings) {
             let obj = new VoiceSettings();
@@ -32812,13 +32957,13 @@ class ProcessImageAsyncTaskInput extends  AbstractModel {
         super();
 
         /**
-         * Image async processing template ID.
+         * <p>ID of the asynchronous image processing template.</p>
          * @type {number || null}
          */
         this.Definition = null;
 
         /**
-         * Extended parameters for asynchronous image processing.
+         * <p>Extended parameters for asynchronous image processing.</p>
          * @type {ProcessImageAsyncInputExtendedParameter || null}
          */
         this.ExtendedParameter = null;
@@ -34504,7 +34649,7 @@ class DescribeDrmKeyProviderInfoRequest extends  AbstractModel {
 }
 
 /**
- * Output file information of AIGC sound effect tasks.
+ * Output file information of the AIGC sound effect generation task.
  * @class
  */
 class AigcAudioTaskOutputFileInfo extends  AbstractModel {
@@ -34512,55 +34657,55 @@ class AigcAudioTaskOutputFileInfo extends  AbstractModel {
         super();
 
         /**
-         * <p>Storage mode. Valid values: <li>Permanent: permanent storage;</li> <li>Temporary: temporary storage;</li><br>Default value: Temporary</p>
+         * <p>Storage mode. Valid values: <li>Permanent: Permanent storage;</li> <li>Temporary: Temporary storage;</li><br>Default value: Temporary</p>
          * @type {string || null}
          */
         this.StorageMode = null;
 
         /**
-         * <p>Output filename, up to 64 characters. By default, the system specifies the generated filename. Valid when StorageMode is Permanent.</p>
+         * <p>Output file name, up to 64 characters. If not specified, the system generates a file name. This parameter is valid only when StorageMode is Permanent.</p>
          * @type {string || null}
          */
         this.MediaName = null;
 
         /**
-         * <p>Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API. Valid when StorageMode is Permanent.</p>
+         * <p>Category ID, used for category management of media. You can create a category and obtain the category ID through the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API. This parameter is valid only when StorageMode is Permanent.</p>
          * @type {number || null}
          */
         this.ClassId = null;
 
         /**
-         * <p>Expiry date of the output file. The file will be deleted after this time. It is permanent with no expiration by default. The format is based on ISO 8601. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format description</a>.</p>
+         * <p>Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The time is in ISO 8601 format. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO Date Format</a>.</p>
          * @type {string || null}
          */
         this.ExpireTime = null;
 
         /**
-         * <p>File type, for example, mp4 and flv.</p>
+         * <p>File type, such as mp4 and flv.</p>
          * @type {string || null}
          */
         this.FileType = null;
 
         /**
-         * <p>Media file playback address.</p>
+         * <p>Playback URL of the media file.</p>
          * @type {string || null}
          */
         this.FileUrl = null;
 
         /**
-         * <p>Media file ID. Valid when StorageMode is Permanent.</p>
+         * <p>Media file ID. This parameter is valid only when StorageMode is Permanent.</p>
          * @type {string || null}
          */
         this.FileId = null;
 
         /**
-         * <p>Meta-information of the output audio.</p>
+         * <p>Metadata of the output audio.</p>
          * @type {MediaMetaData || null}
          */
         this.MetaData = null;
 
         /**
-         * <p>Duration</p><p>Unit: second</p>
+         * <p>Duration</p><p>Unit: Seconds</p>
          * @type {number || null}
          */
         this.Duration = null;
@@ -35043,7 +35188,7 @@ class BeautyEffectItem extends  AbstractModel {
 }
 
 /**
- * Synchronous text to speech output parameter settings
+ * Sync speech synthesis output parameter settings
  * @class
  */
 class TextToSpeechSyncOutputOption extends  AbstractModel {
@@ -35051,7 +35196,7 @@ class TextToSpeechSyncOutputOption extends  AbstractModel {
         super();
 
         /**
-         * <p>Output type of the synthesis result. </p><p>Enumeration values: </p><ul><li>hex: Audio base64 encoding, </li><li>url: Audio URL, valid for 24 hours.</li></ul>
+         * <p>Output type of the synthesis result</p><p>Valid values:</p><ul><li>hex: Base64-encoded audio</li><li>url: Audio url, valid for 24 hours</li></ul>
          * @type {string || null}
          */
         this.Type = null;
@@ -35861,7 +36006,7 @@ class SceneAigcVideoTask extends  AbstractModel {
 }
 
 /**
- * Additional parameters for image asynchronous processing.
+ * Extended parameters for asynchronous image processing.
  * @class
  */
 class ProcessImageAsyncInputExtendedParameter extends  AbstractModel {
@@ -35869,10 +36014,16 @@ class ProcessImageAsyncInputExtendedParameter extends  AbstractModel {
         super();
 
         /**
-         * Prompt input to the model.
+         * <p>Prompt for the input model.</p>
          * @type {Array.<string> || null}
          */
         this.Prompts = null;
+
+        /**
+         * <p>Erase mask. White areas are erased, and black areas are retained.<br>Valid only in the general object and person erasure template.</p>
+         * @type {ImageMaskInfo || null}
+         */
+        this.MaskInfo = null;
 
     }
 
@@ -35884,6 +36035,12 @@ class ProcessImageAsyncInputExtendedParameter extends  AbstractModel {
             return;
         }
         this.Prompts = 'Prompts' in params ? params.Prompts : null;
+
+        if (params.MaskInfo) {
+            let obj = new ImageMaskInfo();
+            obj.deserialize(params.MaskInfo)
+            this.MaskInfo = obj;
+        }
 
     }
 }
@@ -39022,6 +39179,12 @@ class CloneVoiceAsyncRequest extends  AbstractModel {
         this.SubAppId = null;
 
         /**
+         * <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li>MiniMax</li><li>ElevenLabs</li></ul>
+         * @type {string || null}
+         */
+        this.ModelName = null;
+
+        /**
          * <p>Base64-encoded audio for cloning.</p>
          * @type {string || null}
          */
@@ -39073,6 +39236,7 @@ class CloneVoiceAsyncRequest extends  AbstractModel {
             return;
         }
         this.SubAppId = 'SubAppId' in params ? params.SubAppId : null;
+        this.ModelName = 'ModelName' in params ? params.ModelName : null;
         this.AudioData = 'AudioData' in params ? params.AudioData : null;
         this.AudioUrl = 'AudioUrl' in params ? params.AudioUrl : null;
         this.AudioFileId = 'AudioFileId' in params ? params.AudioFileId : null;
@@ -40273,7 +40437,7 @@ class FaceRecognitionTask extends  AbstractModel {
 }
 
 /**
- * Output information of the AIGC video task.
+ * Output information of the AIGC video generation task.
  * @class
  */
 class AigcVideoTaskOutput extends  AbstractModel {
@@ -40287,19 +40451,19 @@ class AigcVideoTaskOutput extends  AbstractModel {
         this.FileInfos = null;
 
         /**
-         * <p>Task ID of the task whose task type is Procedure. If a task flow template (Procedure) is specified when initiating an <a href="https://www.tencentcloud.com/document/product/266/126239?from_cn_redirect=1">AIGC video generation task</a>, the task is initiated when the task flow template specifies one or more of MediaProcessTask, AiAnalysisTask, and AiRecognitionTask.</p>
+         * <p>Task ID of the task whose type is Procedure. This task is initiated if a task flow template (Procedure) is specified when initiating <a href="https://www.tencentcloud.com/document/product/266/126239?from_cn_redirect=1">Create AIGC Video Generation Task</a>, and the task flow template specifies one or more of MediaProcessTask, AiAnalysisTask, and AiRecognitionTask.</p>
          * @type {Array.<string> || null}
          */
         this.ProcedureTaskIds = null;
 
         /**
-         * <p>Input video duration.</p>
+         * <p>Duration of the input video, in seconds.</p>
          * @type {number || null}
          */
         this.TotalInputVideoDuration = null;
 
         /**
-         * <p>Usage information of AIGC video tasks.</p>
+         * <p>Usage information of the AIGC video generation task.</p>
          * @type {AigcVideoTaskUsage || null}
          */
         this.Usage = null;
@@ -41151,7 +41315,7 @@ class AiAnalysisTaskInput extends  AbstractModel {
 }
 
 /**
- * AIGC single-quota model.
+ * AIGC single quota model.
  * @class
  */
 class AigcModelQuota extends  AbstractModel {
@@ -41165,7 +41329,7 @@ class AigcModelQuota extends  AbstractModel {
         this.ModelName = null;
 
         /**
-         * <p>Quota quantity of tasks.</p><p>Unit: frames/second.</p><ul><li>When QuotaType is Image, the unit is frames;</li><li>When QuotaType is Video, the unit is seconds;</li></ul>
+         * <p>Quota of the task.</p><p>The unit varies by QuotaType:</p><ul><li>If QuotaType is Image, the unit is image.</li><li>If QuotaType is Video, the unit is second.</li></ul>
          * @type {number || null}
          */
         this.QuotaLimit = null;
@@ -43340,19 +43504,19 @@ class ClipTask2017 extends  AbstractModel {
         super();
 
         /**
-         * Video clipping task ID.
+         * Video editing task ID.
          * @type {string || null}
          */
         this.TaskId = null;
 
         /**
-         * Video editing task source file ID.
+         * Source file ID of the video editing task.
          * @type {string || null}
          */
         this.SrcFileId = null;
 
         /**
-         * Video editing output file information.
+         * File information of the video editing output.
          * @type {ClipFileInfo2017 || null}
          */
         this.FileInfo = null;
@@ -43744,7 +43908,7 @@ class JustInTimeTranscodeTemplate extends  AbstractModel {
 }
 
 /**
- * Configuration of the output media file for a scenario-based AIGC image generation task.
+ * Output media file configuration for AIGC scenario-based image generation tasks.
  * @class
  */
 class SceneAigcImageOutputConfig extends  AbstractModel {
@@ -43752,55 +43916,55 @@ class SceneAigcImageOutputConfig extends  AbstractModel {
         super();
 
         /**
-         * <p>Storage mode</p><p>Enumeration values:</p><ul><li>Temporary: Temporary storage. The generated video file will not be stored in VOD. You can obtain a temporary access URL in the event notification, with a valid period of 7 days.</li><li>Permanent: Permanent storage. The generated video file will be stored in VOD. You can obtain the FileId in the event notification.</li></ul><p>Default value: Temporary</p>
+         * <p>Storage mode</p><p>Valid values:</p><ul><li>Temporary: Temporary storage. The generated video file will not be stored in VOD. A temporary access URL valid for 7 days can be obtained in the event notification.</li><li>Permanent: Permanent storage. The generated video file will be stored in VOD. The FileId can be obtained in the event notification.</li></ul><p>Default value: Temporary</p>
          * @type {string || null}
          */
         this.StorageMode = null;
 
         /**
-         * <p>Output filename, up to 64 characters. By default, the system specifies the generated filename.</p>
+         * <p>Output file name, up to 64 characters. If not specified, the system will generate a file name.</p>
          * @type {string || null}
          */
         this.MediaName = null;
 
         /**
-         * <p>Category ID, used to categorize and manage media. You can create a category via the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API to obtain the category ID.</p><li>Default value: 0, indicating other categories.</li>
+         * <p>Category ID for media category management. You can create a category and obtain the category ID through the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API.</p><li>Default value: 0, which indicates Other.</li>
          * @type {number || null}
          */
         this.ClassId = null;
 
         /**
-         * <p>Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format follows the ISO 8601 standard. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format description</a>.</p>
+         * <p>Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The time is in ISO 8601 format. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO Date Format</a>.</p>
          * @type {string || null}
          */
         this.ExpireTime = null;
 
         /**
-         * <p>Specify the aspect ratio of the generated image. Input format: W:H.<br>This field is valid in the following scenarios:</p><ul><li>Product image generation scenario. Available values are: 1:1, 3:2, 2:3, 3:4, 4:3, 4:5, 5:4, 16:9, 9:16, 21:9</li><li>AI image expansion scenario. Available values are: 1:1, 3:2, 2:3, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9. It can be used in conjunction with ImageWidth and ImageHeight. The rules are as follows: <ol><li>When only AspectRatio is specified, it adaptively adjusts based on the original image.</li><li>When AspectRatio and ImageWidth are specified, ImageHeight is calculated from both, and vice versa.</li><li>When AspectRatio, ImageWidth, and ImageHeight are specified simultaneously, ImageWidth and ImageHeight are prioritized.</li></ol></li></ul>
+         * <p>Specifies the aspect ratio of the generated image. The input format is W:H.<br>This field is valid in the following scenarios:</p><ul><li>Product image generation. Valid values: 1:1, 3:2, 2:3, 3:4, 4:3, 4:5, 5:4, 16:9, 9:16, and 21:9.</li><li>AI image expansion. Valid values: 1:1, 3:2, 2:3, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, and 21:9. This parameter can be used together with ImageWidth and ImageHeight. The rules are as follows: <ol><li>If only AspectRatio is specified, adaptive adjustment is performed based on the input image.</li><li>If AspectRatio and ImageWidth are specified, ImageHeight is calculated from the two, and vice versa.</li><li>If AspectRatio, ImageWidth, and ImageHeight are all specified, ImageWidth and ImageHeight take precedence.</li></ol></li></ul>
          * @type {string || null}
          */
         this.AspectRatio = null;
 
         /**
-         * <p>Output image encoding format parameters.</p>
+         * <p>Output image encoding format parameter.</p>
          * @type {ImageSceneAigcEncodeConfig || null}
          */
         this.EncodeConfig = null;
 
         /**
-         * <p>Output image width. <strong>Only valid for AI image expansion scenarios</strong>.</p>
+         * <p>Output image width. <strong>This field is valid only for <code>outpainting (AI image expansion)</code> and <code>ai_try_on (AI outfit change)</code> scenarios</strong>.</p>
          * @type {number || null}
          */
         this.ImageWidth = null;
 
         /**
-         * <p>Output image height. <strong>Only valid in AI image expansion scenarios</strong>.</p>
+         * <p>Output image height. <strong>This field is valid only for <code>outpainting (AI image expansion)</code> and <code>ai_try_on (AI outfit change)</code> scenarios</strong>.</p>
          * @type {number || null}
          */
         this.ImageHeight = null;
 
         /**
-         * <p>Output resolution. Only valid for the <code>ai_try_on</code> scenario. Available values: 1K, 2K, 4K.</p>
+         * <p>Output resolution. This field is valid only for the <code>ai_try_on</code> scenario. Valid values: 1K, 2K, and 4K.</p>
          * @type {string || null}
          */
         this.Resolution = null;
@@ -44797,20 +44961,20 @@ class AiRecognitionTaskObjectResultOutput extends  AbstractModel {
         super();
 
         /**
-         * Intelligent object recognition result set.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to ResultSetFileUrl.
+         * Result set of intelligent object recognition.
+<font color=red>Note</font>: This list displays only the first 100 elements at most. To obtain the complete results, get them from the file corresponding to ResultSetFileUrl.
          * @type {Array.<AiRecognitionTaskObjectResultItem> || null}
          */
         this.ResultSet = null;
 
         /**
-         * Intelligent object recognition result set file URL. The content of the file is in JSON format, and the data structure is consistent with the fields of ResultSet. (The file is not retained permanently. It will be deleted after reaching the ResultSetFileUrlExpireTime time point.)
+         * URL of the result set file for intelligent object recognition. The file content is in JSON format, and its data structure is consistent with the ResultSet field. (The file is not stored permanently and will be deleted after the ResultSetFileUrlExpireTime is reached.)
          * @type {string || null}
          */
         this.ResultSetFileUrl = null;
 
         /**
-         * Expiration time of the intelligent object recognition result set file URL, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+         * Expiration time of the URL of the result set file for intelligent object recognition, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
          * @type {string || null}
          */
         this.ResultSetFileUrlExpireTime = null;
@@ -44964,13 +45128,13 @@ class AiReviewProhibitedAsrTaskOutput extends  AbstractModel {
         super();
 
         /**
-         * Asr text violation score. Value range: 0-100.
+         * Score of Asr text involving prohibited information. The score ranges from 0 to 100.
          * @type {number || null}
          */
         this.Confidence = null;
 
         /**
-         * Asr text violation result suggestion. Value range:
+         * Suggestion for Asr text involving prohibited information. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
@@ -44979,20 +45143,20 @@ class AiReviewProhibitedAsrTaskOutput extends  AbstractModel {
         this.Suggestion = null;
 
         /**
-         * List of video segments whose Asr text is suspected of prohibition violations.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+         * List of video segments suspected of containing prohibited Asr text.
+<font color=red>Note</font>: This list displays only the first 100 elements at most. To obtain the complete results, get them from the file corresponding to SegmentSetFileUrl.
          * @type {Array.<MediaContentReviewAsrTextSegmentItem> || null}
          */
         this.SegmentSet = null;
 
         /**
-         * URL of the video segment list file where the Asr text is suspected of prohibition violations. The content of the file is in JSON, and the data structure is consistent with the SegmentSet fields. (The file is not retained permanently and will be deleted after reaching SegmentSetFileUrlExpireTime.)
+         * URL of the file containing the list of video segments suspected of having prohibited Asr text. The file content is in JSON format, and its data structure is consistent with the SegmentSet field. (The file is not stored permanently and will be deleted after the SegmentSetFileUrlExpireTime is reached.)
          * @type {string || null}
          */
         this.SegmentSetFileUrl = null;
 
         /**
-         * Expiration time of the file URL for the video segment list where the Asr text is suspected of prohibition violations, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+         * Expiration time of the URL of the file containing the list of video segments suspected of having prohibited Asr text, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
          * @type {string || null}
          */
         this.SegmentSetFileUrlExpireTime = null;
@@ -45432,7 +45596,7 @@ class PoliticalImgReviewTemplateInfoForUpdate extends  AbstractModel {
 }
 
 /**
- * AIGC image generation task input file information
+ * Input file information of the AIGC image generation task
  * @class
  */
 class AigcImageTaskInputFileInfo extends  AbstractModel {
@@ -45440,40 +45604,46 @@ class AigcImageTaskInputFileInfo extends  AbstractModel {
         super();
 
         /**
-         * <p>Input file type. Valid values: <li>File: on-demand media file;</li> <li>Url: accessible URL;</li> <li>Base64: Base64 string of an image or video for transcoding;</li></p>
+         * <p>Type of the input file. Valid values: <li>File: VOD media file.</li> <li>Url: Accessible Url.</li> <li>Base64: Base64 string converted from an image or video.</li></p>
          * @type {string || null}
          */
         this.Type = null;
 
         /**
-         * <p>Media file ID of the image file, which is the globally unique identifier of the file on VOD, assigned by the VOD backend after successful upload. You can obtain this field in the <a href="https://www.tencentcloud.com/document/product/266/7830?from_cn_redirect=1">video upload completion event notification</a> or the <a href="https://console.cloud.tencent.com/vod/media">VOD console</a>. This parameter is valid when Type is File.<br>Description:</p><ol><li>Images less than 7M are recommended.</li><li>Image format values: jpeg, jpg, png, webp.</li></ol>
+         * <p>Media file ID of the image file, which is the globally unique identifier of the file in VOD and is assigned by the VOD backend after successful upload. You can obtain this field from the <a href="https://www.tencentcloud.com/document/product/266/7830?from_cn_redirect=1">video upload completion event notification</a> or the <a href="https://console.cloud.tencent.com/vod/media">VOD console</a>. This parameter is valid only when Type is File.<br>Note:</p><ol><li>Images smaller than 7 MB are recommended.</li><li>Valid image formats: jpeg, jpg, png, and webp.</li></ol>
          * @type {string || null}
          */
         this.FileId = null;
 
         /**
-         * <p>Accessible file URL. This parameter is valid when Type is Url.<br>Description:</p><ol><li>An image less than 7M is recommended.</li><li>Image format values: jpeg, jpg, png, webp.</li></ol>
+         * <p>Accessible file URL. This parameter is valid only when Type is Url. Note: 1. Images smaller than 7 MB are recommended. 2. Valid image formats: jpeg, jpg, png, and webp.</p>
          * @type {string || null}
          */
         this.Url = null;
 
         /**
-         * <p>Accessible file Base64. This parameter is valid when Type is Base64. Details:</p><ol><li>The total size of all files must not exceed 7 MB to avoid exceeding the 10 MB upper limit of message size for cloud APIs after conversion to Base64;</li><li>Image format should be: jpeg, jpg, png, webp;</li><li>Do not include prefixes such as data:image/jpeg;base64,.</li></ol>
+         * <p>Accessible file Base64. This parameter is valid only when Type is Base64. Note:</p><ol><li>The total size of all files cannot exceed 7 MB to avoid exceeding the 10 MB packet size limit of cloud APIs after conversion to Base64.</li><li>Valid image formats: jpeg, jpg, png, and webp.</li><li>Do not include prefixes such as data:image/jpeg;base64,.</li></ol>
          * @type {string || null}
          */
         this.Base64 = null;
 
         /**
-         * <p>Description of the input image, used to help the model understand the image. Only valid for GEM 2.5 and GEM 3.0.</p>
+         * <p>Description of the input image, which helps the model understand the image. This parameter is valid only for GEM 2.5 and GEM 3.0.</p>
          * @type {string || null}
          */
         this.Text = null;
 
         /**
-         * <p><strong>Valid only when ModelName is OG</strong>. Image type.</p><p>Enumeration values:</p><ul><li>mask: Image mask.</li></ul>
+         * <p><strong>Valid only when ModelName is OG</strong>. Image type.</p><p>Valid values:</p><ul><li>mask: Image mask.</li></ul>
          * @type {string || null}
          */
         this.ReferenceType = null;
+
+        /**
+         * <p>Custom Id, generally used to reference a reference image in the Prompt.</p>
+         * @type {string || null}
+         */
+        this.Id = null;
 
     }
 
@@ -45490,6 +45660,7 @@ class AigcImageTaskInputFileInfo extends  AbstractModel {
         this.Base64 = 'Base64' in params ? params.Base64 : null;
         this.Text = 'Text' in params ? params.Text : null;
         this.ReferenceType = 'ReferenceType' in params ? params.ReferenceType : null;
+        this.Id = 'Id' in params ? params.Id : null;
 
     }
 }
@@ -45785,7 +45956,7 @@ class VoiceSettings extends  AbstractModel {
 }
 
 /**
- * Output media file configuration for an AIGC video conversion task.
+ * Output media file configuration of the AIGC video stylization task.
  * @class
  */
 class AigcVideoRedrawOutputConfig extends  AbstractModel {
@@ -45793,25 +45964,25 @@ class AigcVideoRedrawOutputConfig extends  AbstractModel {
         super();
 
         /**
-         * <p>Storage mode. Valid values: <li>Permanent: The generated video file will be stored in VOD, and the FileId can be obtained in the event notification;</li> <li>Temporary: The generated video file will not be stored in VOD, and a temporary access URL can be obtained in the event notification;</li>Default value: Temporary</p>
+         * <p>Storage mode. Valid values: <li>Permanent: Permanent storage. The generated video file will be stored in VOD, and FileId can be obtained in the event notification;</li> <li>Temporary: Temporary storage. The generated video file will not be stored in VOD, and a temporary access URL can be obtained in the event notification;</li>Default value: Temporary</p>
          * @type {string || null}
          */
         this.StorageMode = null;
 
         /**
-         * <p>Output media file name, up to 64 characters. By default, the system specifies the generated file name.</p>
+         * <p>Output media file name, up to 64 characters. If not specified, the system generates a file name.</p>
          * @type {string || null}
          */
         this.MediaName = null;
 
         /**
-         * <p>Category ID, used to categorize and manage media. You can call the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API to create a category and obtain the category ID.<li>Default value: 0, indicating other categories.</li></p>
+         * <p>Category ID, used for category management of media. You can create a category and obtain the category ID through the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API.<li>Default value: 0, indicating other categories.</li></p>
          * @type {number || null}
          */
         this.ClassId = null;
 
         /**
-         * <p>Expiry date of the output file. Files will be deleted after this time. By default, files never expire. Format according to the ISO 8601 standard. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format description</a>.</p><p>Parameter format: 2025-12-28T00:35:00Z.</p>
+         * <p>Expiration time of the output file. The file will be deleted after this time. By default, the file never expires. The format follows the ISO 8601 standard. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO Date Format</a>.</p><p>Parameter format: 2025-12-28T00:35:00Z</p>
          * @type {string || null}
          */
         this.ExpireTime = null;
@@ -47218,37 +47389,37 @@ class MediaSourceData extends  AbstractModel {
         super();
 
         /**
-         * Media file source category:
-<li>Record: comes from recording, for example, live recording and live streaming time shift recording.</li>
-<li>Upload: comes from upload, such as pull upload, server-side upload, and client UGC upload.</li>
-<li>VideoProcessing: comes from video processing, such as video splicing and video editing.</li>
-<li>TrtcRecord: comes from TRTC simultaneous recording.</li>
-<li>WebPageRecord: comes from panoramic recording.</li>
+         * Source type of the media file:
+<li>Record: From recording, such as live recording and live time-shift recording.</li>
+<li>Upload: From upload, such as pull-based upload, server-side upload, and client UGC upload.</li>
+<li>VideoProcessing: From video processing, such as video concatenation and video clipping.</li>
+<li>TrtcRecord: From TRTC companion recording.</li>
+<li>WebPageRecord: From panoramic recording.</li>
 <li>Unknown: Unknown source.</li>
          * @type {string || null}
          */
         this.SourceType = null;
 
         /**
-         * Field passed through when the user creates a file.
+         * Field passed through when the user creates the file.
          * @type {string || null}
          */
         this.SourceContext = null;
 
         /**
-         * Live recording information is valid when the file source is Record.
+         * Live recording information. This parameter is valid only when the file source is Record.
          * @type {LiveRecordInfo || null}
          */
         this.LiveRecordInfo = null;
 
         /**
-         * TRTC Companion Recording Information. Valid when the file source is TrtcRecord.
+         * TRTC companion recording information. This parameter is valid only when the file source is TrtcRecord.
          * @type {TrtcRecordInfo || null}
          */
         this.TrtcRecordInfo = null;
 
         /**
-         * Panoramic recording information. Valid when the file source is WebPageRecord.
+         * Panoramic recording information. This parameter is valid only when the file source is WebPageRecord.
          * @type {WebPageRecordInfo || null}
          */
         this.WebPageRecordInfo = null;
@@ -47515,7 +47686,7 @@ class PushUrlCacheRequest extends  AbstractModel {
 }
 
 /**
- * Suspected segments involving inappropriate information in video moderation
+ * Suspect segments involving inappropriate information in audio/video moderation
  * @class
  */
 class MediaContentReviewPoliticalSegmentItem extends  AbstractModel {
@@ -47523,25 +47694,25 @@ class MediaContentReviewPoliticalSegmentItem extends  AbstractModel {
         super();
 
         /**
-         * Time offset of the start of the suspected segment. Unit: second.
+         * Offset time of the start of the suspect segment, in seconds.
          * @type {number || null}
          */
         this.StartTimeOffset = null;
 
         /**
-         * End time offset of the suspected segment, in seconds.
+         * Offset time of the end of the suspect segment, in seconds.
          * @type {number || null}
          */
         this.EndTimeOffset = null;
 
         /**
-         * Suspected segment score.
+         * Score of the suspect segment.
          * @type {number || null}
          */
         this.Confidence = null;
 
         /**
-         * Result suggestions for suspected segments involving inappropriate information. Value range:
+         * Suggested result for the suspect segment involving inappropriate information. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
@@ -47550,61 +47721,61 @@ class MediaContentReviewPoliticalSegmentItem extends  AbstractModel {
         this.Suggestion = null;
 
         /**
-         * Involves inappropriate information and violative icon names.
+         * Name of the icon involving inappropriate information or violations.
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * Result tag for suspected segments involving inappropriate information. Mapping between the LabelSet parameter in the task control parameter for frames involving inappropriate information in the audio/video moderation template (https://www.tencentcloud.com/document/api/266/31773?from_cn_redirect=1#PoliticalImgReviewTemplateInfo) and the value range of this parameter:
+         * Result label for the suspect segment involving inappropriate information. Mapping between the LabelSet parameter in the audio/video moderation template [task control parameters for frames involving inappropriate information](https://www.tencentcloud.com/document/api/266/31773?from_cn_redirect=1#PoliticalImgReviewTemplateInfo) and the valid values of this parameter:
 violation_photo:
-<li>violation_photo: Violation icon.</li>
+<li>violation_photo: Violating icon.</li>
 politician:
-<li>nation_politician: State leaders;</li>
-<li>province_politician: provincial and ministerial leaders;</li>
-<li>bureau_politician: bureau-level official;</li>
-<li>county_politician: county-level official;</li>
-<li>rural_politician: township-level official;</li>
-<li>sensitive_politician: relevant people involved in rule violations;</li>
-<li>foreign_politician: state leaders of other countries.</li>
+<li>nation_politician: National leader.</li>
+<li>province_politician: Provincial or ministerial leader.</li>
+<li>bureau_politician: Bureau-level leader.</li>
+<li>county_politician: County-level leader.</li>
+<li>rural_politician: Township-level leader.</li>
+<li>sensitive_politician: Person related to violations.</li>
+<li>foreign_politician: Foreign leader.</li>
 entertainment:
-<li>sensitive_entertainment: banned people in the entertainment industry.</li>
+<li>sensitive_entertainment: Entertainment celebrity related to violations.</li>
 sport:
-<li>sensitive_sport: sports celebrity involved in rule violations.</li>
+<li>sensitive_sport: Sports figure related to violations.</li>
 entrepreneur:
-<li>sensitive_entrepreneur: commercial figure involved in rule violation.</li>
+<li>sensitive_entrepreneur: Business figure related to violations.</li>
 scholar:
-<li>sensitive_scholar: Educational scholar with rule violation.</li>
+<li>sensitive_scholar: Education scholar related to violations.</li>
 celebrity:
-<li>sensitive_celebrity: rule-violating celebrity;</li>
-<li>historical_celebrity: historic celebrity.</li>
+<li>sensitive_celebrity: Celebrity related to violations.</li>
+<li>historical_celebrity: Historical celebrity.</li>
 military:
-<li>sensitive_military: relevant people involved in rule violation.</li>
+<li>sensitive_military: Person related to violations.</li>
          * @type {string || null}
          */
         this.Label = null;
 
         /**
-         * Suspected image URL (images are not retained permanently and will reach
-Images will be deleted after the PicUrlExpireTime time point).
+         * URL of the suspicious image. (Images are not stored permanently.
+ The image will be deleted after PicUrlExpireTime.)
          * @type {string || null}
          */
         this.Url = null;
 
         /**
-         * Coordinates of the area where inappropriate information or violation icons appear (pixel-level), [x1, y1, x2, y2], i.e., coordinates of the top-left corner and bottom-right corner.
+         * Coordinates of the area where inappropriate information or violation icons appear, in pixels. [x1, y1, x2, y2] represents the coordinates of the upper-left corner and lower-right corner.
          * @type {Array.<number> || null}
          */
         this.AreaCoordSet = null;
 
         /**
-         * Deprecated. Please use PicUrlExpireTime.
+         * This field is deprecated. Use PicUrlExpireTime instead.
          * @type {number || null}
          */
         this.PicUrlExpireTimeStamp = null;
 
         /**
-         * Expiration time of the suspected image URL in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+         * Expiration time of the suspicious image URL, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
          * @type {string || null}
          */
         this.PicUrlExpireTime = null;
@@ -48459,7 +48630,62 @@ class ExtractTraceWatermarkTaskInput extends  AbstractModel {
 }
 
 /**
- * Asr text involving inappropriate information
+ * DescribeAigcUsageData response structure.
+ * @class
+ */
+class DescribeAigcUsageDataResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>AIGC stats.</p>
+         * @type {Array.<AigcUsageDataItem> || null}
+         */
+        this.AigcUsageDataSet = null;
+
+        /**
+         * <p>Detailed log for text generation</p>
+         * @type {AigcTextDetail || null}
+         */
+        this.AigcTextDetails = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.AigcUsageDataSet) {
+            this.AigcUsageDataSet = new Array();
+            for (let z in params.AigcUsageDataSet) {
+                let obj = new AigcUsageDataItem();
+                obj.deserialize(params.AigcUsageDataSet[z]);
+                this.AigcUsageDataSet.push(obj);
+            }
+        }
+
+        if (params.AigcTextDetails) {
+            let obj = new AigcTextDetail();
+            obj.deserialize(params.AigcTextDetails)
+            this.AigcTextDetails = obj;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Asr text containing inappropriate information
  * @class
  */
 class AiReviewPoliticalAsrTaskOutput extends  AbstractModel {
@@ -48467,13 +48693,13 @@ class AiReviewPoliticalAsrTaskOutput extends  AbstractModel {
         super();
 
         /**
-         * Asr text involves inappropriate information and rule violation score. The score ranges from 0 to 100.
+         * Asr text containing inappropriate information, violation score. The score ranges from 0 to 100.
          * @type {number || null}
          */
         this.Confidence = null;
 
         /**
-         * Asr text involves inappropriate information and rule violation result suggestions, with a permissible range of:
+         * Asr text containing inappropriate information, violation result suggestion. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
@@ -48482,20 +48708,20 @@ class AiReviewPoliticalAsrTaskOutput extends  AbstractModel {
         this.Suggestion = null;
 
         /**
-         * List of video segments where the Asr text involves inappropriate information or suspected rule violations.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+         * List of video segments suspected of containing Asr text with inappropriate information or violations.
+<font color=red>Note</font>: This list displays only the first 100 elements at most. To get the complete result, obtain it from the file corresponding to SegmentSetFileUrl.
          * @type {Array.<MediaContentReviewAsrTextSegmentItem> || null}
          */
         this.SegmentSet = null;
 
         /**
-         * URL of the Segment List File for videos where the Asr text involves suspected inappropriate information or rule violations. The file content is in JSON format, and its data structure is consistent with the SegmentSet fields. (The file is not retained permanently. It will be deleted after reaching the SegmentSetFileUrlExpireTime time point.)
+         * URL of the file containing the list of video segments suspected of having Asr text with inappropriate information or violations. The file content is in JSON format, and its data structure is the same as that of the SegmentSet field. (The file is not stored permanently. It will be deleted after the time specified by SegmentSetFileUrlExpireTime.)
          * @type {string || null}
          */
         this.SegmentSetFileUrl = null;
 
         /**
-         * Expiration time of the file URL for the video segment list where the Asr text involves inappropriate information or suspected rule violations, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+         * Expiration time of the URL of the file containing the list of video segments suspected of having Asr text with inappropriate information or violations, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
          * @type {string || null}
          */
         this.SegmentSetFileUrlExpireTime = null;
@@ -48744,7 +48970,7 @@ class TEHDConfigForUpdate extends  AbstractModel {
         this.Type = null;
 
         /**
-         * Maximum video bitrate. If this parameter is not specified, no modification is made.
+         * <p>Maximum video bitrate, in kbps. If not specified, no modification is made.</p>
          * @type {number || null}
          */
         this.MaxVideoBitrate = null;
@@ -48801,7 +49027,7 @@ class SceneAigcImageTaskOutput extends  AbstractModel {
 }
 
 /**
- * Output of the media file creation task.
+ * Output of a media file processing task.
  * @class
  */
 class ComposeMediaTaskOutput extends  AbstractModel {
@@ -48809,7 +49035,7 @@ class ComposeMediaTaskOutput extends  AbstractModel {
         super();
 
         /**
-         * File type, for example, mp4 and mp3.
+         * File type, such as mp4 and mp3.
          * @type {string || null}
          */
         this.FileType = null;
@@ -48821,7 +49047,7 @@ class ComposeMediaTaskOutput extends  AbstractModel {
         this.FileId = null;
 
         /**
-         * Media file playback address.
+         * Playback URL of the media file.
          * @type {string || null}
          */
         this.FileUrl = null;
@@ -48833,14 +49059,14 @@ class ComposeMediaTaskOutput extends  AbstractModel {
         this.MediaName = null;
 
         /**
-         * Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [create category](https://www.tencentcloud.com/document/product/266/7812) API.
-<li>Default value: 0, indicate other categories.</li>
+         * Category ID for media category management. You can create a category and get the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+<li>Default value: 0, indicating other categories.</li>
          * @type {number || null}
          */
         this.ClassId = null;
 
         /**
-         * Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format is based on the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+         * Expiration time of the output file. The file will be deleted after the specified time. By default, the file never expires. The time is in ISO 8601 format. For more information, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
          * @type {string || null}
          */
         this.ExpireTime = null;
@@ -49186,7 +49412,7 @@ class TerrorismImageResult extends  AbstractModel {
 }
 
 /**
- * Moderated segments involving offensive or unsafe content.
+ * Suspected segments involving objectionable or unsafe information in audio/video moderation.
  * @class
  */
 class MediaContentReviewSegmentItem extends  AbstractModel {
@@ -49194,31 +49420,31 @@ class MediaContentReviewSegmentItem extends  AbstractModel {
         super();
 
         /**
-         * Start time offset of a suspected segment, in seconds.
+         * Offset time of the start of the suspected segment, in seconds.
          * @type {number || null}
          */
         this.StartTimeOffset = null;
 
         /**
-         * End time offset of a suspected segment, in seconds.
+         * Offset time of the end of the suspected segment, in seconds.
          * @type {number || null}
          */
         this.EndTimeOffset = null;
 
         /**
-         * Score of offensive information involved in suspected clips.
+         * Score of the suspected segment involving objectionable information.
          * @type {number || null}
          */
         this.Confidence = null;
 
         /**
-         * Tag of the result that the suspected segment involves offensive content.
+         * Result label of the suspected segment involving objectionable information.
          * @type {string || null}
          */
         this.Label = null;
 
         /**
-         * Result suggestions for identifying offensive content in suspected segments. Value range:
+         * Suggestion for the suspected segment identified as involving objectionable information. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
@@ -49227,20 +49453,20 @@ class MediaContentReviewSegmentItem extends  AbstractModel {
         this.Suggestion = null;
 
         /**
-         * Suspected image URL (images are not retained permanently and will reach
-Images will be deleted after the PicUrlExpireTime time point).
+         * URL of the suspected image (the image will not be stored permanently. It will be deleted at
+ The image will be deleted after PicUrlExpireTime).
          * @type {string || null}
          */
         this.Url = null;
 
         /**
-         * Deprecated. Please use PicUrlExpireTime.
+         * This field is deprecated. Use PicUrlExpireTime instead.
          * @type {number || null}
          */
         this.PicUrlExpireTimeStamp = null;
 
         /**
-         * Expiration time of the suspected image URL in ISO date format (https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+         * Expiration time of the suspected image URL, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
          * @type {string || null}
          */
         this.PicUrlExpireTime = null;
@@ -49852,7 +50078,7 @@ class MPSAiMediaInfo extends  AbstractModel {
 }
 
 /**
- * Authentication result info involving offensive content
+ * Result information of identifying objectionable information.
  * @class
  */
 class AiReviewPornTaskOutput extends  AbstractModel {
@@ -49860,13 +50086,13 @@ class AiReviewPornTaskOutput extends  AbstractModel {
         super();
 
         /**
-         * Video identification involves scoring offensive content, with a score from 0 to 100.
+         * Score of the video identified as involving objectionable information. The score ranges from 0 to 100.
          * @type {number || null}
          */
         this.Confidence = null;
 
         /**
-         * Result suggestions for authentication involving offensive content. Value range:
+         * Suggestion for the result of identifying objectionable information. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
@@ -49875,30 +50101,30 @@ class AiReviewPornTaskOutput extends  AbstractModel {
         this.Suggestion = null;
 
         /**
-         * Result tag of video identification involving offensive content. Value range:
-<li>porn: Pornography.</li>
+         * Result label of the video identified as involving objectionable information. Valid values:
+<li>porn: Pornographic.</li>
 <li>sexy: Sexy.</li>
 <li>vulgar: Vulgar.</li>
-<li>intimacy: intimate behavior.</li>
+<li>intimacy: Intimate behavior.</li>
          * @type {string || null}
          */
         this.Label = null;
 
         /**
-         * List of video segments suspected of involving offensive content.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+         * List of video segments suspected of involving objectionable information.
+<font color=red>Note</font>: This list displays only the first 100 elements at most. To get the complete result, obtain it from the file corresponding to SegmentSetFileUrl.
          * @type {Array.<MediaContentReviewSegmentItem> || null}
          */
         this.SegmentSet = null;
 
         /**
-         * URL of the Segment List File that may involve offensive content. The file content is in JSON format, and its data structure is consistent with the SegmentSet fields. (The file is not retained permanently. It will be deleted after the time point specified by SegmentSetFileUrlExpireTime is reached.)
+         * URL of the file that contains the list of video segments suspected of involving objectionable information. The file content is in JSON format, and its data structure is the same as that of the SegmentSet field. (The file is not stored permanently. It will be deleted after the time specified by SegmentSetFileUrlExpireTime.)
          * @type {string || null}
          */
         this.SegmentSetFileUrl = null;
 
         /**
-         * Expiration time of the file URL for the video segment list where the video involves suspected offensive content, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+         * Expiration time of the URL of the file that contains the list of video segments suspected of involving objectionable information, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
          * @type {string || null}
          */
         this.SegmentSetFileUrlExpireTime = null;
@@ -50077,6 +50303,12 @@ class PullUploadRequest extends  AbstractModel {
          */
         this.MediaStoragePath = null;
 
+        /**
+         * <p>Tag.</p>
+         * @type {Array.<string> || null}
+         */
+        this.Tags = null;
+
     }
 
     /**
@@ -50101,6 +50333,7 @@ class PullUploadRequest extends  AbstractModel {
         this.ExtInfo = 'ExtInfo' in params ? params.ExtInfo : null;
         this.SourceContext = 'SourceContext' in params ? params.SourceContext : null;
         this.MediaStoragePath = 'MediaStoragePath' in params ? params.MediaStoragePath : null;
+        this.Tags = 'Tags' in params ? params.Tags : null;
 
     }
 }
@@ -50728,7 +50961,7 @@ class AiRecognitionTaskOcrWordsSegmentItem extends  AbstractModel {
 }
 
 /**
- * Task query result type.
+ * Task query result type
  * @class
  */
 class MediaProcessTaskResult extends  AbstractModel {
@@ -50737,55 +50970,55 @@ class MediaProcessTaskResult extends  AbstractModel {
 
         /**
          * Task type. Valid values:
-<li>Transcode: transcode</li>
+<li>Transcode: transcoding</li>
 <li>AnimatedGraphics: animated image</li>
-<li>SnapshotByTimeOffset: time point screenshot.</li>
-<li>SampleSnapshot: sampled screenshot.</li>
-<li>ImageSprites: sprite sheet</li>
-<li>CoverBySnapshot: screencapturing for cover image</li>
+<li>SnapshotByTimeOffset: time point screenshot</li>
+<li>SampleSnapshot: sampled screenshot</li>
+<li>ImageSprites: image sprite</li>
+<li>CoverBySnapshot: cover by screenshot</li>
 <li>AdaptiveDynamicStreaming: adaptive bitrate streaming</li>
          * @type {string || null}
          */
         this.Type = null;
 
         /**
-         * Query result of a video transcoding task. Valid when the task type is Transcode.
+         * Query result of a video transcoding task. This parameter is valid only when the task type is `Transcode`.
          * @type {MediaProcessTaskTranscodeResult || null}
          */
         this.TranscodeTask = null;
 
         /**
-         * Query result of a video-to-GIF task. Valid when the task type is AnimatedGraphics.
+         * Query result of an animated image task. This parameter is valid only when the task type is `AnimatedGraphics`.
          * @type {MediaProcessTaskAnimatedGraphicResult || null}
          */
         this.AnimatedGraphicTask = null;
 
         /**
-         * Query result of a video time point screenshot task. Valid when the task type is `SnapshotByTimeOffset`.
+         * Query result of a time point screenshot task. This parameter is valid only when the task type is `SnapshotByTimeOffset`.
          * @type {MediaProcessTaskSnapshotByTimeOffsetResult || null}
          */
         this.SnapshotByTimeOffsetTask = null;
 
         /**
-         * Query result of the video sampling screenshot task. Valid when the task type is `SampleSnapshot`.
+         * Query result of a sampled screenshot task. This parameter is valid only when the task type is `SampleSnapshot`.
          * @type {MediaProcessTaskSampleSnapshotResult || null}
          */
         this.SampleSnapshotTask = null;
 
         /**
-         * Query result of the image sprite task for a video. Valid when the task type is `ImageSprite`.
+         * Query result of an image sprite task. This parameter is valid only when the task type is `ImageSprite`.
          * @type {MediaProcessTaskImageSpriteResult || null}
          */
         this.ImageSpriteTask = null;
 
         /**
-         * Query result of the video screencapturing for cover image task. Valid when the task type is `CoverBySnapshot`.
+         * Query result of a cover by snapshot task. This parameter is valid only when the task type is `CoverBySnapshot`.
          * @type {MediaProcessTaskCoverBySnapshotResult || null}
          */
         this.CoverBySnapshotTask = null;
 
         /**
-         * Query result of the video to adaptive streaming task. Valid when the task type is AdaptiveDynamicStreaming.
+         * Query result of an adaptive bitrate streaming task. This parameter is valid only when the task type is `AdaptiveDynamicStreaming`.
          * @type {MediaProcessTaskAdaptiveDynamicStreamingResult || null}
          */
         this.AdaptiveDynamicStreamingTask = null;
@@ -51393,7 +51626,7 @@ class CreateMPSTemplateRequest extends  AbstractModel {
 }
 
 /**
- * Live streaming Instant Editing stream info
+ * Live stream real-time editing stream information
  * @class
  */
 class LiveRealTimeClipStreamInfo extends  AbstractModel {
@@ -51409,8 +51642,8 @@ class LiveRealTimeClipStreamInfo extends  AbstractModel {
         this.Type = null;
 
         /**
-         * Live streaming transcoding template ID.
-<b>Required when Type is "Transcoding".</b>
+         * Live transcoding template ID.
+<b>Required when `Type` is `Transcoding`.</b>
          * @type {number || null}
          */
         this.TemplateId = null;
@@ -51574,7 +51807,7 @@ class ModifyTranscodeTemplateResponse extends  AbstractModel {
 }
 
 /**
- * Meta-information of on-demand media files
+ * VOD media file metadata
  * @class
  */
 class MediaMetaData extends  AbstractModel {
@@ -51582,43 +51815,43 @@ class MediaMetaData extends  AbstractModel {
         super();
 
         /**
-         * Size of the uploaded media file (for HLS videos, the size is the sum of the m3u8 and ts file sizes), unit: byte.
+         * Size of the uploaded media file (for HLS videos, the size is the sum of the m3u8 and ts file sizes), in bytes.
          * @type {number || null}
          */
         this.Size = null;
 
         /**
-         * Container type, such as m4a, mp4.
+         * Container type, such as m4a and mp4.
          * @type {string || null}
          */
         this.Container = null;
 
         /**
-         * Sum of the average video stream bitrate and average audio stream bitrate, in bps.
+         * Sum of the average video bitrate and average audio bitrate, in bps.
          * @type {number || null}
          */
         this.Bitrate = null;
 
         /**
-         * Maximum value of the video stream height in px.
+         * Maximum video height, in px.
          * @type {number || null}
          */
         this.Height = null;
 
         /**
-         * Maximum value of the video stream width in px.
+         * Maximum video width, in px.
          * @type {number || null}
          */
         this.Width = null;
 
         /**
-         * Video duration, unit: seconds.
+         * Video duration, in seconds.
          * @type {number || null}
          */
         this.Duration = null;
 
         /**
-         * Selection angle during video shooting. Unit: degree.
+         * Angle selected when shooting the video, in degrees.
          * @type {number || null}
          */
         this.Rotate = null;
@@ -51636,7 +51869,7 @@ class MediaMetaData extends  AbstractModel {
         this.AudioStreamSet = null;
 
         /**
-         * Video duration, unit: seconds.
+         * Video duration, in seconds.
          * @type {number || null}
          */
         this.VideoDuration = null;
@@ -51649,7 +51882,7 @@ class MediaMetaData extends  AbstractModel {
 
         /**
          * Md5 value of the media file.
-<li><font color=red>Note</font>: To get the Md5 of a media file, call the DescribeFileAttributes API and get it after the task is completed.</li>
+<li><font color=red>Note</font>: To get the Md5 value of a media file, call the DescribeFileAttributes API after the task is completed.</li>
          * @type {string || null}
          */
         this.Md5 = null;
@@ -53047,48 +53280,48 @@ class TransitionOperation extends  AbstractModel {
         /**
          * Transition type. Valid values:
 <ul>
-<li>Image transition operation, used for transition processing between two video clip images:</li>
+<li>Image transition operation, used for transition processing between images of two video clips:
 <ul>
-<li>ImageFadeInFadeOut: image fade-in and fade-out. </li>
-<li>BowTieHorizontal: horizontal bow. </li>
-<li>BowTieVertical: vertical bow. </li>
-<li>ButterflyWaveScrawler: shake. </li>
+<li>ImageFadeInFadeOut: images fade in and fade out. </li>
+<li>BowTieHorizontal: horizontal bow tie. </li>
+<li>BowTieVertical: vertical bow tie. </li>
+<li>ButterflyWaveScrawler: wave. </li>
 <li>Cannabisleaf: maple leaf. </li>
-<li>Circle: retract and release in an arc. </li>
-<li>CircleCrop: Ring gather. </li>
+<li>Circle: arc shrink and expand. </li>
+<li>CircleCrop: circle gather. </li>
 <li>Circleopen: ellipse gather. </li>
-<li>Crosswarp: horizontal warping. </li>
+<li>Crosswarp: horizontal warp. </li>
 <li>Cube: cube. </li>
 <li>DoomScreenTransition: curtain. </li>
-<li>Doorway: Porch. </li>
+<li>Doorway: doorway. </li>
 <li>Dreamy: wave. </li>
-<li>DreamyZoom: horizontal gathering. </li>
-<li>FilmBurn: Burning clouds. </li>
-<li>GlitchMemories: Jitter. </li>
-<li>Heart: heart shape. </li>
-<li>InvertedPageCurl: Page turning. </li>
-<li>Luma: Corrode. </li>
-<li>Mosaic: nine-grid. </li>
-<li>Pinwheel: windmill. </li>
-<li>PolarFunction: elliptic diffusion. </li>
-<li>PolkaDotsCurtain: Arc diffusion. </li>
-<li>Radial: radar scanning</li>
-<li>RotateScaleFade: up-down retraction. </li>
-<li>Squeeze: vertical gathering. </li>
-<li>Swap: enlarge and switch.</li>
-<li>Swirl: spiral. </li>
-<li>UndulatingBurnOutSwirl: Water flow spread. </li>
-<li>Windowblinds: window blind. </li>
-<li>WipeDown: collapse downward. </li>
-<li>WipeLeft: Collapse to the left. </li>
-<li>WipeRight: collapse rightward. </li>
-<li>WipeUp: collapse upward. </li>
-<li>ZoomInCircles: water ripple. </li>
+<li>DreamyZoom: horizontal gather. </li>
+<li>FilmBurn: fire burn. </li>
+<li>GlitchMemories: shake. </li>
+<li>Heart: heart. </li>
+<li>InvertedPageCurl: page curl. </li>
+<li>Luma: erosion. </li>
+<li>Mosaic: mosaic. </li>
+<li>Pinwheel: pinwheel. </li>
+<li>PolarFunction: elliptical diffusion. </li>
+<li>PolkaDotsCurtain: arc diffusion. </li>
+<li>Radial: radar scan </li>
+<li>RotateScaleFade: rotate scale fade. </li>
+<li>Squeeze: squeeze. </li>
+<li>Swap: swap. </li>
+<li>Swirl: swirl. </li>
+<li>UndulatingBurnOutSwirl: undulating burn out swirl. </li>
+<li>Windowblinds: window blinds. </li>
+<li>WipeDown: wipe down. </li>
+<li>WipeLeft: wipe left. </li>
+<li>WipeRight: wipe right. </li>
+<li>WipeUp: wipe up. </li>
+<li>ZoomInCircles: zoom in circles. </li>
 </ul>
 </li>
-<li>Audio transition operation, used for transition processing between two audio clips:
+<li>Audio transition operations, used for transition processing between two audio clips:
 <ul>
-<li>AudioFadeInFadeOut: sound fade-in and fade-out.</li>
+<li>AudioFadeInFadeOut: audio fade in and fade out. </li>
 </ul>
 </li>
 </ul>
@@ -53369,7 +53602,7 @@ class CreateQualityInspectTemplateResponse extends  AbstractModel {
 }
 
 /**
- * Output of the audio and video quality regeneration task
+ * Output of the audio/video quality remastering task
  * @class
  */
 class RebuildMediaTaskOutput extends  AbstractModel {
@@ -53383,7 +53616,7 @@ class RebuildMediaTaskOutput extends  AbstractModel {
         this.FileType = null;
 
         /**
-         * Media file playback address.
+         * Playback URL of the media file.
          * @type {string || null}
          */
         this.FileUrl = null;
@@ -53395,20 +53628,20 @@ class RebuildMediaTaskOutput extends  AbstractModel {
         this.FileId = null;
 
         /**
-         * Output filename, up to 64 characters. By default, the system assigns a generated filename.
+         * Output file name, up to 64 characters. By default, the system generates a file name.
          * @type {string || null}
          */
         this.MediaName = null;
 
         /**
-         * Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [create category](https://www.tencentcloud.com/document/product/266/7812) API.
-<li>Default value: 0, indicate other categories.</li>
+         * Category ID, used for media category management. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+<li>Default value: 0, indicating other categories.</li>
          * @type {number || null}
          */
         this.ClassId = null;
 
         /**
-         * Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format follows the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+         * Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The format follows the ISO 8601 standard. For details, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
          * @type {string || null}
          */
         this.ExpireTime = null;
@@ -53563,15 +53796,15 @@ class AiRecognitionTaskAsrFullTextResultOutputSubtitleItem extends  AbstractMode
         super();
 
         /**
-         * Media asset subtitle ID, used for media asset subtitle management. Valid only when Format is vtt.
-<font color=red>Note:</font> For tasks earlier than 2024-11-01T10:00:00Z, this field is invalid.
+         * Media asset subtitle ID, used for media asset subtitle management. It is valid only when Format is vtt.
+<font color=red>Note:</font> This field is invalid for tasks before 2024-11-01T10:00:00Z.
          * @type {string || null}
          */
         this.Id = null;
 
         /**
-         * Media asset subtitle name for player display. Valid only when Format is vtt.
-<font color=red>Note:</font> For tasks earlier than 2024-11-01T10:00:00Z, this field is invalid.
+         * Media asset subtitle name, used for player display. It is valid only when Format is vtt.
+<font color=red>Note:</font> This field is invalid for tasks before 2024-11-01T10:00:00Z.
          * @type {string || null}
          */
         this.Name = null;
@@ -53585,7 +53818,7 @@ class AiRecognitionTaskAsrFullTextResultOutputSubtitleItem extends  AbstractMode
         /**
          * Subtitle file format. Valid values:
 <li>vtt: WebVTT subtitle file;</li>
-<li>srt: SRT Subtitle File.</li>
+<li>srt: SRT subtitle file.</li>
          * @type {string || null}
          */
         this.Format = null;
@@ -55013,7 +55246,49 @@ class DescribeSuperPlayerConfigsRequest extends  AbstractModel {
 }
 
 /**
- * Bitrate reduction task result
+ * 
+ * @class
+ */
+class VoiceSlotInfo extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * 
+         * @type {number || null}
+         */
+        this.Limit = null;
+
+        /**
+         * 
+         * @type {number || null}
+         */
+        this.Remaining = null;
+
+        /**
+         * 
+         * @type {number || null}
+         */
+        this.Used = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Limit = 'Limit' in params ? params.Limit : null;
+        this.Remaining = 'Remaining' in params ? params.Remaining : null;
+        this.Used = 'Used' in params ? params.Used : null;
+
+    }
+}
+
+/**
+ * Result of the bitrate reduction task
  * @class
  */
 class ReduceMediaBitrateMediaProcessTaskResult extends  AbstractModel {
@@ -55022,20 +55297,20 @@ class ReduceMediaBitrateMediaProcessTaskResult extends  AbstractModel {
 
         /**
          * Task type. Valid values:
-<li>Transcode: transcode</li>
-<li>AdaptiveDynamicStreaming: adaptive bitrate streaming</li>
+<li>Transcode: Transcoding</li>
+<li>AdaptiveDynamicStreaming: Adaptive bitrate streaming</li>
          * @type {string || null}
          */
         this.Type = null;
 
         /**
-         * Query result of the video transcoding task in the bitrate reduction task. Valid when the task type is `Transcode`.
+         * Query result of the video transcoding task in the bitrate reduction task. This parameter is valid only when the task type is Transcode.
          * @type {ReduceMediaBitrateTranscodeResult || null}
          */
         this.TranscodeTask = null;
 
         /**
-         * Query result of the video to adaptive streaming task in a bitrate reduction task. Valid when the task type is `AdaptiveDynamicStreaming`.
+         * Query result of the adaptive bitrate streaming task in the bitrate reduction task. This parameter is valid only when the task type is AdaptiveDynamicStreaming.
          * @type {ReduceMediaBitrateAdaptiveDynamicStreamingResult || null}
          */
         this.AdaptiveDynamicStreamingTask = null;
@@ -55307,28 +55582,52 @@ class AigcQuotaItem extends  AbstractModel {
         super();
 
         /**
-         * <p>Quota type</p><p>Enumeration values:</p><ul><li>Image: AIGC image task</li><li>Video: AIGC video task</li><li>Text: AIGC text task</li></ul>
+         * <p>Quota type</p><p>Valid values:</p><ul><li>Image: AIGC image generation task</li><li>Video: AIGC video generation task</li><li>Text: AIGC text generation task</li></ul>
          * @type {string || null}
          */
         this.QuotaType = null;
 
         /**
-         * <p>Valid only when QuotaLimit is Text. It is used to select the ApiToken that needs a quota limit.</p>
+         * <p>This parameter is valid only when QuotaLimit=Text. It is used to select the ApiToken for quota limiting.</p>
          * @type {string || null}
          */
         this.ApiToken = null;
 
         /**
-         * <p>Number of task quotas</p><p>Unit:</p><ul><li>When QuotaLimit=Image, the unit is images</li><li>When QuotaLimit=Video, the unit is seconds</li><li>When QuotaLimit=Text, the unit is tokens</li></ul>
+         * <p>Task quota</p><p>Unit:</p><ul><li>When QuotaLimit=Image, the unit is images</li><li>When QuotaLimit=Video, the unit is seconds</li><li>When QuotaLimit=Text, the unit is tokens</li></ul>
          * @type {number || null}
          */
         this.QuotaLimit = null;
 
         /**
-         * <p>Already used amount</p><p>Unit:</p><ul><li>When QuotaLimit=Image, the unit is images</li><li>When QuotaLimit=Video, the unit is seconds</li><li>When QuotaLimit=Text, the unit is tokens</li></ul>
+         * <p>Used quota</p><p>Unit:</p><ul><li>When QuotaLimit=Image, the unit is images</li><li>When QuotaLimit=Video, the unit is seconds</li><li>When QuotaLimit=Text, the unit is tokens</li></ul>
          * @type {number || null}
          */
         this.Usage = null;
+
+        /**
+         * <p>Quota reset cycle.</p><p>Valid values:</p><ul><li>Day: Reset daily.</li><li>Month: Reset on a specified day each month.</li><li>Total: Never reset. The QuotaLimit parameter is the total quota.</li></ul>
+         * @type {string || null}
+         */
+        this.QuotaPeriod = null;
+
+        /**
+         * <p>Reset date of the monthly quota. This parameter is valid only when QuotaPeriod=Month.</p><p>If the selected date does not exist in the current month, the quota is reset at 00:00 on the 1st day of the next month.</p>
+         * @type {number || null}
+         */
+        this.ResetDay = null;
+
+        /**
+         * <p>Whether to enable quota setting by model</p><p>Valid values:</p><ul><li>ON: Enable</li><li>OFF: Disable</li></ul><p>Default value: OFF</p>
+         * @type {string || null}
+         */
+        this.ModelQuotaSwitch = null;
+
+        /**
+         * <p>Quota set by model. This parameter is valid only when ModelQuotaSwitch=ON.</p>
+         * @type {Array.<AigcModelQuotaWithUsage> || null}
+         */
+        this.ModelQuotas = null;
 
     }
 
@@ -55343,6 +55642,18 @@ class AigcQuotaItem extends  AbstractModel {
         this.ApiToken = 'ApiToken' in params ? params.ApiToken : null;
         this.QuotaLimit = 'QuotaLimit' in params ? params.QuotaLimit : null;
         this.Usage = 'Usage' in params ? params.Usage : null;
+        this.QuotaPeriod = 'QuotaPeriod' in params ? params.QuotaPeriod : null;
+        this.ResetDay = 'ResetDay' in params ? params.ResetDay : null;
+        this.ModelQuotaSwitch = 'ModelQuotaSwitch' in params ? params.ModelQuotaSwitch : null;
+
+        if (params.ModelQuotas) {
+            this.ModelQuotas = new Array();
+            for (let z in params.ModelQuotas) {
+                let obj = new AigcModelQuotaWithUsage();
+                obj.deserialize(params.ModelQuotas[z]);
+                this.ModelQuotas.push(obj);
+            }
+        }
 
     }
 }
@@ -55724,7 +56035,7 @@ class KnowledgeBaseDetail extends  AbstractModel {
 }
 
 /**
- * Involves inappropriate information.
+ * Involves inappropriate information
  * @class
  */
 class AiReviewPoliticalTaskOutput extends  AbstractModel {
@@ -55732,13 +56043,13 @@ class AiReviewPoliticalTaskOutput extends  AbstractModel {
         super();
 
         /**
-         * Score of inappropriate information in the video. Value range: 0-100.
+         * Score for videos involving inappropriate information. The score ranges from 0 to 100.
          * @type {number || null}
          */
         this.Confidence = null;
 
         /**
-         * Result suggestions involving inappropriate information. Value range:
+         * Suggestion for results involving inappropriate information. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
@@ -55747,30 +56058,30 @@ class AiReviewPoliticalTaskOutput extends  AbstractModel {
         this.Suggestion = null;
 
         /**
-         * Result tag for videos involving inappropriate information. Mapping between the LabelSet parameter in the screen image authentication task control parameter (https://www.tencentcloud.com/document/api/266/31773?from_cn_redirect=1#PoliticalImgReviewTemplateInfo) of the audio/video moderation template and the value range of this parameter:
+         * Result label for videos involving inappropriate information. Mapping between the LabelSet parameter in the audio/video moderation template [political image moderation task control parameters](https://www.tencentcloud.com/document/api/266/31773?from_cn_redirect=1#PoliticalImgReviewTemplateInfo) and the valid values of this parameter:
 violation_photo:
 <li>violation_photo: Violation icon.</li>
-Other (politician/entertainment/sport/entrepreneur/scholar/celebrity/military):
-<li>politician: relevant people.</li>
+Others (politician/entertainment/sport/entrepreneur/scholar/celebrity/military):
+<li>politician: Related person.</li>
          * @type {string || null}
          */
         this.Label = null;
 
         /**
          * List of video segments suspected of involving inappropriate information.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+<font color=red>Note</font>: This list displays only the first 100 elements at most. To get the complete result, obtain it from the file corresponding to SegmentSetFileUrl.
          * @type {Array.<MediaContentReviewPoliticalSegmentItem> || null}
          */
         this.SegmentSet = null;
 
         /**
-         * URL of the segment list file that may contain inappropriate information. The file content is in JSON format, and its data structure is consistent with the SegmentSet fields. (The file will not be retained permanently. It will be deleted after the SegmentSetFileUrlExpireTime is reached.)
+         * URL of the file containing the list of video segments suspected of involving inappropriate information. The file content is in JSON format, and its data structure is the same as the SegmentSet field. (The file will not be stored permanently and will be deleted after the time specified by SegmentSetFileUrlExpireTime.)
          * @type {string || null}
          */
         this.SegmentSetFileUrl = null;
 
         /**
-         * Expiration time of the URL of the Segment List File of the video suspected of involving inappropriate information in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+         * Expiration time of the URL of the file containing the list of video segments suspected of involving inappropriate information, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
          * @type {string || null}
          */
         this.SegmentSetFileUrlExpireTime = null;
@@ -56803,6 +57114,12 @@ class DeleteVoiceRequest extends  AbstractModel {
         this.VoiceId = null;
 
         /**
+         * <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+         * @type {string || null}
+         */
+        this.ModelName = null;
+
+        /**
          * <p>VOD application ID. For customers who activate VOD services on or after December 25, 2023, when accessing resources in VOD applications (whether the default application or a newly created application), this field must be filled with the app ID.</p>
          * @type {string || null}
          */
@@ -56818,6 +57135,7 @@ class DeleteVoiceRequest extends  AbstractModel {
             return;
         }
         this.VoiceId = 'VoiceId' in params ? params.VoiceId : null;
+        this.ModelName = 'ModelName' in params ? params.ModelName : null;
         this.SubAppId = 'SubAppId' in params ? params.SubAppId : null;
 
     }
@@ -56852,7 +57170,7 @@ class DeleteAigcApiTokenResponse extends  AbstractModel {
 }
 
 /**
- * Information of an audio/video moderation task.
+ * Information about the audio/video moderation task.
  * @class
  */
 class ReviewAudioVideoTask extends  AbstractModel {
@@ -56867,14 +57185,14 @@ class ReviewAudioVideoTask extends  AbstractModel {
 
         /**
          * Task status. Valid values:
-<li>PROCESSING: Processing;</li>
+<li>PROCESSING: processing</li>
 <li>FINISH: completed</li>
          * @type {string || null}
          */
         this.Status = null;
 
         /**
-         * Error code. An empty string indicates success, and other values indicate failure. For values, see [Video Processing Error Codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
+         * Error code. An empty string indicates success, and other values indicate failure. For valid values, see [Video processing error codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
          * @type {string || null}
          */
         this.ErrCodeExt = null;
@@ -56886,7 +57204,7 @@ class ReviewAudioVideoTask extends  AbstractModel {
         this.Message = null;
 
         /**
-         * Input of an audio/video moderation task.
+         * Input of the audio/video moderation task.
          * @type {ReviewAudioVideoTaskInput || null}
          */
         this.Input = null;
@@ -56898,13 +57216,13 @@ class ReviewAudioVideoTask extends  AbstractModel {
         this.Output = null;
 
         /**
-         * An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+         * Deduplication identifier. If a request with the same identifier was made within the last 7 days, an error is returned for this request. The maximum length is 50 characters. An empty string or no value indicates no deduplication.
          * @type {string || null}
          */
         this.SessionId = null;
 
         /**
-         * Source context, used to pass through user request information. The audio/video moderation completed callback will return the value of this field. Maximum length: 1000 characters.
+         * Source context, used to pass through user request information. The audio/video moderation completion callback returns the value of this field. The maximum length is 1,000 characters.
          * @type {string || null}
          */
         this.SessionContext = null;
@@ -57187,7 +57505,7 @@ class ProhibitedOcrReviewTemplateInfoForUpdate extends  AbstractModel {
 }
 
 /**
- * AIGC video conversion figure parameter information.
+ * Character parameter information of the AIGC video stylization task.
  * @class
  */
 class AigcVideoRedrawTaskInfo extends  AbstractModel {
@@ -57195,7 +57513,7 @@ class AigcVideoRedrawTaskInfo extends  AbstractModel {
         super();
 
         /**
-         * <p>For description of the style. Limited to 50 characters.</p>
+         * <p>Used to describe the stylization style. Maximum length: 50 characters.</p>
          * @type {string || null}
          */
         this.Style = null;
@@ -57493,16 +57811,16 @@ class AudioDenoiseInfo extends  AbstractModel {
         super();
 
         /**
-         * Audio noise reduction control switch. Available values:
-<li>ON: turn on audio noise reduction;</li>
-<li>OFF: disable audio noise reduction.</li>
+         * Switch for audio noise reduction control. Valid values:
+<li>ON: Enables audio noise reduction.</li>
+<li>OFF: Disables audio noise reduction.</li>
          * @type {string || null}
          */
         this.Switch = null;
 
         /**
-         * Audio noise reduction type. It is valid only when the audio noise reduction control switch is ON. Available values:
-<li>normal: Normal audio noise reduction;</li>
+         * Audio noise reduction type. This parameter is valid only when the audio noise reduction control switch is set to ON. Valid values:
+<li>normal: Normal audio noise reduction.</li>
 Default value: normal.
          * @type {string || null}
          */
@@ -59919,76 +60237,76 @@ class AiContentReviewResult extends  AbstractModel {
 
         /**
          * Task type. Valid values:
-<li>Porn: whether image recognition involves offensive content</li>
-<li>Terrorism: image recognition for unsafe information</li>
-<li>Political: Whether image recognition involves inappropriate information</li>
-<li>Porn.Asr: ASR text (text in audio) authentication for whether it involves offensive content</li>
-<li>Porn.Ocr: whether Ocr text identification involves offensive content</li>
-<li>Political.Asr: ASR text (text in audio) authentication whether it involves inappropriate information</li>
-<li>Political.Ocr: whether Ocr text identification involves inappropriate information</li>
-<li>Terrorism.Ocr: whether Ocr text identification involves unsafe information</li>
-<li>Prohibited.Asr: Prohibited information recognition for ASR text (text in audio)</li>
-<li>Prohibited.Ocr: OCR text prohibited information recognition</li>
+<li>Porn: Detects whether the image contains offensive information.</li>
+<li>Terrorism: Detects whether the image contains unsafe information.</li>
+<li>Political: Detects whether the image contains inappropriate information.</li>
+<li>Porn.Asr: Detects whether the Asr text (text in the audio) contains offensive information.</li>
+<li>Porn.Ocr: Detects whether the Ocr text contains offensive information.</li>
+<li>Political.Asr: Detects whether the Asr text (text in the audio) contains inappropriate information.</li>
+<li>Political.Ocr: Detects whether the Ocr text contains inappropriate information.</li>
+<li>Terrorism.Ocr: Detects whether the Ocr text contains unsafe information.</li>
+<li>Prohibited.Asr: Detects prohibited content in the Asr text (text in the audio).</li>
+<li>Prohibited.Ocr: Detects prohibited content in the Ocr text.</li>
          * @type {string || null}
          */
         this.Type = null;
 
         /**
-         * Query result of a video audio/video moderation task (visual contains offensive content). Valid when the task type is Porn.
+         * Query result of the video and audio moderation task (frames containing offensive information). This parameter is valid only when the task type is Porn.
          * @type {AiReviewTaskPornResult || null}
          */
         this.PornTask = null;
 
         /**
-         * Query result of a video audio/video moderation task (frames involving unsafe information). Valid when the task type is Terrorism.
+         * Query result of the video and audio moderation task (frames containing unsafe information). This parameter is valid only when the task type is Terrorism.
          * @type {AiReviewTaskTerrorismResult || null}
          */
         this.TerrorismTask = null;
 
         /**
-         * Query result of the video audio/video moderation task (visuals involving inappropriate information). Valid when the task type is Political.
+         * Query result of the video and audio moderation task (frames containing inappropriate information). This parameter is valid only when the task type is Political.
          * @type {AiReviewTaskPoliticalResult || null}
          */
         this.PoliticalTask = null;
 
         /**
-         * Query result of a video audio/video moderation task (ASR text involves offensive content). Valid when the task type is Porn.Asr.
+         * Query result of the video and audio moderation task (Asr text containing offensive information). This parameter is valid only when the task type is Porn.Asr.
          * @type {AiReviewTaskPornAsrResult || null}
          */
         this.PornAsrTask = null;
 
         /**
-         * Query result of a video audio/video moderation task (OCR text contains offensive content). Valid when the task type is Porn.Ocr.
+         * Query result of the video and audio moderation task (Ocr text containing offensive information). This parameter is valid only when the task type is Porn.Ocr.
          * @type {AiReviewTaskPornOcrResult || null}
          */
         this.PornOcrTask = null;
 
         /**
-         * Query result of the video audio/video moderation task (ASR text involving inappropriate information). Valid when the task type is Political.Asr.
+         * Query result of the video and audio moderation task (Asr text containing inappropriate information). This parameter is valid only when the task type is Political.Asr.
          * @type {AiReviewTaskPoliticalAsrResult || null}
          */
         this.PoliticalAsrTask = null;
 
         /**
-         * Query result of a video/audio moderation task (OCR text involving inappropriate information). Valid when the task type is Political.Ocr.
+         * Query result of the video and audio moderation task (Ocr text containing inappropriate information). This parameter is valid only when the task type is Political.Ocr.
          * @type {AiReviewTaskPoliticalOcrResult || null}
          */
         this.PoliticalOcrTask = null;
 
         /**
-         * Query result of a video/audio moderation task (OCR text involving unsafe information). Valid when the task type is Terrorism.Ocr.
+         * Query result of the video and audio moderation task (Ocr text containing unsafe information). This parameter is valid only when the task type is Terrorism.Ocr.
          * @type {AiReviewTaskTerrorismOcrResult || null}
          */
         this.TerrorismOcrTask = null;
 
         /**
-         * Query result of a video audio/video moderation OCR text prohibited task. Valid when the task type is Prohibited.Ocr.
+         * Query result of the video and audio moderation task for detecting prohibited content in Ocr text. This parameter is valid only when the task type is Prohibited.Ocr.
          * @type {AiReviewTaskProhibitedOcrResult || null}
          */
         this.ProhibitedOcrTask = null;
 
         /**
-         * Query result of the ASR text prohibited task in video moderation. Valid when the task type is Prohibited.Asr.
+         * Query result of the video and audio moderation task for detecting prohibited content in Asr text. This parameter is valid only when the task type is Prohibited.Asr.
          * @type {AiReviewTaskProhibitedAsrResult || null}
          */
         this.ProhibitedAsrTask = null;
@@ -61476,6 +61794,12 @@ class UpdateVoiceRequest extends  AbstractModel {
         this.VoiceFields = null;
 
         /**
+         * <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+         * @type {string || null}
+         */
+        this.ModelName = null;
+
+        /**
          * <p>VOD application ID. From December 25, 2023, customers who activate on-demand services must fill in this field with the app ID to access resources in on-demand applications, whether in the default application or a newly created application.</p>
          * @type {string || null}
          */
@@ -61503,6 +61827,7 @@ class UpdateVoiceRequest extends  AbstractModel {
             obj.deserialize(params.VoiceFields)
             this.VoiceFields = obj;
         }
+        this.ModelName = 'ModelName' in params ? params.ModelName : null;
         this.SubAppId = 'SubAppId' in params ? params.SubAppId : null;
         this.ExtParam = 'ExtParam' in params ? params.ExtParam : null;
 
@@ -61623,7 +61948,7 @@ class FaceConfigureInfo extends  AbstractModel {
 }
 
 /**
- * Image rotation, flipping, and other operations.
+ * Image rotation, flipping, and other operations
  * @class
  */
 class ImageTransform extends  AbstractModel {
@@ -61639,16 +61964,16 @@ class ImageTransform extends  AbstractModel {
         this.Type = null;
 
         /**
-         * Angle to rotate the image around the center point. Value range: 0-360. Valid when Type is Rotate.
+         * Angle by which the image is rotated around its center point. Value range: 0–360. This parameter is valid only when Type = Rotate.
          * @type {number || null}
          */
         this.RotateAngle = null;
 
         /**
          * Image flipping action. Valid values:
-<li>Horizental: Flip horizontally, i.e., left and right mirroring.</li>
-<li>Vertical: Flip vertically, that is, vertically mirrored.</li>
-Valid when Type is set to Flip.
+<li>Horizental: horizontal flipping, that is, left-right mirroring.</li>
+<li>Vertical: vertical flipping, that is, top-bottom mirroring.</li>
+This parameter is valid only when Type = Flip.
          * @type {string || null}
          */
         this.Flip = null;
@@ -62109,7 +62434,7 @@ class ModifyAigcQuotaRequest extends  AbstractModel {
 }
 
 /**
- * Audio and video quality regeneration task
+ * Audio/video quality remastering task
  * @class
  */
 class RebuildMediaTask extends  AbstractModel {
@@ -62124,17 +62449,17 @@ class RebuildMediaTask extends  AbstractModel {
 
         /**
          * Task flow status. Valid values:
-<li>PROCESSING: Processing;</li>
+<li>PROCESSING: processing</li>
 <li>FINISH: completed</li>
          * @type {string || null}
          */
         this.Status = null;
 
         /**
-         * Error code. 0 indicates success, and additional values indicate failure:
-<li>40000: Invalid input parameter. Check the input parameter;</li>
-<li>60000: Source file error (for example, video data damage). Confirm whether the source file is normal;</li>
-<li>70000: internal service error. Retry is recommended.</li>
+         * Error code. 0 indicates success, and other values indicate failure:
+<li>40000: Invalid input parameter. Check the input parameter.</li>
+<li>60000: Source file error (for example, video data is corrupted). Check whether the source file is normal.</li>
+<li>70000: Internal service error. Retry is recommended.</li>
          * @type {number || null}
          */
         this.ErrCode = null;
@@ -62146,37 +62471,37 @@ class RebuildMediaTask extends  AbstractModel {
         this.Message = null;
 
         /**
-         * Error code. An empty string indicates success, and other values indicate failure. For values, see [Video Processing Error Codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
+         * Error code. An empty string indicates success, and other values indicate failure. For valid values, see [Video processing error codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
          * @type {string || null}
          */
         this.ErrCodeExt = null;
 
         /**
-         * Progress of the audio and video quality regeneration task, in the range of [0,100].
+         * Progress of the audio/video remastering task. Value range: [0-100].
          * @type {number || null}
          */
         this.Progress = null;
 
         /**
-         * Input of the audio and video quality regeneration task.
+         * Input of the audio/video remastering task.
          * @type {RebuildMediaTaskInput || null}
          */
         this.Input = null;
 
         /**
-         * Output of the audio and video quality regeneration task.
+         * Output of the audio/video remastering task.
          * @type {RebuildMediaTaskOutput || null}
          */
         this.Output = null;
 
         /**
-         * Meta-information of the output video after audio and video quality revival.
+         * Metadata of the output video of audio/video remastering.
          * @type {MediaMetaData || null}
          */
         this.MetaData = null;
 
         /**
-         * An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+         * Deduplication identifier. If a request with the same identifier was made within the last 7 days, the current request will return an error. The maximum length is 50 characters. An empty string or no value indicates that deduplication is not performed.
          * @type {string || null}
          */
         this.SessionId = null;
@@ -62247,6 +62572,12 @@ class DescribeVoicesResponse extends  AbstractModel {
         this.TotalCount = null;
 
         /**
+         * <p>Available voice slot information</p>
+         * @type {VoiceSlotInfo || null}
+         */
+        this.VoiceSlot = null;
+
+        /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
          * @type {string || null}
          */
@@ -62271,6 +62602,12 @@ class DescribeVoicesResponse extends  AbstractModel {
             }
         }
         this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+
+        if (params.VoiceSlot) {
+            let obj = new VoiceSlotInfo();
+            obj.deserialize(params.VoiceSlot)
+            this.VoiceSlot = obj;
+        }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -62390,7 +62727,7 @@ class DescribeReviewTemplatesResponse extends  AbstractModel {
 }
 
 /**
- * Video noise reduction control parameters
+ * Video denoising control parameters
  * @class
  */
 class VideoDenoiseInfo extends  AbstractModel {
@@ -62398,17 +62735,17 @@ class VideoDenoiseInfo extends  AbstractModel {
         super();
 
         /**
-         * Video noise reduction control switch. Available values:
-<li>ON: enable video noise reduction;</li>
-<li>OFF: disable video noise reduction.</li>
+         * Video denoising control switch. Valid values:
+<li>ON: enable video denoising;</li>
+<li>OFF: disable video denoising.</li>
          * @type {string || null}
          */
         this.Switch = null;
 
         /**
-         * Video noise reduction type. Valid only when the video noise reduction control switch is ON. Available values:
-<li>weak: light video noise reduction;</li>
-<li>strong: strong video noise reduction.</li>
+         * Video denoising type. This parameter is valid only when the video denoising control switch is set to ON. Valid values:
+<li>weak: light video denoising;</li>
+<li>strong: strong video denoising.</li>
 Default value: weak.
          * @type {string || null}
          */
@@ -62558,7 +62895,7 @@ class AigcTextDetail extends  AbstractModel {
 }
 
 /**
- * Audio-visual quality revival video control information.
+ * Audio and video remastering control information.
  * @class
  */
 class RebuildVideoInfo extends  AbstractModel {
@@ -62578,19 +62915,19 @@ class RebuildVideoInfo extends  AbstractModel {
         this.VideoFrameInterpolationInfo = null;
 
         /**
-         * Image super-resolution control parameters.
+         * Frame super-resolution control parameters.
          * @type {SuperResolutionInfo || null}
          */
         this.SuperResolutionInfo = null;
 
         /**
-         * High dynamic range type control parameter.
+         * HDR type control parameters.
          * @type {HDRInfo || null}
          */
         this.HDRInfo = null;
 
         /**
-         * Video noise reduction control parameters.
+         * Video denoising control parameters.
          * @type {VideoDenoiseInfo || null}
          */
         this.VideoDenoiseInfo = null;
@@ -62614,19 +62951,19 @@ class RebuildVideoInfo extends  AbstractModel {
         this.FaceInfo = null;
 
         /**
-         * Low-light control parameters.
+         * Low-light enhancement control parameters.
          * @type {LowLightEnhanceInfo || null}
          */
         this.LowLightInfo = null;
 
         /**
-         * Scratch removal control parameter.
+         * Scratch removal control parameters.
          * @type {ScratchRepairInfo || null}
          */
         this.ScratchRepairInfo = null;
 
         /**
-         * Artifact removal control parameter.
+         * Artifact removal control parameters.
          * @type {ArtifactRepairInfo || null}
          */
         this.ArtifactRepairInfo = null;
@@ -63008,48 +63345,36 @@ class AigcAudioReferenceVideoInfo extends  AbstractModel {
 }
 
 /**
- * Input information of the video splitting task
+ * 
  * @class
  */
-class SplitMediaTaskInput extends  AbstractModel {
+class ImageMaskInfo extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Video ID.
+         * 
+         * @type {string || null}
+         */
+        this.Type = null;
+
+        /**
+         * 
          * @type {string || null}
          */
         this.FileId = null;
 
         /**
-         * Start time offset of video splitting, in seconds.
-<li>Leave it empty or set it to 0, indicating that the transcoded video starts from the start position of the original video;</li>
-<li>When the value is greater than 0 (assuming n), the transcoded video starts from the nth second of the original video;</li>
-<li>When the value is less than 0 (assuming -n), the transcoded video starts n seconds before the end of the original video.</li>
-         * @type {number || null}
-         */
-        this.StartTimeOffset = null;
-
-        /**
-         * End time offset of video splitting, in seconds.
-<li>If not set or set to 0, the transcoded video will last until the end of the original video.</li>
-<li>When the value is greater than 0 (assuming n), the transcoded video lasts until the nth second of the original video.</li>
-<li>When the value is less than 0 (assuming -n), it means the transcoded video lasts until n seconds before the original video ends.</li>
-         * @type {number || null}
-         */
-        this.EndTimeOffset = null;
-
-        /**
-         * [Task flow](https://www.tencentcloud.com/document/product/266/33475?from_cn_redirect=1#.E4.BB.BB.E5.8A.A1.E6.B5.81) name. Fill in if you want to execute a task flow on the generated new video.
+         * 
          * @type {string || null}
          */
-        this.ProcedureName = null;
+        this.Url = null;
 
         /**
-         * Output information of video splitting.
-         * @type {SplitMediaOutputConfig || null}
+         * 
+         * @type {string || null}
          */
-        this.OutputConfig = null;
+        this.Base64 = null;
 
     }
 
@@ -63060,16 +63385,10 @@ class SplitMediaTaskInput extends  AbstractModel {
         if (!params) {
             return;
         }
+        this.Type = 'Type' in params ? params.Type : null;
         this.FileId = 'FileId' in params ? params.FileId : null;
-        this.StartTimeOffset = 'StartTimeOffset' in params ? params.StartTimeOffset : null;
-        this.EndTimeOffset = 'EndTimeOffset' in params ? params.EndTimeOffset : null;
-        this.ProcedureName = 'ProcedureName' in params ? params.ProcedureName : null;
-
-        if (params.OutputConfig) {
-            let obj = new SplitMediaOutputConfig();
-            obj.deserialize(params.OutputConfig)
-            this.OutputConfig = obj;
-        }
+        this.Url = 'Url' in params ? params.Url : null;
+        this.Base64 = 'Base64' in params ? params.Base64 : null;
 
     }
 }
@@ -64540,7 +64859,7 @@ Default value: 0.
 }
 
 /**
- * Audio gain adjustment parameter
+ * Audio gain adjustment parameters.
  * @class
  */
 class AudioVolumeParam extends  AbstractModel {
@@ -64548,19 +64867,19 @@ class AudioVolumeParam extends  AbstractModel {
         super();
 
         /**
-         * Whether to mute. Value range: 0 or 1.
-<li>0 means unmuted.</li>
-<li>1 means mute.</li>
+         * Whether to mute. Valid values: 0 and 1.
+<li>0: Not muted.</li>
+<li>1: Muted.</li>
 Default value: 0.
          * @type {number || null}
          */
         this.Mute = null;
 
         /**
-         * Audio gain. Value range: 0-10.
-<li>A value greater than 1 means volume increase.</li>
-<li>Less than 1 means low volume.</li>
-<li>0 and 1: means do not change.</li>
+         * Audio gain. Valid range: 0–10.
+<li>Greater than 1: Increase the volume.</li>
+<li>Less than 1: Decrease the volume.</li>
+<li>0 and 1: No change.</li>
 Default value: 0.
          * @type {number || null}
          */
@@ -65240,6 +65559,12 @@ class DescribeVoicesRequest extends  AbstractModel {
         this.SubAppId = null;
 
         /**
+         * <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+         * @type {string || null}
+         */
+        this.ModelName = null;
+
+        /**
          * <p>Voice ID.</p>
          * @type {string || null}
          */
@@ -65310,6 +65635,7 @@ voiceName (String): Voice name, fuzzy matching. labels (Array of String): Tags. 
             return;
         }
         this.SubAppId = 'SubAppId' in params ? params.SubAppId : null;
+        this.ModelName = 'ModelName' in params ? params.ModelName : null;
         this.VoiceId = 'VoiceId' in params ? params.VoiceId : null;
         this.VoiceType = 'VoiceType' in params ? params.VoiceType : null;
         this.VoiceName = 'VoiceName' in params ? params.VoiceName : null;
@@ -65334,19 +65660,19 @@ class AiRecognitionTaskFaceResultOutput extends  AbstractModel {
 
         /**
          * Intelligent face recognition result set.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to ResultSetFileUrl.
+<font color=red>Note</font>: This list displays only the first 100 elements. To get the complete result, obtain it from the file corresponding to ResultSetFileUrl.
          * @type {Array.<AiRecognitionTaskFaceResultItem> || null}
          */
         this.ResultSet = null;
 
         /**
-         * URL of the intelligent face recognition result set file. The content of the file is in JSON format, and its data structure is consistent with the fields of ResultSet. (The file is not retained permanently. It will be deleted after reaching the ResultSetFileUrlExpireTime time point.)
+         * URL of the intelligent face recognition result set file. The file content is in JSON format, and its data structure is the same as that of the ResultSet field. (The file is not stored permanently and will be deleted after the time specified by ResultSetFileUrlExpireTime.)
          * @type {string || null}
          */
         this.ResultSetFileUrl = null;
 
         /**
-         * Expiration time of the intelligent face recognition result set file URL in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+         * Expiration time of the intelligent face recognition result set file URL, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
          * @type {string || null}
          */
         this.ResultSetFileUrlExpireTime = null;
@@ -65376,7 +65702,7 @@ class AiRecognitionTaskFaceResultOutput extends  AbstractModel {
 }
 
 /**
- * Input file information for the AIGC video conversion task.
+ * Input file information of the AIGC video stylization task.
  * @class
  */
 class AigcVideoRedrawTaskInputFileInfo extends  AbstractModel {
@@ -65384,19 +65710,19 @@ class AigcVideoRedrawTaskInputFileInfo extends  AbstractModel {
         super();
 
         /**
-         * <p>Input video file type. Valid values: <li>File: on-demand media file;</li> <li>Url: accessible URL;</li></p>
+         * <p>Type of the input video file. Valid values: <li>File: VOD media file;</li> <li>Url: Accessible Url;</li></p>
          * @type {string || null}
          */
         this.Type = null;
 
         /**
-         * <p>Media file ID, the globally unique identifier of the file in VOD, assigned by the VOD backend after successful upload. You can obtain this field in the <a href="https://www.tencentcloud.com/document/product/266/7830?from_cn_redirect=1">video upload completion event notification</a> or the <a href="https://console.cloud.tencent.com/vod/media">VOD console</a>. This parameter is valid when Type is File. Notes: 1. Images less than 10M are recommended. 2. Image format values: jpeg, jpg, png.</p>
+         * <p>Media file ID, which is the globally unique identifier of the file in VOD. It is assigned by the VOD backend after the upload succeeds. You can obtain this field from the <a href="https://www.tencentcloud.com/document/product/266/7830?from_cn_redirect=1">Video Upload Completion Event Notification</a> or the <a href="https://console.cloud.tencent.com/vod/media">VOD Console</a>. This parameter is valid when Type is File. Note: 1. Images smaller than 10 MB are recommended; 2. Valid image formats: jpeg, jpg, and png.</p>
          * @type {string || null}
          */
         this.FileId = null;
 
         /**
-         * <p>Accessible file URL. This parameter is valid when Type is Url. Note: 1. Images less than 10 MB are recommended; 2. Supported image formats: jpeg, jpg, png.</p>
+         * <p>Accessible file URL. This parameter is valid when Type is Url. Note: 1. Images smaller than 10 MB are recommended; 2. Valid image formats: jpeg, jpg, and png.</p>
          * @type {string || null}
          */
         this.Url = null;
@@ -65875,7 +66201,7 @@ class DescribeKnowledgeBasesResponse extends  AbstractModel {
 }
 
 /**
- * Ocr text involves inappropriate information
+ * Ocr text contains inappropriate information.
  * @class
  */
 class AiReviewPoliticalOcrTaskOutput extends  AbstractModel {
@@ -65883,13 +66209,13 @@ class AiReviewPoliticalOcrTaskOutput extends  AbstractModel {
         super();
 
         /**
-         * Ocr text involving inappropriate information and rule violation score. The score ranges from 0 to 100.
+         * Ocr text contains inappropriate information. Violation score, ranging from 0 to 100.
          * @type {number || null}
          */
         this.Confidence = null;
 
         /**
-         * Ocr text involving inappropriate information and violation result recommendations. Value ranges from...to...
+         * Ocr text contains inappropriate information. Recommended violation handling result. Valid values:
 <li>pass.</li>
 <li>review.</li>
 <li>block.</li>
@@ -65898,20 +66224,20 @@ class AiReviewPoliticalOcrTaskOutput extends  AbstractModel {
         this.Suggestion = null;
 
         /**
-         * List of video segments whose Ocr text involves inappropriate information or is suspected of rule violations.
-<font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+         * List of video segments suspected of containing inappropriate information in Ocr text.
+<font color=red>Note</font>: This list displays only the first 100 elements. To get the complete result, obtain it from the file corresponding to SegmentSetFileUrl.
          * @type {Array.<MediaContentReviewOcrTextSegmentItem> || null}
          */
         this.SegmentSet = null;
 
         /**
-         * URL of the segment list file for videos where the Ocr text involves inappropriate information or suspected rule violations. The content of the file is in JSON format, and the data structure is consistent with the fields of SegmentSet. (The file will not be retained permanently and will be deleted after reaching SegmentSetFileUrlExpireTime.)
+         * URL of the file containing the list of video segments suspected of involving inappropriate information in Ocr text. The file content is in JSON format, and its data structure is the same as that of the SegmentSet field. (The file is not stored permanently and will be deleted after the time specified by SegmentSetFileUrlExpireTime.)
          * @type {string || null}
          */
         this.SegmentSetFileUrl = null;
 
         /**
-         * Expiration time of the Segment List File URL for video segments with Ocr text involving inappropriate information or suspected rule violations, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+         * Expiration time of the URL of the file containing the list of video segments suspected of involving inappropriate information in Ocr text, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
          * @type {string || null}
          */
         this.SegmentSetFileUrlExpireTime = null;
@@ -66197,7 +66523,7 @@ Set to 0, a watermark will last only one watermark cycle (displayed for DisplayD
 }
 
 /**
- * Video screenshot at specified time task information. This structure is only used for tasks initiated by the 2017 SnapshotByTimeOffset API.
+ * Information about the video screenshot task at a specified time point. This structure is only used for tasks initiated by the 2017 version of the screenshot at a specified time point API.
  * @class
  */
 class SnapshotByTimeOffsetTask2017 extends  AbstractModel {
@@ -66205,7 +66531,7 @@ class SnapshotByTimeOffsetTask2017 extends  AbstractModel {
         super();
 
         /**
-         * Screenshot job ID.
+         * Screenshot task ID.
          * @type {string || null}
          */
         this.TaskId = null;
@@ -66217,13 +66543,13 @@ class SnapshotByTimeOffsetTask2017 extends  AbstractModel {
         this.FileId = null;
 
         /**
-         * Screenshot specification. See [SnapshotByTimeOffset parameter template](https://www.tencentcloud.com/document/product/266/33480?from_cn_redirect=1#.E6.97.B6.E9.97.B4.E7.82.B9.E6.88.AA.E5.9B.BE.E6.A8.A1.E6.9D.BF).
+         * Screenshot specifications. See [Screenshot at a specified time point template](https://www.tencentcloud.com/document/product/266/33480?from_cn_redirect=1#.E6.97.B6.E9.97.B4.E7.82.B9.E6.88.AA.E5.9B.BE.E6.A8.A1.E6.9D.BF).
          * @type {number || null}
          */
         this.Definition = null;
 
         /**
-         * Screenshot result info.
+         * Screenshot result information.
          * @type {Array.<SnapshotByTimeOffset2017> || null}
          */
         this.SnapshotInfoSet = null;
@@ -66626,7 +66952,7 @@ class AigcImageTaskSvgUsage extends  AbstractModel {
 }
 
 /**
- * Intelligent frame-specific tagging result information.
+ * Information about intelligent frame-by-frame labeling results.
  * @class
  */
 class MediaAiAnalysisFrameTagItem extends  AbstractModel {
@@ -66634,20 +66960,20 @@ class MediaAiAnalysisFrameTagItem extends  AbstractModel {
         super();
 
         /**
-         * By frame tag name.
+         * Frame-by-frame label name.
          * @type {string || null}
          */
         this.Tag = null;
 
         /**
-         * Classification list by frame tag name. CategorySet.N indicates the (N+1)-th level category.
-For example, if Tag is "tower", CategorySet contains two elements: CategorySet.0 is "scenario" and CategorySet.1 is "building", indicating the frame tag is "tower", with "scenario" as the level-1 category and "building" as the level-2 category.
+         * List of categories for the frame-by-frame label name. CategorySet.N represents the (N+1)th level category.
+For example, if Tag is "tower", CategorySet contains two elements: CategorySet.0 is "scene", and CategorySet.1 is "building", indicating that the frame-by-frame label is "tower", with the level-1 category being "scene" and the level-2 category being "building".
          * @type {Array.<string> || null}
          */
         this.CategorySet = null;
 
         /**
-         * Confidence of the frame tagging, with a value range from 0 to 100.
+         * Confidence score of the frame-by-frame label. Valid values: 0–100.
          * @type {number || null}
          */
         this.Confidence = null;
@@ -66764,30 +67090,24 @@ class QualityInspectItem extends  AbstractModel {
 }
 
 /**
- * DescribeAigcUsageData response structure.
+ * 
  * @class
  */
-class DescribeAigcUsageDataResponse extends  AbstractModel {
+class CharacterSceneConfig extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>AIGC stats.</p>
-         * @type {Array.<AigcUsageDataItem> || null}
-         */
-        this.AigcUsageDataSet = null;
-
-        /**
-         * <p>Detailed log for text generation</p>
-         * @type {AigcTextDetail || null}
-         */
-        this.AigcTextDetails = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * 
          * @type {string || null}
          */
-        this.RequestId = null;
+        this.Model = null;
+
+        /**
+         * 
+         * @type {string || null}
+         */
+        this.PromptMode = null;
 
     }
 
@@ -66798,22 +67118,8 @@ class DescribeAigcUsageDataResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-
-        if (params.AigcUsageDataSet) {
-            this.AigcUsageDataSet = new Array();
-            for (let z in params.AigcUsageDataSet) {
-                let obj = new AigcUsageDataItem();
-                obj.deserialize(params.AigcUsageDataSet[z]);
-                this.AigcUsageDataSet.push(obj);
-            }
-        }
-
-        if (params.AigcTextDetails) {
-            let obj = new AigcTextDetail();
-            obj.deserialize(params.AigcTextDetails)
-            this.AigcTextDetails = obj;
-        }
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+        this.Model = 'Model' in params ? params.Model : null;
+        this.PromptMode = 'PromptMode' in params ? params.PromptMode : null;
 
     }
 }
@@ -67824,7 +68130,7 @@ class CreateAnimatedGraphicsTemplateResponse extends  AbstractModel {
 }
 
 /**
- * Amount of AIGC video tasks.
+ * Usage of AIGC video generation tasks.
  * @class
  */
 class AigcVideoTaskUsage extends  AbstractModel {
@@ -67832,37 +68138,37 @@ class AigcVideoTaskUsage extends  AbstractModel {
         super();
 
         /**
-         * <p>Input the number of tokens.</p><p>Valid only when using the omni version of GV.</p>
+         * <p>Number of input tokens.</p><p>This value is valid only when the omni version of GV is used.</p>
          * @type {number || null}
          */
         this.InputTokens = null;
 
         /**
-         * <p>Number of tokens generated by thinking.</p><p>Valid only when using the omni version of GV.</p>
+         * <p>Number of tokens generated during thinking.</p><p>This value is valid only when the omni version of GV is used.</p>
          * @type {number || null}
          */
         this.ThoughtTokens = null;
 
         /**
-         * <p>Number of input images.</p><p>Valid only when using the H3 version of Hailuo.</p>
+         * <p>Number of input images.</p><p>This value is valid only when Hailuo (H3/H3-Max) or wand-vega-video (1.0-lite) is used.</p>
          * @type {number || null}
          */
         this.InputImageCount = null;
 
         /**
-         * <p>Duration of the input video.</p><p>Unit: seconds.</p><p>Valid only when using the H3 version of Hailuo.</p>
+         * <p>Duration of the input video.</p><p>Unit: seconds.</p><p>This value is valid only when Hailuo (H3/H3-Max), wand-vega-video (1.0-lite/1.0-pro/1.5-pro), or Wan (3.0/3.0-prime) is used.</p>
          * @type {number || null}
          */
         this.InputSeconds = null;
 
         /**
-         * <p>Output video duration.</p><p>Unit: seconds.</p><p>Valid only when using the H3 version of Hailuo.</p>
+         * <p>Duration of the output video.</p><p>Unit: seconds.</p><p>This value is valid for all model versions.</p>
          * @type {number || null}
          */
         this.OutputSeconds = null;
 
         /**
-         * <p>Total input and output duration.</p><p>Default value: seconds.</p><p>Valid only when using Hailuo H3 version.</p>
+         * <p>Total duration of input and output, in seconds.</p><p>Default value: seconds.</p><p>This value is valid only when Hailuo (H3/H3-Max), wand-vega-video (1.0-lite/1.0-pro/1.5-pro), or Wan (3.0/3.0-prime) is used.</p>
          * @type {number || null}
          */
         this.TotalSeconds = null;
@@ -68245,27 +68551,27 @@ class AiRecognitionTaskFaceResultItem extends  AbstractModel {
         super();
 
         /**
-         * Unique identification ID of a person.
+         * Unique ID of the person.
          * @type {string || null}
          */
         this.Id = null;
 
         /**
-         * Library type, which indicates the figure library that the recognized figure comes from:
-<li>Default: default figure library;</li>
+         * Type of the person library, indicating which person library the recognized person comes from:
+<li>Default: default person library;</li>
 <li>UserDefine: user-defined character library.</li>
          * @type {string || null}
          */
         this.Type = null;
 
         /**
-         * Figure name.
+         * Character name.
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * Result set of segments where the person appears.
+         * Result set of segments where the character appears.
          * @type {Array.<AiRecognitionTaskFaceSegmentItem> || null}
          */
         this.SegmentSet = null;
@@ -68634,6 +68940,18 @@ class TextToSpeechAsyncRequest extends  AbstractModel {
         this.VoiceId = null;
 
         /**
+         * <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+         * @type {string || null}
+         */
+        this.ModelName = null;
+
+        /**
+         * <p>Model version. If not specified, the default version of the model series is used.</p><p>Supported versions for each model:</p><ul><li><p>MiniMax: minimax-speech-2.8-hd (default), minimax-speech-2.8-turbo, minimax-speech-2.6-hd, minimax-speech-2.6-turbo, minimax-speech-02-hd, minimax-speech-02-turbo</p></li></ul>
+         * @type {string || null}
+         */
+        this.ModelVersion = null;
+
+        /**
          * <p>VOD application ID. From December 25, 2023, customers who activate on-demand services must fill in this field with the app ID when accessing resources in on-demand applications (whether the default application or a newly created application).</p>
          * @type {string || null}
          */
@@ -68680,6 +68998,8 @@ class TextToSpeechAsyncRequest extends  AbstractModel {
         }
         this.Text = 'Text' in params ? params.Text : null;
         this.VoiceId = 'VoiceId' in params ? params.VoiceId : null;
+        this.ModelName = 'ModelName' in params ? params.ModelName : null;
+        this.ModelVersion = 'ModelVersion' in params ? params.ModelVersion : null;
         this.SubAppId = 'SubAppId' in params ? params.SubAppId : null;
         this.LanguageBoost = 'LanguageBoost' in params ? params.LanguageBoost : null;
         this.ExtParam = 'ExtParam' in params ? params.ExtParam : null;
@@ -68696,7 +69016,7 @@ class TextToSpeechAsyncRequest extends  AbstractModel {
 }
 
 /**
- * Track information
+ * Track information.
  * @class
  */
 class MediaTrack extends  AbstractModel {
@@ -68706,16 +69026,16 @@ class MediaTrack extends  AbstractModel {
         /**
          * Track type. Valid values:
 <ul>
-<li>Video: video track. A video track consists of the following items: <ul><li>VideoTrackItem</li><li>MediaTransitionItem</li> <li>EmptyTrackItem</li></ul> </li>
-<li>Audio: Audio track. An audio track consists of the following items: <ul><li>AudioTrackItem</li><li>MediaTransitionItem</li><li>EmptyTrackItem</li></ul></li>
-<li>Sticker: Texture track. The texture track consists of the following items:<ul><li> StickerTrackItem</li><li>EmptyTrackItem</li></ul></li>	
+<li>Video: video track. A video track consists of the following items:<ul><li>VideoTrackItem</li><li>MediaTransitionItem</li> <li>EmptyTrackItem</li></ul> </li>
+<li>Audio: audio track. An audio track consists of the following items:<ul><li>AudioTrackItem</li><li>MediaTransitionItem</li><li>EmptyTrackItem</li></ul></li>
+<li>Sticker: sticker track. A sticker track consists of the following items:<ul><li> StickerTrackItem</li><li>EmptyTrackItem</li></ul></li>	
 </ul>
          * @type {string || null}
          */
         this.Type = null;
 
         /**
-         * List of media segments on track.
+         * List of media segments on the track.
          * @type {Array.<MediaTrackItem> || null}
          */
         this.TrackItems = null;
@@ -69079,17 +69399,23 @@ class AigcVideoSceneInfo extends  AbstractModel {
         super();
 
         /**
-         * AI video generation scenario type. Optional values:
+         * AI video generation scenario type. Valid values:
 - product_showcase: 360-degree product showcase.
          * @type {string || null}
          */
         this.Type = null;
 
         /**
-         * Product display parameters
+         * Product showcase parameters.
          * @type {ProductShowcaseConfig || null}
          */
         this.ProductShowcaseConfig = null;
+
+        /**
+         * <p>Character scenario parameter configuration.</p>
+         * @type {CharacterSceneConfig || null}
+         */
+        this.CharacterSceneConfig = null;
 
     }
 
@@ -69106,6 +69432,12 @@ class AigcVideoSceneInfo extends  AbstractModel {
             let obj = new ProductShowcaseConfig();
             obj.deserialize(params.ProductShowcaseConfig)
             this.ProductShowcaseConfig = obj;
+        }
+
+        if (params.CharacterSceneConfig) {
+            let obj = new CharacterSceneConfig();
+            obj.deserialize(params.CharacterSceneConfig)
+            this.CharacterSceneConfig = obj;
         }
 
     }
@@ -69364,7 +69696,7 @@ Default value: stretch.
 }
 
 /**
- * Output of video editing tasks.
+ * Output of the video editing task.
  * @class
  */
 class EditMediaTaskOutput extends  AbstractModel {
@@ -69378,7 +69710,7 @@ class EditMediaTaskOutput extends  AbstractModel {
         this.FileType = null;
 
         /**
-         * Media file playback address.
+         * Playback URL of the media file.
          * @type {string || null}
          */
         this.FileUrl = null;
@@ -69390,20 +69722,20 @@ class EditMediaTaskOutput extends  AbstractModel {
         this.FileId = null;
 
         /**
-         * Output filename, up to 64 characters. By default, the system generates a filename.
+         * Output file name, up to 64 characters. By default, the system generates a file name.
          * @type {string || null}
          */
         this.MediaName = null;
 
         /**
-         * Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [create category](https://www.tencentcloud.com/document/product/266/7812) API.
-<li>Default value: 0, indicate other categories.</li>
+         * Category ID, used to manage media by category. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+<li>Default value: 0, indicating other categories.</li>
          * @type {number || null}
          */
         this.ClassId = null;
 
         /**
-         * Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format follows the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+         * Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The time is in ISO 8601 format. For more information, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
          * @type {string || null}
          */
         this.ExpireTime = null;
@@ -70415,7 +70747,7 @@ class DescribeAIRecognitionTemplatesRequest extends  AbstractModel {
 }
 
 /**
- * High dynamic range type control parameter.
+ * Control parameters for the HDR type.
  * @class
  */
 class HDRInfo extends  AbstractModel {
@@ -70423,21 +70755,21 @@ class HDRInfo extends  AbstractModel {
         super();
 
         /**
-         * HDR type control switch. Available values:
-<li>ON: enable high dynamic range type conversion;</li>
-<li>OFF: Disable high dynamic range type switch.</li>
+         * HDR type control switch. Valid values:
+<li>ON: enables HDR type conversion;</li>
+<li>OFF: disables HDR type conversion.</li>
          * @type {string || null}
          */
         this.Switch = null;
 
         /**
-         * High dynamic range type. Valid values:
-<li>hdr10: refers to the hdr10 standard;</li>
-<li>hlg: refers to the hlg standard.</li>
+         * HDR type. Valid values:
+<li>hdr10: hdr10 standard;</li>
+<li>hlg: hlg standard.</li>
 
 Note:
-<li> Valid only when the high dynamic range type control switch is ON;</li>
-<li>Valid when the video stream encoding format Codec of the video output parameter is specified as libx264 or libx265 in the target parameter.</li>
+<li> Valid only when the HDR type control switch is ON;</li>
+<li>Valid only when the video stream encoding format Codec in the target parameter is set to libx264 or libx265.</li>
          * @type {string || null}
          */
         this.Type = null;
@@ -70494,7 +70826,7 @@ Leave it empty or set it to 0 to let VOD automatically set the bitrate cap.
 }
 
 /**
- * Intelligent identification result.
+ * Intelligent recognition result.
  * @class
  */
 class AiRecognitionResult extends  AbstractModel {
@@ -70503,76 +70835,76 @@ class AiRecognitionResult extends  AbstractModel {
 
         /**
          * Task type. Valid values:
-<li>FaceRecognition: face recognition.</li>
-<li>AsrWordsRecognition: speech keyword recognition.</li>
-<li>OcrWordsRecognition: text keyword recognition.</li>
-<li>AsrFullTextRecognition: full speech recognition.</li>
-<li>AsrTranslateRecognition: voice translation recognition,</li>
-<li>OcrFullTextRecognition: full text recognition,</li>
-<li>HeadTailRecognition: video start and end recognition,</li>
+<li>FaceRecognition: face recognition,</li>
+<li>AsrWordsRecognition: ASR keyword recognition,</li>
+<li>OcrWordsRecognition: text keyword recognition,</li>
+<li>AsrFullTextRecognition: ASR full-text recognition,</li>
+<li>AsrTranslateRecognition: ASR translation recognition,</li>
+<li>OcrFullTextRecognition: text full-text recognition,</li>
+<li>HeadTailRecognition: video opening and ending recognition,</li>
 <li>ObjectRecognition: object recognition.</li>
          * @type {string || null}
          */
         this.Type = null;
 
         /**
-         * Video start and end recognition result when Type is
-Valid when HeadTailRecognition is used.
+         * Video opening and ending recognition result, when Type is
+ Valid when Type is HeadTailRecognition.
          * @type {AiRecognitionTaskHeadTailResult || null}
          */
         this.HeadTailTask = null;
 
         /**
-         * Video splitting recognition result, which is valid when Type is
-Valid when set to SegmentRecognition.
+         * Video splitting recognition result, when Type is
+ Valid when Type is SegmentRecognition.
          * @type {AiRecognitionTaskSegmentResult || null}
          */
         this.SegmentTask = null;
 
         /**
-         * Face recognition result, which is valid when Type is 
-Valid for FaceRecognition.
+         * Face recognition result, when Type is 
+ Valid when Type is FaceRecognition.
          * @type {AiRecognitionTaskFaceResult || null}
          */
         this.FaceTask = null;
 
         /**
-         * Speech keyword recognition result. When Type is
-Valid when set to AsrWordsRecognition.
+         * Speech keyword recognition result, when Type is
+ Valid when Type is AsrWordsRecognition.
          * @type {AiRecognitionTaskAsrWordsResult || null}
          */
         this.AsrWordsTask = null;
 
         /**
-         * Full speech recognition result. When Type is
-Valid when set to AsrFullTextRecognition.
+         * Full speech recognition result, when Type is
+ Valid when Type is AsrFullTextRecognition.
          * @type {AiRecognitionTaskAsrFullTextResult || null}
          */
         this.AsrFullTextTask = null;
 
         /**
-         * Voice translation result. Valid when Type is AsrTranslateRecognition.
+         * Speech translation result, valid when Type is AsrTranslateRecognition.
          * @type {AiRecognitionTaskAsrTranslateResult || null}
          */
         this.AsrTranslateTask = null;
 
         /**
-         * Text keyword recognition result. When Type is
-Valid when set to OcrWordsRecognition.
+         * Text keyword recognition result, when Type is
+ Valid when Type is OcrWordsRecognition.
          * @type {AiRecognitionTaskOcrWordsResult || null}
          */
         this.OcrWordsTask = null;
 
         /**
-         * Full text recognition result. When Type is
-Valid when set to OcrFullTextRecognition.
+         * Full text recognition result, when Type is
+ Valid when Type is OcrFullTextRecognition.
          * @type {AiRecognitionTaskOcrFullTextResult || null}
          */
         this.OcrFullTextTask = null;
 
         /**
-         * Object recognition result, which is valid when Type is
-Valid when set to ObjectRecognition.
+         * Object recognition result, when Type is
+ Valid when Type is ObjectRecognition.
          * @type {AiRecognitionTaskObjectResult || null}
          */
         this.ObjectTask = null;
@@ -70723,6 +71055,7 @@ module.exports = {
     AiReviewTaskPoliticalOcrResult: AiReviewTaskPoliticalOcrResult,
     VideoDubbingAsyncInput: VideoDubbingAsyncInput,
     QualityEnhanceTask: QualityEnhanceTask,
+    MediaMiniProgramReviewElem: MediaMiniProgramReviewElem,
     AiSampleWord: AiSampleWord,
     OverrideTranscodeParameter: OverrideTranscodeParameter,
     PoliticalOcrReviewTemplateInfo: PoliticalOcrReviewTemplateInfo,
@@ -70889,7 +71222,7 @@ module.exports = {
     WatermarkConfigureInfoForUpdate: WatermarkConfigureInfoForUpdate,
     ModifyQualityInspectTemplateResponse: ModifyQualityInspectTemplateResponse,
     AigcAudioTaskInput: AigcAudioTaskInput,
-    MediaMiniProgramReviewElem: MediaMiniProgramReviewElem,
+    AigcModelQuotaWithUsage: AigcModelQuotaWithUsage,
     ModifyAdaptiveDynamicStreamingTemplateRequest: ModifyAdaptiveDynamicStreamingTemplateRequest,
     ForbidMediaDistributionRequest: ForbidMediaDistributionRequest,
     DescribeAIRecognitionTemplatesResponse: DescribeAIRecognitionTemplatesResponse,
@@ -71133,6 +71466,7 @@ module.exports = {
     ProhibitedOcrReviewTemplateInfo: ProhibitedOcrReviewTemplateInfo,
     MPSSubTaskResult: MPSSubTaskResult,
     CloneVoiceSyncResponse: CloneVoiceSyncResponse,
+    SplitMediaTaskInput: SplitMediaTaskInput,
     ImportMediaKnowledgeResponse: ImportMediaKnowledgeResponse,
     RestoreMediaResponse: RestoreMediaResponse,
     ImageUnderstandingItem: ImageUnderstandingItem,
@@ -71467,6 +71801,7 @@ module.exports = {
     UserDefineConfigureInfoForUpdate: UserDefineConfigureInfoForUpdate,
     TerrorismConfigureInfo: TerrorismConfigureInfo,
     ExtractTraceWatermarkTaskInput: ExtractTraceWatermarkTaskInput,
+    DescribeAigcUsageDataResponse: DescribeAigcUsageDataResponse,
     AiReviewPoliticalAsrTaskOutput: AiReviewPoliticalAsrTaskOutput,
     KnowledgeAnalysisResult: KnowledgeAnalysisResult,
     ModifyClassRequest: ModifyClassRequest,
@@ -71574,6 +71909,7 @@ module.exports = {
     DomainHTTPSConfig: DomainHTTPSConfig,
     DescribeMediaProcessUsageDataResponse: DescribeMediaProcessUsageDataResponse,
     DescribeSuperPlayerConfigsRequest: DescribeSuperPlayerConfigsRequest,
+    VoiceSlotInfo: VoiceSlotInfo,
     ReduceMediaBitrateMediaProcessTaskResult: ReduceMediaBitrateMediaProcessTaskResult,
     CreateAigcAdvancedCustomElementOutput: CreateAigcAdvancedCustomElementOutput,
     AiRecognitionTaskOcrFullTextResultInput: AiRecognitionTaskOcrFullTextResultInput,
@@ -71710,7 +72046,7 @@ module.exports = {
     DescribePersonSamplesResponse: DescribePersonSamplesResponse,
     ExtractCopyRightWatermarkTaskOutput: ExtractCopyRightWatermarkTaskOutput,
     AigcAudioReferenceVideoInfo: AigcAudioReferenceVideoInfo,
-    SplitMediaTaskInput: SplitMediaTaskInput,
+    ImageMaskInfo: ImageMaskInfo,
     DescribeVodDomainsRequest: DescribeVodDomainsRequest,
     PornConfigureInfo: PornConfigureInfo,
     AiRecognitionTaskObjectSeqmentItem: AiRecognitionTaskObjectSeqmentItem,
@@ -71769,7 +72105,7 @@ module.exports = {
     MediaAiAnalysisFrameTagItem: MediaAiAnalysisFrameTagItem,
     DeleteKnowledgeBaseRequest: DeleteKnowledgeBaseRequest,
     QualityInspectItem: QualityInspectItem,
-    DescribeAigcUsageDataResponse: DescribeAigcUsageDataResponse,
+    CharacterSceneConfig: CharacterSceneConfig,
     DescribeCLSPushTargetsResponse: DescribeCLSPushTargetsResponse,
     PullUploadTask: PullUploadTask,
     DescribeImageProcessingTemplatesResponse: DescribeImageProcessingTemplatesResponse,

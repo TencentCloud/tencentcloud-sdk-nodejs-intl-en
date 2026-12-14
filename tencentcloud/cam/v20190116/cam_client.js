@@ -566,7 +566,7 @@ class CamClient extends AbstractClient {
     }
 
     /**
-     * This API is used to modify role OIDC configurations.
+     * This API is used to modify the OIDC configuration of a role.
      * @param {UpdateOIDCConfigRequest} req
      * @param {function(string, UpdateOIDCConfigResponse):void} cb
      * @public

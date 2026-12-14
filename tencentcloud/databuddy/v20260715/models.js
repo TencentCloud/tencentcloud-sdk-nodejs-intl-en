@@ -386,7 +386,7 @@ class ListTagsRequest extends  AbstractModel {
         this.WorkspaceId = null;
 
         /**
-         * <p>List of tag IDs (optional, exact filter, pass multiple IDs in an array)</p><p>Source: Items[].TagId returned by ListTags or TagIds[] returned by CreateTags</p>
+         * <p>List of tag IDs (optional, exact filter, pass multiple IDs in an array)<br>Source: Items[].TagId returned by ListTags or TagIds[] returned by CreateTags</p>
          * @type {Array.<string> || null}
          */
         this.TagIds = null;
@@ -404,25 +404,25 @@ class ListTagsRequest extends  AbstractModel {
         this.Control = null;
 
         /**
-         * <p>List of tag types (optional, multiple selections, defaults to types 1 and 2 if not passed)</p><p>Enum values:</p><ul><li>1: GOVERNANCE_LABEL: Governance tag</li><li>2: CUSTOM_LABEL: Custom tag</li><li>3: PROPERTY_LABEL: Property tag</li><li>4: DESENSITIZATION_LABEL: Desensitization tag</li></ul>
+         * <p>List of tag types (optional, multiple selection, types 1 and 2 are queried by default if not passed)</p><p>Enum values:</p><ul><li>1: GOVERNANCE_LABEL: Governance tag</li><li>2: CUSTOM_LABEL: Custom tag</li><li>3: PROPERTY_LABEL: Property tag</li><li>4: DESENSITIZATION_LABEL: Desensitization tag</li></ul>
          * @type {Array.<number> || null}
          */
         this.Types = null;
 
         /**
-         * <p>Keyword (optional, fuzzy query on tag names, takes precedence over TagNames)</p>
+         * <p>Deprecated. Use Keyword instead. Keyword (optional, fuzzy query by tag name, takes precedence over TagNames)</p>
          * @type {string || null}
          */
         this.KeyWord = null;
 
         /**
-         * <p>List of sorting methods (optional), defaults to descending order by ID if not passed; Each item is in the format of "field name direction"</p><p>Supported fields:</p><ul><li>CreateTime: Creation time</li><li>Id: Tag ID</li></ul><p>Supported directions: asc (ascending), desc (descending), case-insensitive</p><p>⚠️ A parameter error is returned if the field name or direction is invalid</p>
+         * <p>List of sorting methods (optional). By default, sorted by ID in descending order. Each item is in the format of "FieldName Direction"</p><p>Supported fields:</p><ul><li>CreateTime: Creation time</li><li>Id: Tag ID</li></ul><p>Supported directions: asc (ascending) and desc (descending), case-insensitive</p><p>⚠️ A parameter error is returned if the field name or direction is invalid</p>
          * @type {Array.<string> || null}
          */
         this.OrderBy = null;
 
         /**
-         * <p>Source type filter (optional, no filtering if not passed)</p><p>Enum values:</p><ul><li>1: System tag (injected by system initialization)</li><li>2: Custom tag (created by users)</li></ul>
+         * <p>Source type filter (optional, no filtering if not passed)</p><p>Enum values:</p><ul><li>1: System tag (injected during system initialization)</li><li>2: Custom tag (created by users)</li></ul>
          * @type {Array.<number> || null}
          */
         this.SourceTypes = null;
@@ -440,22 +440,28 @@ class ListTagsRequest extends  AbstractModel {
         this.PolicyBindStatus = null;
 
         /**
-         * <p>Whether to query tenant shared tags (optional): true - tags shared across workspaces, false - tags in the current workspace</p>
+         * <p>Whether to query tenant-shared tags (optional): true - tags shared across workspaces, false - tags in the current workspace</p>
          * @type {boolean || null}
          */
         this.Shared = null;
 
         /**
-         * <p>Page number (optional), starting from 1, defaults to 1</p>
+         * <p>Page number (optional), starting from 1. Default value: 1</p>
          * @type {number || null}
          */
         this.PageNumber = null;
 
         /**
-         * <p>Number of items returned per page (optional), defaults to 10, minimum 10, maximum 200</p>
+         * <p>Number of returned items per page (optional). Default value: 10. Minimum value: 10. Maximum value: 200</p>
          * @type {number || null}
          */
         this.PageSize = null;
+
+        /**
+         * <p>Keyword (optional, fuzzy query by tag name, takes precedence over TagNames)</p>
+         * @type {string || null}
+         */
+        this.Keyword = null;
 
     }
 
@@ -479,6 +485,7 @@ class ListTagsRequest extends  AbstractModel {
         this.Shared = 'Shared' in params ? params.Shared : null;
         this.PageNumber = 'PageNumber' in params ? params.PageNumber : null;
         this.PageSize = 'PageSize' in params ? params.PageSize : null;
+        this.Keyword = 'Keyword' in params ? params.Keyword : null;
 
     }
 }
@@ -1185,48 +1192,24 @@ class CreateTagValueInfo extends  AbstractModel {
 }
 
 /**
- * YAML operation details
+ * UpdateWorkspace response structure.
  * @class
  */
-class YamlDetail extends  AbstractModel {
+class UpdateWorkspaceResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Name.
-         * @type {string || null}
+         * <p>Operation result</p>
+         * @type {UpdateWorkspaceRsp || null}
          */
-        this.Name = null;
+        this.Data = null;
 
         /**
-         * Type.
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
          * @type {string || null}
          */
-        this.ItemType = null;
-
-        /**
-         * Operation.
-         * @type {string || null}
-         */
-        this.OperationType = null;
-
-        /**
-         * Successful Request
-         * @type {boolean || null}
-         */
-        this.Success = null;
-
-        /**
-         * Error.
-         * @type {string || null}
-         */
-        this.ErrorMessage = null;
-
-        /**
-         * ID
-         * @type {string || null}
-         */
-        this.Id = null;
+        this.RequestId = null;
 
     }
 
@@ -1237,12 +1220,13 @@ class YamlDetail extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Name = 'Name' in params ? params.Name : null;
-        this.ItemType = 'ItemType' in params ? params.ItemType : null;
-        this.OperationType = 'OperationType' in params ? params.OperationType : null;
-        this.Success = 'Success' in params ? params.Success : null;
-        this.ErrorMessage = 'ErrorMessage' in params ? params.ErrorMessage : null;
-        this.Id = 'Id' in params ? params.Id : null;
+
+        if (params.Data) {
+            let obj = new UpdateWorkspaceRsp();
+            obj.deserialize(params.Data)
+            this.Data = obj;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -4022,19 +4006,19 @@ class TagValueItem extends  AbstractModel {
         this.TagValue = null;
 
         /**
-         * Tag value weight, a positive integer. A smaller value indicates a higher ranking. Default value: 1.
+         * Weight of the tag value, a positive integer. A smaller value indicates a higher ranking. Default value: 1.
          * @type {number || null}
          */
         this.Weight = null;
 
         /**
-         * UIN of the Tencent Cloud sub-account that created the tag value.
+         * UIN of the Tencent Cloud sub-account that created the tag.
          * @type {string || null}
          */
         this.CreateUserUin = null;
 
         /**
-         * UIN of the Tencent Cloud sub-account that last modified the tag value.
+         * UIN of the Tencent Cloud sub-account that last modified the tag.
          * @type {string || null}
          */
         this.UpdateUserUin = null;
@@ -4122,24 +4106,18 @@ class LabelBrief extends  AbstractModel {
 }
 
 /**
- * DeleteTable response structure.
+ * CreateLocation request structure.
  * @class
  */
-class DeleteTableResponse extends  AbstractModel {
+class CreateLocationRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Operation result
-         * @type {DeleteTableRsp || null}
+         * COS file event subscription configuration. Optional. If not set, no subscription is made (only effective for COS-type locations). If set, subscribe to COS bucket events delivered to CKafka before creating the Location. If creation fails, the subscription is automatically rolled back.
+         * @type {CosEventSubscription || null}
          */
-        this.Data = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
+        this.FileEventSubscription = null;
 
     }
 
@@ -4151,12 +4129,11 @@ class DeleteTableResponse extends  AbstractModel {
             return;
         }
 
-        if (params.Data) {
-            let obj = new DeleteTableRsp();
-            obj.deserialize(params.Data)
-            this.Data = obj;
+        if (params.FileEventSubscription) {
+            let obj = new CosEventSubscription();
+            obj.deserialize(params.FileEventSubscription)
+            this.FileEventSubscription = obj;
         }
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -5248,16 +5225,16 @@ class DeleteAnalysisSpaceRsp extends  AbstractModel {
 }
 
 /**
- * UpdateWorkspace response structure.
+ * ListAnalysisSpaces response structure.
  * @class
  */
-class UpdateWorkspaceResponse extends  AbstractModel {
+class ListAnalysisSpacesResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Operation result</p>
-         * @type {UpdateWorkspaceRsp || null}
+         * <p>Response result.</p>
+         * @type {ListAnalysisSpacesRsp || null}
          */
         this.Data = null;
 
@@ -5278,7 +5255,7 @@ class UpdateWorkspaceResponse extends  AbstractModel {
         }
 
         if (params.Data) {
-            let obj = new UpdateWorkspaceRsp();
+            let obj = new ListAnalysisSpacesRsp();
             obj.deserialize(params.Data)
             this.Data = obj;
         }
@@ -6441,7 +6418,7 @@ class DeleteComputeResponse extends  AbstractModel {
 }
 
 /**
- * Brief information of the masking policy associated with the tag (Items[].MaskPolicy returned by ListTags)
+ * Brief information of the masking policy associated with the tag (MaskPolicy in Items[] returned by ListTags).
  * @class
  */
 class TagMaskPolicyBrief extends  AbstractModel {
@@ -6449,7 +6426,7 @@ class TagMaskPolicyBrief extends  AbstractModel {
         super();
 
         /**
-         * Masking policy ID (used by the frontend to navigate to the masking policy details page)
+         * Masking policy ID (used by the frontend to redirect to the masking policy details page).
          * @type {string || null}
          */
         this.PolicyId = null;
@@ -6461,7 +6438,7 @@ class TagMaskPolicyBrief extends  AbstractModel {
         this.PolicyName = null;
 
         /**
-         * Time when the association was established (13-digit timestamp).
+         * Time when the association was established (a 13-digit timestamp).
          * @type {string || null}
          */
         this.BindTime = null;
@@ -10953,7 +10930,7 @@ class GetWorkflowRunRsp extends  AbstractModel {
 }
 
 /**
- * Storage location details
+ * Storage location details.
  * @class
  */
 class LocationInfo extends  AbstractModel {
@@ -10961,31 +10938,31 @@ class LocationInfo extends  AbstractModel {
         super();
 
         /**
-         * Storage location name
+         * Storage location name.
          * @type {string || null}
          */
         this.LocationName = null;
 
         /**
-         * Storage location URI
+         * Storage location URI.
          * @type {string || null}
          */
         this.LocationUri = null;
 
         /**
-         * Storage location description
+         * Storage location description.
          * @type {string || null}
          */
         this.Comment = null;
 
         /**
-         * Storage location properties
+         * Storage location attributes.
          * @type {Array.<KVPair> || null}
          */
         this.Properties = null;
 
         /**
-         * Audit information
+         * Audit information.
          * @type {Audit || null}
          */
         this.Audit = null;
@@ -11062,36 +11039,42 @@ class ListConsoleGroupUsersResponse extends  AbstractModel {
 }
 
 /**
- * Basic user information
+ * Operation unit for updating a location. The operation type is specified by UpdateType.
  * @class
  */
-class UserInfo extends  AbstractModel {
+class LocationUpdate extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>uin</p>
+         * Update type. Valid values: modify_location_name, modify_location_comment, and modify_location_properties.
          * @type {string || null}
          */
-        this.UserUin = null;
+        this.UpdateType = null;
 
         /**
-         * <p>Sub-user name</p>
+         * New note. This parameter is optional and is used when UpdateType is modify_location_comment.
          * @type {string || null}
          */
-        this.UserName = null;
+        this.NewComment = null;
 
         /**
-         * <p>Sub-user nickname</p>
-         * @type {string || null}
+         * List of property key-value pairs to add or modify. This parameter is optional and is used when UpdateType is modify_location_properties.
+         * @type {Array.<KVPair> || null}
          */
-        this.Nickname = null;
+        this.SetProperties = null;
 
         /**
-         * <p>0: general user 1: entraId user</p>
+         * List of property keys to remove. This parameter is optional and is used when UpdateType is modify_location_properties.
+         * @type {Array.<string> || null}
+         */
+        this.RemoveProperties = null;
+
+        /**
+         * New name. This parameter is optional and is used when UpdateType is modify_location_name.
          * @type {string || null}
          */
-        this.UserTag = null;
+        this.NewName = null;
 
     }
 
@@ -11102,10 +11085,19 @@ class UserInfo extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.UserUin = 'UserUin' in params ? params.UserUin : null;
-        this.UserName = 'UserName' in params ? params.UserName : null;
-        this.Nickname = 'Nickname' in params ? params.Nickname : null;
-        this.UserTag = 'UserTag' in params ? params.UserTag : null;
+        this.UpdateType = 'UpdateType' in params ? params.UpdateType : null;
+        this.NewComment = 'NewComment' in params ? params.NewComment : null;
+
+        if (params.SetProperties) {
+            this.SetProperties = new Array();
+            for (let z in params.SetProperties) {
+                let obj = new KVPair();
+                obj.deserialize(params.SetProperties[z]);
+                this.SetProperties.push(obj);
+            }
+        }
+        this.RemoveProperties = 'RemoveProperties' in params ? params.RemoveProperties : null;
+        this.NewName = 'NewName' in params ? params.NewName : null;
 
     }
 }
@@ -12365,78 +12357,42 @@ class Index extends  AbstractModel {
 }
 
 /**
- * Workspace user information
+ * Response to the query of analysis space list. Pagination metadata comes first.
  * @class
  */
-class WorkspaceUserInfo extends  AbstractModel {
+class ListAnalysisSpacesRsp extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>User UIN.</p>
-         * @type {string || null}
-         */
-        this.UserUin = null;
-
-        /**
-         * <p>Username.</p>
-         * @type {string || null}
-         */
-        this.UserName = null;
-
-        /**
-         * <p>Nickname</p>
-         * @type {string || null}
-         */
-        this.Nickname = null;
-
-        /**
-         * <p>List of characters.</p>
-         * @type {Array.<RoleBasicInfo> || null}
-         */
-        this.Roles = null;
-
-        /**
-         * <p>User source. group: user group, user: user</p>
-         * @type {string || null}
-         */
-        this.UserSource = null;
-
-        /**
-         * <p>Creation time. Millisecond timestamp</p>
-         * @type {string || null}
-         */
-        this.CreateTime = null;
-
-        /**
-         * <p>Update time. Millisecond timestamp</p>
-         * @type {string || null}
-         */
-        this.UpdateTime = null;
-
-        /**
-         * <p>Root account or not</p>
-         * @type {boolean || null}
-         */
-        this.IsOwner = null;
-
-        /**
-         * <p>0: general user 1: entraId user</p>
+         * Current page
          * @type {number || null}
          */
-        this.UserTag = null;
+        this.PageNumber = null;
 
         /**
-         * <p>Whether the sub-account has admin permission</p>
-         * @type {boolean || null}
+         * Current page size
+         * @type {number || null}
          */
-        this.IsAdmin = null;
+        this.PageSize = null;
 
         /**
-         * <p>Tags after merge (directly bound to user + inherited from user group)</p>
-         * @type {Array.<UserTagInfo> || null}
+         * Total number of entries that meet the condition.
+         * @type {number || null}
          */
-        this.Tags = null;
+        this.TotalCount = null;
+
+        /**
+         * Total pages
+         * @type {number || null}
+         */
+        this.TotalPageNumber = null;
+
+        /**
+         * Analysis space list
+         * @type {Array.<AnalysisSpaceListItem> || null}
+         */
+        this.Items = null;
 
     }
 
@@ -12447,32 +12403,63 @@ class WorkspaceUserInfo extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.UserUin = 'UserUin' in params ? params.UserUin : null;
-        this.UserName = 'UserName' in params ? params.UserName : null;
-        this.Nickname = 'Nickname' in params ? params.Nickname : null;
+        this.PageNumber = 'PageNumber' in params ? params.PageNumber : null;
+        this.PageSize = 'PageSize' in params ? params.PageSize : null;
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+        this.TotalPageNumber = 'TotalPageNumber' in params ? params.TotalPageNumber : null;
 
-        if (params.Roles) {
-            this.Roles = new Array();
-            for (let z in params.Roles) {
-                let obj = new RoleBasicInfo();
-                obj.deserialize(params.Roles[z]);
-                this.Roles.push(obj);
+        if (params.Items) {
+            this.Items = new Array();
+            for (let z in params.Items) {
+                let obj = new AnalysisSpaceListItem();
+                obj.deserialize(params.Items[z]);
+                this.Items.push(obj);
             }
         }
-        this.UserSource = 'UserSource' in params ? params.UserSource : null;
-        this.CreateTime = 'CreateTime' in params ? params.CreateTime : null;
-        this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
-        this.IsOwner = 'IsOwner' in params ? params.IsOwner : null;
-        this.UserTag = 'UserTag' in params ? params.UserTag : null;
-        this.IsAdmin = 'IsAdmin' in params ? params.IsAdmin : null;
 
-        if (params.Tags) {
-            this.Tags = new Array();
-            for (let z in params.Tags) {
-                let obj = new UserTagInfo();
-                obj.deserialize(params.Tags[z]);
-                this.Tags.push(obj);
-            }
+    }
+}
+
+/**
+ * Response to storage location modification.
+ * @class
+ */
+class UpdateLocationRsp extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Details of the modified storage location.
+         * @type {LocationInfo || null}
+         */
+        this.Location = null;
+
+        /**
+         * COS file event subscription details (empty if not subscribed).
+         * @type {CosEventSubscription || null}
+         */
+        this.FileEventSubscription = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.Location) {
+            let obj = new LocationInfo();
+            obj.deserialize(params.Location)
+            this.Location = obj;
+        }
+
+        if (params.FileEventSubscription) {
+            let obj = new CosEventSubscription();
+            obj.deserialize(params.FileEventSubscription)
+            this.FileEventSubscription = obj;
         }
 
     }
@@ -13218,6 +13205,137 @@ class GetSemanticModelResponse extends  AbstractModel {
             this.Data = obj;
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Analysis space list item (simplified view; call GetAnalysisSpace for details)
+ * @class
+ */
+class AnalysisSpaceListItem extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Unique identifier of the analysis space. Returned after successful creation by CreateAnalysisSpace. It can also be obtained from the list items of ListAnalysisSpaces or the return value of GetAnalysisSpace.</p>
+         * @type {string || null}
+         */
+        this.AnalysisSpaceId = null;
+
+        /**
+         * <p>Analysis space name</p>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Analysis space description</p>
+         * @type {string || null}
+         */
+        this.Description = null;
+
+        /**
+         * <p>Creator UIN</p>
+         * @type {string || null}
+         */
+        this.CreateUserUin = null;
+
+        /**
+         * <p>Creation time, Unix timestamp in milliseconds</p>
+         * @type {string || null}
+         */
+        this.CreateTime = null;
+
+        /**
+         * <p>Analysis space type. Valid values: 1=normal space (default), 2=temporary analysis space (for temporary scenarios such as one-time DataBuddy sessions)</p>
+         * @type {number || null}
+         */
+        this.SpaceType = null;
+
+        /**
+         * <p>id of the compute resource bound to the analysis space</p>
+         * @type {string || null}
+         */
+        this.ComputeResourceId = null;
+
+        /**
+         * <p>Type label of the compute resource bound to the analysis space</p>
+         * @type {string || null}
+         */
+        this.ClusterType = null;
+
+        /**
+         * <p>Owner name</p>
+         * @type {string || null}
+         */
+        this.OwnerName = null;
+
+        /**
+         * <p>User avatar</p>
+         * @type {string || null}
+         */
+        this.Avatar = null;
+
+        /**
+         * <p>uin of the latest updater</p>
+         * @type {string || null}
+         */
+        this.UpdateUserUin = null;
+
+        /**
+         * <p>Latest update time</p>
+         * @type {string || null}
+         */
+        this.ModifyTime = null;
+
+        /**
+         * Health summary (2026-11), used for the health status label on the list page.
+         * @type {AnalysisAgentHealth || null}
+         */
+        this.Health = null;
+
+        /**
+         * <p>Data asset preparation status: READY / PREPARING / FAILED. When the status is PREPARING, the frontend should disable entry points such as conversation.</p>
+         * @type {string || null}
+         */
+        this.PrepareStatus = null;
+
+        /**
+         * <p>Reason for the last preparation failure. This field has a value only when the status is FAILED.</p>
+         * @type {string || null}
+         */
+        this.PrepareError = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.AnalysisSpaceId = 'AnalysisSpaceId' in params ? params.AnalysisSpaceId : null;
+        this.Name = 'Name' in params ? params.Name : null;
+        this.Description = 'Description' in params ? params.Description : null;
+        this.CreateUserUin = 'CreateUserUin' in params ? params.CreateUserUin : null;
+        this.CreateTime = 'CreateTime' in params ? params.CreateTime : null;
+        this.SpaceType = 'SpaceType' in params ? params.SpaceType : null;
+        this.ComputeResourceId = 'ComputeResourceId' in params ? params.ComputeResourceId : null;
+        this.ClusterType = 'ClusterType' in params ? params.ClusterType : null;
+        this.OwnerName = 'OwnerName' in params ? params.OwnerName : null;
+        this.Avatar = 'Avatar' in params ? params.Avatar : null;
+        this.UpdateUserUin = 'UpdateUserUin' in params ? params.UpdateUserUin : null;
+        this.ModifyTime = 'ModifyTime' in params ? params.ModifyTime : null;
+
+        if (params.Health) {
+            let obj = new AnalysisAgentHealth();
+            obj.deserialize(params.Health)
+            this.Health = obj;
+        }
+        this.PrepareStatus = 'PrepareStatus' in params ? params.PrepareStatus : null;
+        this.PrepareError = 'PrepareError' in params ? params.PrepareError : null;
 
     }
 }
@@ -14556,6 +14674,68 @@ class UpdateWorkspaceGroupsTagsRequest extends  AbstractModel {
 }
 
 /**
+ * UpdateLocation request structure.
+ * @class
+ */
+class UpdateLocationRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Storage location name. Required.
+         * @type {string || null}
+         */
+        this.LocationName = null;
+
+        /**
+         * List of operations for updating the location. Required.
+         * @type {Array.<LocationUpdate> || null}
+         */
+        this.Updates = null;
+
+        /**
+         * Unique id of the workspace where the call is made. Required.
+         * @type {string || null}
+         */
+        this.WorkspaceId = null;
+
+        /**
+         * COS file event subscription configuration. Optional. If not set, the existing subscription remains unchanged (only effective for COS-type locations). If set, the system first resubscribes with the new configuration (overwrites for the same bucket, idempotent), and then updates the Location metadata. Used together with modify_file_event_subscription in Updates to express the on/off operation: if Updates contains this type and this field has a value, the subscription is enabled or edited; if Updates contains this type and this field is not set, the subscription is disabled; if Updates does not contain this type, the default semantics apply (not set means no change, set means overwrite).
+         * @type {CosEventSubscription || null}
+         */
+        this.FileEventSubscription = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.LocationName = 'LocationName' in params ? params.LocationName : null;
+
+        if (params.Updates) {
+            this.Updates = new Array();
+            for (let z in params.Updates) {
+                let obj = new LocationUpdate();
+                obj.deserialize(params.Updates[z]);
+                this.Updates.push(obj);
+            }
+        }
+        this.WorkspaceId = 'WorkspaceId' in params ? params.WorkspaceId : null;
+
+        if (params.FileEventSubscription) {
+            let obj = new CosEventSubscription();
+            obj.deserialize(params.FileEventSubscription)
+            this.FileEventSubscription = obj;
+        }
+
+    }
+}
+
+/**
  * ListQueryRuns request structure.
  * @class
  */
@@ -14999,54 +15179,54 @@ class SearchAssetResponse extends  AbstractModel {
 }
 
 /**
- * Tag information. When used as an input parameter, it specifies the tags to be added. When used as an output parameter, it returns the tags already added to the asset (shared by input and output parameters).
+ * ListAnalysisSpaces request structure.
  * @class
  */
-class TagInfo extends  AbstractModel {
+class ListAnalysisSpacesRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Tag ID (required as an input parameter).
+         * <p>Workspace ID, which can be obtained from the current DataBuddy workspace context.</p>
          * @type {string || null}
          */
-        this.LabelId = null;
+        this.WorkspaceId = null;
 
         /**
-         * Tag name (required as an input parameter).
-         * @type {string || null}
-         */
-        this.LabelName = null;
-
-        /**
-         * <p>Tag type (required as an input parameter).</p><p>Valid values:</p><ul><li>1: GOVERNANCE_LABEL: Governance label (manually created on the tag management page)</li><li>2: CUSTOM_LABEL: Custom label (automatically created during tagging)</li><li>3: PROPERTY_LABEL: Property label (Key-Value pair)</li><li>4: DESENSITIZATION_LABEL: Desensitization label (bound to a desensitization policy)</li></ul>
+         * <p>Filter by analysis space type. Valid values: 1 (regular space, default) and 2 (temporary analysis space). null or 0 is treated as 1.</p>
          * @type {number || null}
          */
-        this.Type = null;
+        this.SpaceType = null;
 
         /**
-         * Tag value ID (optional). It can be 0 for property labels. It is optional when LabelType=4 (desensitization label).
+         * <p>Page number, starting from 1. If not specified, the default value is 1. If explicitly specified, the value must be greater than or equal to 1.</p>
+         * @type {number || null}
+         */
+        this.PageNumber = null;
+
+        /**
+         * <p>Number of items per page. If not specified, the default value is 10. If explicitly specified, the value must be between 10 and 200.</p>
+         * @type {number || null}
+         */
+        this.PageSize = null;
+
+        /**
+         * <p>Name keyword.</p>
          * @type {string || null}
          */
-        this.LabelValueId = null;
+        this.Keyword = null;
 
         /**
-         * Tag value (optional). It is optional when LabelType=4 (desensitization label).
-         * @type {string || null}
+         * <p>List of analysis space IDs, which can be obtained through the ListAnalysisSpaces API.</p>
+         * @type {Array.<string> || null}
          */
-        this.LabelValue = null;
+        this.AnalysisSpaceIds = null;
 
         /**
-         * [Output parameter only. Do not specify it as an input parameter.] Indicates whether the tag has been physically deleted (true = deleted).
-         * @type {boolean || null}
+         * <p>Start update time, in milliseconds timestamp.</p>
+         * @type {number || null}
          */
-        this.IsDeleted = null;
-
-        /**
-         * [Input parameter only. Not returned as an output parameter.] Indicates whether to automatically create a custom label (optional, default: false). true: If LabelName is not empty and the label does not exist, a custom label with LabelType=2 (CUSTOM_LABEL) is automatically created. false: Only existing labels are used for tagging, and an error is reported if the label does not exist.
-         * @type {boolean || null}
-         */
-        this.CreateCustomLabel = null;
+        this.StartUpdateTime = null;
 
     }
 
@@ -15057,13 +15237,13 @@ class TagInfo extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.LabelId = 'LabelId' in params ? params.LabelId : null;
-        this.LabelName = 'LabelName' in params ? params.LabelName : null;
-        this.Type = 'Type' in params ? params.Type : null;
-        this.LabelValueId = 'LabelValueId' in params ? params.LabelValueId : null;
-        this.LabelValue = 'LabelValue' in params ? params.LabelValue : null;
-        this.IsDeleted = 'IsDeleted' in params ? params.IsDeleted : null;
-        this.CreateCustomLabel = 'CreateCustomLabel' in params ? params.CreateCustomLabel : null;
+        this.WorkspaceId = 'WorkspaceId' in params ? params.WorkspaceId : null;
+        this.SpaceType = 'SpaceType' in params ? params.SpaceType : null;
+        this.PageNumber = 'PageNumber' in params ? params.PageNumber : null;
+        this.PageSize = 'PageSize' in params ? params.PageSize : null;
+        this.Keyword = 'Keyword' in params ? params.Keyword : null;
+        this.AnalysisSpaceIds = 'AnalysisSpaceIds' in params ? params.AnalysisSpaceIds : null;
+        this.StartUpdateTime = 'StartUpdateTime' in params ? params.StartUpdateTime : null;
 
     }
 }
@@ -16718,6 +16898,120 @@ class ListViewNamesResponse extends  AbstractModel {
             this.Data = obj;
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Workspace user information
+ * @class
+ */
+class WorkspaceUserInfo extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>User UIN.</p>
+         * @type {string || null}
+         */
+        this.UserUin = null;
+
+        /**
+         * <p>Username.</p>
+         * @type {string || null}
+         */
+        this.UserName = null;
+
+        /**
+         * <p>Nickname</p>
+         * @type {string || null}
+         */
+        this.Nickname = null;
+
+        /**
+         * <p>List of characters.</p>
+         * @type {Array.<RoleBasicInfo> || null}
+         */
+        this.Roles = null;
+
+        /**
+         * <p>User source. group: user group, user: user</p>
+         * @type {string || null}
+         */
+        this.UserSource = null;
+
+        /**
+         * <p>Creation time. Millisecond timestamp</p>
+         * @type {string || null}
+         */
+        this.CreateTime = null;
+
+        /**
+         * <p>Update time. Millisecond timestamp</p>
+         * @type {string || null}
+         */
+        this.UpdateTime = null;
+
+        /**
+         * <p>Root account or not</p>
+         * @type {boolean || null}
+         */
+        this.IsOwner = null;
+
+        /**
+         * <p>0: general user 1: entraId user</p>
+         * @type {number || null}
+         */
+        this.UserTag = null;
+
+        /**
+         * <p>Whether the sub-account has admin permission</p>
+         * @type {boolean || null}
+         */
+        this.IsAdmin = null;
+
+        /**
+         * <p>Tags after merge (directly bound to user + inherited from user group)</p>
+         * @type {Array.<UserTagInfo> || null}
+         */
+        this.Tags = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.UserUin = 'UserUin' in params ? params.UserUin : null;
+        this.UserName = 'UserName' in params ? params.UserName : null;
+        this.Nickname = 'Nickname' in params ? params.Nickname : null;
+
+        if (params.Roles) {
+            this.Roles = new Array();
+            for (let z in params.Roles) {
+                let obj = new RoleBasicInfo();
+                obj.deserialize(params.Roles[z]);
+                this.Roles.push(obj);
+            }
+        }
+        this.UserSource = 'UserSource' in params ? params.UserSource : null;
+        this.CreateTime = 'CreateTime' in params ? params.CreateTime : null;
+        this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
+        this.IsOwner = 'IsOwner' in params ? params.IsOwner : null;
+        this.UserTag = 'UserTag' in params ? params.UserTag : null;
+        this.IsAdmin = 'IsAdmin' in params ? params.IsAdmin : null;
+
+        if (params.Tags) {
+            this.Tags = new Array();
+            for (let z in params.Tags) {
+                let obj = new UserTagInfo();
+                obj.deserialize(params.Tags[z]);
+                this.Tags.push(obj);
+            }
+        }
 
     }
 }
@@ -18510,6 +18804,34 @@ class AsyncActionRsp extends  AbstractModel {
                 this.ActionResults.push(obj);
             }
         }
+
+    }
+}
+
+/**
+ * CreateLocation response structure.
+ * @class
+ */
+class CreateLocationResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -23162,6 +23484,46 @@ class DeleteFolderRsp extends  AbstractModel {
 }
 
 /**
+ * DeleteTable response structure.
+ * @class
+ */
+class DeleteTableResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Operation result
+         * @type {DeleteTableRsp || null}
+         */
+        this.Data = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.Data) {
+            let obj = new DeleteTableRsp();
+            obj.deserialize(params.Data)
+            this.Data = obj;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * Workflow advanced settings.
  * @class
  */
@@ -24465,6 +24827,76 @@ class ListConsoleRolesRsp extends  AbstractModel {
 }
 
 /**
+ * Tag information. When used as an input parameter, it specifies the tags to be added. When used as an output parameter, it returns the tags already added to the asset (shared by input and output parameters).
+ * @class
+ */
+class TagInfo extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Tag ID (required as an input parameter).
+         * @type {string || null}
+         */
+        this.LabelId = null;
+
+        /**
+         * Tag name (required as an input parameter).
+         * @type {string || null}
+         */
+        this.LabelName = null;
+
+        /**
+         * <p>Tag type (required as an input parameter).</p><p>Valid values:</p><ul><li>1: GOVERNANCE_LABEL: Governance label (manually created on the tag management page)</li><li>2: CUSTOM_LABEL: Custom label (automatically created during tagging)</li><li>3: PROPERTY_LABEL: Property label (Key-Value pair)</li><li>4: DESENSITIZATION_LABEL: Desensitization label (bound to a desensitization policy)</li></ul>
+         * @type {number || null}
+         */
+        this.Type = null;
+
+        /**
+         * Tag value ID (optional). It can be 0 for property labels. It is optional when LabelType=4 (desensitization label).
+         * @type {string || null}
+         */
+        this.LabelValueId = null;
+
+        /**
+         * Tag value (optional). It is optional when LabelType=4 (desensitization label).
+         * @type {string || null}
+         */
+        this.LabelValue = null;
+
+        /**
+         * [Output parameter only. Do not specify it as an input parameter.] Indicates whether the tag has been physically deleted (true = deleted).
+         * @type {boolean || null}
+         */
+        this.IsDeleted = null;
+
+        /**
+         * [Input parameter only. Not returned as an output parameter.] Indicates whether to automatically create a custom label (optional, default: false). true: If LabelName is not empty and the label does not exist, a custom label with LabelType=2 (CUSTOM_LABEL) is automatically created. false: Only existing labels are used for tagging, and an error is reported if the label does not exist.
+         * @type {boolean || null}
+         */
+        this.CreateCustomLabel = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.LabelId = 'LabelId' in params ? params.LabelId : null;
+        this.LabelName = 'LabelName' in params ? params.LabelName : null;
+        this.Type = 'Type' in params ? params.Type : null;
+        this.LabelValueId = 'LabelValueId' in params ? params.LabelValueId : null;
+        this.LabelValue = 'LabelValue' in params ? params.LabelValue : null;
+        this.IsDeleted = 'IsDeleted' in params ? params.IsDeleted : null;
+        this.CreateCustomLabel = 'CreateCustomLabel' in params ? params.CreateCustomLabel : null;
+
+    }
+}
+
+/**
  * ListConsoleUsers response structure.
  * @class
  */
@@ -24624,7 +25056,7 @@ class ExpressionVO extends  AbstractModel {
 }
 
 /**
- * Response to querying the tag list.
+ * Response for querying the tag list.
  * @class
  */
 class ListTagsRsp extends  AbstractModel {
@@ -24644,25 +25076,25 @@ class ListTagsRsp extends  AbstractModel {
         this.Items = null;
 
         /**
-         * Total number of data entries that meet the query criteria.
+         * Total number of entries that meet the query conditions.
          * @type {number || null}
          */
         this.TotalCount = null;
 
         /**
-         * Number of data pages in the current request.
+         * Page number of the current request.
          * @type {number || null}
          */
         this.PageNumber = null;
 
         /**
-         * Number of data entries per page in the current request.
+         * Number of entries per page in the current request.
          * @type {number || null}
          */
         this.PageSize = null;
 
         /**
-         * Total number of data pages that meet the query criteria.
+         * Total number of pages that meet the query conditions.
          * @type {number || null}
          */
         this.TotalPageNumber = null;
@@ -25479,7 +25911,7 @@ class ListEntityPermissionScopesRsp extends  AbstractModel {
 }
 
 /**
- * Extended information key-value pair
+ * Extended information key-value pairs.
  * @class
  */
 class KVPair extends  AbstractModel {
@@ -26290,6 +26722,76 @@ class Catalog extends  AbstractModel {
         }
         this.CatalogSource = 'CatalogSource' in params ? params.CatalogSource : null;
         this.ConnectionCatalogName = 'ConnectionCatalogName' in params ? params.ConnectionCatalogName : null;
+
+    }
+}
+
+/**
+ * Summary of agent health analysis (shared by the list page, details page, and check page). HealthStatus is derived from counts: UNCHECKED is returned if the agent is Stale or has never been successfully checked; NEEDS_ACTION is returned if BlockerCount>0; IMPROVABLE is returned if SuggestionCount>0; otherwise, GOOD is returned.
+ * @class
+ */
+class AnalysisAgentHealth extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Health status. Valid values: NEEDS_ACTION / IMPROVABLE / GOOD / UNCHECKED
+         * @type {string || null}
+         */
+        this.HealthStatus = null;
+
+        /**
+         * The agent configuration or bound assets have changed after the check, and the result is outdated.
+         * @type {boolean || null}
+         */
+        this.Stale = null;
+
+        /**
+         * Number of BLOCKER-level conclusions
+         * @type {number || null}
+         */
+        this.BlockerCount = null;
+
+        /**
+         * Number of SUGGESTION-level conclusions
+         * @type {number || null}
+         */
+        this.SuggestionCount = null;
+
+        /**
+         * Number of HINT-level conclusions
+         * @type {number || null}
+         */
+        this.HintCount = null;
+
+        /**
+         * Completion time of the last successful check, in milliseconds timestamp; 0 if no check has ever succeeded.
+         * @type {string || null}
+         */
+        this.LastCheckTime = null;
+
+        /**
+         * ID of the check in progress; An empty string indicates no check is in progress.
+         * @type {string || null}
+         */
+        this.RunningCheckId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.HealthStatus = 'HealthStatus' in params ? params.HealthStatus : null;
+        this.Stale = 'Stale' in params ? params.Stale : null;
+        this.BlockerCount = 'BlockerCount' in params ? params.BlockerCount : null;
+        this.SuggestionCount = 'SuggestionCount' in params ? params.SuggestionCount : null;
+        this.HintCount = 'HintCount' in params ? params.HintCount : null;
+        this.LastCheckTime = 'LastCheckTime' in params ? params.LastCheckTime : null;
+        this.RunningCheckId = 'RunningCheckId' in params ? params.RunningCheckId : null;
 
     }
 }
@@ -28360,6 +28862,46 @@ class UpdateModelVersionResponse extends  AbstractModel {
 }
 
 /**
+ * UpdateLocation response structure.
+ * @class
+ */
+class UpdateLocationResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Response result.
+         * @type {UpdateLocationRsp || null}
+         */
+        this.Data = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.Data) {
+            let obj = new UpdateLocationRsp();
+            obj.deserialize(params.Data)
+            this.Data = obj;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * File arrival trigger information
  * @class
  */
@@ -29170,6 +29712,55 @@ class GetWorkflowRunRequest extends  AbstractModel {
 }
 
 /**
+ * Basic user information
+ * @class
+ */
+class UserInfo extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>uin</p>
+         * @type {string || null}
+         */
+        this.UserUin = null;
+
+        /**
+         * <p>Sub-user name</p>
+         * @type {string || null}
+         */
+        this.UserName = null;
+
+        /**
+         * <p>Sub-user nickname</p>
+         * @type {string || null}
+         */
+        this.Nickname = null;
+
+        /**
+         * <p>0: general user 1: entraId user</p>
+         * @type {string || null}
+         */
+        this.UserTag = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.UserUin = 'UserUin' in params ? params.UserUin : null;
+        this.UserName = 'UserName' in params ? params.UserName : null;
+        this.Nickname = 'Nickname' in params ? params.Nickname : null;
+        this.UserTag = 'UserTag' in params ? params.UserTag : null;
+
+    }
+}
+
+/**
  * ListFeatureTables response structure.
  * @class
  */
@@ -29218,25 +29809,25 @@ class CosEventSubscription extends  AbstractModel {
         super();
 
         /**
-         * CKafka instance ID, for example, ckafka-xxxxxxxx (required for subscription)
+         * CKafka instance ID, for example, ckafka-xxxxxxxx (required when subscribing)
          * @type {string || null}
          */
         this.InstanceId = null;
 
         /**
-         * CKafka topic name (required for subscription)
+         * CKafka topic name (required when subscribing)
          * @type {string || null}
          */
         this.TopicName = null;
 
         /**
-         * Service role name, for example, COSNotifyRole (required for subscription; the server concatenates the full ARN based on the current tenant)
+         * Service role name, for example, COSNotifyRole (required when subscribing; the server concatenates the full ARN based on the current tenant)
          * @type {string || null}
          */
         this.RoleArn = null;
 
         /**
-         * Region where the COS bucket resides, for example, ap-guangzhou (required for subscription; transitional solution, which may be replaced by automatic server-side resolution and removal in the future)
+         * Region where the COS bucket is located, for example, ap-guangzhou (required when subscribing; transitional solution, may be changed to server-side automatic resolution and removal later)
          * @type {string || null}
          */
         this.Region = null;
@@ -30245,6 +30836,69 @@ class Volume extends  AbstractModel {
 }
 
 /**
+ * YAML operation details
+ * @class
+ */
+class YamlDetail extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Name.
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * Type.
+         * @type {string || null}
+         */
+        this.ItemType = null;
+
+        /**
+         * Operation.
+         * @type {string || null}
+         */
+        this.OperationType = null;
+
+        /**
+         * Successful Request
+         * @type {boolean || null}
+         */
+        this.Success = null;
+
+        /**
+         * Error.
+         * @type {string || null}
+         */
+        this.ErrorMessage = null;
+
+        /**
+         * ID
+         * @type {string || null}
+         */
+        this.Id = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Name = 'Name' in params ? params.Name : null;
+        this.ItemType = 'ItemType' in params ? params.ItemType : null;
+        this.OperationType = 'OperationType' in params ? params.OperationType : null;
+        this.Success = 'Success' in params ? params.Success : null;
+        this.ErrorMessage = 'ErrorMessage' in params ? params.ErrorMessage : null;
+        this.Id = 'Id' in params ? params.Id : null;
+
+    }
+}
+
+/**
  * to the query for the list of users in the workspace
  * @class
  */
@@ -30388,7 +31042,7 @@ class Audit extends  AbstractModel {
         super();
 
         /**
-         * Creator. Note: This field may return null, indicating that no valid values can be obtained.
+         * Creator. Note: This field may return null, indicating that no valid value can be obtained.
          * @type {string || null}
          */
         this.Creator = null;
@@ -30400,13 +31054,13 @@ class Audit extends  AbstractModel {
         this.CreatedAt = null;
 
         /**
-         * Last modifier. Note: This field may return null, indicating that no valid value can be obtained.
+         * Last modified by. Note: This field may return null, indicating that no valid value can be obtained.
          * @type {string || null}
          */
         this.LastModifier = null;
 
         /**
-         * Last modification timestamp
+         * Last modified timestamp.
          * @type {string || null}
          */
         this.LastModifiedAt = null;
@@ -30418,7 +31072,7 @@ class Audit extends  AbstractModel {
         this.CreatorName = null;
 
         /**
-         * Name of the last modifier
+         * Last modified by name.
          * @type {string || null}
          */
         this.LastModifierName = null;
@@ -30970,7 +31624,7 @@ class ListTagsResponse extends  AbstractModel {
 }
 
 /**
- * Tag entry in ListTags output parameters
+ * Tag entry in the ListTags response parameters.
  * @class
  */
 class TagItem extends  AbstractModel {
@@ -31002,7 +31656,7 @@ class TagItem extends  AbstractModel {
         this.WorkspaceId = null;
 
         /**
-         * Management status. Valid values: 1-UNCONTROLLED: Unmanaged; 2-SYSTEM_CONTROLLED: System-defined and managed; 3-CUSTOMER_CONTROLLED: User-defined and managed.
+         * Management status. Valid values: 1 - UNCONTROLLED: unmanaged; 2 - SYSTEM_CONTROLLED: system-defined and managed; 3 - CUSTOMER_CONTROLLED: user-defined and managed.
          * @type {number || null}
          */
         this.Control = null;
@@ -31032,19 +31686,19 @@ class TagItem extends  AbstractModel {
         this.ModifyTime = null;
 
         /**
-         * List of tag values. It can be empty when TagType=4 (desensitized tag).
+         * List of tag values. This parameter can be empty when TagType=4 (desensitized tag).
          * @type {Array.<TagValueItem> || null}
          */
         this.TagValues = null;
 
         /**
-         * Tag type. Valid values: 1-GOVERNANCE_LABEL: Governance tag; 2-CUSTOM_LABEL: Custom tag; 3-PROPERTY_LABEL: Property tag; 4-DESENSITIZATION_LABEL: Desensitization tag.
+         * Tag type. Valid values: 1 - GOVERNANCE_LABEL: Governance tag; 2 - CUSTOM_LABEL: Custom tag; 3 - PROPERTY_LABEL: Property tag; 4 - DESENSITIZATION_LABEL: Desensitized tag.
          * @type {number || null}
          */
         this.Type = null;
 
         /**
-         * Tag source type. Valid values: 1-System; 2-Custom.
+         * Tag source type. Valid values: 1 - system; 2 - custom.
          * @type {number || null}
          */
         this.SourceType = null;
@@ -31636,7 +32290,7 @@ module.exports = {
     RevokeEntityPermissionResponse: RevokeEntityPermissionResponse,
     DeleteVolumeRsp: DeleteVolumeRsp,
     CreateTagValueInfo: CreateTagValueInfo,
-    YamlDetail: YamlDetail,
+    UpdateWorkspaceResponse: UpdateWorkspaceResponse,
     GrantEntityPermissionRequest: GrantEntityPermissionRequest,
     UpdateWorkspaceGroupsRolesResponse: UpdateWorkspaceGroupsRolesResponse,
     DeleteWorkflowRequest: DeleteWorkflowRequest,
@@ -31688,7 +32342,7 @@ module.exports = {
     RerunWorkflowRunRequest: RerunWorkflowRunRequest,
     TagValueItem: TagValueItem,
     LabelBrief: LabelBrief,
-    DeleteTableResponse: DeleteTableResponse,
+    CreateLocationRequest: CreateLocationRequest,
     CreateConsoleGroupRsp: CreateConsoleGroupRsp,
     Owner: Owner,
     ExportYamlRsp: ExportYamlRsp,
@@ -31714,7 +32368,7 @@ module.exports = {
     GetWorkflowRequest: GetWorkflowRequest,
     TruncatePartitioning: TruncatePartitioning,
     DeleteAnalysisSpaceRsp: DeleteAnalysisSpaceRsp,
-    UpdateWorkspaceResponse: UpdateWorkspaceResponse,
+    ListAnalysisSpacesResponse: ListAnalysisSpacesResponse,
     SimpleDimensionVO: SimpleDimensionVO,
     UpdateSchemaResponse: UpdateSchemaResponse,
     CreateFileRequest: CreateFileRequest,
@@ -31814,7 +32468,7 @@ module.exports = {
     GetWorkflowRunRsp: GetWorkflowRunRsp,
     LocationInfo: LocationInfo,
     ListConsoleGroupUsersResponse: ListConsoleGroupUsersResponse,
-    UserInfo: UserInfo,
+    LocationUpdate: LocationUpdate,
     AddWorkspaceGroupsResponse: AddWorkspaceGroupsResponse,
     BatchAttachAssetTagRsp: BatchAttachAssetTagRsp,
     GetWorkspaceRsp: GetWorkspaceRsp,
@@ -31829,7 +32483,8 @@ module.exports = {
     DeleteWorkspaceRsp: DeleteWorkspaceRsp,
     WorkflowBrief: WorkflowBrief,
     Index: Index,
-    WorkspaceUserInfo: WorkspaceUserInfo,
+    ListAnalysisSpacesRsp: ListAnalysisSpacesRsp,
+    UpdateLocationRsp: UpdateLocationRsp,
     FileMeta: FileMeta,
     QueryConfig: QueryConfig,
     UpdateModelVersionRsp: UpdateModelVersionRsp,
@@ -31839,6 +32494,7 @@ module.exports = {
     UpdateConsoleGroupRequest: UpdateConsoleGroupRequest,
     SemanticModelVO: SemanticModelVO,
     GetSemanticModelResponse: GetSemanticModelResponse,
+    AnalysisSpaceListItem: AnalysisSpaceListItem,
     EdgeVO: EdgeVO,
     GetWorkflowResponse: GetWorkflowResponse,
     UpdateTagsRequest: UpdateTagsRequest,
@@ -31863,6 +32519,7 @@ module.exports = {
     AdvancedParameter: AdvancedParameter,
     ListWorkspaceRolesRequest: ListWorkspaceRolesRequest,
     UpdateWorkspaceGroupsTagsRequest: UpdateWorkspaceGroupsTagsRequest,
+    UpdateLocationRequest: UpdateLocationRequest,
     ListQueryRunsRequest: ListQueryRunsRequest,
     CreateVolumeResponse: CreateVolumeResponse,
     DeleteCatalogRequest: DeleteCatalogRequest,
@@ -31872,7 +32529,7 @@ module.exports = {
     CreateModelVersionRsp: CreateModelVersionRsp,
     ExportSemanticModelRequest: ExportSemanticModelRequest,
     SearchAssetResponse: SearchAssetResponse,
-    TagInfo: TagInfo,
+    ListAnalysisSpacesRequest: ListAnalysisSpacesRequest,
     GetTableResponse: GetTableResponse,
     TagRefVO: TagRefVO,
     ListConsoleRolesRequest: ListConsoleRolesRequest,
@@ -31906,6 +32563,7 @@ module.exports = {
     RemoveWorkspaceGroupsResponse: RemoveWorkspaceGroupsResponse,
     UpdateConsoleUsersResponse: UpdateConsoleUsersResponse,
     ListViewNamesResponse: ListViewNamesResponse,
+    WorkspaceUserInfo: WorkspaceUserInfo,
     TagValueResultItem: TagValueResultItem,
     DeleteModelRsp: DeleteModelRsp,
     CreateVolumeRequest: CreateVolumeRequest,
@@ -31936,6 +32594,7 @@ module.exports = {
     ListFilesRequest: ListFilesRequest,
     ListTableNamesResponse: ListTableNamesResponse,
     AsyncActionRsp: AsyncActionRsp,
+    CreateLocationResponse: CreateLocationResponse,
     AsyncOperation: AsyncOperation,
     UpdateWorkflowRequest: UpdateWorkflowRequest,
     UpdateTableColumnResponse: UpdateTableColumnResponse,
@@ -32025,6 +32684,7 @@ module.exports = {
     UpdateTableColumnRsp: UpdateTableColumnRsp,
     OrderBy: OrderBy,
     DeleteFolderRsp: DeleteFolderRsp,
+    DeleteTableResponse: DeleteTableResponse,
     WorkflowAdvanceConfig: WorkflowAdvanceConfig,
     MonitorMetricItem: MonitorMetricItem,
     CreateWorkflowResponse: CreateWorkflowResponse,
@@ -32053,6 +32713,7 @@ module.exports = {
     WorkflowTriggerAdvancedConfiguration: WorkflowTriggerAdvancedConfiguration,
     BucketPartitioning: BucketPartitioning,
     ListConsoleRolesRsp: ListConsoleRolesRsp,
+    TagInfo: TagInfo,
     ListConsoleUsersResponse: ListConsoleUsersResponse,
     InnerWorkflowTaskBrief: InnerWorkflowTaskBrief,
     ColumnErrorMessages: ColumnErrorMessages,
@@ -32086,6 +32747,7 @@ module.exports = {
     UpdateEntityPermissionRsp: UpdateEntityPermissionRsp,
     AssetTagVote: AssetTagVote,
     Catalog: Catalog,
+    AnalysisAgentHealth: AnalysisAgentHealth,
     GetTablesRsp: GetTablesRsp,
     CreateModelResponse: CreateModelResponse,
     CreateAnalysisSpaceResponse: CreateAnalysisSpaceResponse,
@@ -32124,6 +32786,7 @@ module.exports = {
     ListFilesResponse: ListFilesResponse,
     WorkflowTask: WorkflowTask,
     UpdateModelVersionResponse: UpdateModelVersionResponse,
+    UpdateLocationResponse: UpdateLocationResponse,
     FileArrivalConfig: FileArrivalConfig,
     CreateQueryResponse: CreateQueryResponse,
     GetVolumeRsp: GetVolumeRsp,
@@ -32134,6 +32797,7 @@ module.exports = {
     NodeVO: NodeVO,
     UpdateFileRequest: UpdateFileRequest,
     GetWorkflowRunRequest: GetWorkflowRunRequest,
+    UserInfo: UserInfo,
     ListFeatureTablesResponse: ListFeatureTablesResponse,
     CosEventSubscription: CosEventSubscription,
     ListCatalogsRequest: ListCatalogsRequest,
@@ -32149,6 +32813,7 @@ module.exports = {
     Fragment: Fragment,
     ListSchemasRequest: ListSchemasRequest,
     Volume: Volume,
+    YamlDetail: YamlDetail,
     ListWorkspaceUsersRsp: ListWorkspaceUsersRsp,
     ListConsoleGroupUsersRsp: ListConsoleGroupUsersRsp,
     Audit: Audit,

@@ -33,7 +33,7 @@ const QueryResultColumn = models.QueryResultColumn;
 const RevokeEntityPermissionResponse = models.RevokeEntityPermissionResponse;
 const DeleteVolumeRsp = models.DeleteVolumeRsp;
 const CreateTagValueInfo = models.CreateTagValueInfo;
-const YamlDetail = models.YamlDetail;
+const UpdateWorkspaceResponse = models.UpdateWorkspaceResponse;
 const GrantEntityPermissionRequest = models.GrantEntityPermissionRequest;
 const UpdateWorkspaceGroupsRolesResponse = models.UpdateWorkspaceGroupsRolesResponse;
 const DeleteWorkflowRequest = models.DeleteWorkflowRequest;
@@ -85,7 +85,7 @@ const UpdateFolderResponse = models.UpdateFolderResponse;
 const RerunWorkflowRunRequest = models.RerunWorkflowRunRequest;
 const TagValueItem = models.TagValueItem;
 const LabelBrief = models.LabelBrief;
-const DeleteTableResponse = models.DeleteTableResponse;
+const CreateLocationRequest = models.CreateLocationRequest;
 const CreateConsoleGroupRsp = models.CreateConsoleGroupRsp;
 const Owner = models.Owner;
 const ExportYamlRsp = models.ExportYamlRsp;
@@ -111,7 +111,7 @@ const ListCatalogsRsp = models.ListCatalogsRsp;
 const GetWorkflowRequest = models.GetWorkflowRequest;
 const TruncatePartitioning = models.TruncatePartitioning;
 const DeleteAnalysisSpaceRsp = models.DeleteAnalysisSpaceRsp;
-const UpdateWorkspaceResponse = models.UpdateWorkspaceResponse;
+const ListAnalysisSpacesResponse = models.ListAnalysisSpacesResponse;
 const SimpleDimensionVO = models.SimpleDimensionVO;
 const UpdateSchemaResponse = models.UpdateSchemaResponse;
 const CreateFileRequest = models.CreateFileRequest;
@@ -211,7 +211,7 @@ const UpdatePolicyAttaching = models.UpdatePolicyAttaching;
 const GetWorkflowRunRsp = models.GetWorkflowRunRsp;
 const LocationInfo = models.LocationInfo;
 const ListConsoleGroupUsersResponse = models.ListConsoleGroupUsersResponse;
-const UserInfo = models.UserInfo;
+const LocationUpdate = models.LocationUpdate;
 const AddWorkspaceGroupsResponse = models.AddWorkspaceGroupsResponse;
 const BatchAttachAssetTagRsp = models.BatchAttachAssetTagRsp;
 const GetWorkspaceRsp = models.GetWorkspaceRsp;
@@ -226,7 +226,8 @@ const ListFeatureTableResp = models.ListFeatureTableResp;
 const DeleteWorkspaceRsp = models.DeleteWorkspaceRsp;
 const WorkflowBrief = models.WorkflowBrief;
 const Index = models.Index;
-const WorkspaceUserInfo = models.WorkspaceUserInfo;
+const ListAnalysisSpacesRsp = models.ListAnalysisSpacesRsp;
+const UpdateLocationRsp = models.UpdateLocationRsp;
 const FileMeta = models.FileMeta;
 const QueryConfig = models.QueryConfig;
 const UpdateModelVersionRsp = models.UpdateModelVersionRsp;
@@ -236,6 +237,7 @@ const DeleteScheduledTaskRequest = models.DeleteScheduledTaskRequest;
 const UpdateConsoleGroupRequest = models.UpdateConsoleGroupRequest;
 const SemanticModelVO = models.SemanticModelVO;
 const GetSemanticModelResponse = models.GetSemanticModelResponse;
+const AnalysisSpaceListItem = models.AnalysisSpaceListItem;
 const EdgeVO = models.EdgeVO;
 const GetWorkflowResponse = models.GetWorkflowResponse;
 const UpdateTagsRequest = models.UpdateTagsRequest;
@@ -260,6 +262,7 @@ const RemoveWorkspaceGroupsRequest = models.RemoveWorkspaceGroupsRequest;
 const AdvancedParameter = models.AdvancedParameter;
 const ListWorkspaceRolesRequest = models.ListWorkspaceRolesRequest;
 const UpdateWorkspaceGroupsTagsRequest = models.UpdateWorkspaceGroupsTagsRequest;
+const UpdateLocationRequest = models.UpdateLocationRequest;
 const ListQueryRunsRequest = models.ListQueryRunsRequest;
 const CreateVolumeResponse = models.CreateVolumeResponse;
 const DeleteCatalogRequest = models.DeleteCatalogRequest;
@@ -269,7 +272,7 @@ const GetTagsRequest = models.GetTagsRequest;
 const CreateModelVersionRsp = models.CreateModelVersionRsp;
 const ExportSemanticModelRequest = models.ExportSemanticModelRequest;
 const SearchAssetResponse = models.SearchAssetResponse;
-const TagInfo = models.TagInfo;
+const ListAnalysisSpacesRequest = models.ListAnalysisSpacesRequest;
 const GetTableResponse = models.GetTableResponse;
 const TagRefVO = models.TagRefVO;
 const ListConsoleRolesRequest = models.ListConsoleRolesRequest;
@@ -303,6 +306,7 @@ const ListSemanticModelsRequest = models.ListSemanticModelsRequest;
 const RemoveWorkspaceGroupsResponse = models.RemoveWorkspaceGroupsResponse;
 const UpdateConsoleUsersResponse = models.UpdateConsoleUsersResponse;
 const ListViewNamesResponse = models.ListViewNamesResponse;
+const WorkspaceUserInfo = models.WorkspaceUserInfo;
 const TagValueResultItem = models.TagValueResultItem;
 const DeleteModelRsp = models.DeleteModelRsp;
 const CreateVolumeRequest = models.CreateVolumeRequest;
@@ -333,6 +337,7 @@ const SearchAssetRsp = models.SearchAssetRsp;
 const ListFilesRequest = models.ListFilesRequest;
 const ListTableNamesResponse = models.ListTableNamesResponse;
 const AsyncActionRsp = models.AsyncActionRsp;
+const CreateLocationResponse = models.CreateLocationResponse;
 const AsyncOperation = models.AsyncOperation;
 const UpdateWorkflowRequest = models.UpdateWorkflowRequest;
 const UpdateTableColumnResponse = models.UpdateTableColumnResponse;
@@ -422,6 +427,7 @@ const GetAnalysisSpaceRequest = models.GetAnalysisSpaceRequest;
 const UpdateTableColumnRsp = models.UpdateTableColumnRsp;
 const OrderBy = models.OrderBy;
 const DeleteFolderRsp = models.DeleteFolderRsp;
+const DeleteTableResponse = models.DeleteTableResponse;
 const WorkflowAdvanceConfig = models.WorkflowAdvanceConfig;
 const MonitorMetricItem = models.MonitorMetricItem;
 const CreateWorkflowResponse = models.CreateWorkflowResponse;
@@ -450,6 +456,7 @@ const ListQueriesRsp = models.ListQueriesRsp;
 const WorkflowTriggerAdvancedConfiguration = models.WorkflowTriggerAdvancedConfiguration;
 const BucketPartitioning = models.BucketPartitioning;
 const ListConsoleRolesRsp = models.ListConsoleRolesRsp;
+const TagInfo = models.TagInfo;
 const ListConsoleUsersResponse = models.ListConsoleUsersResponse;
 const InnerWorkflowTaskBrief = models.InnerWorkflowTaskBrief;
 const ColumnErrorMessages = models.ColumnErrorMessages;
@@ -483,6 +490,7 @@ const HighlightingInfo = models.HighlightingInfo;
 const UpdateEntityPermissionRsp = models.UpdateEntityPermissionRsp;
 const AssetTagVote = models.AssetTagVote;
 const Catalog = models.Catalog;
+const AnalysisAgentHealth = models.AnalysisAgentHealth;
 const GetTablesRsp = models.GetTablesRsp;
 const CreateModelResponse = models.CreateModelResponse;
 const CreateAnalysisSpaceResponse = models.CreateAnalysisSpaceResponse;
@@ -521,6 +529,7 @@ const UpdateAnalysisSpaceRsp = models.UpdateAnalysisSpaceRsp;
 const ListFilesResponse = models.ListFilesResponse;
 const WorkflowTask = models.WorkflowTask;
 const UpdateModelVersionResponse = models.UpdateModelVersionResponse;
+const UpdateLocationResponse = models.UpdateLocationResponse;
 const FileArrivalConfig = models.FileArrivalConfig;
 const CreateQueryResponse = models.CreateQueryResponse;
 const GetVolumeRsp = models.GetVolumeRsp;
@@ -531,6 +540,7 @@ const DeleteQueryResponse = models.DeleteQueryResponse;
 const NodeVO = models.NodeVO;
 const UpdateFileRequest = models.UpdateFileRequest;
 const GetWorkflowRunRequest = models.GetWorkflowRunRequest;
+const UserInfo = models.UserInfo;
 const ListFeatureTablesResponse = models.ListFeatureTablesResponse;
 const CosEventSubscription = models.CosEventSubscription;
 const ListCatalogsRequest = models.ListCatalogsRequest;
@@ -546,6 +556,7 @@ const DeleteSemanticModelRequest = models.DeleteSemanticModelRequest;
 const Fragment = models.Fragment;
 const ListSchemasRequest = models.ListSchemasRequest;
 const Volume = models.Volume;
+const YamlDetail = models.YamlDetail;
 const ListWorkspaceUsersRsp = models.ListWorkspaceUsersRsp;
 const ListConsoleGroupUsersRsp = models.ListConsoleGroupUsersRsp;
 const Audit = models.Audit;
@@ -1134,6 +1145,20 @@ Prerequisite: The table must exist.
     }
 
     /**
+     * Modify the storage location
+Use case: Modify the name, description, or attribute information of a storage location
+Prerequisite: The storage location name must exist
+Error code: MetaLakeNotFound - The storage location does not exist.
+     * @param {UpdateLocationRequest} req
+     * @param {function(string, UpdateLocationResponse):void} cb
+     * @public
+     */
+    UpdateLocation(req, cb) {
+        let resp = new UpdateLocationResponse();
+        this.request("UpdateLocation", req, resp, cb);
+    }
+
+    /**
      * This API is used to obtain the result of an SQL script execution record.
      * @param {GetQueryRunRequest} req
      * @param {function(string, GetQueryRunResponse):void} cb
@@ -1263,6 +1288,18 @@ Prerequisite: The table must exist.
     ListConsoleGroupUsers(req, cb) {
         let resp = new ListConsoleGroupUsersResponse();
         this.request("ListConsoleGroupUsers", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create a storage location.
+Use case: This API is used to create a new storage location in a data lake warehouse.
+     * @param {CreateLocationRequest} req
+     * @param {function(string, CreateLocationResponse):void} cb
+     * @public
+     */
+    CreateLocation(req, cb) {
+        let resp = new CreateLocationResponse();
+        this.request("CreateLocation", req, resp, cb);
     }
 
     /**
@@ -1562,6 +1599,17 @@ Description: This interface is semantically equivalent to Detach in the standard
     StopCompute(req, cb) {
         let resp = new StopComputeResponse();
         this.request("StopCompute", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the list of analysis spaces with page-based pagination. Enterprise sharing: visible to all members in the same workspace of the enterprise. The list is sorted by creation time in descending order.
+     * @param {ListAnalysisSpacesRequest} req
+     * @param {function(string, ListAnalysisSpacesResponse):void} cb
+     * @public
+     */
+    ListAnalysisSpaces(req, cb) {
+        let resp = new ListAnalysisSpacesResponse();
+        this.request("ListAnalysisSpaces", req, resp, cb);
     }
 
     /**

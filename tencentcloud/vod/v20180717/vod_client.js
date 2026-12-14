@@ -93,6 +93,7 @@ const DescribeDefaultDistributionConfigRequest = models.DescribeDefaultDistribut
 const AiReviewTaskPoliticalOcrResult = models.AiReviewTaskPoliticalOcrResult;
 const VideoDubbingAsyncInput = models.VideoDubbingAsyncInput;
 const QualityEnhanceTask = models.QualityEnhanceTask;
+const MediaMiniProgramReviewElem = models.MediaMiniProgramReviewElem;
 const AiSampleWord = models.AiSampleWord;
 const OverrideTranscodeParameter = models.OverrideTranscodeParameter;
 const PoliticalOcrReviewTemplateInfo = models.PoliticalOcrReviewTemplateInfo;
@@ -259,7 +260,7 @@ const CoverBySnapshotTaskOutput = models.CoverBySnapshotTaskOutput;
 const WatermarkConfigureInfoForUpdate = models.WatermarkConfigureInfoForUpdate;
 const ModifyQualityInspectTemplateResponse = models.ModifyQualityInspectTemplateResponse;
 const AigcAudioTaskInput = models.AigcAudioTaskInput;
-const MediaMiniProgramReviewElem = models.MediaMiniProgramReviewElem;
+const AigcModelQuotaWithUsage = models.AigcModelQuotaWithUsage;
 const ModifyAdaptiveDynamicStreamingTemplateRequest = models.ModifyAdaptiveDynamicStreamingTemplateRequest;
 const ForbidMediaDistributionRequest = models.ForbidMediaDistributionRequest;
 const DescribeAIRecognitionTemplatesResponse = models.DescribeAIRecognitionTemplatesResponse;
@@ -503,6 +504,7 @@ const ModifyProcessImageAsyncTemplateResponse = models.ModifyProcessImageAsyncTe
 const ProhibitedOcrReviewTemplateInfo = models.ProhibitedOcrReviewTemplateInfo;
 const MPSSubTaskResult = models.MPSSubTaskResult;
 const CloneVoiceSyncResponse = models.CloneVoiceSyncResponse;
+const SplitMediaTaskInput = models.SplitMediaTaskInput;
 const ImportMediaKnowledgeResponse = models.ImportMediaKnowledgeResponse;
 const RestoreMediaResponse = models.RestoreMediaResponse;
 const ImageUnderstandingItem = models.ImageUnderstandingItem;
@@ -837,6 +839,7 @@ const IPFilterPolicy = models.IPFilterPolicy;
 const UserDefineConfigureInfoForUpdate = models.UserDefineConfigureInfoForUpdate;
 const TerrorismConfigureInfo = models.TerrorismConfigureInfo;
 const ExtractTraceWatermarkTaskInput = models.ExtractTraceWatermarkTaskInput;
+const DescribeAigcUsageDataResponse = models.DescribeAigcUsageDataResponse;
 const AiReviewPoliticalAsrTaskOutput = models.AiReviewPoliticalAsrTaskOutput;
 const KnowledgeAnalysisResult = models.KnowledgeAnalysisResult;
 const ModifyClassRequest = models.ModifyClassRequest;
@@ -944,6 +947,7 @@ const SetDrmKeyProviderInfoResponse = models.SetDrmKeyProviderInfoResponse;
 const DomainHTTPSConfig = models.DomainHTTPSConfig;
 const DescribeMediaProcessUsageDataResponse = models.DescribeMediaProcessUsageDataResponse;
 const DescribeSuperPlayerConfigsRequest = models.DescribeSuperPlayerConfigsRequest;
+const VoiceSlotInfo = models.VoiceSlotInfo;
 const ReduceMediaBitrateMediaProcessTaskResult = models.ReduceMediaBitrateMediaProcessTaskResult;
 const CreateAigcAdvancedCustomElementOutput = models.CreateAigcAdvancedCustomElementOutput;
 const AiRecognitionTaskOcrFullTextResultInput = models.AiRecognitionTaskOcrFullTextResultInput;
@@ -1080,7 +1084,7 @@ const CLSLogsetInfo = models.CLSLogsetInfo;
 const DescribePersonSamplesResponse = models.DescribePersonSamplesResponse;
 const ExtractCopyRightWatermarkTaskOutput = models.ExtractCopyRightWatermarkTaskOutput;
 const AigcAudioReferenceVideoInfo = models.AigcAudioReferenceVideoInfo;
-const SplitMediaTaskInput = models.SplitMediaTaskInput;
+const ImageMaskInfo = models.ImageMaskInfo;
 const DescribeVodDomainsRequest = models.DescribeVodDomainsRequest;
 const PornConfigureInfo = models.PornConfigureInfo;
 const AiRecognitionTaskObjectSeqmentItem = models.AiRecognitionTaskObjectSeqmentItem;
@@ -1139,7 +1143,7 @@ const AigcImageTaskSvgUsage = models.AigcImageTaskSvgUsage;
 const MediaAiAnalysisFrameTagItem = models.MediaAiAnalysisFrameTagItem;
 const DeleteKnowledgeBaseRequest = models.DeleteKnowledgeBaseRequest;
 const QualityInspectItem = models.QualityInspectItem;
-const DescribeAigcUsageDataResponse = models.DescribeAigcUsageDataResponse;
+const CharacterSceneConfig = models.CharacterSceneConfig;
 const DescribeCLSPushTargetsResponse = models.DescribeCLSPushTargetsResponse;
 const PullUploadTask = models.PullUploadTask;
 const DescribeImageProcessingTemplatesResponse = models.DescribeImageProcessingTemplatesResponse;
@@ -2932,7 +2936,7 @@ Notes:
     }
 
     /**
-     * This API is used to generate AIGC videos. API calls incur actual fees. Refer to the VOD AIGC video generation billing documentation. The feature uses postpaid settlement. For daily billing customers, usage on the day is billed on the second day. For monthly billing customers, the previous month's usage fees are billed on the 1st of the next month.
+     * This API is used to [generate AIGC videos](https://www.tencentcloud.com/document/product/266/124474?from_cn_redirect=1). API calls incur actual fees. For details, see [AIGC Video Generation Billing](https://www.tencentcloud.com/document/product/266/95125?from_cn_redirect=1#96b3b59a-f9e1-49e9-966a-bedb70a4bf12). This feature uses the [postpaid](https://www.tencentcloud.com/document/product/266/2838?from_cn_redirect=1) billing mode. Daily settlement customers are billed the next day for usage on the current day, while monthly settlement customers are billed on the 1st of the following month for the previous month's usage.
      * @param {CreateAigcVideoRedrawTaskRequest} req
      * @param {function(string, CreateAigcVideoRedrawTaskResponse):void} cb
      * @public
@@ -4222,7 +4226,7 @@ The playback statistics file contains statistical information such as the number
     }
 
     /**
-     * Create a knowledge base. This API is used to create a new knowledge base for Intelligent Media Assets. Each user can create up to 20 knowledge bases.
+     * This API is used to create a knowledge base for the smart media asset feature. Each user can create up to 20 knowledge bases.
      * @param {CreateKnowledgeBaseRequest} req
      * @param {function(string, CreateKnowledgeBaseResponse):void} cb
      * @public

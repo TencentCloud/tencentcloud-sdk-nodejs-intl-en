@@ -6245,34 +6245,40 @@ class UpdateOIDCConfigRequest extends  AbstractModel {
         super();
 
         /**
-         * IdP URL.
+         * <p>Identity provider URL</p>
          * @type {string || null}
          */
         this.IdentityUrl = null;
 
         /**
-         * Public key for signature, which must be Base64-encoded.
-         * @type {string || null}
-         */
-        this.IdentityKey = null;
-
-        /**
-         * Client ID.
+         * <p>Client ID</p>
          * @type {Array.<string> || null}
          */
         this.ClientId = null;
 
         /**
-         * Name.
+         * <p>Name.</p>
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * Description.
+         * <p>Signature public key, base64 required</p>
+         * @type {string || null}
+         */
+        this.IdentityKey = null;
+
+        /**
+         * <p>Description.</p>
          * @type {string || null}
          */
         this.Description = null;
+
+        /**
+         * <p>OIDC public key automatic rotation switch</p><p>Enumeration values:</p><ul><li>0: Disable</li><li>1: Enable</li></ul><p>Default value: 0</p>
+         * @type {number || null}
+         */
+        this.AutoRotateKey = null;
 
     }
 
@@ -6284,10 +6290,11 @@ class UpdateOIDCConfigRequest extends  AbstractModel {
             return;
         }
         this.IdentityUrl = 'IdentityUrl' in params ? params.IdentityUrl : null;
-        this.IdentityKey = 'IdentityKey' in params ? params.IdentityKey : null;
         this.ClientId = 'ClientId' in params ? params.ClientId : null;
         this.Name = 'Name' in params ? params.Name : null;
+        this.IdentityKey = 'IdentityKey' in params ? params.IdentityKey : null;
         this.Description = 'Description' in params ? params.Description : null;
+        this.AutoRotateKey = 'AutoRotateKey' in params ? params.AutoRotateKey : null;
 
     }
 }

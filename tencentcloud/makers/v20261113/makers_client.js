@@ -21,6 +21,7 @@ const DeleteProjectCustomDomainsRequest = models.DeleteProjectCustomDomainsReque
 const DeleteProjectRequest = models.DeleteProjectRequest;
 const RotateDatabaseCredentialResponse = models.RotateDatabaseCredentialResponse;
 const DescribeDatabasesRequest = models.DescribeDatabasesRequest;
+const ModifyEventSubscriptionsRequest = models.ModifyEventSubscriptionsRequest;
 const CloudFunctionProjectRequestCountItem = models.CloudFunctionProjectRequestCountItem;
 const DescribeProjectDatabasesRequest = models.DescribeProjectDatabasesRequest;
 const BindDatabaseResponse = models.BindDatabaseResponse;
@@ -34,11 +35,14 @@ const RevertDeploymentRequest = models.RevertDeploymentRequest;
 const AgentMetricChart = models.AgentMetricChart;
 const UnbindDatabaseRequest = models.UnbindDatabaseRequest;
 const DescribeCosTempTokenResponse = models.DescribeCosTempTokenResponse;
+const CreateEventSubscriptionsResponse = models.CreateEventSubscriptionsResponse;
 const Project = models.Project;
+const DescribeEventSubscriptionsRequest = models.DescribeEventSubscriptionsRequest;
 const DescribeTimingFunctionRequestCountDataResponse = models.DescribeTimingFunctionRequestCountDataResponse;
 const DnsVerification = models.DnsVerification;
+const EventSubscription = models.EventSubscription;
 const DeleteTokensRequest = models.DeleteTokensRequest;
-const ModifyDatabaseBindingResponse = models.ModifyDatabaseBindingResponse;
+const CreateEnvironmentResponse = models.CreateEnvironmentResponse;
 const CreateZoneCustomDomainRequest = models.CreateZoneCustomDomainRequest;
 const CreateDatabaseRequest = models.CreateDatabaseRequest;
 const DescribeEnvironmentsRequest = models.DescribeEnvironmentsRequest;
@@ -50,10 +54,12 @@ const CreateDatabaseResponse = models.CreateDatabaseResponse;
 const ProjectDeployment = models.ProjectDeployment;
 const CosCredentials = models.CosCredentials;
 const CloudFunctionMetricsSeries = models.CloudFunctionMetricsSeries;
+const CustomDomainItem = models.CustomDomainItem;
 const DescribeDatabaseBindingsRequest = models.DescribeDatabaseBindingsRequest;
 const CloudFunctionProjectRequestCountScope = models.CloudFunctionProjectRequestCountScope;
 const L7AnalysisDataItem = models.L7AnalysisDataItem;
 const AgentMetricPoint = models.AgentMetricPoint;
+const DeleteEventSubscriptionsResponse = models.DeleteEventSubscriptionsResponse;
 const DescribeDatabaseQuotaRequest = models.DescribeDatabaseQuotaRequest;
 const CloudFunctionStatusCodePoint = models.CloudFunctionStatusCodePoint;
 const DeleteProjectEnvsRequest = models.DeleteProjectEnvsRequest;
@@ -77,7 +83,9 @@ const DeleteProjectResponse = models.DeleteProjectResponse;
 const DescribeCloudFunctionMetricsRequest = models.DescribeCloudFunctionMetricsRequest;
 const DatabaseTable = models.DatabaseTable;
 const CloudFunctionMemDurationPoint = models.CloudFunctionMemDurationPoint;
+const ModifyEventSubscriptionsResponse = models.ModifyEventSubscriptionsResponse;
 const RevertDeploymentResponse = models.RevertDeploymentResponse;
+const CreateEnvironmentRequest = models.CreateEnvironmentRequest;
 const CreateTenantTokenResponse = models.CreateTenantTokenResponse;
 const DescribeDatabaseDetailRequest = models.DescribeDatabaseDetailRequest;
 const DescribeCloudFunctionMetricsResponse = models.DescribeCloudFunctionMetricsResponse;
@@ -86,7 +94,8 @@ const CloudFunctionRequestCountPoint = models.CloudFunctionRequestCountPoint;
 const DescribeDeploymentsRequest = models.DescribeDeploymentsRequest;
 const Environment = models.Environment;
 const AgentZoneProjectMetric = models.AgentZoneProjectMetric;
-const CustomDomainItem = models.CustomDomainItem;
+const ModifyEnvironmentRequest = models.ModifyEnvironmentRequest;
+const DeleteEnvironmentResponse = models.DeleteEnvironmentResponse;
 const DescribeDatabaseObjectsResponse = models.DescribeDatabaseObjectsResponse;
 const CloudFunctionMaxAvgPoint = models.CloudFunctionMaxAvgPoint;
 const BlockProjectRequest = models.BlockProjectRequest;
@@ -97,11 +106,12 @@ const ModifyProjectEnvsRequest = models.ModifyProjectEnvsRequest;
 const DescribeEnvironmentsResponse = models.DescribeEnvironmentsResponse;
 const NsVerification = models.NsVerification;
 const DescribeBlobStatsResponse = models.DescribeBlobStatsResponse;
+const ModifyDatabaseBindingResponse = models.ModifyDatabaseBindingResponse;
 const DeleteProjectCustomDomainsResponse = models.DeleteProjectCustomDomainsResponse;
 const CreateDeploymentResponse = models.CreateDeploymentResponse;
 const CreateDeploymentRequest = models.CreateDeploymentRequest;
 const DeleteDatabaseRequest = models.DeleteDatabaseRequest;
-const Database = models.Database;
+const DeleteEnvironmentRequest = models.DeleteEnvironmentRequest;
 const EnvironmentEnvVar = models.EnvironmentEnvVar;
 const CreateZoneCustomDomainResponse = models.CreateZoneCustomDomainResponse;
 const ModifyZoneCustomDomainEnvRequest = models.ModifyZoneCustomDomainEnvRequest;
@@ -110,6 +120,7 @@ const ZoneDomain = models.ZoneDomain;
 const ExecuteDatabaseStatementResponse = models.ExecuteDatabaseStatementResponse;
 const CloudFunctionErrorRatePoint = models.CloudFunctionErrorRatePoint;
 const CancelDeploymentResponse = models.CancelDeploymentResponse;
+const DeleteEventSubscriptionsRequest = models.DeleteEventSubscriptionsRequest;
 const DescribeDatabasesResponse = models.DescribeDatabasesResponse;
 const RotateDatabaseCredentialRequest = models.RotateDatabaseCredentialRequest;
 const ForceRedirectConfig = models.ForceRedirectConfig;
@@ -126,7 +137,8 @@ const Regions = models.Regions;
 const DescribeProjectsRequest = models.DescribeProjectsRequest;
 const GroupedTypeValueItem = models.GroupedTypeValueItem;
 const DescribeProjectsResponse = models.DescribeProjectsResponse;
-const DeleteTokensResponse = models.DeleteTokensResponse;
+const CreateEventSubscriptionsRequest = models.CreateEventSubscriptionsRequest;
+const Database = models.Database;
 const ModifyProjectResponse = models.ModifyProjectResponse;
 const Deployment = models.Deployment;
 const AnalysisFilter = models.AnalysisFilter;
@@ -143,15 +155,19 @@ const CloudFunctionProjectRequestCountData = models.CloudFunctionProjectRequestC
 const RevealDatabaseCredentialResponse = models.RevealDatabaseCredentialResponse;
 const DescribeTimingFunctionRequestCountDataRequest = models.DescribeTimingFunctionRequestCountDataRequest;
 const DescribeDeploymentsResponse = models.DescribeDeploymentsResponse;
+const EnvironmentVariableInput = models.EnvironmentVariableInput;
 const DescribeZoneCustomDomainsRequest = models.DescribeZoneCustomDomainsRequest;
 const DescribeProjectEnvsRequest = models.DescribeProjectEnvsRequest;
 const DescribeAgentMetricsByZoneResponse = models.DescribeAgentMetricsByZoneResponse;
 const DescribeDatabaseDetailResponse = models.DescribeDatabaseDetailResponse;
+const DescribeEventSubscriptionsResponse = models.DescribeEventSubscriptionsResponse;
 const DescribeTimingL7StatusCategoryDataRequest = models.DescribeTimingL7StatusCategoryDataRequest;
+const ModifyEnvironmentResponse = models.ModifyEnvironmentResponse;
 const UnbindDatabaseResponse = models.UnbindDatabaseResponse;
 const DescribeCloudFunctionProjectRequestCountResponse = models.DescribeCloudFunctionProjectRequestCountResponse;
 const EnvVar = models.EnvVar;
 const DeploymentFilter = models.DeploymentFilter;
+const DeleteTokensResponse = models.DeleteTokensResponse;
 
 
 /**
@@ -209,14 +225,25 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * Queries the custom and preset domain names of a project under a site.
-     * @param {DescribeZoneCustomDomainsRequest} req
-     * @param {function(string, DescribeZoneCustomDomainsResponse):void} cb
+     * Query deployment records of a project.
+     * @param {DescribeDeploymentsRequest} req
+     * @param {function(string, DescribeDeploymentsResponse):void} cb
      * @public
      */
-    DescribeZoneCustomDomains(req, cb) {
-        let resp = new DescribeZoneCustomDomainsResponse();
-        this.request("DescribeZoneCustomDomains", req, resp, cb);
+    DescribeDeployments(req, cb) {
+        let resp = new DescribeDeploymentsResponse();
+        this.request("DescribeDeployments", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query event subscriptions under a site with pagination. It supports filtering by project, event type, notification method, and enablement status, and returns results in ascending order by subscription ID.
+     * @param {DescribeEventSubscriptionsRequest} req
+     * @param {function(string, DescribeEventSubscriptionsResponse):void} cb
+     * @public
+     */
+    DescribeEventSubscriptions(req, cb) {
+        let resp = new DescribeEventSubscriptionsResponse();
+        this.request("DescribeEventSubscriptions", req, resp, cb);
     }
 
     /**
@@ -308,6 +335,17 @@ class MakersClient extends AbstractClient {
     }
 
     /**
+     * This API is used to modify the name, associated branch, auto-deployment switch, or environment-specific environment variables of a project environment. The environment is located by `ProjectId` + `Slug`, and `Slug` cannot be modified. The name of built-in environments (`Production` and `Preview`) cannot be modified. `Production` is always auto-deployed, and `AutoDeploy` does not take effect for it. When `EnvVars` is passed in, all environment variables visible under the environment are replaced.
+     * @param {ModifyEnvironmentRequest} req
+     * @param {function(string, ModifyEnvironmentResponse):void} cb
+     * @public
+     */
+    ModifyEnvironment(req, cb) {
+        let resp = new ModifyEnvironmentResponse();
+        this.request("ModifyEnvironment", req, resp, cb);
+    }
+
+    /**
      * This API is used to cancel a deployment in the Pending or Process state.
      * @param {CancelDeploymentRequest} req
      * @param {function(string, CancelDeploymentResponse):void} cb
@@ -319,14 +357,14 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * Return the access address of the build log.
-     * @param {DescribeDeploymentLogRequest} req
-     * @param {function(string, DescribeDeploymentLogResponse):void} cb
+     * This API is used to query the total number of cloud function or Agent requests for each project under a site within a specified time range, and return up to 1,000 projects in descending order by request count.
+     * @param {DescribeCloudFunctionProjectRequestCountRequest} req
+     * @param {function(string, DescribeCloudFunctionProjectRequestCountResponse):void} cb
      * @public
      */
-    DescribeDeploymentLog(req, cb) {
-        let resp = new DescribeDeploymentLogResponse();
-        this.request("DescribeDeploymentLog", req, resp, cb);
+    DescribeCloudFunctionProjectRequestCount(req, cb) {
+        let resp = new DescribeCloudFunctionProjectRequestCountResponse();
+        this.request("DescribeCloudFunctionProjectRequestCount", req, resp, cb);
     }
 
     /**
@@ -385,6 +423,17 @@ class MakersClient extends AbstractClient {
     }
 
     /**
+     * This API is used to create an event subscription under a site. Notifications are pushed through the specified notification method when events such as project deployment, project changes, and domain changes occur. Only one subscription can be created for each notification method per site. For the Webhook method, a push URL is required. During push, the WebhookToken is used by the receiver to verify the source, and it is automatically generated if not specified.
+     * @param {CreateEventSubscriptionsRequest} req
+     * @param {function(string, CreateEventSubscriptionsResponse):void} cb
+     * @public
+     */
+    CreateEventSubscriptions(req, cb) {
+        let resp = new CreateEventSubscriptionsResponse();
+        this.request("CreateEventSubscriptions", req, resp, cb);
+    }
+
+    /**
      * This API is used to query the invocation count, execution duration, memory usage, resource usage, status code distribution, error rate, and Top path time series data of cloud functions or agents.
      * @param {DescribeCloudFunctionMetricsRequest} req
      * @param {function(string, DescribeCloudFunctionMetricsResponse):void} cb
@@ -407,14 +456,14 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * Query deployment records of a project.
-     * @param {DescribeDeploymentsRequest} req
-     * @param {function(string, DescribeDeploymentsResponse):void} cb
+     * Return the access address of the build log.
+     * @param {DescribeDeploymentLogRequest} req
+     * @param {function(string, DescribeDeploymentLogResponse):void} cb
      * @public
      */
-    DescribeDeployments(req, cb) {
-        let resp = new DescribeDeploymentsResponse();
-        this.request("DescribeDeployments", req, resp, cb);
+    DescribeDeploymentLog(req, cb) {
+        let resp = new DescribeDeploymentLogResponse();
+        this.request("DescribeDeploymentLog", req, resp, cb);
     }
 
     /**
@@ -473,6 +522,28 @@ class MakersClient extends AbstractClient {
     }
 
     /**
+     * Queries the custom and preset domain names of a project under a site.
+     * @param {DescribeZoneCustomDomainsRequest} req
+     * @param {function(string, DescribeZoneCustomDomainsResponse):void} cb
+     * @public
+     */
+    DescribeZoneCustomDomains(req, cb) {
+        let resp = new DescribeZoneCustomDomainsResponse();
+        this.request("DescribeZoneCustomDomains", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create a custom environment (`Custom` type) for a project. You can specify the environment identifier `Slug`, the associated Git branch, the auto-deployment switch, and environment-specific environment variables. The number of custom environments is limited by the site plan, and the free plan does not support them. Branch rules cannot overlap with those of other environments in the project.
+     * @param {CreateEnvironmentRequest} req
+     * @param {function(string, CreateEnvironmentResponse):void} cb
+     * @public
+     */
+    CreateEnvironment(req, cb) {
+        let resp = new CreateEnvironmentResponse();
+        this.request("CreateEnvironment", req, resp, cb);
+    }
+
+    /**
      * This API is used to query the three time series curves of total requests, successful executions, and abnormal executions of edge functions under a site or project.
      * @param {DescribeTimingFunctionRequestCountDataRequest} req
      * @param {function(string, DescribeTimingFunctionRequestCountDataResponse):void} cb
@@ -484,14 +555,25 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to query the total number of cloud function or Agent requests for each project under a site within a specified time range, and return up to 1,000 projects in descending order by request count.
-     * @param {DescribeCloudFunctionProjectRequestCountRequest} req
-     * @param {function(string, DescribeCloudFunctionProjectRequestCountResponse):void} cb
+     * This API is used to modify the project scope, event types, push URL, authentication Token, or enablement status of an existing event subscription under a site. The subscription is located by `SubscriptionId`, and the notification method cannot be modified. Fields that are not passed in remain unchanged. If `ProjectIds` or `EventTypes` is passed in, it is replaced as a whole. At least one modifiable field must be passed in.
+     * @param {ModifyEventSubscriptionsRequest} req
+     * @param {function(string, ModifyEventSubscriptionsResponse):void} cb
      * @public
      */
-    DescribeCloudFunctionProjectRequestCount(req, cb) {
-        let resp = new DescribeCloudFunctionProjectRequestCountResponse();
-        this.request("DescribeCloudFunctionProjectRequestCount", req, resp, cb);
+    ModifyEventSubscriptions(req, cb) {
+        let resp = new ModifyEventSubscriptionsResponse();
+        this.request("ModifyEventSubscriptions", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete a custom environment of a project. Built-in environments (`Production` and `Preview`) cannot be deleted. After deletion, the deployment records under the environment are moved to the `Preview` environment. Environment variables that apply only to the environment are deleted, and for variables shared by multiple environments, only the scope of the environment is removed.
+     * @param {DeleteEnvironmentRequest} req
+     * @param {function(string, DeleteEnvironmentResponse):void} cb
+     * @public
+     */
+    DeleteEnvironment(req, cb) {
+        let resp = new DeleteEnvironmentResponse();
+        this.request("DeleteEnvironment", req, resp, cb);
     }
 
     /**
@@ -514,6 +596,17 @@ class MakersClient extends AbstractClient {
     BlockProject(req, cb) {
         let resp = new BlockProjectResponse();
         this.request("BlockProject", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete event subscriptions under a site in batches, with a maximum of 100 per request. Duplicate IDs are automatically deduplicated. If any subscription does not exist or does not belong to the site, the entire batch is not deleted and an error is returned.
+     * @param {DeleteEventSubscriptionsRequest} req
+     * @param {function(string, DeleteEventSubscriptionsResponse):void} cb
+     * @public
+     */
+    DeleteEventSubscriptions(req, cb) {
+        let resp = new DeleteEventSubscriptionsResponse();
+        this.request("DeleteEventSubscriptions", req, resp, cb);
     }
 
     /**

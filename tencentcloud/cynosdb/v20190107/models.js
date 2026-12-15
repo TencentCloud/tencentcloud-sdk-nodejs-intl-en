@@ -7887,6 +7887,55 @@ class RollBackClusterResponse extends  AbstractModel {
 }
 
 /**
+ * OpenSSL request structure.
+ * @class
+ */
+class OpenSSLRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Cluster ID
+         * @type {string || null}
+         */
+        this.ClusterId = null;
+
+        /**
+         * Instance ID.
+         * @type {string || null}
+         */
+        this.InstanceId = null;
+
+        /**
+         * <p>Certificate type</p><p>Valid values:</p><ul><li>platform: Cloud certificate</li><li>custom: Custom certificate</li></ul><p>Default value: platform</p>
+         * @type {string || null}
+         */
+        this.CertType = null;
+
+        /**
+         * <p>Certificate ID. Required when CertType is custom.</p>
+         * @type {string || null}
+         */
+        this.CertId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ClusterId = 'ClusterId' in params ? params.ClusterId : null;
+        this.InstanceId = 'InstanceId' in params ? params.InstanceId : null;
+        this.CertType = 'CertType' in params ? params.CertType : null;
+        this.CertId = 'CertId' in params ? params.CertId : null;
+
+    }
+}
+
+/**
  * DescribeVaults request structure.
  * @class
  */
@@ -13126,6 +13175,76 @@ class PauseServerlessResponse extends  AbstractModel {
 }
 
 /**
+ * Certificate details
+ * @class
+ */
+class CertDetail extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Certificate ID</p>
+         * @type {string || null}
+         */
+        this.CertId = null;
+
+        /**
+         * <p>Certificate alias</p>
+         * @type {string || null}
+         */
+        this.Alias = null;
+
+        /**
+         * <p>Primary domain bound to the certificate</p>
+         * @type {string || null}
+         */
+        this.Domain = null;
+
+        /**
+         * <p>Certificate source</p>
+         * @type {string || null}
+         */
+        this.Source = null;
+
+        /**
+         * <p>Expiration time (second-level timestamp)</p><p>Unit: second</p>
+         * @type {number || null}
+         */
+        this.EndTime = null;
+
+        /**
+         * <p>Remaining days before certificate expiration</p>
+         * @type {number || null}
+         */
+        this.RemainDays = null;
+
+        /**
+         * <p>Certificate status. 1 indicates approved.</p>
+         * @type {number || null}
+         */
+        this.CertStatus = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.CertId = 'CertId' in params ? params.CertId : null;
+        this.Alias = 'Alias' in params ? params.Alias : null;
+        this.Domain = 'Domain' in params ? params.Domain : null;
+        this.Source = 'Source' in params ? params.Source : null;
+        this.EndTime = 'EndTime' in params ? params.EndTime : null;
+        this.RemainDays = 'RemainDays' in params ? params.RemainDays : null;
+        this.CertStatus = 'CertStatus' in params ? params.CertStatus : null;
+
+    }
+}
+
+/**
  * DescribeInstanceDetail response structure.
  * @class
  */
@@ -15959,30 +16078,36 @@ class RestartLibraDBInstanceResponse extends  AbstractModel {
 }
 
 /**
- * Description of the incoming parameter when modifying parameters
+ * ModifySSL request structure.
  * @class
  */
-class ParamItem extends  AbstractModel {
+class ModifySSLRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Parameter name.
+         * Cluster ID
          * @type {string || null}
          */
-        this.ParamName = null;
+        this.ClusterId = null;
 
         /**
-         * Current value
+         * Instance ID.
          * @type {string || null}
          */
-        this.CurrentValue = null;
+        this.InstanceId = null;
 
         /**
-         * Original value
+         * <p>Certificate type.</p><p>Valid values:</p><ul><li>platform: Cloud certificate</li><li>custom: Custom certificate</li></ul>
          * @type {string || null}
          */
-        this.OldValue = null;
+        this.CertType = null;
+
+        /**
+         * <p>Certificate ID. Required when CertType is custom.</p>
+         * @type {string || null}
+         */
+        this.CertId = null;
 
     }
 
@@ -15993,9 +16118,10 @@ class ParamItem extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.ParamName = 'ParamName' in params ? params.ParamName : null;
-        this.CurrentValue = 'CurrentValue' in params ? params.CurrentValue : null;
-        this.OldValue = 'OldValue' in params ? params.OldValue : null;
+        this.ClusterId = 'ClusterId' in params ? params.ClusterId : null;
+        this.InstanceId = 'InstanceId' in params ? params.InstanceId : null;
+        this.CertType = 'CertType' in params ? params.CertType : null;
+        this.CertId = 'CertId' in params ? params.CertId : null;
 
     }
 }
@@ -21594,6 +21720,48 @@ class ModifyVipVportRequest extends  AbstractModel {
 }
 
 /**
+ * Description of the incoming parameter when modifying parameters
+ * @class
+ */
+class ParamItem extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Parameter name.
+         * @type {string || null}
+         */
+        this.ParamName = null;
+
+        /**
+         * Current value
+         * @type {string || null}
+         */
+        this.CurrentValue = null;
+
+        /**
+         * Original value
+         * @type {string || null}
+         */
+        this.OldValue = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ParamName = 'ParamName' in params ? params.ParamName : null;
+        this.CurrentValue = 'CurrentValue' in params ? params.CurrentValue : null;
+        this.OldValue = 'OldValue' in params ? params.OldValue : null;
+
+    }
+}
+
+/**
  * Operation list allowed for the instance
  * @class
  */
@@ -25856,6 +26024,67 @@ class DeleteLibraDBClusterAccountsResponse extends  AbstractModel {
 }
 
 /**
+ * DescribeSSLStatus response structure.
+ * @class
+ */
+class DescribeSSLStatusResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * yes-enabled, no-disabled
+         * @type {string || null}
+         */
+        this.IsOpenSSL = null;
+
+        /**
+         * Certificate download address.
+         * @type {string || null}
+         */
+        this.DownloadUrl = null;
+
+        /**
+         * <p>Certificate type</p><p>Valid values:</p><ul><li>platform: cloud certificate</li><li>custom: custom certificate</li></ul>
+         * @type {string || null}
+         */
+        this.CertType = null;
+
+        /**
+         * <p>Custom certificate details. This parameter has a value only when CertType=custom.</p>
+         * @type {CertDetail || null}
+         */
+        this.CertDetail = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.IsOpenSSL = 'IsOpenSSL' in params ? params.IsOpenSSL : null;
+        this.DownloadUrl = 'DownloadUrl' in params ? params.DownloadUrl : null;
+        this.CertType = 'CertType' in params ? params.CertType : null;
+
+        if (params.CertDetail) {
+            let obj = new CertDetail();
+            obj.deserialize(params.CertDetail)
+            this.CertDetail = obj;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * ModifyClusterGlobalEncryption request structure.
  * @class
  */
@@ -26738,6 +26967,100 @@ class OfflineInstanceResponse extends  AbstractModel {
             return;
         }
         this.FlowId = 'FlowId' in params ? params.FlowId : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * CalculateBackupSaveSecExpires response structure.
+ * @class
+ */
+class CalculateBackupSaveSecExpiresResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Total number of backup files to be deleted
+         * @type {number || null}
+         */
+        this.WillDeleteBackupFileCount = null;
+
+        /**
+         * Backup file list to be deleted
+         * @type {Array.<WillDeleteItem> || null}
+         */
+        this.WillDeleteBackupFiles = null;
+
+        /**
+         * Total number of Binlog files to be deleted
+         * @type {number || null}
+         */
+        this.WillDeleteBinlogFileCount = null;
+
+        /**
+         * List of Binlog files to be deleted
+         * @type {Array.<WillDeleteItem> || null}
+         */
+        this.WillDeleteBinlogFiles = null;
+
+        /**
+         * Total number of Redolog files to be deleted
+         * @type {number || null}
+         */
+        this.WillDeleteRedoLogFileCount = null;
+
+        /**
+         * List of Redolog files to be deleted
+         * @type {Array.<WillDeleteItem> || null}
+         */
+        this.WillDeleteRedoLogFiles = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.WillDeleteBackupFileCount = 'WillDeleteBackupFileCount' in params ? params.WillDeleteBackupFileCount : null;
+
+        if (params.WillDeleteBackupFiles) {
+            this.WillDeleteBackupFiles = new Array();
+            for (let z in params.WillDeleteBackupFiles) {
+                let obj = new WillDeleteItem();
+                obj.deserialize(params.WillDeleteBackupFiles[z]);
+                this.WillDeleteBackupFiles.push(obj);
+            }
+        }
+        this.WillDeleteBinlogFileCount = 'WillDeleteBinlogFileCount' in params ? params.WillDeleteBinlogFileCount : null;
+
+        if (params.WillDeleteBinlogFiles) {
+            this.WillDeleteBinlogFiles = new Array();
+            for (let z in params.WillDeleteBinlogFiles) {
+                let obj = new WillDeleteItem();
+                obj.deserialize(params.WillDeleteBinlogFiles[z]);
+                this.WillDeleteBinlogFiles.push(obj);
+            }
+        }
+        this.WillDeleteRedoLogFileCount = 'WillDeleteRedoLogFileCount' in params ? params.WillDeleteRedoLogFileCount : null;
+
+        if (params.WillDeleteRedoLogFiles) {
+            this.WillDeleteRedoLogFiles = new Array();
+            for (let z in params.WillDeleteRedoLogFiles) {
+                let obj = new WillDeleteItem();
+                obj.deserialize(params.WillDeleteRedoLogFiles[z]);
+                this.WillDeleteRedoLogFiles.push(obj);
+            }
+        }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -28000,6 +28323,48 @@ class DescribeInstanceSpecsResponse extends  AbstractModel {
 }
 
 /**
+ * OpenSSL response structure.
+ * @class
+ */
+class OpenSSLResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Task flow ID.
+         * @type {number || null}
+         */
+        this.FlowId = null;
+
+        /**
+         * Task ID.
+         * @type {number || null}
+         */
+        this.TaskId = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.FlowId = 'FlowId' in params ? params.FlowId : null;
+        this.TaskId = 'TaskId' in params ? params.TaskId : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * ModifyAuditService response structure.
  * @class
  */
@@ -29004,6 +29369,41 @@ class DescribeProxyZoneStocksRequest extends  AbstractModel {
             return;
         }
         this.Zone = 'Zone' in params ? params.Zone : null;
+
+    }
+}
+
+/**
+ * ModifySSL response structure.
+ * @class
+ */
+class ModifySSLResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Task ID.</p>
+         * @type {number || null}
+         */
+        this.TaskId = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.TaskId = 'TaskId' in params ? params.TaskId : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -35934,54 +36334,24 @@ class SaleRegion extends  AbstractModel {
 }
 
 /**
- * CalculateBackupSaveSecExpires response structure.
+ * DescribeSSLStatus request structure.
  * @class
  */
-class CalculateBackupSaveSecExpiresResponse extends  AbstractModel {
+class DescribeSSLStatusRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Total number of backup files to be deleted
-         * @type {number || null}
-         */
-        this.WillDeleteBackupFileCount = null;
-
-        /**
-         * Backup file list to be deleted
-         * @type {Array.<WillDeleteItem> || null}
-         */
-        this.WillDeleteBackupFiles = null;
-
-        /**
-         * Total number of Binlog files to be deleted
-         * @type {number || null}
-         */
-        this.WillDeleteBinlogFileCount = null;
-
-        /**
-         * List of Binlog files to be deleted
-         * @type {Array.<WillDeleteItem> || null}
-         */
-        this.WillDeleteBinlogFiles = null;
-
-        /**
-         * Total number of Redolog files to be deleted
-         * @type {number || null}
-         */
-        this.WillDeleteRedoLogFileCount = null;
-
-        /**
-         * List of Redolog files to be deleted
-         * @type {Array.<WillDeleteItem> || null}
-         */
-        this.WillDeleteRedoLogFiles = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * Cluster ID
          * @type {string || null}
          */
-        this.RequestId = null;
+        this.ClusterId = null;
+
+        /**
+         * Instance ID.
+         * @type {string || null}
+         */
+        this.InstanceId = null;
 
     }
 
@@ -35992,37 +36362,8 @@ class CalculateBackupSaveSecExpiresResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.WillDeleteBackupFileCount = 'WillDeleteBackupFileCount' in params ? params.WillDeleteBackupFileCount : null;
-
-        if (params.WillDeleteBackupFiles) {
-            this.WillDeleteBackupFiles = new Array();
-            for (let z in params.WillDeleteBackupFiles) {
-                let obj = new WillDeleteItem();
-                obj.deserialize(params.WillDeleteBackupFiles[z]);
-                this.WillDeleteBackupFiles.push(obj);
-            }
-        }
-        this.WillDeleteBinlogFileCount = 'WillDeleteBinlogFileCount' in params ? params.WillDeleteBinlogFileCount : null;
-
-        if (params.WillDeleteBinlogFiles) {
-            this.WillDeleteBinlogFiles = new Array();
-            for (let z in params.WillDeleteBinlogFiles) {
-                let obj = new WillDeleteItem();
-                obj.deserialize(params.WillDeleteBinlogFiles[z]);
-                this.WillDeleteBinlogFiles.push(obj);
-            }
-        }
-        this.WillDeleteRedoLogFileCount = 'WillDeleteRedoLogFileCount' in params ? params.WillDeleteRedoLogFileCount : null;
-
-        if (params.WillDeleteRedoLogFiles) {
-            this.WillDeleteRedoLogFiles = new Array();
-            for (let z in params.WillDeleteRedoLogFiles) {
-                let obj = new WillDeleteItem();
-                obj.deserialize(params.WillDeleteRedoLogFiles[z]);
-                this.WillDeleteRedoLogFiles.push(obj);
-            }
-        }
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+        this.ClusterId = 'ClusterId' in params ? params.ClusterId : null;
+        this.InstanceId = 'InstanceId' in params ? params.InstanceId : null;
 
     }
 }
@@ -37710,6 +38051,7 @@ module.exports = {
     UnbindClusterResourcePackagesResponse: UnbindClusterResourcePackagesResponse,
     DownloadLibraDBClusterListResponse: DownloadLibraDBClusterListResponse,
     RollBackClusterResponse: RollBackClusterResponse,
+    OpenSSLRequest: OpenSSLRequest,
     DescribeVaultsRequest: DescribeVaultsRequest,
     CheckTransferClusterZoneResponse: CheckTransferClusterZoneResponse,
     DescribeClusterInstanceGrpsResponse: DescribeClusterInstanceGrpsResponse,
@@ -37803,6 +38145,7 @@ module.exports = {
     RuleTemplateInfo: RuleTemplateInfo,
     StopCLSDeliveryResponse: StopCLSDeliveryResponse,
     PauseServerlessResponse: PauseServerlessResponse,
+    CertDetail: CertDetail,
     DescribeInstanceDetailResponse: DescribeInstanceDetailResponse,
     ProxyZoneStockInfo: ProxyZoneStockInfo,
     RestartLibraDBInstanceRequest: RestartLibraDBInstanceRequest,
@@ -37854,7 +38197,7 @@ module.exports = {
     CrossRegionBackupItem: CrossRegionBackupItem,
     ExportInstanceSlowQueriesRequest: ExportInstanceSlowQueriesRequest,
     RestartLibraDBInstanceResponse: RestartLibraDBInstanceResponse,
-    ParamItem: ParamItem,
+    ModifySSLRequest: ModifySSLRequest,
     ResumeServerlessResponse: ResumeServerlessResponse,
     DeleteBackupVaultResponse: DeleteBackupVaultResponse,
     DescribeBackupDownloadUserRestrictionResponse: DescribeBackupDownloadUserRestrictionResponse,
@@ -37950,6 +38293,7 @@ module.exports = {
     DescribeLibraDBForwardConfigRequest: DescribeLibraDBForwardConfigRequest,
     CynosdbErrorLogItem: CynosdbErrorLogItem,
     ModifyVipVportRequest: ModifyVipVportRequest,
+    ParamItem: ParamItem,
     InstanceAbility: InstanceAbility,
     ModifyDBInstanceSecurityGroupsResponse: ModifyDBInstanceSecurityGroupsResponse,
     DescribeClusterInstanceGrpsRequest: DescribeClusterInstanceGrpsRequest,
@@ -38019,6 +38363,7 @@ module.exports = {
     OfflineClusterResponse: OfflineClusterResponse,
     ClusterTaskId: ClusterTaskId,
     DeleteLibraDBClusterAccountsResponse: DeleteLibraDBClusterAccountsResponse,
+    DescribeSSLStatusResponse: DescribeSSLStatusResponse,
     ModifyClusterGlobalEncryptionRequest: ModifyClusterGlobalEncryptionRequest,
     ModifyAccountHostRequest: ModifyAccountHostRequest,
     DescribeFlowRequest: DescribeFlowRequest,
@@ -38035,6 +38380,7 @@ module.exports = {
     ModifyClusterParamRequest: ModifyClusterParamRequest,
     ModifyClusterReadOnlyRequest: ModifyClusterReadOnlyRequest,
     OfflineInstanceResponse: OfflineInstanceResponse,
+    CalculateBackupSaveSecExpiresResponse: CalculateBackupSaveSecExpiresResponse,
     ModifyClusterSlaveZoneRequest: ModifyClusterSlaveZoneRequest,
     DescribeInstanceErrorLogsResponse: DescribeInstanceErrorLogsResponse,
     Objects: Objects,
@@ -38052,6 +38398,7 @@ module.exports = {
     DescribeAccountPrivilegesRequest: DescribeAccountPrivilegesRequest,
     DescribeInstanceSpecsByOperationTypeRequest: DescribeInstanceSpecsByOperationTypeRequest,
     DescribeInstanceSpecsResponse: DescribeInstanceSpecsResponse,
+    OpenSSLResponse: OpenSSLResponse,
     ModifyAuditServiceResponse: ModifyAuditServiceResponse,
     DescribeClusterDetailResponse: DescribeClusterDetailResponse,
     ModifyResourcePackageClustersResponse: ModifyResourcePackageClustersResponse,
@@ -38073,6 +38420,7 @@ module.exports = {
     RollbackInstanceInfo: RollbackInstanceInfo,
     ModifyLibraDBClusterAccountPrivilegeRequest: ModifyLibraDBClusterAccountPrivilegeRequest,
     DescribeProxyZoneStocksRequest: DescribeProxyZoneStocksRequest,
+    ModifySSLResponse: ModifySSLResponse,
     DescribeDBSecurityGroupsResponse: DescribeDBSecurityGroupsResponse,
     DeleteParamTemplateResponse: DeleteParamTemplateResponse,
     DownloadLibraDBClusterListRequest: DownloadLibraDBClusterListRequest,
@@ -38189,7 +38537,7 @@ module.exports = {
     PolicyRule: PolicyRule,
     RollbackTable: RollbackTable,
     SaleRegion: SaleRegion,
-    CalculateBackupSaveSecExpiresResponse: CalculateBackupSaveSecExpiresResponse,
+    DescribeSSLStatusRequest: DescribeSSLStatusRequest,
     ProxyVersionInfo: ProxyVersionInfo,
     DescribeInstanceSlowQueriesRequest: DescribeInstanceSlowQueriesRequest,
     DescribeIsolatedInstancesResponse: DescribeIsolatedInstancesResponse,

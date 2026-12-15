@@ -140,6 +140,7 @@ const DescribeResourcePackageSaleSpecRequest = models.DescribeResourcePackageSal
 const UnbindClusterResourcePackagesResponse = models.UnbindClusterResourcePackagesResponse;
 const DownloadLibraDBClusterListResponse = models.DownloadLibraDBClusterListResponse;
 const RollBackClusterResponse = models.RollBackClusterResponse;
+const OpenSSLRequest = models.OpenSSLRequest;
 const DescribeVaultsRequest = models.DescribeVaultsRequest;
 const CheckTransferClusterZoneResponse = models.CheckTransferClusterZoneResponse;
 const DescribeClusterInstanceGrpsResponse = models.DescribeClusterInstanceGrpsResponse;
@@ -233,6 +234,7 @@ const Tag = models.Tag;
 const RuleTemplateInfo = models.RuleTemplateInfo;
 const StopCLSDeliveryResponse = models.StopCLSDeliveryResponse;
 const PauseServerlessResponse = models.PauseServerlessResponse;
+const CertDetail = models.CertDetail;
 const DescribeInstanceDetailResponse = models.DescribeInstanceDetailResponse;
 const ProxyZoneStockInfo = models.ProxyZoneStockInfo;
 const RestartLibraDBInstanceRequest = models.RestartLibraDBInstanceRequest;
@@ -284,7 +286,7 @@ const ModifyClusterNameResponse = models.ModifyClusterNameResponse;
 const CrossRegionBackupItem = models.CrossRegionBackupItem;
 const ExportInstanceSlowQueriesRequest = models.ExportInstanceSlowQueriesRequest;
 const RestartLibraDBInstanceResponse = models.RestartLibraDBInstanceResponse;
-const ParamItem = models.ParamItem;
+const ModifySSLRequest = models.ModifySSLRequest;
 const ResumeServerlessResponse = models.ResumeServerlessResponse;
 const DeleteBackupVaultResponse = models.DeleteBackupVaultResponse;
 const DescribeBackupDownloadUserRestrictionResponse = models.DescribeBackupDownloadUserRestrictionResponse;
@@ -380,6 +382,7 @@ const DescribeLibraDBClusterTableMappingResponse = models.DescribeLibraDBCluster
 const DescribeLibraDBForwardConfigRequest = models.DescribeLibraDBForwardConfigRequest;
 const CynosdbErrorLogItem = models.CynosdbErrorLogItem;
 const ModifyVipVportRequest = models.ModifyVipVportRequest;
+const ParamItem = models.ParamItem;
 const InstanceAbility = models.InstanceAbility;
 const ModifyDBInstanceSecurityGroupsResponse = models.ModifyDBInstanceSecurityGroupsResponse;
 const DescribeClusterInstanceGrpsRequest = models.DescribeClusterInstanceGrpsRequest;
@@ -449,6 +452,7 @@ const DataSourceItem = models.DataSourceItem;
 const OfflineClusterResponse = models.OfflineClusterResponse;
 const ClusterTaskId = models.ClusterTaskId;
 const DeleteLibraDBClusterAccountsResponse = models.DeleteLibraDBClusterAccountsResponse;
+const DescribeSSLStatusResponse = models.DescribeSSLStatusResponse;
 const ModifyClusterGlobalEncryptionRequest = models.ModifyClusterGlobalEncryptionRequest;
 const ModifyAccountHostRequest = models.ModifyAccountHostRequest;
 const DescribeFlowRequest = models.DescribeFlowRequest;
@@ -465,6 +469,7 @@ const UpgradeAnalysisInstanceVersionInfo = models.UpgradeAnalysisInstanceVersion
 const ModifyClusterParamRequest = models.ModifyClusterParamRequest;
 const ModifyClusterReadOnlyRequest = models.ModifyClusterReadOnlyRequest;
 const OfflineInstanceResponse = models.OfflineInstanceResponse;
+const CalculateBackupSaveSecExpiresResponse = models.CalculateBackupSaveSecExpiresResponse;
 const ModifyClusterSlaveZoneRequest = models.ModifyClusterSlaveZoneRequest;
 const DescribeInstanceErrorLogsResponse = models.DescribeInstanceErrorLogsResponse;
 const Objects = models.Objects;
@@ -482,6 +487,7 @@ const BinlogConfigInfo = models.BinlogConfigInfo;
 const DescribeAccountPrivilegesRequest = models.DescribeAccountPrivilegesRequest;
 const DescribeInstanceSpecsByOperationTypeRequest = models.DescribeInstanceSpecsByOperationTypeRequest;
 const DescribeInstanceSpecsResponse = models.DescribeInstanceSpecsResponse;
+const OpenSSLResponse = models.OpenSSLResponse;
 const ModifyAuditServiceResponse = models.ModifyAuditServiceResponse;
 const DescribeClusterDetailResponse = models.DescribeClusterDetailResponse;
 const ModifyResourcePackageClustersResponse = models.ModifyResourcePackageClustersResponse;
@@ -503,6 +509,7 @@ const ModifyInstanceNameRequest = models.ModifyInstanceNameRequest;
 const RollbackInstanceInfo = models.RollbackInstanceInfo;
 const ModifyLibraDBClusterAccountPrivilegeRequest = models.ModifyLibraDBClusterAccountPrivilegeRequest;
 const DescribeProxyZoneStocksRequest = models.DescribeProxyZoneStocksRequest;
+const ModifySSLResponse = models.ModifySSLResponse;
 const DescribeDBSecurityGroupsResponse = models.DescribeDBSecurityGroupsResponse;
 const DeleteParamTemplateResponse = models.DeleteParamTemplateResponse;
 const DownloadLibraDBClusterListRequest = models.DownloadLibraDBClusterListRequest;
@@ -619,7 +626,7 @@ const DescribeBinlogConfigResponse = models.DescribeBinlogConfigResponse;
 const PolicyRule = models.PolicyRule;
 const RollbackTable = models.RollbackTable;
 const SaleRegion = models.SaleRegion;
-const CalculateBackupSaveSecExpiresResponse = models.CalculateBackupSaveSecExpiresResponse;
+const DescribeSSLStatusRequest = models.DescribeSSLStatusRequest;
 const ProxyVersionInfo = models.ProxyVersionInfo;
 const DescribeInstanceSlowQueriesRequest = models.DescribeInstanceSlowQueriesRequest;
 const DescribeIsolatedInstancesResponse = models.DescribeIsolatedInstancesResponse;
@@ -738,14 +745,14 @@ class CynosdbClient extends AbstractClient {
     }
 
     /**
-     * This API is used to search the cluster database list.
-     * @param {SearchClusterDatabasesRequest} req
-     * @param {function(string, SearchClusterDatabasesResponse):void} cb
+     * This API is used to replace an SSL certificate.
+     * @param {ModifySSLRequest} req
+     * @param {function(string, ModifySSLResponse):void} cb
      * @public
      */
-    SearchClusterDatabases(req, cb) {
-        let resp = new SearchClusterDatabasesResponse();
-        this.request("SearchClusterDatabases", req, resp, cb);
+    ModifySSL(req, cb) {
+        let resp = new ModifySSLResponse();
+        this.request("ModifySSL", req, resp, cb);
     }
 
     /**
@@ -1098,6 +1105,17 @@ class CynosdbClient extends AbstractClient {
     DescribeRedoLogs(req, cb) {
         let resp = new DescribeRedoLogsResponse();
         this.request("DescribeRedoLogs", req, resp, cb);
+    }
+
+    /**
+     * This API is used to search the cluster database list.
+     * @param {SearchClusterDatabasesRequest} req
+     * @param {function(string, SearchClusterDatabasesResponse):void} cb
+     * @public
+     */
+    SearchClusterDatabases(req, cb) {
+        let resp = new SearchClusterDatabasesResponse();
+        this.request("SearchClusterDatabases", req, resp, cb);
     }
 
     /**
@@ -2355,6 +2373,17 @@ class CynosdbClient extends AbstractClient {
     }
 
     /**
+     * This API is used to query the SSL status of an instance.
+     * @param {DescribeSSLStatusRequest} req
+     * @param {function(string, DescribeSSLStatusResponse):void} cb
+     * @public
+     */
+    DescribeSSLStatus(req, cb) {
+        let resp = new DescribeSSLStatusResponse();
+        this.request("DescribeSSLStatus", req, resp, cb);
+    }
+
+    /**
      * This API is used to export instance error logs.
      * @param {ExportInstanceErrorLogsRequest} req
      * @param {function(string, ExportInstanceErrorLogsResponse):void} cb
@@ -2795,6 +2824,17 @@ class CynosdbClient extends AbstractClient {
     }
 
     /**
+     * This API is used to enable SSL encryption.
+     * @param {OpenSSLRequest} req
+     * @param {function(string, OpenSSLResponse):void} cb
+     * @public
+     */
+    OpenSSL(req, cb) {
+        let resp = new OpenSSLResponse();
+        this.request("OpenSSL", req, resp, cb);
+    }
+
+    /**
      * This API is used to query the resource package list.
      * @param {DescribeResourcePackageListRequest} req
      * @param {function(string, DescribeResourcePackageListResponse):void} cb
@@ -3125,7 +3165,7 @@ class CynosdbClient extends AbstractClient {
     }
 
     /**
-     * Disable SSL encryption
+     * This API is used to disable SSL encryption.
      * @param {CloseSSLRequest} req
      * @param {function(string, CloseSSLResponse):void} cb
      * @public

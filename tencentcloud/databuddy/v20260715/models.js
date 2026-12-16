@@ -19378,7 +19378,7 @@ class ListModelsRsp extends  AbstractModel {
 }
 
 /**
- * Response to adding a console user
+ * Response to adding console users
  * @class
  */
 class AddConsoleUsersRsp extends  AbstractModel {
@@ -19386,7 +19386,7 @@ class AddConsoleUsersRsp extends  AbstractModel {
         super();
 
         /**
-         * Whether the operation is successful
+         * <p>Whether the operation is successful</p>
          * @type {boolean || null}
          */
         this.Status = null;
@@ -20746,16 +20746,28 @@ class AddConsoleUsersRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>List of user UINs. A maximum of 100 UINs can be added at a time.</p>
+         * <p>List of role IDs, which can be obtained through the ListConsoleRoles API.</p><p>Valid values:</p><ul><li>2001: Console administrator</li><li>2002: Console member</li></ul>
+         * @type {Array.<string> || null}
+         */
+        this.RoleIds = null;
+
+        /**
+         * <p>List of user UINs. A maximum of 100 UINs can be passed in at a time. Either this parameter or UserNames must be passed in. If both are passed in or neither is passed in, an error will be returned. Only accounts that already exist in CAM can be added.</p>
          * @type {Array.<string> || null}
          */
         this.UserUins = null;
 
         /**
-         * <p>List of role IDs.</p><p>Valid values:</p><ul><li>2001: Console administrator</li><li>2002: Console member</li></ul><p>It can be obtained through the ListConsoleRoles API.</p>
+         * <p>List of SSO account names for the roles to create. Either this parameter or UserUins must be passed in. If both are passed in or neither is passed in, an error will be returned.</p><p>Input limits: Letters, digits, and the characters +=,.@-_. A maximum of 64 characters.</p>
          * @type {Array.<string> || null}
          */
-        this.RoleIds = null;
+        this.UserNames = null;
+
+        /**
+         * <p>Cam role ID</p><p>ID of the role whose identity provider type is SAML and that supports console login. You can call the GetRole API to obtain the Role ID: https://www.tencentcloud.com/document/product/598/36221?from_cn_redirect=1</p>
+         * @type {string || null}
+         */
+        this.CamRoleId = null;
 
     }
 
@@ -20766,8 +20778,10 @@ class AddConsoleUsersRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.UserUins = 'UserUins' in params ? params.UserUins : null;
         this.RoleIds = 'RoleIds' in params ? params.RoleIds : null;
+        this.UserUins = 'UserUins' in params ? params.UserUins : null;
+        this.UserNames = 'UserNames' in params ? params.UserNames : null;
+        this.CamRoleId = 'CamRoleId' in params ? params.CamRoleId : null;
 
     }
 }
@@ -28005,7 +28019,7 @@ class AddConsoleUsersResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Returned result.</p>
+         * <p>Response result</p>
          * @type {AddConsoleUsersRsp || null}
          */
         this.Data = null;

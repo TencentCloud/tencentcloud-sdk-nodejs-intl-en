@@ -1554,10 +1554,10 @@ class DescribeProxiesResponse extends  AbstractModel {
 }
 
 /**
- * DescribeClusterDetailDatabases request structure.
+ * DescribeInstanceServerlessQuota request structure.
  * @class
  */
-class DescribeClusterDetailDatabasesRequest extends  AbstractModel {
+class DescribeInstanceServerlessQuotaRequest extends  AbstractModel {
     constructor(){
         super();
 
@@ -1568,22 +1568,10 @@ class DescribeClusterDetailDatabasesRequest extends  AbstractModel {
         this.ClusterId = null;
 
         /**
-         * <p>Offset. Default value: 0.</p>
-         * @type {number || null}
-         */
-        this.Offset = null;
-
-        /**
-         * <p>Number of returned results. Default: 20; maximum: 100</p>
-         * @type {number || null}
-         */
-        this.Limit = null;
-
-        /**
-         * <p>Database name. Perform substring match by this field.</p>
+         * <p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
          * @type {string || null}
          */
-        this.DbName = null;
+        this.InstanceType = null;
 
     }
 
@@ -1595,9 +1583,7 @@ class DescribeClusterDetailDatabasesRequest extends  AbstractModel {
             return;
         }
         this.ClusterId = 'ClusterId' in params ? params.ClusterId : null;
-        this.Offset = 'Offset' in params ? params.Offset : null;
-        this.Limit = 'Limit' in params ? params.Limit : null;
-        this.DbName = 'DbName' in params ? params.DbName : null;
+        this.InstanceType = 'InstanceType' in params ? params.InstanceType : null;
 
     }
 }
@@ -2090,31 +2076,31 @@ class ModifyInstanceParamRequest extends  AbstractModel {
         super();
 
         /**
-         * Cluster ID
+         * <p>Cluster ID.</p>
          * @type {string || null}
          */
         this.ClusterId = null;
 
         /**
-         * Instance ID.
+         * <p>Instance ID.</p>
          * @type {Array.<string> || null}
          */
         this.InstanceIds = null;
 
         /**
-         * Cluster parameter list, for example, [{           "CurrentValue":"2",        "ParamName":"auto_increment_increment"}]
+         * <p>List of cluster parameters, for example, [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;auto_increment_increment&quot;}].</p>
          * @type {Array.<ModifyParamItem> || null}
          */
         this.ClusterParamList = null;
 
         /**
-         * Instance parameter list, for example, [{           "CurrentValue":"2",        "ParamName":"innodb_stats_transient_sample_pages"}]
+         * <p>List of instance parameters, for example, [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;innodb_stats_transient_sample_pages&quot;}].</p>
          * @type {Array.<ModifyParamItem> || null}
          */
         this.InstanceParamList = null;
 
         /**
-         * yes: modify within the Ops time window. no: immediately execute (default value).
+         * <p>yes: modify within the maintenance window. no: execute immediately (default value).</p>
          * @type {string || null}
          */
         this.IsInMaintainPeriod = null;
@@ -2288,22 +2274,28 @@ class UserHostPrivilege extends  AbstractModel {
         super();
 
         /**
-         * Authorized user
+         * <p>Authorized user.</p>
          * @type {string || null}
          */
         this.DbUserName = null;
 
         /**
-         * Client IP
+         * <p>Client ip.</p>
          * @type {string || null}
          */
         this.DbHost = null;
 
         /**
-         * User permission
+         * <p>User permission.</p>
          * @type {string || null}
          */
         this.DbPrivilege = null;
+
+        /**
+         * <p>List of permission details.</p>
+         * @type {Array.<string> || null}
+         */
+        this.PrivilegeList = null;
 
     }
 
@@ -2317,6 +2309,7 @@ class UserHostPrivilege extends  AbstractModel {
         this.DbUserName = 'DbUserName' in params ? params.DbUserName : null;
         this.DbHost = 'DbHost' in params ? params.DbHost : null;
         this.DbPrivilege = 'DbPrivilege' in params ? params.DbPrivilege : null;
+        this.PrivilegeList = 'PrivilegeList' in params ? params.PrivilegeList : null;
 
     }
 }
@@ -3277,6 +3270,55 @@ class UpgradeProxyRequest extends  AbstractModel {
 }
 
 /**
+ * DescribeClusterDetailDatabases request structure.
+ * @class
+ */
+class DescribeClusterDetailDatabasesRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Cluster ID.</p>
+         * @type {string || null}
+         */
+        this.ClusterId = null;
+
+        /**
+         * <p>Offset. Default value: 0.</p>
+         * @type {number || null}
+         */
+        this.Offset = null;
+
+        /**
+         * <p>Number of returned results. Default: 20; maximum: 100</p>
+         * @type {number || null}
+         */
+        this.Limit = null;
+
+        /**
+         * <p>Database name. Perform substring match by this field.</p>
+         * @type {string || null}
+         */
+        this.DbName = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ClusterId = 'ClusterId' in params ? params.ClusterId : null;
+        this.Offset = 'Offset' in params ? params.Offset : null;
+        this.Limit = 'Limit' in params ? params.Limit : null;
+        this.DbName = 'DbName' in params ? params.DbName : null;
+
+    }
+}
+
+/**
  * DescribeBinlogDownloadUrl response structure.
  * @class
  */
@@ -3891,6 +3933,12 @@ class CynosdbInstance extends  AbstractModel {
          */
         this.RealZone = null;
 
+        /**
+         * <p>Serverless elastic information of the instance.</p>
+         * @type {InstanceServerlessQuotaInfo || null}
+         */
+        this.ServerlessQuotaInfo = null;
+
     }
 
     /**
@@ -3997,6 +4045,12 @@ class CynosdbInstance extends  AbstractModel {
         this.NodeList = 'NodeList' in params ? params.NodeList : null;
         this.GdnId = 'GdnId' in params ? params.GdnId : null;
         this.RealZone = 'RealZone' in params ? params.RealZone : null;
+
+        if (params.ServerlessQuotaInfo) {
+            let obj = new InstanceServerlessQuotaInfo();
+            obj.deserialize(params.ServerlessQuotaInfo)
+            this.ServerlessQuotaInfo = obj;
+        }
 
     }
 }
@@ -4138,25 +4192,25 @@ class DescribeClusterDatabasesResponse extends  AbstractModel {
         super();
 
         /**
-         * Total number of entries.
+         * <p>Total quantity.</p>
          * @type {number || null}
          */
         this.TotalCount = null;
 
         /**
-         * Pagination Offset
+         * <p>Pagination offset.</p>
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * Database list.
+         * <p>Database list.</p>
          * @type {Array.<string> || null}
          */
         this.Databases = null;
 
         /**
-         * Pagination limit
+         * <p>Pagination limit.</p>
          * @type {number || null}
          */
         this.Limit = null;
@@ -6784,46 +6838,30 @@ class ProxyGroupRwInfo extends  AbstractModel {
 }
 
 /**
- * DescribeProxyNodes request structure.
+ * serverless elastic configuration of the cluster.
  * @class
  */
-class DescribeProxyNodesRequest extends  AbstractModel {
+class ClusterServerlessQuotaConfig extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Returned quantity. Default value: 20. Maximum value: 100.
-         * @type {number || null}
-         */
-        this.Limit = null;
-
-        /**
-         * Record offset. Default value: 0.
-         * @type {number || null}
-         */
-        this.Offset = null;
-
-        /**
-         * Sorting field. Valid values:
-<li> CREATETIME: creation time</li>
-<li> PERIODENDTIME: Expiration time</li>
+         * <p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
          * @type {string || null}
          */
-        this.OrderBy = null;
+        this.InstanceType = null;
 
         /**
-         * Sorting type. Valid values:
-<li> ASC: ascending sort </li>
-<li> DESC: sort in descending order </li>
+         * <p>Serverless elastic CCU upper limit of the instance.</p>
+         * @type {number || null}
+         */
+        this.MaxCcu = null;
+
+        /**
+         * <p>Serverless elastic status of the instance.</p><p>Valid values:</p><ul><li>opening: enabling</li><li>opened: enabled</li><li>closing: disabling</li><li>closed: disabled</li></ul>
          * @type {string || null}
          */
-        this.OrderByType = null;
-
-        /**
-         * Search criteria. When multiple filters exist, the relationship between filters is logical AND. Currently supports the following search fields: Status, ProxyNodeId, ClusterId, OssProxyNodeName.
-         * @type {Array.<QueryFilter> || null}
-         */
-        this.Filters = null;
+        this.Status = null;
 
     }
 
@@ -6834,19 +6872,9 @@ class DescribeProxyNodesRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Limit = 'Limit' in params ? params.Limit : null;
-        this.Offset = 'Offset' in params ? params.Offset : null;
-        this.OrderBy = 'OrderBy' in params ? params.OrderBy : null;
-        this.OrderByType = 'OrderByType' in params ? params.OrderByType : null;
-
-        if (params.Filters) {
-            this.Filters = new Array();
-            for (let z in params.Filters) {
-                let obj = new QueryFilter();
-                obj.deserialize(params.Filters[z]);
-                this.Filters.push(obj);
-            }
-        }
+        this.InstanceType = 'InstanceType' in params ? params.InstanceType : null;
+        this.MaxCcu = 'MaxCcu' in params ? params.MaxCcu : null;
+        this.Status = 'Status' in params ? params.Status : null;
 
     }
 }
@@ -7537,6 +7565,12 @@ class CreateClustersRequest extends  AbstractModel {
         this.AutoArchiveDelayHours = null;
 
         /**
+         * <p>Storage architecture type. </p><p>Valid values:</p><ul><li>1.0: Version 1.0, the default value</li><li>2.0: Version 2.0</li></ul>
+         * @type {string || null}
+         */
+        this.StorageVersion = null;
+
+        /**
          * <p>Cluster level, nullable. For example, P0, P1. (This field can be ignored.)</p>
          * @type {string || null}
          */
@@ -7559,6 +7593,12 @@ class CreateClustersRequest extends  AbstractModel {
          * @type {number || null}
          */
         this.SemiSyncTimeout = null;
+
+        /**
+         * <p>Serverless elastic configuration of the cluster instance.</p>
+         * @type {Array.<ServerlessQuotaConfig> || null}
+         */
+        this.ServerlessQuotaConfigs = null;
 
     }
 
@@ -7643,10 +7683,20 @@ class CreateClustersRequest extends  AbstractModel {
         }
         this.AutoArchive = 'AutoArchive' in params ? params.AutoArchive : null;
         this.AutoArchiveDelayHours = 'AutoArchiveDelayHours' in params ? params.AutoArchiveDelayHours : null;
+        this.StorageVersion = 'StorageVersion' in params ? params.StorageVersion : null;
         this.ClusterLevel = 'ClusterLevel' in params ? params.ClusterLevel : null;
         this.CynosVersion = 'CynosVersion' in params ? params.CynosVersion : null;
         this.SyncWay = 'SyncWay' in params ? params.SyncWay : null;
         this.SemiSyncTimeout = 'SemiSyncTimeout' in params ? params.SemiSyncTimeout : null;
+
+        if (params.ServerlessQuotaConfigs) {
+            this.ServerlessQuotaConfigs = new Array();
+            for (let z in params.ServerlessQuotaConfigs) {
+                let obj = new ServerlessQuotaConfig();
+                obj.deserialize(params.ServerlessQuotaConfigs[z]);
+                this.ServerlessQuotaConfigs.push(obj);
+            }
+        }
 
     }
 }
@@ -7860,7 +7910,13 @@ class RollBackClusterResponse extends  AbstractModel {
         super();
 
         /**
-         * Task flow ID.
+         * <p>Task ID</p>
+         * @type {number || null}
+         */
+        this.TaskId = null;
+
+        /**
+         * <p>Async task flow ID</p>
          * @type {number || null}
          */
         this.FlowId = null;
@@ -7880,6 +7936,7 @@ class RollBackClusterResponse extends  AbstractModel {
         if (!params) {
             return;
         }
+        this.TaskId = 'TaskId' in params ? params.TaskId : null;
         this.FlowId = 'FlowId' in params ? params.FlowId : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
@@ -9539,24 +9596,36 @@ class DescribeBinlogsRequest extends  AbstractModel {
 }
 
 /**
- * InquirePriceModify response structure.
+ * DescribeSSLStatus response structure.
  * @class
  */
-class InquirePriceModifyResponse extends  AbstractModel {
+class DescribeSSLStatusResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Instance price
-         * @type {TradePrice || null}
+         * yes-enabled, no-disabled
+         * @type {string || null}
          */
-        this.InstancePrice = null;
+        this.IsOpenSSL = null;
 
         /**
-         * Storage price
-         * @type {TradePrice || null}
+         * Certificate download address.
+         * @type {string || null}
          */
-        this.StoragePrice = null;
+        this.DownloadUrl = null;
+
+        /**
+         * <p>Certificate type</p><p>Valid values:</p><ul><li>platform: cloud certificate</li><li>custom: custom certificate</li></ul>
+         * @type {string || null}
+         */
+        this.CertType = null;
+
+        /**
+         * <p>Custom certificate details. This parameter has a value only when CertType=custom.</p>
+         * @type {CertDetail || null}
+         */
+        this.CertDetail = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -9573,17 +9642,14 @@ class InquirePriceModifyResponse extends  AbstractModel {
         if (!params) {
             return;
         }
+        this.IsOpenSSL = 'IsOpenSSL' in params ? params.IsOpenSSL : null;
+        this.DownloadUrl = 'DownloadUrl' in params ? params.DownloadUrl : null;
+        this.CertType = 'CertType' in params ? params.CertType : null;
 
-        if (params.InstancePrice) {
-            let obj = new TradePrice();
-            obj.deserialize(params.InstancePrice)
-            this.InstancePrice = obj;
-        }
-
-        if (params.StoragePrice) {
-            let obj = new TradePrice();
-            obj.deserialize(params.StoragePrice)
-            this.StoragePrice = obj;
+        if (params.CertDetail) {
+            let obj = new CertDetail();
+            obj.deserialize(params.CertDetail)
+            this.CertDetail = obj;
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
@@ -11317,13 +11383,13 @@ class IsolateInstanceResponse extends  AbstractModel {
         super();
 
         /**
-         * Task flow id.
+         * <p>Task flow id.</p>
          * @type {number || null}
          */
         this.FlowId = null;
 
         /**
-         * Order ID of the isolated instance (prepaid instance)
+         * <p>Order id of the isolated instance (prepaid instance).</p>
          * @type {Array.<string> || null}
          */
         this.DealNames = null;
@@ -11346,6 +11412,154 @@ class IsolateInstanceResponse extends  AbstractModel {
         this.FlowId = 'FlowId' in params ? params.FlowId : null;
         this.DealNames = 'DealNames' in params ? params.DealNames : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Batch proxy access point configuration
+ * @class
+ */
+class ProxyEndPointItem extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>vpc id</p>
+         * @type {string || null}
+         */
+        this.UniqueVpcId = null;
+
+        /**
+         * <p>Subnet ID.</p>
+         * @type {string || null}
+         */
+        this.UniqueSubnetId = null;
+
+        /**
+         * <p>Security group list.</p>
+         * @type {Array.<string> || null}
+         */
+        this.SecurityGroupIds = null;
+
+        /**
+         * <p>Weight mode.</p><p>Valid values:</p><ul><li>system: system allocation</li><li>custom: custom</li></ul>
+         * @type {string || null}
+         */
+        this.WeightMode = null;
+
+        /**
+         * <p>Whether to automatically add read-only instances.</p><p>Valid values:</p><ul><li>yes: yes</li><li>no: no</li></ul>
+         * @type {string || null}
+         */
+        this.AutoAddRo = null;
+
+        /**
+         * <p>Read/write type.</p><p>Valid values:</p><ul><li>READWRITE: read/write</li><li>READONLY: read-only</li></ul>
+         * @type {string || null}
+         */
+        this.RwType = null;
+
+        /**
+         * <p>Whether to enable failover.</p><p>Valid values:</p><ul><li>yes: yes</li><li>no: no</li></ul>
+         * @type {string || null}
+         */
+        this.FailOver = null;
+
+        /**
+         * <p>Consistency timeout period.</p>
+         * @type {number || null}
+         */
+        this.ConsistencyTimeOut = null;
+
+        /**
+         * <p>Consistency type.</p><p>Valid values:</p><ul><li>eventual: eventual consistency</li><li>global: global consistency</li><li>session: session consistency</li></ul><p>This parameter can be set only when the value of RwType is READWRITE.</p>
+         * @type {string || null}
+         */
+        this.ConsistencyType = null;
+
+        /**
+         * <p>Whether to enable transaction splitting.</p><p>After it is enabled, reads and writes in a transaction are split to different instances for execution.</p>
+         * @type {boolean || null}
+         */
+        this.TransSplit = null;
+
+        /**
+         * <p>Access mode.</p><p>Valid values:</p><ul><li>nearby: Nearby access</li><li>balance: Balanced allocation</li></ul>
+         * @type {string || null}
+         */
+        this.AccessMode = null;
+
+        /**
+         * <p>Instances and weights.</p>
+         * @type {Array.<ProxyInstanceWeight> || null}
+         */
+        this.InstanceWeights = null;
+
+        /**
+         * <p>Description.</p>
+         * @type {string || null}
+         */
+        this.Description = null;
+
+        /**
+         * <p>Automatic load mode.</p><p>Valid values:</p><ul><li>static: Static</li><li>dynamic: Adaptive</li></ul>
+         * @type {string || null}
+         */
+        this.LoadBalanceMode = null;
+
+        /**
+         * <p>Whether to enable connection pool.</p><p>Valid values:</p><ul><li>yes: Enable</li><li>no: Disable</li></ul>
+         * @type {string || null}
+         */
+        this.OpenConnectionPool = null;
+
+        /**
+         * <p>Connection pool type.</p><p>Valid values:</p><ul><li>SessionConnectionPool: Session-level connection pool</li><li>TransactionConnectionPool: Transaction-level connection pool</li></ul>
+         * @type {string || null}
+         */
+        this.ConnectionPoolType = null;
+
+        /**
+         * <p>Connection pool threshold.</p>
+         * @type {number || null}
+         */
+        this.ConnectionPoolTimeOut = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.UniqueVpcId = 'UniqueVpcId' in params ? params.UniqueVpcId : null;
+        this.UniqueSubnetId = 'UniqueSubnetId' in params ? params.UniqueSubnetId : null;
+        this.SecurityGroupIds = 'SecurityGroupIds' in params ? params.SecurityGroupIds : null;
+        this.WeightMode = 'WeightMode' in params ? params.WeightMode : null;
+        this.AutoAddRo = 'AutoAddRo' in params ? params.AutoAddRo : null;
+        this.RwType = 'RwType' in params ? params.RwType : null;
+        this.FailOver = 'FailOver' in params ? params.FailOver : null;
+        this.ConsistencyTimeOut = 'ConsistencyTimeOut' in params ? params.ConsistencyTimeOut : null;
+        this.ConsistencyType = 'ConsistencyType' in params ? params.ConsistencyType : null;
+        this.TransSplit = 'TransSplit' in params ? params.TransSplit : null;
+        this.AccessMode = 'AccessMode' in params ? params.AccessMode : null;
+
+        if (params.InstanceWeights) {
+            this.InstanceWeights = new Array();
+            for (let z in params.InstanceWeights) {
+                let obj = new ProxyInstanceWeight();
+                obj.deserialize(params.InstanceWeights[z]);
+                this.InstanceWeights.push(obj);
+            }
+        }
+        this.Description = 'Description' in params ? params.Description : null;
+        this.LoadBalanceMode = 'LoadBalanceMode' in params ? params.LoadBalanceMode : null;
+        this.OpenConnectionPool = 'OpenConnectionPool' in params ? params.OpenConnectionPool : null;
+        this.ConnectionPoolType = 'ConnectionPoolType' in params ? params.ConnectionPoolType : null;
+        this.ConnectionPoolTimeOut = 'ConnectionPoolTimeOut' in params ? params.ConnectionPoolTimeOut : null;
 
     }
 }
@@ -11409,6 +11623,48 @@ class DescribeClusterTransparentEncryptInfoRequest extends  AbstractModel {
             return;
         }
         this.ClusterId = 'ClusterId' in params ? params.ClusterId : null;
+
+    }
+}
+
+/**
+ * serverless elastic quota.
+ * @class
+ */
+class ServerlessQuotaConfig extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
+         * @type {string || null}
+         */
+        this.InstanceType = null;
+
+        /**
+         * <p>Maximum CCU.</p>
+         * @type {number || null}
+         */
+        this.MaxCcu = null;
+
+        /**
+         * <p>Switch.</p>
+         * @type {boolean || null}
+         */
+        this.Enabled = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.InstanceType = 'InstanceType' in params ? params.InstanceType : null;
+        this.MaxCcu = 'MaxCcu' in params ? params.MaxCcu : null;
+        this.Enabled = 'Enabled' in params ? params.Enabled : null;
 
     }
 }
@@ -12190,16 +12446,40 @@ class DescribeSupportProxyVersionRequest extends  AbstractModel {
         super();
 
         /**
-         * Cluster ID
+         * <p>Cluster ID. Either this parameter or Zone/DbVersion/CynosVersion is required: It is required when querying proxy versions supported by existing clusters; If not passed, it indicates a pre-creation query scenario, in which case Zone, DbVersion, and CynosVersion must be passed at the same time.</p>
          * @type {string || null}
          */
         this.ClusterId = null;
 
         /**
-         * Database Proxy Group ID
+         * <p>Database proxy group ID. It is valid only when ClusterId is passed. If passed, the current proxy version is returned.</p>
          * @type {string || null}
          */
         this.ProxyGroupId = null;
+
+        /**
+         * <p>AZ, such as ap-guangzhou-3. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>
+         * @type {string || null}
+         */
+        this.Zone = null;
+
+        /**
+         * <p>Database engine version, such as 5.7 and 8.0. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>
+         * @type {string || null}
+         */
+        this.DbVersion = null;
+
+        /**
+         * <p>Target kernel version, such as 3.1.20.001. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>
+         * @type {string || null}
+         */
+        this.CynosVersion = null;
+
+        /**
+         * <p>Storage version. Valid values: 1.0 and 2.0. This parameter is optional and valid only in the pre-creation query scenario.</p>
+         * @type {string || null}
+         */
+        this.StorageVersion = null;
 
     }
 
@@ -12212,6 +12492,10 @@ class DescribeSupportProxyVersionRequest extends  AbstractModel {
         }
         this.ClusterId = 'ClusterId' in params ? params.ClusterId : null;
         this.ProxyGroupId = 'ProxyGroupId' in params ? params.ProxyGroupId : null;
+        this.Zone = 'Zone' in params ? params.Zone : null;
+        this.DbVersion = 'DbVersion' in params ? params.DbVersion : null;
+        this.CynosVersion = 'CynosVersion' in params ? params.CynosVersion : null;
+        this.StorageVersion = 'StorageVersion' in params ? params.StorageVersion : null;
 
     }
 }
@@ -14063,6 +14347,12 @@ class ProxyConfig extends  AbstractModel {
          */
         this.ProxyZones = null;
 
+        /**
+         * <p>proxy version</p>
+         * @type {string || null}
+         */
+        this.ProxyVersion = null;
+
     }
 
     /**
@@ -14088,6 +14378,7 @@ class ProxyConfig extends  AbstractModel {
                 this.ProxyZones.push(obj);
             }
         }
+        this.ProxyVersion = 'ProxyVersion' in params ? params.ProxyVersion : null;
 
     }
 }
@@ -16979,6 +17270,64 @@ class RestartInstanceResponse extends  AbstractModel {
 }
 
 /**
+ * DescribeInstanceServerlessQuota response structure.
+ * @class
+ */
+class DescribeInstanceServerlessQuotaResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Serverless elastic configuration of the cluster instance.</p>
+         * @type {Array.<ClusterServerlessQuotaConfig> || null}
+         */
+        this.QuotaConfigs = null;
+
+        /**
+         * <p>Serverless elastic status of the cluster instance.</p>
+         * @type {Array.<InstanceServerlessQuotaInfo> || null}
+         */
+        this.InstanceQuotas = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.QuotaConfigs) {
+            this.QuotaConfigs = new Array();
+            for (let z in params.QuotaConfigs) {
+                let obj = new ClusterServerlessQuotaConfig();
+                obj.deserialize(params.QuotaConfigs[z]);
+                this.QuotaConfigs.push(obj);
+            }
+        }
+
+        if (params.InstanceQuotas) {
+            this.InstanceQuotas = new Array();
+            for (let z in params.InstanceQuotas) {
+                let obj = new InstanceServerlessQuotaInfo();
+                obj.deserialize(params.InstanceQuotas[z]);
+                this.InstanceQuotas.push(obj);
+            }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * DescribeBinlogSaveDays request structure.
  * @class
  */
@@ -17107,34 +17456,40 @@ class IsolateClusterRequest extends  AbstractModel {
         super();
 
         /**
-         * Cluster ID
+         * <p>Cluster ID.</p>
          * @type {string || null}
          */
         this.ClusterId = null;
 
         /**
-         * This parameter has been deprecated.
+         * <p>This parameter is deprecated.</p>
          * @type {string || null}
          */
         this.DbType = null;
 
         /**
-         * Reason type for instance return
+         * <p>Reason type for instance return.</p>
          * @type {Array.<number> || null}
          */
         this.IsolateReasonTypes = null;
 
         /**
-         * Supplementary reason for instance return
+         * <p>Additional reasons for instance return.</p>
          * @type {string || null}
          */
         this.IsolateReason = null;
 
         /**
-         * Retain backup. true: retain (fees will be incurred)
+         * <p>Whether to retain backups. true: retain (fees will be incurred).</p>
          * @type {boolean || null}
          */
         this.SaveBackup = null;
+
+        /**
+         * <p>Immediately and permanently deletes the read-only instance.</p>
+         * @type {boolean || null}
+         */
+        this.ImmediateRecycleRo = null;
 
     }
 
@@ -17150,6 +17505,7 @@ class IsolateClusterRequest extends  AbstractModel {
         this.IsolateReasonTypes = 'IsolateReasonTypes' in params ? params.IsolateReasonTypes : null;
         this.IsolateReason = 'IsolateReason' in params ? params.IsolateReason : null;
         this.SaveBackup = 'SaveBackup' in params ? params.SaveBackup : null;
+        this.ImmediateRecycleRo = 'ImmediateRecycleRo' in params ? params.ImmediateRecycleRo : null;
 
     }
 }
@@ -17310,6 +17666,62 @@ class AddInstancesRequest extends  AbstractModel {
             obj.deserialize(params.UpgradeProxy)
             this.UpgradeProxy = obj;
         }
+
+    }
+}
+
+/**
+ * serverless elastic configuration details of the instance.
+ * @class
+ */
+class InstanceServerlessQuotaInfo extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Instance ID.</p>
+         * @type {string || null}
+         */
+        this.InstanceId = null;
+
+        /**
+         * <p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
+         * @type {string || null}
+         */
+        this.InstanceType = null;
+
+        /**
+         * <p>Maximum CCU specification.</p>
+         * @type {number || null}
+         */
+        this.MaxCcu = null;
+
+        /**
+         * <p>Serverless elastic enablement status of the instance.</p><p>Valid values:</p><ul><li>opening: enabling</li><li>opened: enabled</li><li>closing: disabling</li><li>closed: disabled</li></ul>
+         * @type {string || null}
+         */
+        this.Status = null;
+
+        /**
+         * <p>Time when Serverless elasticity is enabled.</p>
+         * @type {string || null}
+         */
+        this.EnableTime = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.InstanceId = 'InstanceId' in params ? params.InstanceId : null;
+        this.InstanceType = 'InstanceType' in params ? params.InstanceType : null;
+        this.MaxCcu = 'MaxCcu' in params ? params.MaxCcu : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.EnableTime = 'EnableTime' in params ? params.EnableTime : null;
 
     }
 }
@@ -17591,6 +18003,12 @@ class CynosdbInstanceDetail extends  AbstractModel {
          */
         this.StorageVersion = null;
 
+        /**
+         * <p>Serverless elastic information of the instance.</p>
+         * @type {InstanceServerlessQuotaInfo || null}
+         */
+        this.ServerlessQuotaInfo = null;
+
     }
 
     /**
@@ -17639,6 +18057,12 @@ class CynosdbInstanceDetail extends  AbstractModel {
         this.RealZone = 'RealZone' in params ? params.RealZone : null;
         this.SlaveZones = 'SlaveZones' in params ? params.SlaveZones : null;
         this.StorageVersion = 'StorageVersion' in params ? params.StorageVersion : null;
+
+        if (params.ServerlessQuotaInfo) {
+            let obj = new InstanceServerlessQuotaInfo();
+            obj.deserialize(params.ServerlessQuotaInfo)
+            this.ServerlessQuotaInfo = obj;
+        }
 
     }
 }
@@ -18231,6 +18655,58 @@ refund: refunded.
 }
 
 /**
+ * InquirePriceModify response structure.
+ * @class
+ */
+class InquirePriceModifyResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Instance price
+         * @type {TradePrice || null}
+         */
+        this.InstancePrice = null;
+
+        /**
+         * Storage price
+         * @type {TradePrice || null}
+         */
+        this.StoragePrice = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.InstancePrice) {
+            let obj = new TradePrice();
+            obj.deserialize(params.InstancePrice)
+            this.InstancePrice = obj;
+        }
+
+        if (params.StoragePrice) {
+            let obj = new TradePrice();
+            obj.deserialize(params.StoragePrice)
+            this.StoragePrice = obj;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * DeleteAccounts request structure.
  * @class
  */
@@ -18754,19 +19230,19 @@ class CreateProxyResponse extends  AbstractModel {
         super();
 
         /**
-         * Async process ID
+         * <p>Async process ID.</p>
          * @type {number || null}
          */
         this.FlowId = null;
 
         /**
-         * Asynchronous Task ID
+         * <p>Async task ID.</p>
          * @type {number || null}
          */
         this.TaskId = null;
 
         /**
-         * Database Proxy Group ID
+         * <p>Database proxy group ID.</p>
          * @type {string || null}
          */
         this.ProxyGroupId = null;
@@ -19150,19 +19626,25 @@ class DescribeClusterDatabasesRequest extends  AbstractModel {
         super();
 
         /**
-         * Cluster ID.
+         * <p>Cluster ID.</p>
          * @type {string || null}
          */
         this.ClusterId = null;
 
         /**
-         * Pagination Offset
+         * <p>DB name (fuzzy match supported).</p>
+         * @type {Array.<string> || null}
+         */
+        this.FuzzyDBNames = null;
+
+        /**
+         * <p>Pagination offset.</p>
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * Page limit
+         * <p>Pagination limit.</p>
          * @type {number || null}
          */
         this.Limit = null;
@@ -19177,6 +19659,7 @@ class DescribeClusterDatabasesRequest extends  AbstractModel {
             return;
         }
         this.ClusterId = 'ClusterId' in params ? params.ClusterId : null;
+        this.FuzzyDBNames = 'FuzzyDBNames' in params ? params.FuzzyDBNames : null;
         this.Offset = 'Offset' in params ? params.Offset : null;
         this.Limit = 'Limit' in params ? params.Limit : null;
 
@@ -20270,6 +20753,49 @@ class CreateAccountsResponse extends  AbstractModel {
         }
         this.TaskId = 'TaskId' in params ? params.TaskId : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * CreateProxyEndPoints request structure.
+ * @class
+ */
+class CreateProxyEndPointsRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Cluster ID.</p>
+         * @type {string || null}
+         */
+        this.ClusterId = null;
+
+        /**
+         * <p>Parameter configuration of proxyEndPoint</p>
+         * @type {Array.<ProxyEndPointItem> || null}
+         */
+        this.ProxyEndPointItems = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ClusterId = 'ClusterId' in params ? params.ClusterId : null;
+
+        if (params.ProxyEndPointItems) {
+            this.ProxyEndPointItems = new Array();
+            for (let z in params.ProxyEndPointItems) {
+                let obj = new ProxyEndPointItem();
+                obj.deserialize(params.ProxyEndPointItems[z]);
+                this.ProxyEndPointItems.push(obj);
+            }
+        }
 
     }
 }
@@ -22002,6 +22528,49 @@ class ExportInstanceSlowQueriesResponse extends  AbstractModel {
 }
 
 /**
+ * SetInstanceServerlessQuota request structure.
+ * @class
+ */
+class SetInstanceServerlessQuotaRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Cluster ID.</p>
+         * @type {string || null}
+         */
+        this.ClusterId = null;
+
+        /**
+         * <p>SLS specification configuration of the instance.</p>
+         * @type {Array.<ServerlessQuotaConfig> || null}
+         */
+        this.ServerlessQuotaConfigs = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ClusterId = 'ClusterId' in params ? params.ClusterId : null;
+
+        if (params.ServerlessQuotaConfigs) {
+            this.ServerlessQuotaConfigs = new Array();
+            for (let z in params.ServerlessQuotaConfigs) {
+                let obj = new ServerlessQuotaConfig();
+                obj.deserialize(params.ServerlessQuotaConfigs[z]);
+                this.ServerlessQuotaConfigs.push(obj);
+            }
+        }
+
+    }
+}
+
+/**
  * SwitchClusterZone request structure.
  * @class
  */
@@ -22471,7 +23040,7 @@ class BizTaskInfo extends  AbstractModel {
         this.Output = null;
 
         /**
-         * <p>Task status.</p>
+         * <p>Task status</p><p>Valid values:</p><ul><li>waiting: Waiting for execution</li><li>processing: In progress</li><li>success: Succeeded</li><li>fail: Failed</li><li>paused: Paused (existing task status)</li><li>undoing: Rolling back</li><li>undoed: Rolled back</li></ul>
          * @type {string || null}
          */
         this.Status = null;
@@ -22751,6 +23320,41 @@ class BizTaskInfo extends  AbstractModel {
 }
 
 /**
+ * SetInstanceServerlessQuota response structure.
+ * @class
+ */
+class SetInstanceServerlessQuotaResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Task ID.</p>
+         * @type {number || null}
+         */
+        this.TaskId = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.TaskId = 'TaskId' in params ? params.TaskId : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * RemoveClusterSlaveZone response structure.
  * @class
  */
@@ -22843,7 +23447,7 @@ class OpenClusterReadOnlyInstanceGroupAccessResponse extends  AbstractModel {
         super();
 
         /**
-         * Process ID for initiation
+         * <p>Enablement process ID.</p>
          * @type {number || null}
          */
         this.FlowId = null;
@@ -24470,73 +25074,79 @@ class CreateProxyRequest extends  AbstractModel {
         super();
 
         /**
-         * Cluster ID
+         * <p>Cluster ID.</p>
          * @type {string || null}
          */
         this.ClusterId = null;
 
         /**
-         * Number of CPU cores
+         * <p>Number of cpu cores</p>
          * @type {number || null}
          */
         this.Cpu = null;
 
         /**
-         * memory
+         * <p>Memory</p>
          * @type {number || null}
          */
         this.Mem = null;
 
         /**
-         * VPC ID. Default value: the VPC ID of the cluster.
+         * <p>Proxy kernel version. If not specified, the latest stable version is used by default (for allowlist users, the appoint policy prevails). If explicitly specified, the system checks in real time whether the version is in the set of proxy versions supported by the current cluster. If not, an error is returned. If the cluster has read-only instances with columnar indexes enabled, the selected version must not be lower than the minimum version required for columnar forwarding (for example, 1.4.7).</p>
+         * @type {string || null}
+         */
+        this.ProxyVersion = null;
+
+        /**
+         * <p>VPC ID. By default, it is the same as the cluster VPC ID.</p>
          * @type {string || null}
          */
         this.UniqueVpcId = null;
 
         /**
-         * VPC subnet ID. Default value: the cluster subnet ID.
+         * <p>VPC subnet ID. By default, it is the same as the cluster subnet ID.</p>
          * @type {string || null}
          */
         this.UniqueSubnetId = null;
 
         /**
-         * Number of database proxy group nodes (this parameter is no longer recommended. Use ProxyZones instead)
+         * <p>Number of database proxy group nodes. This parameter is no longer recommended. Use ProxyZones instead.</p>
          * @type {number || null}
          */
         this.ProxyCount = null;
 
         /**
-         * Connection pool type: SessionConnectionPool (session-level connection pool)
+         * <p>Connection pool type: SessionConnectionPool (session-level connection pool)</p>
          * @type {string || null}
          */
         this.ConnectionPoolType = null;
 
         /**
-         * Whether connection pool is enabled. yes: enabled; no: not enabled
+         * <p>Whether to enable the connection pool. yes: enable; no: disable.</p>
          * @type {string || null}
          */
         this.OpenConnectionPool = null;
 
         /**
-         * Connection pool threshold. Unit: second
+         * <p>Connection pool threshold, in seconds.</p>
          * @type {number || null}
          */
         this.ConnectionPoolTimeOut = null;
 
         /**
-         * Security group ID array
+         * <p>Array of security group IDs.</p>
          * @type {Array.<string> || null}
          */
         this.SecurityGroupIds = null;
 
         /**
-         * Description.
+         * <p>Description.</p>
          * @type {string || null}
          */
         this.Description = null;
 
         /**
-         * Database node information (either this parameter or ProxyCount is required)
+         * <p>Database node information. Either this parameter or ProxyCount must be specified.</p>
          * @type {Array.<ProxyZone> || null}
          */
         this.ProxyZones = null;
@@ -24553,6 +25163,7 @@ class CreateProxyRequest extends  AbstractModel {
         this.ClusterId = 'ClusterId' in params ? params.ClusterId : null;
         this.Cpu = 'Cpu' in params ? params.Cpu : null;
         this.Mem = 'Mem' in params ? params.Mem : null;
+        this.ProxyVersion = 'ProxyVersion' in params ? params.ProxyVersion : null;
         this.UniqueVpcId = 'UniqueVpcId' in params ? params.UniqueVpcId : null;
         this.UniqueSubnetId = 'UniqueSubnetId' in params ? params.UniqueSubnetId : null;
         this.ProxyCount = 'ProxyCount' in params ? params.ProxyCount : null;
@@ -24680,19 +25291,19 @@ class OpenClusterReadOnlyInstanceGroupAccessRequest extends  AbstractModel {
         super();
 
         /**
-         * Cluster ID
+         * <p>Cluster ID.</p>
          * @type {string || null}
          */
         this.ClusterId = null;
 
         /**
-         * Port.
+         * <p>Port.</p>
          * @type {string || null}
          */
         this.Port = null;
 
         /**
-         * Security group ID
+         * <p>Security group ID.</p>
          * @type {Array.<string> || null}
          */
         this.SecurityGroupIds = null;
@@ -25405,6 +26016,74 @@ class PauseServerlessRequest extends  AbstractModel {
 }
 
 /**
+ * DescribeProxyNodes request structure.
+ * @class
+ */
+class DescribeProxyNodesRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Returned quantity. Default value: 20. Maximum value: 100.
+         * @type {number || null}
+         */
+        this.Limit = null;
+
+        /**
+         * Record offset. Default value: 0.
+         * @type {number || null}
+         */
+        this.Offset = null;
+
+        /**
+         * Sorting field. Valid values:
+<li> CREATETIME: creation time</li>
+<li> PERIODENDTIME: Expiration time</li>
+         * @type {string || null}
+         */
+        this.OrderBy = null;
+
+        /**
+         * Sorting type. Valid values:
+<li> ASC: ascending sort </li>
+<li> DESC: sort in descending order </li>
+         * @type {string || null}
+         */
+        this.OrderByType = null;
+
+        /**
+         * Search criteria. When multiple filters exist, the relationship between filters is logical AND. Currently supports the following search fields: Status, ProxyNodeId, ClusterId, OssProxyNodeName.
+         * @type {Array.<QueryFilter> || null}
+         */
+        this.Filters = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Limit = 'Limit' in params ? params.Limit : null;
+        this.Offset = 'Offset' in params ? params.Offset : null;
+        this.OrderBy = 'OrderBy' in params ? params.OrderBy : null;
+        this.OrderByType = 'OrderByType' in params ? params.OrderByType : null;
+
+        if (params.Filters) {
+            this.Filters = new Array();
+            for (let z in params.Filters) {
+                let obj = new QueryFilter();
+                obj.deserialize(params.Filters[z]);
+                this.Filters.push(obj);
+            }
+        }
+
+    }
+}
+
+/**
  * DescribeBinlogListByVault response structure.
  * @class
  */
@@ -26017,67 +26696,6 @@ class DeleteLibraDBClusterAccountsResponse extends  AbstractModel {
     deserialize(params) {
         if (!params) {
             return;
-        }
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
- * DescribeSSLStatus response structure.
- * @class
- */
-class DescribeSSLStatusResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * yes-enabled, no-disabled
-         * @type {string || null}
-         */
-        this.IsOpenSSL = null;
-
-        /**
-         * Certificate download address.
-         * @type {string || null}
-         */
-        this.DownloadUrl = null;
-
-        /**
-         * <p>Certificate type</p><p>Valid values:</p><ul><li>platform: cloud certificate</li><li>custom: custom certificate</li></ul>
-         * @type {string || null}
-         */
-        this.CertType = null;
-
-        /**
-         * <p>Custom certificate details. This parameter has a value only when CertType=custom.</p>
-         * @type {CertDetail || null}
-         */
-        this.CertDetail = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-        this.IsOpenSSL = 'IsOpenSSL' in params ? params.IsOpenSSL : null;
-        this.DownloadUrl = 'DownloadUrl' in params ? params.DownloadUrl : null;
-        this.CertType = 'CertType' in params ? params.CertType : null;
-
-        if (params.CertDetail) {
-            let obj = new CertDetail();
-            obj.deserialize(params.CertDetail)
-            this.CertDetail = obj;
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
@@ -26854,19 +27472,19 @@ class ModifyClusterParamRequest extends  AbstractModel {
         super();
 
         /**
-         * Cluster ID
+         * <p>Cluster ID.</p>
          * @type {string || null}
          */
         this.ClusterId = null;
 
         /**
-         * List of parameters to modify. Each element is a combination of ParamName, CurrentValue, and OldValue. ParamName is the parameter name, CurrentValue is the current value, and OldValue is the old value and is not validated.
+         * <p>List of parameters to modify. Each element is a combination of ParamName, CurrentValue, and OldValue. ParamName is the parameter name, CurrentValue is the current value, and OldValue is the previous value and is not verified.</p>
          * @type {Array.<ParamItem> || null}
          */
         this.ParamList = null;
 
         /**
-         * Execute during the maintenance period - yes, immediate execution - no
+         * <p>Whether to execute during the maintenance window. yes: execute during the maintenance window; no: execute immediately.</p>
          * @type {string || null}
          */
         this.IsInMaintainPeriod = null;
@@ -27214,19 +27832,19 @@ class DescribeSupportProxyVersionResponse extends  AbstractModel {
         super();
 
         /**
-         * Collection of supported database proxy versions
+         * <p>Supported database proxy versions</p>
          * @type {Array.<string> || null}
          */
         this.SupportProxyVersions = null;
 
         /**
-         * Current proxy version number
+         * <p>Current proxy version</p>
          * @type {string || null}
          */
         this.CurrentProxyVersion = null;
 
         /**
-         * Proxy version details
+         * <p>Proxy version details</p>
          * @type {Array.<ProxyVersionInfo> || null}
          */
         this.SupportProxyVersionDetail = null;
@@ -27749,6 +28367,12 @@ class CynosdbClusterDetail extends  AbstractModel {
          */
         this.StorageAutoExpand = null;
 
+        /**
+         * <p>Indicates whether the instance is in the second-level rollback link.</p>
+         * @type {boolean || null}
+         */
+        this.IsInInstantRollbackChain = null;
+
     }
 
     /**
@@ -27872,6 +28496,7 @@ class CynosdbClusterDetail extends  AbstractModel {
         this.RealZone = 'RealZone' in params ? params.RealZone : null;
         this.StorageOverUse = 'StorageOverUse' in params ? params.StorageOverUse : null;
         this.StorageAutoExpand = 'StorageAutoExpand' in params ? params.StorageAutoExpand : null;
+        this.IsInInstantRollbackChain = 'IsInInstantRollbackChain' in params ? params.IsInInstantRollbackChain : null;
 
     }
 }
@@ -27906,6 +28531,48 @@ class ActivateLibraDBInstanceResponse extends  AbstractModel {
             return;
         }
         this.FlowId = 'FlowId' in params ? params.FlowId : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * CreateProxyEndPoints response structure.
+ * @class
+ */
+class CreateProxyEndPointsResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Async flow ID.</p>
+         * @type {number || null}
+         */
+        this.FlowId = null;
+
+        /**
+         * <p>Async task ID.</p>
+         * @type {number || null}
+         */
+        this.TaskId = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.FlowId = 'FlowId' in params ? params.FlowId : null;
+        this.TaskId = 'TaskId' in params ? params.TaskId : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -28668,57 +29335,55 @@ class RollBackClusterRequest extends  AbstractModel {
         super();
 
         /**
-         * Cluster ID
+         * <p>Cluster ID.</p>
          * @type {string || null}
          */
         this.ClusterId = null;
 
         /**
-         * Rollback policy. timeRollback: rollback by time point. snapRollback: rollback by backup file.
+         * <p>Rollback policy. timeRollback: roll back by point in time; snapRollback: roll back by backup file.</p>
          * @type {string || null}
          */
         this.RollbackStrategy = null;
 
         /**
-         * Backup file ID.
-Required when the rollback policy is rollback by backup file.
+         * <p>Backup file ID.<br>Required when the rollback policy is snapRollback.</p>
          * @type {number || null}
          */
         this.RollbackId = null;
 
         /**
-         * Expected restore time.
-Required if the rollback policy is timeRollback for rollback by time point.
+         * <p>Expected rollback time.<br>Required when the rollback policy is timeRollback.</p>
          * @type {string || null}
          */
         this.ExpectTime = null;
 
         /**
-         * Expected threshold (abandoned)
+         * <p>Expected threshold (deprecated).</p>
          * @type {number || null}
          */
         this.ExpectTimeThresh = null;
 
         /**
-         * Database list for rollback
+         * <p>List of databases to roll back</p>
          * @type {Array.<RollbackDatabase> || null}
          */
         this.RollbackDatabases = null;
 
         /**
-         * List of rollback database tables
+         * <p>List of database tables to roll back</p>
          * @type {Array.<RollbackTable> || null}
          */
         this.RollbackTables = null;
 
         /**
-         * Point-in-Time Restore Mode. full: ordinary; db: quick; table: ultra-fast (ordinary is selected by default)
+         * <p>Rollback mode by point in time. full: normal; db: fast; table: ultra-fast. Default value: full.</p>
          * @type {string || null}
          */
         this.RollbackMode = null;
 
         /**
-         * Safe id
+         * <p>Vault id</p>
          * @type {string || null}
          */
         this.VaultId = null;
@@ -29726,6 +30391,12 @@ class ClusterInstanceDetail extends  AbstractModel {
         this.ServerlessStatus = null;
 
         /**
+         * <p>Serverless elastic configuration information of the instance.</p>
+         * @type {InstanceServerlessQuotaInfo || null}
+         */
+        this.ServerlessQuotaInfo = null;
+
+        /**
          * <p>AI optimizer status</p>
          * @type {AIOptimizerStatus || null}
          */
@@ -29975,6 +30646,12 @@ class ClusterInstanceDetail extends  AbstractModel {
         this.DbMode = 'DbMode' in params ? params.DbMode : null;
         this.NodeList = 'NodeList' in params ? params.NodeList : null;
         this.ServerlessStatus = 'ServerlessStatus' in params ? params.ServerlessStatus : null;
+
+        if (params.ServerlessQuotaInfo) {
+            let obj = new InstanceServerlessQuotaInfo();
+            obj.deserialize(params.ServerlessQuotaInfo)
+            this.ServerlessQuotaInfo = obj;
+        }
 
         if (params.AIOptimizerStatus) {
             let obj = new AIOptimizerStatus();
@@ -33021,13 +33698,13 @@ class IsolateClusterResponse extends  AbstractModel {
         super();
 
         /**
-         * Task flow ID (returned for postpaid or serverless resources; to sync task status if necessary, please use the DescribeFlow API)
+         * <p>Task flow ID (returned for postpaid or serverless resources. To synchronize the task status, use the DescribeFlow API).</p>
          * @type {number || null}
          */
         this.FlowId = null;
 
         /**
-         * Refund order number (returned for prepaid resources. If you need to synchronize the order status, please use the billing product's DescribeDealsByCond to synchronize the order status.)
+         * <p>Refund order number (returned for prepaid resources. To synchronize the order status, use the DescribeDealsByCond API of the billing service).</p>
          * @type {Array.<string> || null}
          */
         this.DealNames = null;
@@ -33879,10 +34556,16 @@ class ModifyClusterParamResponse extends  AbstractModel {
         super();
 
         /**
-         * Async request Id, used for querying results
+         * <p>Async request Id, used to query the result</p>
          * @type {string || null}
          */
         this.AsyncRequestId = null;
+
+        /**
+         * <p>Task ID</p>
+         * @type {number || null}
+         */
+        this.TaskId = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -33900,6 +34583,7 @@ class ModifyClusterParamResponse extends  AbstractModel {
             return;
         }
         this.AsyncRequestId = 'AsyncRequestId' in params ? params.AsyncRequestId : null;
+        this.TaskId = 'TaskId' in params ? params.TaskId : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -34251,7 +34935,13 @@ class ModifyInstanceParamResponse extends  AbstractModel {
         super();
 
         /**
-         * Task ID.
+         * <p>Task ID</p>
+         * @type {number || null}
+         */
+        this.TaskId = null;
+
+        /**
+         * <p>Async task flow ID</p>
          * @type {number || null}
          */
         this.FlowId = null;
@@ -34271,6 +34961,7 @@ class ModifyInstanceParamResponse extends  AbstractModel {
         if (!params) {
             return;
         }
+        this.TaskId = 'TaskId' in params ? params.TaskId : null;
         this.FlowId = 'FlowId' in params ? params.FlowId : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
@@ -35914,40 +36605,46 @@ class IsolateInstanceRequest extends  AbstractModel {
         super();
 
         /**
-         * Cluster ID
+         * <p>Cluster ID.</p>
          * @type {string || null}
          */
         this.ClusterId = null;
 
         /**
-         * Instance ID array, for example, ["cynosdbbmysql-ins-asd","cynosdbmysql-ins-zxc"]
+         * <p>Instance ID array, for example, [&quot;cynosdbbmysql-ins-asd&quot;,&quot;cynosdbmysql-ins-zxc&quot;]</p>
          * @type {Array.<string> || null}
          */
         this.InstanceIdList = null;
 
         /**
-         * This parameter has been deprecated.
+         * <p>This parameter is deprecated.</p>
          * @type {string || null}
          */
         this.DbType = null;
 
         /**
-         * Refund reason type of the instance
+         * <p>Reason type for instance return</p>
          * @type {Array.<number> || null}
          */
         this.IsolateReasonTypes = null;
 
         /**
-         * Supplementary reason for instance return
+         * <p>Additional information about the instance return reason</p>
          * @type {string || null}
          */
         this.IsolateReason = null;
 
         /**
-         * Retain backups
+         * <p>Retain backups</p>
          * @type {boolean || null}
          */
         this.SaveBackup = null;
+
+        /**
+         * <p>Immediately and permanently delete the read-only instance</p>
+         * @type {boolean || null}
+         */
+        this.ImmediateRecycleRo = null;
 
     }
 
@@ -35964,6 +36661,7 @@ class IsolateInstanceRequest extends  AbstractModel {
         this.IsolateReasonTypes = 'IsolateReasonTypes' in params ? params.IsolateReasonTypes : null;
         this.IsolateReason = 'IsolateReason' in params ? params.IsolateReason : null;
         this.SaveBackup = 'SaveBackup' in params ? params.SaveBackup : null;
+        this.ImmediateRecycleRo = 'ImmediateRecycleRo' in params ? params.ImmediateRecycleRo : null;
 
     }
 }
@@ -37957,7 +38655,7 @@ module.exports = {
     DescribeVaultBackupClusterInfoResponse: DescribeVaultBackupClusterInfoResponse,
     DescribeSlaveZonesResponse: DescribeSlaveZonesResponse,
     DescribeProxiesResponse: DescribeProxiesResponse,
-    DescribeClusterDetailDatabasesRequest: DescribeClusterDetailDatabasesRequest,
+    DescribeInstanceServerlessQuotaRequest: DescribeInstanceServerlessQuotaRequest,
     DescribeLibraDBClustersResponse: DescribeLibraDBClustersResponse,
     InquirePriceMultiSpecRequest: InquirePriceMultiSpecRequest,
     RollbackRoGroupInfo: RollbackRoGroupInfo,
@@ -37987,6 +38685,7 @@ module.exports = {
     OpenAIOptimizerRequest: OpenAIOptimizerRequest,
     BackupFileInfo: BackupFileInfo,
     UpgradeProxyRequest: UpgradeProxyRequest,
+    DescribeClusterDetailDatabasesRequest: DescribeClusterDetailDatabasesRequest,
     DescribeBinlogDownloadUrlResponse: DescribeBinlogDownloadUrlResponse,
     DescribeLibraDBInstanceSpecsResponse: DescribeLibraDBInstanceSpecsResponse,
     SparseBackupConfig: SparseBackupConfig,
@@ -38038,7 +38737,7 @@ module.exports = {
     DescribeChangedParamsAfterUpgradeResponse: DescribeChangedParamsAfterUpgradeResponse,
     ModifyServerlessStrategyResponse: ModifyServerlessStrategyResponse,
     ProxyGroupRwInfo: ProxyGroupRwInfo,
-    DescribeProxyNodesRequest: DescribeProxyNodesRequest,
+    ClusterServerlessQuotaConfig: ClusterServerlessQuotaConfig,
     DescribeAuditLogsRequest: DescribeAuditLogsRequest,
     InquirePriceCreateResponse: InquirePriceCreateResponse,
     DescribeClusterReadOnlyRequest: DescribeClusterReadOnlyRequest,
@@ -38080,7 +38779,7 @@ module.exports = {
     DescribeServerlessInstanceSpecsResponse: DescribeServerlessInstanceSpecsResponse,
     ManualBackupData: ManualBackupData,
     DescribeBinlogsRequest: DescribeBinlogsRequest,
-    InquirePriceModifyResponse: InquirePriceModifyResponse,
+    DescribeSSLStatusResponse: DescribeSSLStatusResponse,
     InstanceAuditLogFilter: InstanceAuditLogFilter,
     ModifyLibraDBClusterReplicationObjectResponse: ModifyLibraDBClusterReplicationObjectResponse,
     UpgradeProxyVersionRequest: UpgradeProxyVersionRequest,
@@ -38108,8 +38807,10 @@ module.exports = {
     DescribeProxySpecsResponse: DescribeProxySpecsResponse,
     BindClusterResourcePackagesRequest: BindClusterResourcePackagesRequest,
     IsolateInstanceResponse: IsolateInstanceResponse,
+    ProxyEndPointItem: ProxyEndPointItem,
     CopyClusterPasswordComplexityResponse: CopyClusterPasswordComplexityResponse,
     DescribeClusterTransparentEncryptInfoRequest: DescribeClusterTransparentEncryptInfoRequest,
+    ServerlessQuotaConfig: ServerlessQuotaConfig,
     DeleteVaultsResponse: DeleteVaultsResponse,
     MigrateOpt: MigrateOpt,
     GoodsSpec: GoodsSpec,
@@ -38214,11 +38915,13 @@ module.exports = {
     AutoMapRule: AutoMapRule,
     SwitchProxyVpcRequest: SwitchProxyVpcRequest,
     RestartInstanceResponse: RestartInstanceResponse,
+    DescribeInstanceServerlessQuotaResponse: DescribeInstanceServerlessQuotaResponse,
     DescribeBinlogSaveDaysRequest: DescribeBinlogSaveDaysRequest,
     DescribeClusterTransparentEncryptInfoResponse: DescribeClusterTransparentEncryptInfoResponse,
     ActivateInstanceResponse: ActivateInstanceResponse,
     IsolateClusterRequest: IsolateClusterRequest,
     AddInstancesRequest: AddInstancesRequest,
+    InstanceServerlessQuotaInfo: InstanceServerlessQuotaInfo,
     ModifyVaultResponse: ModifyVaultResponse,
     CynosdbInstanceDetail: CynosdbInstanceDetail,
     DescribeBackupDownloadRestrictionRequest: DescribeBackupDownloadRestrictionRequest,
@@ -38227,6 +38930,7 @@ module.exports = {
     DescribeInstanceErrorLogsRequest: DescribeInstanceErrorLogsRequest,
     DescribeInstanceDetailRequest: DescribeInstanceDetailRequest,
     Package: Package,
+    InquirePriceModifyResponse: InquirePriceModifyResponse,
     DeleteAccountsRequest: DeleteAccountsRequest,
     OpenClusterTransparentEncryptRequest: OpenClusterTransparentEncryptRequest,
     ReloadBalanceProxyNodeRequest: ReloadBalanceProxyNodeRequest,
@@ -38268,6 +38972,7 @@ module.exports = {
     DescribeClusterPasswordComplexityRequest: DescribeClusterPasswordComplexityRequest,
     QueryFilter: QueryFilter,
     CreateAccountsResponse: CreateAccountsResponse,
+    CreateProxyEndPointsRequest: CreateProxyEndPointsRequest,
     ModifyClusterGlobalEncryptionResponse: ModifyClusterGlobalEncryptionResponse,
     CheckTransferClusterZoneRequest: CheckTransferClusterZoneRequest,
     CloseWanResponse: CloseWanResponse,
@@ -38301,12 +39006,14 @@ module.exports = {
     CreateAccountsRequest: CreateAccountsRequest,
     DeleteAuditRuleTemplatesRequest: DeleteAuditRuleTemplatesRequest,
     ExportInstanceSlowQueriesResponse: ExportInstanceSlowQueriesResponse,
+    SetInstanceServerlessQuotaRequest: SetInstanceServerlessQuotaRequest,
     SwitchClusterZoneRequest: SwitchClusterZoneRequest,
     DescribeLibraDBClusterAutoMapRuleResponse: DescribeLibraDBClusterAutoMapRuleResponse,
     Ability: Ability,
     GdnTaskInfo: GdnTaskInfo,
     InquirePriceModifyRequest: InquirePriceModifyRequest,
     BizTaskInfo: BizTaskInfo,
+    SetInstanceServerlessQuotaResponse: SetInstanceServerlessQuotaResponse,
     RemoveClusterSlaveZoneResponse: RemoveClusterSlaveZoneResponse,
     RenewClustersRequest: RenewClustersRequest,
     OpenClusterReadOnlyInstanceGroupAccessResponse: OpenClusterReadOnlyInstanceGroupAccessResponse,
@@ -38357,13 +39064,13 @@ module.exports = {
     CreateAuditRuleTemplateRequest: CreateAuditRuleTemplateRequest,
     ModifyClusterLevelResponse: ModifyClusterLevelResponse,
     PauseServerlessRequest: PauseServerlessRequest,
+    DescribeProxyNodesRequest: DescribeProxyNodesRequest,
     DescribeBinlogListByVaultResponse: DescribeBinlogListByVaultResponse,
     CynosdbCluster: CynosdbCluster,
     DataSourceItem: DataSourceItem,
     OfflineClusterResponse: OfflineClusterResponse,
     ClusterTaskId: ClusterTaskId,
     DeleteLibraDBClusterAccountsResponse: DeleteLibraDBClusterAccountsResponse,
-    DescribeSSLStatusResponse: DescribeSSLStatusResponse,
     ModifyClusterGlobalEncryptionRequest: ModifyClusterGlobalEncryptionRequest,
     ModifyAccountHostRequest: ModifyAccountHostRequest,
     DescribeFlowRequest: DescribeFlowRequest,
@@ -38390,6 +39097,7 @@ module.exports = {
     DeleteClusterDatabaseResponse: DeleteClusterDatabaseResponse,
     CynosdbClusterDetail: CynosdbClusterDetail,
     ActivateLibraDBInstanceResponse: ActivateLibraDBInstanceResponse,
+    CreateProxyEndPointsResponse: CreateProxyEndPointsResponse,
     RestartInstanceRequest: RestartInstanceRequest,
     PackageDetail: PackageDetail,
     BackupLimitVpcItem: BackupLimitVpcItem,

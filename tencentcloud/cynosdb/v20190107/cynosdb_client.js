@@ -46,7 +46,7 @@ const DescribeAuditInstanceListResponse = models.DescribeAuditInstanceListRespon
 const DescribeVaultBackupClusterInfoResponse = models.DescribeVaultBackupClusterInfoResponse;
 const DescribeSlaveZonesResponse = models.DescribeSlaveZonesResponse;
 const DescribeProxiesResponse = models.DescribeProxiesResponse;
-const DescribeClusterDetailDatabasesRequest = models.DescribeClusterDetailDatabasesRequest;
+const DescribeInstanceServerlessQuotaRequest = models.DescribeInstanceServerlessQuotaRequest;
 const DescribeLibraDBClustersResponse = models.DescribeLibraDBClustersResponse;
 const InquirePriceMultiSpecRequest = models.InquirePriceMultiSpecRequest;
 const RollbackRoGroupInfo = models.RollbackRoGroupInfo;
@@ -76,6 +76,7 @@ const OpenWanResponse = models.OpenWanResponse;
 const OpenAIOptimizerRequest = models.OpenAIOptimizerRequest;
 const BackupFileInfo = models.BackupFileInfo;
 const UpgradeProxyRequest = models.UpgradeProxyRequest;
+const DescribeClusterDetailDatabasesRequest = models.DescribeClusterDetailDatabasesRequest;
 const DescribeBinlogDownloadUrlResponse = models.DescribeBinlogDownloadUrlResponse;
 const DescribeLibraDBInstanceSpecsResponse = models.DescribeLibraDBInstanceSpecsResponse;
 const SparseBackupConfig = models.SparseBackupConfig;
@@ -127,7 +128,7 @@ const SnapshotBackupConfig = models.SnapshotBackupConfig;
 const DescribeChangedParamsAfterUpgradeResponse = models.DescribeChangedParamsAfterUpgradeResponse;
 const ModifyServerlessStrategyResponse = models.ModifyServerlessStrategyResponse;
 const ProxyGroupRwInfo = models.ProxyGroupRwInfo;
-const DescribeProxyNodesRequest = models.DescribeProxyNodesRequest;
+const ClusterServerlessQuotaConfig = models.ClusterServerlessQuotaConfig;
 const DescribeAuditLogsRequest = models.DescribeAuditLogsRequest;
 const InquirePriceCreateResponse = models.InquirePriceCreateResponse;
 const DescribeClusterReadOnlyRequest = models.DescribeClusterReadOnlyRequest;
@@ -169,7 +170,7 @@ const CreateCLSDeliveryResponse = models.CreateCLSDeliveryResponse;
 const DescribeServerlessInstanceSpecsResponse = models.DescribeServerlessInstanceSpecsResponse;
 const ManualBackupData = models.ManualBackupData;
 const DescribeBinlogsRequest = models.DescribeBinlogsRequest;
-const InquirePriceModifyResponse = models.InquirePriceModifyResponse;
+const DescribeSSLStatusResponse = models.DescribeSSLStatusResponse;
 const InstanceAuditLogFilter = models.InstanceAuditLogFilter;
 const ModifyLibraDBClusterReplicationObjectResponse = models.ModifyLibraDBClusterReplicationObjectResponse;
 const UpgradeProxyVersionRequest = models.UpgradeProxyVersionRequest;
@@ -197,8 +198,10 @@ const AddClusterSlaveZoneResponse = models.AddClusterSlaveZoneResponse;
 const DescribeProxySpecsResponse = models.DescribeProxySpecsResponse;
 const BindClusterResourcePackagesRequest = models.BindClusterResourcePackagesRequest;
 const IsolateInstanceResponse = models.IsolateInstanceResponse;
+const ProxyEndPointItem = models.ProxyEndPointItem;
 const CopyClusterPasswordComplexityResponse = models.CopyClusterPasswordComplexityResponse;
 const DescribeClusterTransparentEncryptInfoRequest = models.DescribeClusterTransparentEncryptInfoRequest;
+const ServerlessQuotaConfig = models.ServerlessQuotaConfig;
 const DeleteVaultsResponse = models.DeleteVaultsResponse;
 const MigrateOpt = models.MigrateOpt;
 const GoodsSpec = models.GoodsSpec;
@@ -303,11 +306,13 @@ const DeleteBackupVaultRequest = models.DeleteBackupVaultRequest;
 const AutoMapRule = models.AutoMapRule;
 const SwitchProxyVpcRequest = models.SwitchProxyVpcRequest;
 const RestartInstanceResponse = models.RestartInstanceResponse;
+const DescribeInstanceServerlessQuotaResponse = models.DescribeInstanceServerlessQuotaResponse;
 const DescribeBinlogSaveDaysRequest = models.DescribeBinlogSaveDaysRequest;
 const DescribeClusterTransparentEncryptInfoResponse = models.DescribeClusterTransparentEncryptInfoResponse;
 const ActivateInstanceResponse = models.ActivateInstanceResponse;
 const IsolateClusterRequest = models.IsolateClusterRequest;
 const AddInstancesRequest = models.AddInstancesRequest;
+const InstanceServerlessQuotaInfo = models.InstanceServerlessQuotaInfo;
 const ModifyVaultResponse = models.ModifyVaultResponse;
 const CynosdbInstanceDetail = models.CynosdbInstanceDetail;
 const DescribeBackupDownloadRestrictionRequest = models.DescribeBackupDownloadRestrictionRequest;
@@ -316,6 +321,7 @@ const ResourcePackage = models.ResourcePackage;
 const DescribeInstanceErrorLogsRequest = models.DescribeInstanceErrorLogsRequest;
 const DescribeInstanceDetailRequest = models.DescribeInstanceDetailRequest;
 const Package = models.Package;
+const InquirePriceModifyResponse = models.InquirePriceModifyResponse;
 const DeleteAccountsRequest = models.DeleteAccountsRequest;
 const OpenClusterTransparentEncryptRequest = models.OpenClusterTransparentEncryptRequest;
 const ReloadBalanceProxyNodeRequest = models.ReloadBalanceProxyNodeRequest;
@@ -357,6 +363,7 @@ const ProxyConnectionPoolInfo = models.ProxyConnectionPoolInfo;
 const DescribeClusterPasswordComplexityRequest = models.DescribeClusterPasswordComplexityRequest;
 const QueryFilter = models.QueryFilter;
 const CreateAccountsResponse = models.CreateAccountsResponse;
+const CreateProxyEndPointsRequest = models.CreateProxyEndPointsRequest;
 const ModifyClusterGlobalEncryptionResponse = models.ModifyClusterGlobalEncryptionResponse;
 const CheckTransferClusterZoneRequest = models.CheckTransferClusterZoneRequest;
 const CloseWanResponse = models.CloseWanResponse;
@@ -390,12 +397,14 @@ const DescribeResourcesByDealNameResponse = models.DescribeResourcesByDealNameRe
 const CreateAccountsRequest = models.CreateAccountsRequest;
 const DeleteAuditRuleTemplatesRequest = models.DeleteAuditRuleTemplatesRequest;
 const ExportInstanceSlowQueriesResponse = models.ExportInstanceSlowQueriesResponse;
+const SetInstanceServerlessQuotaRequest = models.SetInstanceServerlessQuotaRequest;
 const SwitchClusterZoneRequest = models.SwitchClusterZoneRequest;
 const DescribeLibraDBClusterAutoMapRuleResponse = models.DescribeLibraDBClusterAutoMapRuleResponse;
 const Ability = models.Ability;
 const GdnTaskInfo = models.GdnTaskInfo;
 const InquirePriceModifyRequest = models.InquirePriceModifyRequest;
 const BizTaskInfo = models.BizTaskInfo;
+const SetInstanceServerlessQuotaResponse = models.SetInstanceServerlessQuotaResponse;
 const RemoveClusterSlaveZoneResponse = models.RemoveClusterSlaveZoneResponse;
 const RenewClustersRequest = models.RenewClustersRequest;
 const OpenClusterReadOnlyInstanceGroupAccessResponse = models.OpenClusterReadOnlyInstanceGroupAccessResponse;
@@ -446,13 +455,13 @@ const IsolateLibraDBClusterRequest = models.IsolateLibraDBClusterRequest;
 const CreateAuditRuleTemplateRequest = models.CreateAuditRuleTemplateRequest;
 const ModifyClusterLevelResponse = models.ModifyClusterLevelResponse;
 const PauseServerlessRequest = models.PauseServerlessRequest;
+const DescribeProxyNodesRequest = models.DescribeProxyNodesRequest;
 const DescribeBinlogListByVaultResponse = models.DescribeBinlogListByVaultResponse;
 const CynosdbCluster = models.CynosdbCluster;
 const DataSourceItem = models.DataSourceItem;
 const OfflineClusterResponse = models.OfflineClusterResponse;
 const ClusterTaskId = models.ClusterTaskId;
 const DeleteLibraDBClusterAccountsResponse = models.DeleteLibraDBClusterAccountsResponse;
-const DescribeSSLStatusResponse = models.DescribeSSLStatusResponse;
 const ModifyClusterGlobalEncryptionRequest = models.ModifyClusterGlobalEncryptionRequest;
 const ModifyAccountHostRequest = models.ModifyAccountHostRequest;
 const DescribeFlowRequest = models.DescribeFlowRequest;
@@ -479,6 +488,7 @@ const ZoneStockInfo4Libra = models.ZoneStockInfo4Libra;
 const DeleteClusterDatabaseResponse = models.DeleteClusterDatabaseResponse;
 const CynosdbClusterDetail = models.CynosdbClusterDetail;
 const ActivateLibraDBInstanceResponse = models.ActivateLibraDBInstanceResponse;
+const CreateProxyEndPointsResponse = models.CreateProxyEndPointsResponse;
 const RestartInstanceRequest = models.RestartInstanceRequest;
 const PackageDetail = models.PackageDetail;
 const BackupLimitVpcItem = models.BackupLimitVpcItem;
@@ -998,14 +1008,14 @@ class CynosdbClient extends AbstractClient {
     }
 
     /**
-     * This API is used to replace the vpc of a database proxy.
-     * @param {SwitchProxyVpcRequest} req
-     * @param {function(string, SwitchProxyVpcResponse):void} cb
+     * This API is used to convert a standard cluster into a Serverless cluster.
+     * @param {SetInstanceServerlessQuotaRequest} req
+     * @param {function(string, SetInstanceServerlessQuotaResponse):void} cb
      * @public
      */
-    SwitchProxyVpc(req, cb) {
-        let resp = new SwitchProxyVpcResponse();
-        this.request("SwitchProxyVpc", req, resp, cb);
+    SetInstanceServerlessQuota(req, cb) {
+        let resp = new SetInstanceServerlessQuotaResponse();
+        this.request("SetInstanceServerlessQuota", req, resp, cb);
     }
 
     /**
@@ -2120,6 +2130,17 @@ class CynosdbClient extends AbstractClient {
     }
 
     /**
+     * This API is used to replace the vpc of a database proxy.
+     * @param {SwitchProxyVpcRequest} req
+     * @param {function(string, SwitchProxyVpcResponse):void} cb
+     * @public
+     */
+    SwitchProxyVpc(req, cb) {
+        let resp = new SwitchProxyVpcResponse();
+        this.request("SwitchProxyVpc", req, resp, cb);
+    }
+
+    /**
      * Modify cluster
      * @param {ModifyClusterLevelRequest} req
      * @param {function(string, ModifyClusterLevelResponse):void} cb
@@ -2593,14 +2614,14 @@ class CynosdbClient extends AbstractClient {
     }
 
     /**
-     * Toggle global encryption
-     * @param {ModifyClusterGlobalEncryptionRequest} req
-     * @param {function(string, ModifyClusterGlobalEncryptionResponse):void} cb
+     * This API is used to query the serverless elastic configuration of a cluster.
+     * @param {DescribeInstanceServerlessQuotaRequest} req
+     * @param {function(string, DescribeInstanceServerlessQuotaResponse):void} cb
      * @public
      */
-    ModifyClusterGlobalEncryption(req, cb) {
-        let resp = new ModifyClusterGlobalEncryptionResponse();
-        this.request("ModifyClusterGlobalEncryption", req, resp, cb);
+    DescribeInstanceServerlessQuota(req, cb) {
+        let resp = new DescribeInstanceServerlessQuotaResponse();
+        this.request("DescribeInstanceServerlessQuota", req, resp, cb);
     }
 
     /**
@@ -2868,6 +2889,17 @@ class CynosdbClient extends AbstractClient {
     }
 
     /**
+     * This API is used to create database proxy connection points in batches.
+     * @param {CreateProxyEndPointsRequest} req
+     * @param {function(string, CreateProxyEndPointsResponse):void} cb
+     * @public
+     */
+    CreateProxyEndPoints(req, cb) {
+        let resp = new CreateProxyEndPointsResponse();
+        this.request("CreateProxyEndPoints", req, resp, cb);
+    }
+
+    /**
      * This API is used to refund a resource package.
      * @param {RefundResourcePackageRequest} req
      * @param {function(string, RefundResourcePackageResponse):void} cb
@@ -3041,6 +3073,17 @@ class CynosdbClient extends AbstractClient {
     OpenReadOnlyInstanceExclusiveAccess(req, cb) {
         let resp = new OpenReadOnlyInstanceExclusiveAccessResponse();
         this.request("OpenReadOnlyInstanceExclusiveAccess", req, resp, cb);
+    }
+
+    /**
+     * Toggle global encryption
+     * @param {ModifyClusterGlobalEncryptionRequest} req
+     * @param {function(string, ModifyClusterGlobalEncryptionResponse):void} cb
+     * @public
+     */
+    ModifyClusterGlobalEncryption(req, cb) {
+        let resp = new ModifyClusterGlobalEncryptionResponse();
+        this.request("ModifyClusterGlobalEncryption", req, resp, cb);
     }
 
     /**

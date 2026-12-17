@@ -27,6 +27,7 @@ const DescribeProjectDatabasesRequest = models.DescribeProjectDatabasesRequest;
 const BindDatabaseResponse = models.BindDatabaseResponse;
 const CustomDomainInput = models.CustomDomainInput;
 const DescribeZoneL7AnalysisDataResponse = models.DescribeZoneL7AnalysisDataResponse;
+const BindKVNamespaceToProjectRequest = models.BindKVNamespaceToProjectRequest;
 const DescribeTimingFunctionAnalysisDataResponse = models.DescribeTimingFunctionAnalysisDataResponse;
 const DescribeAgentMetricsByZoneRequest = models.DescribeAgentMetricsByZoneRequest;
 const DescribeProjectDatabasesResponse = models.DescribeProjectDatabasesResponse;
@@ -35,39 +36,47 @@ const RevertDeploymentRequest = models.RevertDeploymentRequest;
 const AgentMetricChart = models.AgentMetricChart;
 const UnbindDatabaseRequest = models.UnbindDatabaseRequest;
 const DescribeCosTempTokenResponse = models.DescribeCosTempTokenResponse;
+const DescribeKVRecordResponse = models.DescribeKVRecordResponse;
 const CreateEventSubscriptionsResponse = models.CreateEventSubscriptionsResponse;
 const Project = models.Project;
 const DescribeEventSubscriptionsRequest = models.DescribeEventSubscriptionsRequest;
+const DescribeKVNamespacesResponse = models.DescribeKVNamespacesResponse;
 const DescribeTimingFunctionRequestCountDataResponse = models.DescribeTimingFunctionRequestCountDataResponse;
 const DnsVerification = models.DnsVerification;
+const PutKVRecordRequest = models.PutKVRecordRequest;
 const EventSubscription = models.EventSubscription;
 const DeleteTokensRequest = models.DeleteTokensRequest;
 const CreateEnvironmentResponse = models.CreateEnvironmentResponse;
 const CreateZoneCustomDomainRequest = models.CreateZoneCustomDomainRequest;
-const CreateDatabaseRequest = models.CreateDatabaseRequest;
+const DeleteKVNamespaceResponse = models.DeleteKVNamespaceResponse;
 const DescribeEnvironmentsRequest = models.DescribeEnvironmentsRequest;
 const AgentOverviewItem = models.AgentOverviewItem;
+const DescribeKVKeysRequest = models.DescribeKVKeysRequest;
 const DescribeCosTempTokenRequest = models.DescribeCosTempTokenRequest;
 const CreateProjectRequest = models.CreateProjectRequest;
 const TenantTokenData = models.TenantTokenData;
-const CreateDatabaseResponse = models.CreateDatabaseResponse;
+const DescribeDeploymentLogResponse = models.DescribeDeploymentLogResponse;
 const ProjectDeployment = models.ProjectDeployment;
 const CosCredentials = models.CosCredentials;
 const CloudFunctionMetricsSeries = models.CloudFunctionMetricsSeries;
 const CustomDomainItem = models.CustomDomainItem;
 const DescribeDatabaseBindingsRequest = models.DescribeDatabaseBindingsRequest;
 const CloudFunctionProjectRequestCountScope = models.CloudFunctionProjectRequestCountScope;
+const DescribeKVBindingsResponse = models.DescribeKVBindingsResponse;
 const L7AnalysisDataItem = models.L7AnalysisDataItem;
 const AgentMetricPoint = models.AgentMetricPoint;
 const DeleteEventSubscriptionsResponse = models.DeleteEventSubscriptionsResponse;
+const CreateKVNamespaceResponse = models.CreateKVNamespaceResponse;
 const DescribeDatabaseQuotaRequest = models.DescribeDatabaseQuotaRequest;
 const CloudFunctionStatusCodePoint = models.CloudFunctionStatusCodePoint;
 const DeleteProjectEnvsRequest = models.DeleteProjectEnvsRequest;
 const DeleteProjectEnvsResponse = models.DeleteProjectEnvsResponse;
 const DescribeDatabaseQuotaResponse = models.DescribeDatabaseQuotaResponse;
+const UnbindKVNamespaceFromProjectRequest = models.UnbindKVNamespaceFromProjectRequest;
 const CreateTenantTokenRequest = models.CreateTenantTokenRequest;
 const DescribeProjectEnvsResponse = models.DescribeProjectEnvsResponse;
 const DeleteDatabaseResponse = models.DeleteDatabaseResponse;
+const KVBindingItem = models.KVBindingItem;
 const DescribeCloudFunctionProjectRequestCountRequest = models.DescribeCloudFunctionProjectRequestCountRequest;
 const SwitchConfig = models.SwitchConfig;
 const ModifyDatabaseBindingRequest = models.ModifyDatabaseBindingRequest;
@@ -79,6 +88,7 @@ const CloudFunctionMetricsScope = models.CloudFunctionMetricsScope;
 const FileVerification = models.FileVerification;
 const CreateProjectResponse = models.CreateProjectResponse;
 const TimingDetail = models.TimingDetail;
+const CreateKVNamespaceRequest = models.CreateKVNamespaceRequest;
 const DeleteProjectResponse = models.DeleteProjectResponse;
 const DescribeCloudFunctionMetricsRequest = models.DescribeCloudFunctionMetricsRequest;
 const DatabaseTable = models.DatabaseTable;
@@ -99,10 +109,12 @@ const DeleteEnvironmentResponse = models.DeleteEnvironmentResponse;
 const DescribeDatabaseObjectsResponse = models.DescribeDatabaseObjectsResponse;
 const CloudFunctionMaxAvgPoint = models.CloudFunctionMaxAvgPoint;
 const BlockProjectRequest = models.BlockProjectRequest;
+const DescribeKVBindingsRequest = models.DescribeKVBindingsRequest;
 const DatabaseBinding = models.DatabaseBinding;
 const CancelDeploymentRequest = models.CancelDeploymentRequest;
 const CloudFunctionPathTopItem = models.CloudFunctionPathTopItem;
 const ModifyProjectEnvsRequest = models.ModifyProjectEnvsRequest;
+const DeleteKVRecordRequest = models.DeleteKVRecordRequest;
 const DescribeEnvironmentsResponse = models.DescribeEnvironmentsResponse;
 const NsVerification = models.NsVerification;
 const DescribeBlobStatsResponse = models.DescribeBlobStatsResponse;
@@ -113,6 +125,7 @@ const CreateDeploymentRequest = models.CreateDeploymentRequest;
 const DeleteDatabaseRequest = models.DeleteDatabaseRequest;
 const DeleteEnvironmentRequest = models.DeleteEnvironmentRequest;
 const EnvironmentEnvVar = models.EnvironmentEnvVar;
+const UnbindKVNamespaceFromProjectResponse = models.UnbindKVNamespaceFromProjectResponse;
 const CreateZoneCustomDomainResponse = models.CreateZoneCustomDomainResponse;
 const ModifyZoneCustomDomainEnvRequest = models.ModifyZoneCustomDomainEnvRequest;
 const DescribeTimingL7StatusCategoryDataResponse = models.DescribeTimingL7StatusCategoryDataResponse;
@@ -121,6 +134,8 @@ const ExecuteDatabaseStatementResponse = models.ExecuteDatabaseStatementResponse
 const CloudFunctionErrorRatePoint = models.CloudFunctionErrorRatePoint;
 const CancelDeploymentResponse = models.CancelDeploymentResponse;
 const DeleteEventSubscriptionsRequest = models.DeleteEventSubscriptionsRequest;
+const PutKVRecordResponse = models.PutKVRecordResponse;
+const DescribeKVRecordRequest = models.DescribeKVRecordRequest;
 const DescribeDatabasesResponse = models.DescribeDatabasesResponse;
 const RotateDatabaseCredentialRequest = models.RotateDatabaseCredentialRequest;
 const ForceRedirectConfig = models.ForceRedirectConfig;
@@ -128,6 +143,7 @@ const ModifyProjectEnvsResponse = models.ModifyProjectEnvsResponse;
 const ProjectEnvVar = models.ProjectEnvVar;
 const DescribeDatabaseBindingsResponse = models.DescribeDatabaseBindingsResponse;
 const ProjectFilter = models.ProjectFilter;
+const DeleteKVNamespaceRequest = models.DeleteKVNamespaceRequest;
 const BindDatabaseRequest = models.BindDatabaseRequest;
 const OwnershipVerification = models.OwnershipVerification;
 const CloudFunctionMetricsData = models.CloudFunctionMetricsData;
@@ -135,20 +151,25 @@ const ExecuteDatabaseStatementRequest = models.ExecuteDatabaseStatementRequest;
 const DescribeZoneL7AnalysisDataRequest = models.DescribeZoneL7AnalysisDataRequest;
 const Regions = models.Regions;
 const DescribeProjectsRequest = models.DescribeProjectsRequest;
+const DescribeKVNamespacesRequest = models.DescribeKVNamespacesRequest;
+const CreateDatabaseRequest = models.CreateDatabaseRequest;
 const GroupedTypeValueItem = models.GroupedTypeValueItem;
+const BindKVNamespaceToProjectResponse = models.BindKVNamespaceToProjectResponse;
 const DescribeProjectsResponse = models.DescribeProjectsResponse;
-const CreateEventSubscriptionsRequest = models.CreateEventSubscriptionsRequest;
+const DeleteTokensResponse = models.DeleteTokensResponse;
 const Database = models.Database;
 const ModifyProjectResponse = models.ModifyProjectResponse;
 const Deployment = models.Deployment;
 const AnalysisFilter = models.AnalysisFilter;
 const HstsConfig = models.HstsConfig;
+const KVNamespaceItem = models.KVNamespaceItem;
 const DescribeDeploymentLogRequest = models.DescribeDeploymentLogRequest;
-const DescribeDeploymentLogResponse = models.DescribeDeploymentLogResponse;
+const CreateDatabaseResponse = models.CreateDatabaseResponse;
 const BlobStoragePoint = models.BlobStoragePoint;
 const DescribeZoneCustomDomainsResponse = models.DescribeZoneCustomDomainsResponse;
 const ModifyProjectRequest = models.ModifyProjectRequest;
 const ModifyZoneCustomDomainEnvResponse = models.ModifyZoneCustomDomainEnvResponse;
+const DescribeKVKeysResponse = models.DescribeKVKeysResponse;
 const DatabaseFilter = models.DatabaseFilter;
 const DescribeBlobStatsRequest = models.DescribeBlobStatsRequest;
 const CloudFunctionProjectRequestCountData = models.CloudFunctionProjectRequestCountData;
@@ -167,7 +188,8 @@ const UnbindDatabaseResponse = models.UnbindDatabaseResponse;
 const DescribeCloudFunctionProjectRequestCountResponse = models.DescribeCloudFunctionProjectRequestCountResponse;
 const EnvVar = models.EnvVar;
 const DeploymentFilter = models.DeploymentFilter;
-const DeleteTokensResponse = models.DeleteTokensResponse;
+const CreateEventSubscriptionsRequest = models.CreateEventSubscriptionsRequest;
+const DeleteKVRecordResponse = models.DeleteKVRecordResponse;
 
 
 /**
@@ -189,6 +211,17 @@ class MakersClient extends AbstractClient {
     CreateZoneCustomDomain(req, cb) {
         let resp = new CreateZoneCustomDomainResponse();
         this.request("CreateZoneCustomDomain", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete a new KV namespace that is not bound to any project in the specified site. If the namespace is still bound to any project, `ResourceInUse.KVNamespaceBound` is returned, and all bindings must be removed first. The `Force` parameter is not supported, and cascading unbinding is not performed. If the namespace does not exist, an error is returned instead of treating the deletion as successful. No business fields are returned upon success.
+     * @param {DeleteKVNamespaceRequest} req
+     * @param {function(string, DeleteKVNamespaceResponse):void} cb
+     * @public
+     */
+    DeleteKVNamespace(req, cb) {
+        let resp = new DeleteKVNamespaceResponse();
+        this.request("DeleteKVNamespace", req, resp, cb);
     }
 
     /**
@@ -214,14 +247,14 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to deliver the pk_, sk_, and address of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
-     * @param {RevealDatabaseCredentialRequest} req
-     * @param {function(string, RevealDatabaseCredentialResponse):void} cb
+     * This API is used to query the three time series curves of total requests, successful executions, and abnormal executions of edge functions under a site or project.
+     * @param {DescribeTimingFunctionRequestCountDataRequest} req
+     * @param {function(string, DescribeTimingFunctionRequestCountDataResponse):void} cb
      * @public
      */
-    RevealDatabaseCredential(req, cb) {
-        let resp = new RevealDatabaseCredentialResponse();
-        this.request("RevealDatabaseCredential", req, resp, cb);
+    DescribeTimingFunctionRequestCountData(req, cb) {
+        let resp = new DescribeTimingFunctionRequestCountDataResponse();
+        this.request("DescribeTimingFunctionRequestCountData", req, resp, cb);
     }
 
     /**
@@ -244,6 +277,28 @@ class MakersClient extends AbstractClient {
     DescribeEventSubscriptions(req, cb) {
         let resp = new DescribeEventSubscriptionsResponse();
         this.request("DescribeEventSubscriptions", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the new KV project bindings of the current account in the specified site. If all filter conditions are omitted, all new KV bindings in the site are listed. If both `NamespaceId` and `ProjectId` are specified, the intersection is returned. When querying by `ProjectId`, project validation may return `ResourceNotFound`.
+     * @param {DescribeKVBindingsRequest} req
+     * @param {function(string, DescribeKVBindingsResponse):void} cb
+     * @public
+     */
+    DescribeKVBindings(req, cb) {
+        let resp = new DescribeKVBindingsResponse();
+        this.request("DescribeKVBindings", req, resp, cb);
+    }
+
+    /**
+     * This API is used to list key names by page in a specified namespace, with optional prefix filtering. Values are not returned. Stop paging when `NextCursor` is an empty string.
+     * @param {DescribeKVKeysRequest} req
+     * @param {function(string, DescribeKVKeysResponse):void} cb
+     * @public
+     */
+    DescribeKVKeys(req, cb) {
+        let resp = new DescribeKVKeysResponse();
+        this.request("DescribeKVKeys", req, resp, cb);
     }
 
     /**
@@ -313,6 +368,17 @@ class MakersClient extends AbstractClient {
     }
 
     /**
+     * This API is used to delete a single record by its full key name. No business fields are returned upon success. If the key is confirmed to not exist, the deletion is also considered successful. If the namespace does not exist, you do not have the required permissions, or a service error occurs, the deletion is not considered successful.
+     * @param {DeleteKVRecordRequest} req
+     * @param {function(string, DeleteKVRecordResponse):void} cb
+     * @public
+     */
+    DeleteKVRecord(req, cb) {
+        let resp = new DeleteKVRecordResponse();
+        this.request("DeleteKVRecord", req, resp, cb);
+    }
+
+    /**
      * Query project environment variables. If Env is not specified, return all application scopes.
      * @param {DescribeProjectEnvsRequest} req
      * @param {function(string, DescribeProjectEnvsResponse):void} cb
@@ -357,6 +423,17 @@ class MakersClient extends AbstractClient {
     }
 
     /**
+     * This API is used to create a new KV namespace in an explicitly specified site and return its NamespaceId. NamespaceId cannot be passed in during creation.
+     * @param {CreateKVNamespaceRequest} req
+     * @param {function(string, CreateKVNamespaceResponse):void} cb
+     * @public
+     */
+    CreateKVNamespace(req, cb) {
+        let resp = new CreateKVNamespaceResponse();
+        this.request("CreateKVNamespace", req, resp, cb);
+    }
+
+    /**
      * This API is used to query the total number of cloud function or Agent requests for each project under a site within a specified time range, and return up to 1,000 projects in descending order by request count.
      * @param {DescribeCloudFunctionProjectRequestCountRequest} req
      * @param {function(string, DescribeCloudFunctionProjectRequestCountResponse):void} cb
@@ -368,14 +445,14 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * Get the COS bucket, region, target path, and temporary key for uploading artifacts.
-     * @param {DescribeCosTempTokenRequest} req
-     * @param {function(string, DescribeCosTempTokenResponse):void} cb
+     * This API is used to query the invocation count, execution duration, memory usage, resource usage, status code distribution, error rate, and Top path time series data of cloud functions or agents.
+     * @param {DescribeCloudFunctionMetricsRequest} req
+     * @param {function(string, DescribeCloudFunctionMetricsResponse):void} cb
      * @public
      */
-    DescribeCosTempToken(req, cb) {
-        let resp = new DescribeCosTempTokenResponse();
-        this.request("DescribeCosTempToken", req, resp, cb);
+    DescribeCloudFunctionMetrics(req, cb) {
+        let resp = new DescribeCloudFunctionMetricsResponse();
+        this.request("DescribeCloudFunctionMetrics", req, resp, cb);
     }
 
     /**
@@ -401,6 +478,17 @@ class MakersClient extends AbstractClient {
     }
 
     /**
+     * This API is used to write a single text record. If the key already exists, its value is overwritten. Setting an expiration time is not supported. Storage capacity limits only prevent writes. If the write operation quota is also reached, LimitExceeded.CreateKvStorageQuotaExceeded is returned first. No business fields are returned upon success.
+     * @param {PutKVRecordRequest} req
+     * @param {function(string, PutKVRecordResponse):void} cb
+     * @public
+     */
+    PutKVRecord(req, cb) {
+        let resp = new PutKVRecordResponse();
+        this.request("PutKVRecord", req, resp, cb);
+    }
+
+    /**
      * This API is used to issue a sub-API token for a tenant (Type is tenant). A sub-token can only access projects with the same TenantId. A tenant can have only one sub-token. Issuing it again renews the same token with the new Expired value and returns the same token. You can delete it by TenantId using the DeleteTokens API.
      * @param {CreateTenantTokenRequest} req
      * @param {function(string, CreateTenantTokenResponse):void} cb
@@ -409,6 +497,17 @@ class MakersClient extends AbstractClient {
     CreateTenantToken(req, cb) {
         let resp = new CreateTenantTokenResponse();
         this.request("CreateTenantToken", req, resp, cb);
+    }
+
+    /**
+     * This API is used to bind the new KV namespaces under the current account and site to live projects in the same site by variable name. Old KV namespaces are not accepted. No business fields are returned upon success.
+     * @param {BindKVNamespaceToProjectRequest} req
+     * @param {function(string, BindKVNamespaceToProjectResponse):void} cb
+     * @public
+     */
+    BindKVNamespaceToProject(req, cb) {
+        let resp = new BindKVNamespaceToProjectResponse();
+        this.request("BindKVNamespaceToProject", req, resp, cb);
     }
 
     /**
@@ -434,14 +533,14 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to query the invocation count, execution duration, memory usage, resource usage, status code distribution, error rate, and Top path time series data of cloud functions or agents.
-     * @param {DescribeCloudFunctionMetricsRequest} req
-     * @param {function(string, DescribeCloudFunctionMetricsResponse):void} cb
+     * Get the COS bucket, region, target path, and temporary key for uploading artifacts.
+     * @param {DescribeCosTempTokenRequest} req
+     * @param {function(string, DescribeCosTempTokenResponse):void} cb
      * @public
      */
-    DescribeCloudFunctionMetrics(req, cb) {
-        let resp = new DescribeCloudFunctionMetricsResponse();
-        this.request("DescribeCloudFunctionMetrics", req, resp, cb);
+    DescribeCosTempToken(req, cb) {
+        let resp = new DescribeCosTempTokenResponse();
+        this.request("DescribeCosTempToken", req, resp, cb);
     }
 
     /**
@@ -464,6 +563,17 @@ class MakersClient extends AbstractClient {
     DescribeDeploymentLog(req, cb) {
         let resp = new DescribeDeploymentLogResponse();
         this.request("DescribeDeploymentLog", req, resp, cb);
+    }
+
+    /**
+     * This API is used to deliver the pk_, sk_, and address of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
+     * @param {RevealDatabaseCredentialRequest} req
+     * @param {function(string, RevealDatabaseCredentialResponse):void} cb
+     * @public
+     */
+    RevealDatabaseCredential(req, cb) {
+        let resp = new RevealDatabaseCredentialResponse();
+        this.request("RevealDatabaseCredential", req, resp, cb);
     }
 
     /**
@@ -544,14 +654,25 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to query the three time series curves of total requests, successful executions, and abnormal executions of edge functions under a site or project.
-     * @param {DescribeTimingFunctionRequestCountDataRequest} req
-     * @param {function(string, DescribeTimingFunctionRequestCountDataResponse):void} cb
+     * This API is used to read a single record by its full key name. Found=false and Value=null are returned only when the key is confirmed to not exist. Lack of permissions, a nonexistent namespace, or a service error are not considered as a missing key.
+     * @param {DescribeKVRecordRequest} req
+     * @param {function(string, DescribeKVRecordResponse):void} cb
      * @public
      */
-    DescribeTimingFunctionRequestCountData(req, cb) {
-        let resp = new DescribeTimingFunctionRequestCountDataResponse();
-        this.request("DescribeTimingFunctionRequestCountData", req, resp, cb);
+    DescribeKVRecord(req, cb) {
+        let resp = new DescribeKVRecordResponse();
+        this.request("DescribeKVRecord", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the new KV namespaces of the current account in the specified site. If all filter conditions are omitted, all new KV namespaces in the site are listed. If both NamespaceId and Name are specified, the intersection is returned. Name is matched exactly, and fuzzy matching with LIKE is not supported.
+     * @param {DescribeKVNamespacesRequest} req
+     * @param {function(string, DescribeKVNamespacesResponse):void} cb
+     * @public
+     */
+    DescribeKVNamespaces(req, cb) {
+        let resp = new DescribeKVNamespacesResponse();
+        this.request("DescribeKVNamespaces", req, resp, cb);
     }
 
     /**
@@ -563,6 +684,17 @@ class MakersClient extends AbstractClient {
     ModifyEventSubscriptions(req, cb) {
         let resp = new ModifyEventSubscriptionsResponse();
         this.request("ModifyEventSubscriptions", req, resp, cb);
+    }
+
+    /**
+     * This API is used to unbind a new KV namespace from a project in the specified site. If both the namespace and the project are still valid, repeated unbinding succeeds even if the binding no longer exists. Project validation may return `ResourceNotFound`. Unbinding only modifies the management plane configuration and does not revoke access rights of deployed versions in real time. The change takes effect only after the original deployment is redeployed or the related configuration is refreshed. No business fields are returned upon success.
+     * @param {UnbindKVNamespaceFromProjectRequest} req
+     * @param {function(string, UnbindKVNamespaceFromProjectResponse):void} cb
+     * @public
+     */
+    UnbindKVNamespaceFromProject(req, cb) {
+        let resp = new UnbindKVNamespaceFromProjectResponse();
+        this.request("UnbindKVNamespaceFromProject", req, resp, cb);
     }
 
     /**

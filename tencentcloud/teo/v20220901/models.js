@@ -1870,6 +1870,46 @@ class MinimalRequestBodyTransferRate extends  AbstractModel {
 }
 
 /**
+ * Item configuration of a managed rule
+ * @class
+ */
+class ManagedRuleAction extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Specific item under the managed rule group, used for rewriting the configuration content of this individual rule. For details, refer to the product documentation.	
+         * @type {string || null}
+         */
+        this.RuleId = null;
+
+        /**
+         * Specifies the handling action for the managed rule item in RuleId. Supported values for SecurityAction Name: <li>Deny: Block. Responds with an interception page.</li><li>Monitor: Observe. Does not process the request but records security events in logs.</li><li>Disabled: Not enabled. Skips the rule without scanning requests.</li>
+         * @type {SecurityAction || null}
+         */
+        this.Action = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RuleId = 'RuleId' in params ? params.RuleId : null;
+
+        if (params.Action) {
+            let obj = new SecurityAction();
+            obj.deserialize(params.Action)
+            this.Action = obj;
+        }
+
+    }
+}
+
+/**
  * Access URL redirection configuration parameters.
  * @class
  */
@@ -2762,7 +2802,7 @@ Description: `BillingDataFilter` with the same `Type` has an "OR" relationship w
 }
 
 /**
- * Output format for real-time log delivery. You can directly use the specified predefined log output format (JSON Lines / csv) through the FormatType parameter, or define a variant output format through additional parameters based on the predefined log output format. For usage details, see [Custom Log Output Format](https://www.tencentcloud.com/document/product/1552/110448?from_cn_redirect=1).
+ * Output format of real-time log shipping. You can use the FormatType parameter to directly specify a preset log output format (JSON Lines / csv), or customize a variant output format based on the preset format by using other parameters. For details, see [Custom Log Output Format](https://www.tencentcloud.com/document/product/1552/110448?from_cn_redirect=1).
  * @class
  */
 class LogFormat extends  AbstractModel {
@@ -2770,49 +2810,49 @@ class LogFormat extends  AbstractModel {
         super();
 
         /**
-         * <p>Log output format. Valid values:</p><ul><li>`json`: uses the preset JSON Lines format, where the fields in each log entry are presented as key-value pairs;</li><li>`csv`: uses the preset CSV format, where each log entry presents only field values and not field names;</li><li>`template`: uses a user-defined output template, which allows you to customize the layout and concatenation of each log entry. It must be used together with the `RecordTemplate` parameter.</li></ul>
+         * <p>Log output format. Valid values:</p><ul><li>json: Use the preset log output format JSON Lines, where fields in a single log are presented as key-value pairs.</li><li>csv: Use the preset log output format csv, where only field values are presented in a single log, without field names.</li><li>template: Use a custom output template, which supports custom layout and concatenation in a single log according to the custom template. This must be used together with the RecordTemplate field.</li></ul>
          * @type {string || null}
          */
         this.FormatType = null;
 
         /**
-         * <p>A string added before each log delivery batch. Each log delivery batch may contain multiple log records.</p>
+         * <p>String added before each log shipping batch. Each log shipping batch may contain multiple log records.</p>
          * @type {string || null}
          */
         this.BatchPrefix = null;
 
         /**
-         * <p>A string appended after each log delivery batch.</p>
+         * <p>String appended after each log shipping batch.</p>
          * @type {string || null}
          */
         this.BatchSuffix = null;
 
         /**
-         * <p>Prefix of a single log entry. String added before each log record.</p>
+         * <p>Log prefix, a string added before each log record.</p>
          * @type {string || null}
          */
         this.RecordPrefix = null;
 
         /**
-         * <p>Suffix of a single log entry. String appended after each log record.</p>
+         * <p>Log suffix, a string appended after each log record.</p>
          * @type {string || null}
          */
         this.RecordSuffix = null;
 
         /**
-         * <p>Log delimiter. String inserted between log records as a separator. Valid values:</p><ul><li>`\n`: line feed;</li><li>`\t`: tab;</li><li>`,`: half-width comma.</li></ul>
+         * <p>Log delimiter, a string inserted between log records as a separator. Valid values:</p><ul><li>\n: Line break</li><li>\t: Tab</li><li>,: Halfwidth comma</li></ul>
          * @type {string || null}
          */
         this.RecordDelimiter = null;
 
         /**
-         * <p>Log template. Output template of a single log entry, with a length limit of 4 KB. It takes effect only when `FormatType` = `template`. It allows you to customize the layout and concatenation of the configured delivery fields according to the template.</p>
+         * <p>Log template, the output template for a single log, with a length limit of 4 KB. It takes effect only when FormatType = template. It supports custom layout and concatenation of configured push fields according to the template.</p>
          * @type {string || null}
          */
         this.RecordTemplate = null;
 
         /**
-         * <p>Field delimiter. String inserted between fields within a single log record as a separator. It takes effect only when `FormatType` = `csv`. Valid values:</p><ul><li>`\t`: tab;</li><li>`,`: half-width comma;</li><li>`;`: half-width semicolon.</li></ul>
+         * <p>Field delimiter, a string inserted between fields within a single log record as a separator. It takes effect only when FormatType = csv. Valid values:<ul><li>\t: Tab</li><li>,: Halfwidth comma</li><li>;: Halfwidth semicolon</li></ul></p>
          * @type {string || null}
          */
         this.FieldDelimiter = null;
@@ -3347,94 +3387,101 @@ class CreateRealtimeLogDeliveryTaskRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>Data delivery area. Valid values:</p><ul><li>`mainland`: Chinese mainland;</li><li>`overseas`: Global (excluding the Chinese mainland).</li></ul>
+         * <p>Data delivery region. Valid values: <ul><li>mainland: within the Chinese mainland;</li><li>overseas: global (excluding the Chinese mainland).</li></ul></p>
          * @type {string || null}
          */
         this.Area = null;
 
         /**
-         * <p>Data delivery type. Valid values:</p><ul><li>`l7-access-logs`: Layer 7 access logs;</li><li>`application`: Layer 4 proxy logs;</li><li>`function`: Edge Function execution logs;</li><li>`web-attack`: managed rule logs.</li></ul><p>The following log types have been merged into `l7-access-logs`, and no new tasks can be added for them:</p><ul><li>`domain`: site acceleration logs;</li><li>`web-rateLiming`: rate limiting and CC attack defense logs;</li><li>`web-rule`: custom rule logs;</li><li>`web-bot`: Bot management logs.</li></ul>
+         * <p>Data delivery type. Valid values: <ul><li>l7-access-logs: L7 access logs;</li><li>application: L4 proxy logs;</li><li>function: edge function runtime logs;</li><li>web-attack: managed rule logs;</li></ul>The following log types are merged into l7-access-logs and no longer support new additions:</p><ul><li>domain: site acceleration logs;</li><li>web-rateLiming: rate limiting and CC attack defense logs;</li><li>web-rule: custom rule logs;</li><li>web-bot: Bot management logs.</li></ul>
          * @type {string || null}
          */
         this.LogType = null;
 
         /**
-         * <p>Name of a real-time log delivery task, which can contain up to 200 characters, including digits, English letters, hyphens (-) and underscores (_).</p>
+         * <p>Name of the real-time log shipping task. It can contain digits, letters, hyphens (-), and underscores (_), and can contain up to 200 characters.</p>
          * @type {string || null}
          */
         this.TaskName = null;
 
         /**
-         * <p>Type of the real-time log delivery task. Valid values:</p><ul><li>`cls`: deliver to Tencent Cloud CLS;</li><li>`custom_endpoint`: deliver to a custom HTTP(S) endpoint;</li><li>`s3`: deliver to an S3-compatible (SigV4 authentication algorithm compatible) object storage endpoint. This task type is not supported when `LogType` = `web-attack`;</li><li>`aws_s3`: deliver to an AWS S3 bucket. It uses IAM role authorization, requires no long-term key, and applies only to AWS native S3;</li><li>`log_analysis`: deliver to EdgeOne Log Analysis. This is supported only when `LogType` = `l7-access-logs` or `web-attack`.</li></ul>
+         * <p>Type of the real-time log shipping task. Valid values: <ul><li>cls: Push to Tencent Cloud CLS;</li><li>custom_endpoint: Push to a custom HTTP(S) endpoint;</li><li>s3: Push to an S3-compatible object storage endpoint (compatible with the SigV4 authentication algorithm). This task type is not supported when <code>LogType = web-attack</code>;</li><li>aws_s3: Push to an AWS S3 bucket endpoint, authorized through an IAM role without long-term credentials. This applies only to AWS native S3;</li><li>log_analysis: Push to EdgeOne log analysis. This is supported only when <code>LogType = l7-access-logs</code> or <code>web-attack</code>.</li></ul></p>
          * @type {string || null}
          */
         this.TaskType = null;
 
         /**
-         * <p>List of entities that the real-time log delivery task applies to. Examples:</p><ul><li>Layer 7 domain name: `domain.example.com`</li><li>Layer 4 proxy instance: `sid-2s69eb5wcms7`</li><li>Edge Function instance: `test-zone-2mxigizoh9l9-1257626257`</li></ul>For valid values, see <a href="https://www.tencentcloud.com/document/product/1145/59024">DescribeL4Proxy</a>.
+         * <p>List of entities corresponding to the real-time log shipping task. Valid value examples: <ul><li>L7 domain name: domain.example.com</li><li>L4 proxy instance: sid-2s69eb5wcms7</li><li>Edge function instance: test-zone-2mxigizoh9l9-1257626257</li></ul></p><p>For valid values, see <a href="https://www.tencentcloud.com/document/api/1552/103413?from_cn_redirect=1">DescribeL4Proxy</a></p>
          * @type {Array.<string> || null}
          */
         this.EntityList = null;
 
         /**
-         * <p>List of preset fields to deliver. For valid values, see:</p><ul><li><a href="https://www.tencentcloud.com/document/product/1145/61300">Layer 7 access logs (site acceleration logs)</a></li><li><a href="https://www.tencentcloud.com/document/product/1145/61301">Layer 4 proxy logs</a></li><li><a href="https://www.tencentcloud.com/document/product/1145/67840">Edge Function execution logs</a></li></ul>For valid values, see also `DescribeLogFields`.
+         * <p>List of preset fields to deliver. For valid values, see: <ul><li><a href="https://www.tencentcloud.com/document/product/1552/105791?from_cn_redirect=1">L7 access logs (site acceleration logs)</a></li><li><a href="https://www.tencentcloud.com/document/product/1552/105792?from_cn_redirect=1">L4 proxy logs</a></li><li><a href="https://www.tencentcloud.com/document/product/1552/115585?from_cn_redirect=1">Edge function runtime logs</a></li></ul></p><p>For valid values, see DescribeLogFields</p>
          * @type {Array.<string> || null}
          */
         this.Fields = null;
 
         /**
-         * <p>List of custom fields to deliver. You can extract specified content from HTTP request headers, response headers, cookies, and request bodies.</p><p>Custom field names must be unique. Custom fields can be added only for Layer 7 access logs (`LogType` = `l7-access-logs` or `domain`).</p><p>The number of custom fields you can configure is subject to a quota. If the quota is insufficient, <a href="https://www.tencentcloud.com/contact-us">contact us</a>.</p>
+         * <p>List of custom fields to deliver. You can extract specified content from HTTP request headers, response headers, cookies, and request bodies.<br>Custom field names cannot be duplicated. Custom fields can be added only for L7 access logs (LogType= l7-access-logs or domain).<br>The number of custom fields that can be configured is subject to quota limits. If the quota is insufficient, [contact us](https://www.tencentcloud.com/zh/contact-us).</p>
          * @type {Array.<CustomField> || null}
          */
         this.CustomFields = null;
 
         /**
-         * <p>List of custom expression fields to deliver. By defining the field name and value expression for log delivery, you can deliver personalized real-time log content. For details, see <a href="https://www.tencentcloud.com/document/product/1145/61302">Custom Log Field Expressions</a>.</p><p>Custom fields can be added only for Layer 7 access logs (`LogType` = `l7-access-logs` or `domain`).</p><p>The number of custom fields you can configure is subject to a quota. If the quota is insufficient, <a href="https://www.tencentcloud.com/contact-us">contact us</a>.</p><p><strong>Note</strong>: If a field in `CustomExpressionFields` has the same name as a field in `Fields` or `CustomFields`, the value in `CustomExpressionFields` takes precedence.</p>
+         * List of custom expression fields to deliver. You can customize the log field names and value expressions to deliver personalized real-time log content. For details, see [Custom log field expressions](https://www.tencentcloud.com/document/product/1552/105794?from_cn_redirect=1).<br>Custom fields can be added only for L7 access logs (LogType= l7-access-logs or domain).<br>The number of custom fields that can be configured is subject to quota limits. If the quota is insufficient, [contact us](https://www.tencentcloud.com/zh/contact-us).
+**Note**: If a field in CustomExpressionFields has the same name as a field in Fields or CustomFields, the value in CustomExpressionFields prevails.</p>
          * @type {Array.<CustomExpressionField> || null}
          */
         this.CustomExpressionFields = null;
 
         /**
-         * <p>Filter conditions for log delivery. If left empty, all logs are delivered.</p>
+         * <p>Filter criteria for log delivery. If not specified, all logs are delivered.</p>
          * @type {Array.<DeliveryCondition> || null}
          */
         this.DeliveryConditions = null;
 
         /**
-         * <p>Sampling ratio, in per mille. Value range: 1-1000. For example, 605 means a sampling ratio of 60.5%. If left empty, the sampling ratio is 100%.</p>
+         * <p>Sampling ratio in per mille. Valid values: 1-1000. For example, 605 indicates a sampling ratio of 60.5%. If not specified, the sampling ratio is 100%.</p>
          * @type {number || null}
          */
         this.Sample = null;
 
         /**
-         * <p>Output format for log delivery. For usage details, see <a href="https://www.tencentcloud.com/document/product/1145/64485">Custom Log Output Format</a>. If left blank, the default format applies. The default format logic is as follows:</p><ul><li>When `TaskType` is `custom_endpoint`, the default format is an array of JSON objects, each JSON object represents a log entry;</li><li>When `TaskType` is `s3` or `aws_s3`, the default format is JSON Lines;</li></ul><p>Particularly, when `TaskType` is `cls` or `log_analysis`, the only allowed value for `LogFormat.FormatType` is `json`, and other parameters in `LogFormat` will be ignored. It is recommended not to transfer `LogFormat`.</p>
+         * <p>Output format of log delivery. For details, see <a href="https://www.tencentcloud.com/document/product/1552/110448?from_cn_redirect=1">Custom log output format</a>. If not specified, the default format is used. The default format logic is as follows: <ul><li>When TaskType is custom_endpoint, the default format is an array of multiple JSON objects, each of which is a log;</li><li>When TaskType is s3 or aws_s3, the default format is JSON Lines;</li></ul>In particular, when TaskType is cls or log_analysis, the value of LogFormat.FormatType can only be json, and other parameters in LogFormat will be ignored. It is recommended not to pass LogFormat.</p>
          * @type {LogFormat || null}
          */
         this.LogFormat = null;
 
         /**
-         * <p>CLS configuration. This parameter is required when `TaskType` is `cls`.</p>
+         * <p>CLS configuration. This parameter is required when TaskType is cls.</p>
          * @type {CLSTopic || null}
          */
         this.CLS = null;
 
         /**
-         * <p>Configuration of the custom HTTP service. This parameter is required when `TaskType` is `custom_endpoint`.</p>
+         * <p>Configuration of the custom HTTP service. This parameter is required when TaskType is custom_endpoint.</p>
          * @type {CustomEndpoint || null}
          */
         this.CustomEndpoint = null;
 
         /**
-         * <p>Configuration of the S3-compatible (SigV4 authentication algorithm compatible) object storage. This parameter is required when `TaskType` is `s3`.</p>
+         * <p>Configuration of the S3-compatible object storage (compatible with the SigV4 authentication algorithm). This parameter is required when TaskType is s3.</p>
          * @type {S3 || null}
          */
         this.S3 = null;
 
         /**
-         * <p>Configuration of the AWS S3 object storage. It uses IAM role authorization, requires no long-term key, and applies only to AWS native S3. This parameter is required when `TaskType` is `aws_s3`.</p>
+         * <p>Configuration of the AWS S3 object storage. IAM role authorization is used, eliminating the need for long-term keys. This applies only to AWS native S3. This parameter is required when TaskType is aws_s3.</p>
          * @type {AWSS3 || null}
          */
         this.AWSS3 = null;
+
+        /**
+         * <p>Configuration for delivering logs to the EdgeOne log store, which serves as the data source for <a href="https://www.tencentcloud.com/document/product/1552/124661?from_cn_redirect=1">EdgeOne log analysis</a>. This parameter is required when <code>TaskType</code> = <code>edgeone_logstore</code>.<br>The specified log store can be the log store of any site under the current account for which you have permissions. Cross-site log store delivery is allowed.<br>You can query the log stores you own through <code>DescribeLogStores</code>. Only log stores with the same <code>LogType</code> + <code>Area</code> as the current delivery task can be selected as the delivery target.<br>If no log store is available, create one through the <code>CreateLogStore</code> API first.</p>
+         * @type {LogStoreDeliveryInfo || null}
+         */
+        this.LogStoreDeliveryInfo = null;
 
     }
 
@@ -3509,6 +3556,12 @@ class CreateRealtimeLogDeliveryTaskRequest extends  AbstractModel {
             let obj = new AWSS3();
             obj.deserialize(params.AWSS3)
             this.AWSS3 = obj;
+        }
+
+        if (params.LogStoreDeliveryInfo) {
+            let obj = new LogStoreDeliveryInfo();
+            obj.deserialize(params.LogStoreDeliveryInfo)
+            this.LogStoreDeliveryInfo = obj;
         }
 
     }
@@ -4230,7 +4283,7 @@ class InferenceScheduledScalingAction extends  AbstractModel {
 }
 
 /**
- * Configuration information of real-time log delivery to Tencent Cloud CLS.
+ * Configuration information for real-time log shipping to Tencent Cloud CLS.
  * @class
  */
 class CLSTopic extends  AbstractModel {
@@ -4238,19 +4291,19 @@ class CLSTopic extends  AbstractModel {
         super();
 
         /**
-         * Tencent Cloud CLS log set ID.	
+         * ID of the Tencent Cloud CLS logset.	
          * @type {string || null}
          */
         this.LogSetId = null;
 
         /**
-         * Tencent Cloud CLS log topic ID.
+         * ID of the Tencent Cloud CLS log topic.
          * @type {string || null}
          */
         this.TopicId = null;
 
         /**
-         * Region of the Tencent Cloud CLS log set.
+         * Region where the Tencent Cloud CLS logset resides.
          * @type {string || null}
          */
         this.LogSetRegion = null;
@@ -4853,24 +4906,24 @@ class UpstreamRequestQueryString extends  AbstractModel {
 }
 
 /**
- * Statistics curve data item
+ * CreateLogStore response structure.
  * @class
  */
-class FloatTimingDataItem extends  AbstractModel {
+class CreateLogStoreResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Time point for returning data, in the format of Unix timestamp in seconds.
-         * @type {number || null}
+         * <p>ID of the created log store.</p>
+         * @type {string || null}
          */
-        this.Timestamp = null;
+        this.LogStoreId = null;
 
         /**
-         * Specific values.
-         * @type {number || null}
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
          */
-        this.Value = null;
+        this.RequestId = null;
 
     }
 
@@ -4881,8 +4934,8 @@ class FloatTimingDataItem extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Timestamp = 'Timestamp' in params ? params.Timestamp : null;
-        this.Value = 'Value' in params ? params.Value : null;
+        this.LogStoreId = 'LogStoreId' in params ? params.LogStoreId : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -6231,7 +6284,7 @@ class PostMaxSizeParameters extends  AbstractModel {
 }
 
 /**
- * The configuration information of real-time log delivery to an AWS S3 compatible bucket
+ * Configuration information for shipping real-time logs to an AWS S3-compatible bucket.
  * @class
  */
 class S3 extends  AbstractModel {
@@ -6239,37 +6292,37 @@ class S3 extends  AbstractModel {
         super();
 
         /**
-         * The URL without bucket name or path, for example: `https://storage.googleapis.com`, `https://s3.ap-northeast-2.amazonaws.com`, and `https://cos.ap-nanjing.myqcloud.com`.
+         * URL that does not include the bucket name or path, for example: `https://storage.googleapis.com`, `https://s3.ap-northeast-2.amazonaws.com`, `https://cos.ap-nanjing.myqcloud.com`.
          * @type {string || null}
          */
         this.Endpoint = null;
 
         /**
-         * The region where the bucket is located, for example: `ap-northeast-2`.
+         * Region where the bucket resides, for example: `ap-northeast-2`.
          * @type {string || null}
          */
         this.Region = null;
 
         /**
-         * The bucket name and log storage directory, for example: `your_bucket_name/EO-logs/`. If the directory does not exist in the bucket, it will be created automatically.
+         * Bucket name and log storage directory, for example: `your_bucket_name/EO-logs/`. If the directory does not exist in the bucket, it will be created automatically.
          * @type {string || null}
          */
         this.Bucket = null;
 
         /**
-         * The Access Key ID used to access the bucket.
+         * Access Key ID used to access the bucket.
          * @type {string || null}
          */
         this.AccessId = null;
 
         /**
-         * The secret key used to access the bucket.
+         * secret key used to access the bucket.
          * @type {string || null}
          */
         this.AccessKey = null;
 
         /**
-         * The data compress type. Valid values:<li>gzip: gzip compression.</li>If this field is not filled in, compression is disabled.
+         * Data compression type. Valid values: <li> gzip: gzip compression.</li>If this parameter is not specified, compression is not enabled.
          * @type {string || null}
          */
         this.CompressType = null;
@@ -6930,7 +6983,7 @@ class CreateL7AccRulesRequest extends  AbstractModel {
 }
 
 /**
- * Real-time log delivery task.
+ * Real-time log shipping task.
  * @class
  */
 class RealtimeLogDeliveryTask extends  AbstractModel {
@@ -6938,106 +6991,112 @@ class RealtimeLogDeliveryTask extends  AbstractModel {
         super();
 
         /**
-         * <p>ID of the real-time log delivery task.</p>
+         * <p>ID of the real-time log shipping task.</p>
          * @type {string || null}
          */
         this.TaskId = null;
 
         /**
-         * <p>Name of the real-time log delivery task.</p>
+         * <p>Name of the real-time log shipping task.</p>
          * @type {string || null}
          */
         this.TaskName = null;
 
         /**
-         * <p>Status of the real-time log delivery task. Valid values:</p><ul><li>`enabled`: enabled;</li><li>`disabled`: disabled;</li><li>`deleted`: abnormally deleted. Check whether the destination Tencent Cloud CLS log set or log topic has been deleted.</li></ul>
+         * <p>Status of the real-time log shipping task. Valid values: <ul><li>enabled: enabled;</li> <li>disabled: disabled;</li><li>deleted: deleted abnormally. Check whether the push destination can still receive logs normally.</li></ul></p>
          * @type {string || null}
          */
         this.DeliveryStatus = null;
 
         /**
-         * <p>Type of the real-time log delivery task. Valid values:</p><ul><li>`cls`: deliver to Tencent Cloud CLS;</li><li>`custom_endpoint`: deliver to a custom HTTP(S) endpoint;</li><li>`s3`: deliver to an S3-compatible (SigV4 authentication algorithm compatible) object storage endpoint;</li><li>`aws_s3`: deliver to an AWS S3 bucket;</li><li>`log_analysis`: deliver to EdgeOne Log Analysis.</li></ul>
+         * <p>Type of the real-time log shipping task. Valid values: <ul><li>cls: push to Tencent Cloud CLS;</li> <li>custom_endpoint: push to a custom HTTP(S) address;</li> <li>s3: push to an S3-compatible (compatible with the SigV4 authentication algorithm) object storage address;</li><li>aws_s3: push to an AWS S3 bucket address;</li><li>edgeone_logstore: push to the EdgeOne log store as the data source for <a href="https://www.tencentcloud.com/document/product/1552/124661?from_cn_redirect=1">EdgeOne log analysis</a>.</li><li>log_analysis: push to EdgeOne log analysis.</li></ul></p>
          * @type {string || null}
          */
         this.TaskType = null;
 
         /**
-         * <p>List of entities that the real-time log delivery task applies to (Layer 7 domain names or Layer 4 proxy instances). Examples:</p><ul><li>Layer 7 domain name: `domain.example.com`;</li><li>Layer 4 proxy instance: `sid-2s69eb5wcms7`.</li></ul>
+         * <p>List of entities (L7 domain names or layer-4 proxy instances) corresponding to the real-time log shipping task. Valid value examples: <ul><li>L7 domain name: domain.example.com;</li> <li>Layer-4 proxy instance: sid-2s69eb5wcms7.</li></ul></p>
          * @type {Array.<string> || null}
          */
         this.EntityList = null;
 
         /**
-         * <p>Data delivery type. Valid values:</p><ul><li>`l7-access-logs`: Layer 7 access logs;</li><li>`application`: Layer 4 proxy logs;</li><li>`function`: Edge Function execution logs;</li><li>`web-attack`: managed rule logs;</li><li>`domain`: site acceleration logs;</li><li>`web-rateLiming`: rate limiting and CC attack defense logs;</li><li>`web-rule`: custom rule logs;</li><li>`web-bot`: Bot management logs.</li></ul>
+         * <p>Data shipping type. Valid values: <ul><li>l7-access-logs: L7 access logs;</li><li>application: Layer-4 proxy logs;</li> <li>function: edge function execution logs;</li> <li>web-attack: managed rule logs;</li> <li>domain: site acceleration logs;</li> <li>web-rateLiming: rate limiting and CC attack defense logs;</li><li>web-rule: custom rule logs;</li> <li>web-bot: Bot management logs.</li></ul></p>
          * @type {string || null}
          */
         this.LogType = null;
 
         /**
-         * <p>Data delivery area. Valid values:</p><ul><li>`mainland`: Chinese mainland;</li><li>`overseas`: Global (excluding the Chinese mainland).</li></ul>
+         * <p>Data shipping region. Valid values: <ul><li>mainland: within the Chinese mainland;</li> <li>overseas: global (excluding the Chinese mainland).</li></ul></p>
          * @type {string || null}
          */
         this.Area = null;
 
         /**
-         * <p>List of preset fields to deliver.</p>
+         * <p>List of preset fields to ship.</p>
          * @type {Array.<string> || null}
          */
         this.Fields = null;
 
         /**
-         * <p>List of custom fields to deliver.</p>
+         * <p>List of custom fields to ship.</p>
          * @type {Array.<CustomField> || null}
          */
         this.CustomFields = null;
 
         /**
-         * <p>List of custom expression fields to deliver.</p>
+         * <p>List of custom expression fields to ship.</p>
          * @type {Array.<CustomExpressionField> || null}
          */
         this.CustomExpressionFields = null;
 
         /**
-         * <p>Filter conditions for log delivery.</p>
+         * <p>Filter criteria for log shipping.</p>
          * @type {Array.<DeliveryCondition> || null}
          */
         this.DeliveryConditions = null;
 
         /**
-         * <p>Sampling ratio in permille. Value range: 1-1000. For example, 605 indicates a sampling ratio of 60.5%.</p>
+         * <p>Sampling ratio in per mille. Valid range: 1-1000. For example, 605 indicates a sampling ratio of 60.5%.</p>
          * @type {number || null}
          */
         this.Sample = null;
 
         /**
-         * <p>Output format for log delivery. A null value indicates the default format. The default format logic is as follows:</p><ul><li>When `TaskType` is `custom_endpoint`, the default format is an array of JSON objects, each JSON object represents a log entry;</li><li>When `TaskType` is `s3`, the default format is JSON Lines.</li></ul>
+         * <p>Output format of log shipping. If the output parameter is null, the default format is used. The default format logic is as follows: <ul><li>When TaskType is custom_endpoint, the default format is an array of multiple JSON objects, each of which is a log;</li><li>When TaskType is s3, the default format is JSON Lines.</li></ul></p>
          * @type {LogFormat || null}
          */
         this.LogFormat = null;
 
         /**
-         * <p>Configuration of CLS.</p>
+         * <p>CLS configuration information.</p>
          * @type {CLSTopic || null}
          */
         this.CLS = null;
 
         /**
-         * <p>Configuration of the custom HTTP service.</p>
+         * <p>Configuration information of the custom HTTP service.</p>
          * @type {CustomEndpoint || null}
          */
         this.CustomEndpoint = null;
 
         /**
-         * <p>Configuration of the S3-compatible (SigV4 authentication algorithm compatible) object storage.</p>
+         * <p>Configuration information of the S3-compatible object storage (compatible with the SigV4 authentication algorithm).</p>
          * @type {S3 || null}
          */
         this.S3 = null;
 
         /**
-         * <p>Configuration of the AWS S3 object storage. It uses IAM role authorization, requires no long-term key, and applies only to AWS native S3.</p>
+         * <p>Configuration information of AWS S3 object storage. IAM role authorization is used, eliminating the need for long-term keys. This applies only to AWS native S3.</p>
          * @type {AWSS3 || null}
          */
         this.AWSS3 = null;
+
+        /**
+         * <p>Configuration information for shipping to the EdgeOne log store. Returned only for tasks with TaskType = edgeone_logstore or TaskType = log_analysis.</p>
+         * @type {LogStoreDeliveryInfo || null}
+         */
+        this.LogStoreDeliveryInfo = null;
 
         /**
          * <p>Creation time.</p>
@@ -7125,6 +7184,12 @@ class RealtimeLogDeliveryTask extends  AbstractModel {
             let obj = new AWSS3();
             obj.deserialize(params.AWSS3)
             this.AWSS3 = obj;
+        }
+
+        if (params.LogStoreDeliveryInfo) {
+            let obj = new LogStoreDeliveryInfo();
+            obj.deserialize(params.LogStoreDeliveryInfo)
+            this.LogStoreDeliveryInfo = obj;
         }
         this.CreateTime = 'CreateTime' in params ? params.CreateTime : null;
         this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
@@ -7552,6 +7617,48 @@ class CacheKeyCookie extends  AbstractModel {
 }
 
 /**
+ * ModifyLogStore request structure.
+ * @class
+ */
+class ModifyLogStoreRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>The ID of the site to which the log repository to be modified belongs.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>The ID of the log repository to be modified.</p>
+         * @type {string || null}
+         */
+        this.LogStoreId = null;
+
+        /**
+         * <p>The retention period of logs in the log repository, in the unit of days. Valid values: <ul><li>31; </li><li>183; </li><li>365. </li></ul><strong>Note</strong>: After the log retention period is modified, both existing logs and new logs will be evicted according to the modified retention period, which takes effect in about 24 hours. <strong>You cannot modify the retention period again before the previous modification takes effect. Modify it with caution.</strong></p>
+         * @type {number || null}
+         */
+        this.RetentionDays = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.LogStoreId = 'LogStoreId' in params ? params.LogStoreId : null;
+        this.RetentionDays = 'RetentionDays' in params ? params.RetentionDays : null;
+
+    }
+}
+
+/**
  * DescribeInferenceServices response structure.
  * @class
  */
@@ -7880,6 +7987,41 @@ class InferenceServiceDeploymentLogInfo extends  AbstractModel {
         }
         this.LogMessage = 'LogMessage' in params ? params.LogMessage : null;
         this.Timestamp = 'Timestamp' in params ? params.Timestamp : null;
+
+    }
+}
+
+/**
+ * Configuration information for delivery to the EdgeOne log store. You can call DescribeLogStores to query the configurable log stores.
+ * @class
+ */
+class LogStoreDeliveryInfo extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>ID of the site to which the push destination log store belongs.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>ID of the push destination log store.</p>
+         * @type {string || null}
+         */
+        this.LogStoreId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.LogStoreId = 'LogStoreId' in params ? params.LogStoreId : null;
 
     }
 }
@@ -9488,7 +9630,7 @@ class DeleteCustomErrorPageRequest extends  AbstractModel {
 }
 
 /**
- * The custom log field in a real-time log delivery task.
+ * Custom log fields in a real-time log shipping task.
  * @class
  */
 class CustomField extends  AbstractModel {
@@ -9496,25 +9638,25 @@ class CustomField extends  AbstractModel {
         super();
 
         /**
-         * Type of the custom log field, which indicates extracting data from specified positions in HTTP requests and responses. Valid values:
-<li>ReqHeader: extract the value of a specified field from an HTTP request header;</li>
-<li>RspHeader: extracts the value of a specified field from an HTTP response header.</li>
-<li>Cookie: extract the specified field value from a cookie;</li>
-<li>ReqBody: extract specified content from an HTTP request body using a Google RE2 regular expression.</li>
+         * Type of the custom log field. Data is extracted from the specified position in HTTP requests and responses. Valid values:
+<li>ReqHeader: extracts the value of the specified field from the HTTP request header.</li>
+<li>RspHeader: extracts the value of the specified field from the HTTP response header.</li>
+<li>Cookie: extracts the value of the specified field from the Cookie.</li>
+<li>ReqBody: extracts the specified content from the HTTP request body through Google RE2 regular expression.</li>
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * Enter the field value definition based on the field type (`Name`). This parameter is case-sensitive.
-<li>When the field type is `ReqHeader`, `RspHeader`, or `Cookie`, enter the parameter name for value extraction, such as `Accept-Language`. You can enter 1-100 characters. the name must start with a letter, contain letters, digits, or hyphens (-) in the middle, and end with a letter or digit.</li>
-<li>When the field type is `ReqBody`, enter the Google RE2 regular expression. The maximum length of the regular expression is 4 KB.</li>
+         * Definition of the field value based on the field type (Name). Case-sensitive.
+<li>When the field type is ReqHeader, RspHeader, or Cookie, enter the name of the parameter whose value is to be extracted, for example, Accept-Language. You can enter 1 to 100 characters. The value must start with a letter, contain only letters, digits, and hyphens (-), and end with a letter or digit.</li>
+<li>When the field type is ReqBody, enter the Google RE2 regular expression. The maximum length of the regular expression is 4 KB.</li>
          * @type {string || null}
          */
         this.Value = null;
 
         /**
-         * Whether to deliver this field. Leave blank to skip delivery.
+         * Indicates whether to ship this field. If not specified, this field will not be shipped.
          * @type {boolean || null}
          */
         this.Enabled = null;
@@ -9561,6 +9703,34 @@ class RangeOriginPullParameters extends  AbstractModel {
             return;
         }
         this.Switch = 'Switch' in params ? params.Switch : null;
+
+    }
+}
+
+/**
+ * ModifyCustomGroup response structure.
+ * @class
+ */
+class ModifyCustomGroupResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -12413,7 +12583,7 @@ class OperateInferenceDomainRequest extends  AbstractModel {
 }
 
 /**
- * Custom log field in a real-time log delivery task. You can define a custom field name and configure a value expression for it. For details, see [Custom Log Field Expressions](https://www.tencentcloud.com/document/product/1145/61302).
+ * Custom log fields in a real-time log shipping task. Fields support custom naming and value expression configuration. For details, see [Custom log field expressions]().
  * @class
  */
 class CustomExpressionField extends  AbstractModel {
@@ -12421,19 +12591,19 @@ class CustomExpressionField extends  AbstractModel {
         super();
 
         /**
-         * <p>Custom log field name. Enter 1-100 characters. Allowed characters are letters, digits, and _. It must start with a letter. This name must be unique.</p>
+         * <p>Custom log field name. It can contain 1 to 100 characters, including letters, digits, and underscores (_), and must start with a letter. The name must be unique.</p>
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * <p>The value expression of a custom log field. The maximum length of the expression is 4KB. For syntax details, see <a href="https://www.tencentcloud.com/document/product/1145/61302">Custom Log Field Expression</a>.</p>
+         * <p>Value expression of the custom log field. The expression can contain up to 4 KB of characters. For syntax details, see <a href="">Custom log field expressions</a>.</p>
          * @type {string || null}
          */
         this.Expression = null;
 
         /**
-         * <p>Whether to deliver this field. If left blank, it means not to deliver this field.</p>
+         * <p>Whether to ship this field. If this parameter is not specified, the field is not shipped.</p>
          * @type {boolean || null}
          */
         this.Enabled = null;
@@ -14487,6 +14657,42 @@ class CreateInferenceAPITokenRequest extends  AbstractModel {
         }
         this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
         this.Name = 'Name' in params ? params.Name : null;
+
+    }
+}
+
+/**
+ * Log source in the log store. Currently, the supported log source is real-time log shipping task.
+You can call the [DescribeRealtimeLogDeliveryTasks](https://www.tencentcloud.com/document/product/1552/104110?from_cn_redirect=1) API to query the details of the corresponding real-time log shipping task.
+ * @class
+ */
+class LogStoreDataSource extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>ID of the site to which the real-time log shipping task belongs.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>ID of the real-time log shipping task that writes to this log store.</p>
+         * @type {string || null}
+         */
+        this.RealtimeLogDeliveryTaskId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.RealtimeLogDeliveryTaskId = 'RealtimeLogDeliveryTaskId' in params ? params.RealtimeLogDeliveryTaskId : null;
 
     }
 }
@@ -17799,85 +18005,85 @@ class ModifyRealtimeLogDeliveryTaskRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Site ID.</p>
+         * <p>Zone ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>ID of the real-time log delivery task.</p>
+         * <p>ID of the real-time log shipping task.</p>
          * @type {string || null}
          */
         this.TaskId = null;
 
         /**
-         * <p>Name of the real-time log delivery task. It can contain digits, letters, hyphens (-), and underscores (_), with a maximum of 200 characters. If left empty, the original configuration applies.</p>
+         * <p>Name of the real-time log shipping task. It can contain up to 200 characters, including digits, letters, hyphens (-), and underscores (_). If this parameter is not specified, the original configuration is retained.</p>
          * @type {string || null}
          */
         this.TaskName = null;
 
         /**
-         * <p>Status of the real-time log delivery task. Valid values:</p><ul><li>`enabled`: enabled;</li><li>`disabled`: disabled.</li></ul>If left empty, the original configuration applies.
+         * <p>Status of the real-time log shipping task. Valid values:</p><li>enabled: enabled;</li><li>disabled: disabled.</li>If this parameter is not specified, the original configuration is retained.
          * @type {string || null}
          */
         this.DeliveryStatus = null;
 
         /**
-         * <p>List of entities that the real-time log delivery task applies to (Layer 7 domain names or Layer 4 proxy instances). Examples:</p><ul><li>Layer 7 domain name: `domain.example.com`;</li><li>Layer 4 proxy instance: `sid-2s69eb5wcms7`.</li></ul>If left empty, the original configuration applies. For valid values, see <a href="https://www.tencentcloud.com/document/product/1145/59024">DescribeL4Proxy</a>.
+         * <p>List of entities (L7 domain names or L4 proxy instances) corresponding to a real-time log shipping task. Valid value examples:</p><li>L7 domain name: domain.example.com;</li><li>L4 proxy instance: sid-2s69eb5wcms7.</li>If this parameter is not specified, the original configuration is retained.<p>For valid values, see <a href="https://www.tencentcloud.com/document/api/1552/80690?from_cn_redirect=1">DescribeApplicationProxies</a></p>
          * @type {Array.<string> || null}
          */
         this.EntityList = null;
 
         /**
-         * <p>List of preset fields to deliver. If left empty, the original configuration applies. For valid values, see `DescribeLogFields`.</p>
+         * <p>List of preset fields to ship. If this parameter is not specified, the original configuration is retained.</p><p>For valid values, see DescribeLogFields</p>
          * @type {Array.<string> || null}
          */
         this.Fields = null;
 
         /**
-         * <p>List of custom fields to deliver. You can extract specified content from HTTP request headers, response headers, cookies, and request bodies.</p><p>Custom field names must be unique. Custom fields can be added only for Layer 7 access logs (`LogType` = `l7-access-logs` or `domain`).</p><p>The number of custom fields you can configure is subject to a quota. If the quota is insufficient, <a href="https://www.tencentcloud.com/contact-us">contact us</a>.</p>
+         * <p>List of custom fields to ship. You can extract specified content from HTTP request headers, response headers, cookies, and request bodies.<br>Custom field names must be unique. Custom fields can be added only for L7 access logs (LogType=l7-access-logs or domain).<br>The number of custom fields that can be configured is subject to a quota limit. If the quota is insufficient, please [contact us](https://www.tencentcloud.com/online?from_cn_redirect=1-service?from=sales&amp;source=PRESALE).</p>
          * @type {Array.<CustomField> || null}
          */
         this.CustomFields = null;
 
         /**
-         * <p>List of custom expression fields to deliver. By defining the field name and value expression for log delivery, you can deliver personalized real-time log content. For details, see <a href="https://www.tencentcloud.com/document/product/1145/61302">Custom Log Field Expressions</a>.</p><p>Custom fields can be added only for Layer 7 access logs (`LogType` = `l7-access-logs` or `domain`).</p><p>The number of custom fields you can configure is subject to a quota. If the quota is insufficient, <a href="https://www.tencentcloud.com/contact-us">contact us</a>.</p><p><strong>Note</strong>: If a field in `CustomExpressionFields` has the same name as a field in `Fields` or `CustomFields`, the value in `CustomExpressionFields` takes precedence.</p>
+         * <p>List of custom expression fields to ship. You can customize the field name and value expression for log push to implement personalized real-time log content push. For details, see [Custom log field expressions](https://www.tencentcloud.com/document/product/1552/105794?from_cn_redirect=1).<br>Custom fields can be added only for L7 access logs (LogType=l7-access-logs or domain).<br>The number of custom fields that can be configured is subject to a quota limit. If the quota is insufficient, please [contact us](https://www.tencentcloud.com/online?from_cn_redirect=1-service?from=sales&amp;source=PRESALE).<br>**Note**: If a field in CustomExpressionFields has the same name as a field in Fields or CustomFields, the value in CustomExpressionFields takes precedence.</p>
          * @type {Array.<CustomExpressionField> || null}
          */
         this.CustomExpressionFields = null;
 
         /**
-         * <p>Filter conditions for log delivery. If left empty, all logs are delivered.</p>
+         * <p>Filter criteria for log shipping. If this parameter is not specified, all logs are shipped.</p>
          * @type {Array.<DeliveryCondition> || null}
          */
         this.DeliveryConditions = null;
 
         /**
-         * <p>Sampling ratio, in per mille. Value range: 1-1000. For example, 605 means a sampling ratio of 60.5%. If left empty, the original configuration applies.</p>
+         * <p>Sampling rate in per mille. Valid range: 1-1000. For example, 605 indicates a sampling rate of 60.5%. If this parameter is not specified, the original configuration is retained.</p>
          * @type {number || null}
          */
         this.Sample = null;
 
         /**
-         * <p>Output format for log delivery. For usage details, see <a href="https://www.tencentcloud.com/document/product/1145/64485">Custom Log Output Format</a>. If left blank, the default format applies. The default format logic is as follows:</p><ul><li>When `TaskType` is `custom_endpoint`, the default format is an array of JSON objects, each JSON object represents a log entry;</li><li>When `TaskType` is `s3`, the default format is JSON Lines;</li></ul><p>Particularly, when `TaskType` is `cls` or `log_analysis`, the only allowed value for `LogFormat.FormatType` is `json`, and other parameters in `LogFormat` will be ignored. It is recommended not to transfer `LogFormat`.</p>
+         * <p>Output format of log shipping. For details, see <a href="https://www.tencentcloud.com/document/product/1552/110448?from_cn_redirect=1">Custom log output format</a>. If this parameter is not specified, the default format is used. The default format logic is as follows:<ul><li>When TaskType is custom_endpoint, the default format is an array of multiple JSON objects, each of which is a log;</li><li>When TaskType is s3, the default format is JSON Lines;</li></ul>In particular, when TaskType is cls or log_analysis, the value of LogFormat.FormatType can only be json, and other parameters in LogFormat will be ignored. It is recommended not to pass in LogFormat.</p>
          * @type {LogFormat || null}
          */
         this.LogFormat = null;
 
         /**
-         * <p>Configuration of the custom HTTP service. If left empty, the original configuration applies.</p>
+         * <p>Configuration information of the custom HTTP service. If this parameter is not specified, the original configuration is retained.</p>
          * @type {CustomEndpoint || null}
          */
         this.CustomEndpoint = null;
 
         /**
-         * <p>Configuration of the S3-compatible (SigV4 authentication algorithm compatible) object storage. If left empty, the original configuration applies.</p>
+         * <p>Configuration information of the S3-compatible object storage (compatible with the SigV4 authentication algorithm). If this parameter is not specified, the original configuration is retained.</p>
          * @type {S3 || null}
          */
         this.S3 = null;
 
         /**
-         * <p>Configuration of the AWS S3 object storage. If left empty, the original configuration applies.</p>
+         * <p>Configuration information of the AWS S3 object storage. If this parameter is not specified, the original configuration is retained.</p>
          * @type {AWSS3 || null}
          */
         this.AWSS3 = null;
@@ -20478,6 +20684,101 @@ class DescribeSecurityPolicyRequest extends  AbstractModel {
         this.Entity = 'Entity' in params ? params.Entity : null;
         this.TemplateId = 'TemplateId' in params ? params.TemplateId : null;
         this.Host = 'Host' in params ? params.Host : null;
+
+    }
+}
+
+/**
+ * Origin server group information
+ * @class
+ */
+class OriginGroup extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Origin server group ID.
+         * @type {string || null}
+         */
+        this.GroupId = null;
+
+        /**
+         * Origin server group name.
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * Origin server group type. Valid values:
+<li>GENERAL: general origin group;</li>
+<li>HTTP: HTTP-specific origin group.</li>
+         * @type {string || null}
+         */
+        this.Type = null;
+
+        /**
+         * Origin server record information.
+         * @type {Array.<OriginRecord> || null}
+         */
+        this.Records = null;
+
+        /**
+         * List of instances that reference the origin group.	
+         * @type {Array.<OriginGroupReference> || null}
+         */
+        this.References = null;
+
+        /**
+         * Origin group creation time.
+         * @type {string || null}
+         */
+        this.CreateTime = null;
+
+        /**
+         * Origin-pull group update time.
+         * @type {string || null}
+         */
+        this.UpdateTime = null;
+
+        /**
+         * Origin-pull Host Header.
+         * @type {string || null}
+         */
+        this.HostHeader = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.GroupId = 'GroupId' in params ? params.GroupId : null;
+        this.Name = 'Name' in params ? params.Name : null;
+        this.Type = 'Type' in params ? params.Type : null;
+
+        if (params.Records) {
+            this.Records = new Array();
+            for (let z in params.Records) {
+                let obj = new OriginRecord();
+                obj.deserialize(params.Records[z]);
+                this.Records.push(obj);
+            }
+        }
+
+        if (params.References) {
+            this.References = new Array();
+            for (let z in params.References) {
+                let obj = new OriginGroupReference();
+                obj.deserialize(params.References[z]);
+                this.References.push(obj);
+            }
+        }
+        this.CreateTime = 'CreateTime' in params ? params.CreateTime : null;
+        this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
+        this.HostHeader = 'HostHeader' in params ? params.HostHeader : null;
 
     }
 }
@@ -25240,7 +25541,7 @@ class ClientAttestationRule extends  AbstractModel {
 }
 
 /**
- * The configuration information of real-time log delivery to a custom HTTP(S) interface
+ * Configuration information for real-time log shipping to a custom HTTP(S) API.
  * @class
  */
 class CustomEndpoint extends  AbstractModel {
@@ -25272,9 +25573,9 @@ class CustomEndpoint extends  AbstractModel {
         this.CompressType = null;
 
         /**
-         * Type of the application layer protocol used in POST requests for log shipping. Valid values: 
-<li>http: HTTP protocol;</li>
-<li>https: HTTPS protocol.</li>If this parameter is not input, the protocol type is parsed from the URL field.	
+         * Application-layer protocol type used when shipping logs via POST requests. Valid values: 
+<li>http: HTTP protocol</li>
+<li>https: HTTPS protocol</li>If this parameter is not input, the protocol type is parsed from the URL address you input by default.	
          * @type {string || null}
          */
         this.Protocol = null;
@@ -26203,18 +26504,36 @@ If this field is not specified, the default value 'none' will be used.
 }
 
 /**
- * ModifyCustomGroup response structure.
+ * DescribeLogStores request structure.
  * @class
  */
-class ModifyCustomGroupResponse extends  AbstractModel {
+class DescribeLogStoresRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
+         * <p>List of zone IDs. You can pass in up to 100 zone IDs. To query data of all zones under the Tencent Cloud root account, use <code>["*"]</code> instead. To query account-level data, you must have permissions for all zone resources of this API.</p>
+         * @type {Array.<string> || null}
          */
-        this.RequestId = null;
+        this.ZoneIds = null;
+
+        /**
+         * <p>Filter criteria. The maximum number of Filters.Values is 20. The detailed filter criteria are as follows:</p><ul><li>log-store-id: filters by log store ID;</li><li>area: filters by data area. Valid values: <ol>mainland: Chinese mainland;</ol><ol>overseas: global (excluding the Chinese mainland);</ol></li><li>log-type: filters by log type. Valid values: <ol>l7-access-logs: L7 access logs;</ol><ol>web-attack: managed rule logs.</ol></li></ul><p></p>
+         * @type {Array.<AdvancedFilter> || null}
+         */
+        this.Filters = null;
+
+        /**
+         * <p>Number limit of paginated query. Default value: 20. Maximum value: 100.</p>
+         * @type {number || null}
+         */
+        this.Limit = null;
+
+        /**
+         * <p>Offset of paginated query. Default value: 0.</p>
+         * @type {number || null}
+         */
+        this.Offset = null;
 
     }
 
@@ -26225,7 +26544,18 @@ class ModifyCustomGroupResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+        this.ZoneIds = 'ZoneIds' in params ? params.ZoneIds : null;
+
+        if (params.Filters) {
+            this.Filters = new Array();
+            for (let z in params.Filters) {
+                let obj = new AdvancedFilter();
+                obj.deserialize(params.Filters[z]);
+                this.Filters.push(obj);
+            }
+        }
+        this.Limit = 'Limit' in params ? params.Limit : null;
+        this.Offset = 'Offset' in params ? params.Offset : null;
 
     }
 }
@@ -26303,24 +26633,30 @@ class DeleteAccelerationDomainsRequest extends  AbstractModel {
 }
 
 /**
- * Item configuration of a managed rule
+ * DescribeLogStores response structure.
  * @class
  */
-class ManagedRuleAction extends  AbstractModel {
+class DescribeLogStoresResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Specific item under the managed rule group, used for rewriting the configuration content of this individual rule. For details, refer to the product documentation.	
-         * @type {string || null}
+         * <p>List of log stores that meet the conditions.</p>
+         * @type {Array.<LogStore> || null}
          */
-        this.RuleId = null;
+        this.LogStores = null;
 
         /**
-         * Specifies the handling action for the managed rule item in RuleId. Supported values for SecurityAction Name: <li>Deny: Block. Responds with an interception page.</li><li>Monitor: Observe. Does not process the request but records security events in logs.</li><li>Disabled: Not enabled. Skips the rule without scanning requests.</li>
-         * @type {SecurityAction || null}
+         * <p>Total number of log stores that meet the conditions.</p>
+         * @type {number || null}
          */
-        this.Action = null;
+        this.TotalCount = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
 
     }
 
@@ -26331,13 +26667,17 @@ class ManagedRuleAction extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.RuleId = 'RuleId' in params ? params.RuleId : null;
 
-        if (params.Action) {
-            let obj = new SecurityAction();
-            obj.deserialize(params.Action)
-            this.Action = obj;
+        if (params.LogStores) {
+            this.LogStores = new Array();
+            for (let z in params.LogStores) {
+                let obj = new LogStore();
+                obj.deserialize(params.LogStores[z]);
+                this.LogStores.push(obj);
+            }
         }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -26507,7 +26847,7 @@ class DescribeDeployHistoryRequest extends  AbstractModel {
 }
 
 /**
- * HTTP header, used as input for the CreatePrefetchTask API
+ * Header information attached to purge and prefetch
  * @class
  */
 class Header extends  AbstractModel {
@@ -26521,7 +26861,7 @@ class Header extends  AbstractModel {
         this.Name = null;
 
         /**
-         * HTTP header value
+         * HTTP header value.
          * @type {string || null}
          */
         this.Value = null;
@@ -27363,6 +27703,98 @@ class ModifyAliasDomainRequest extends  AbstractModel {
         this.TargetName = 'TargetName' in params ? params.TargetName : null;
         this.CertType = 'CertType' in params ? params.CertType : null;
         this.CertId = 'CertId' in params ? params.CertId : null;
+
+    }
+}
+
+/**
+ * Log analysis log store.
+ * @class
+ */
+class LogStore extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>ID of the zone to which the log store belongs.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Log store ID.</p>
+         * @type {string || null}
+         */
+        this.LogStoreId = null;
+
+        /**
+         * <p>Log type. Valid values:</p><ul><li>l7-access-logs: L7 access logs;</li><li>web-attack: Managed rule logs.</li></ul><p></p>
+         * @type {string || null}
+         */
+        this.LogType = null;
+
+        /**
+         * <p>Data area. Valid values:</p><ul><li>mainland: Chinese mainland;</li><li>overseas: Global (excluding the Chinese mainland).</li></ul><p></p>
+         * @type {string || null}
+         */
+        this.Area = null;
+
+        /**
+         * <p>Current storage capacity of the log store, in the unit of <code>Byte</code>.</p>
+         * @type {number || null}
+         */
+        this.UsedStorageSize = null;
+
+        /**
+         * <p>Retention period of logs in the log store, in the unit of days. Valid values:</p><ul><li>31;</li><li>183;</li><li>365.</li></ul><p></p>
+         * @type {number || null}
+         */
+        this.RetentionDays = null;
+
+        /**
+         * <p>List of log source details in the log store.</p>
+         * @type {Array.<LogStoreDataSource> || null}
+         */
+        this.DataSources = null;
+
+        /**
+         * <p>Creation time.</p>
+         * @type {string || null}
+         */
+        this.CreateTime = null;
+
+        /**
+         * <p>Update time.</p>
+         * @type {string || null}
+         */
+        this.UpdateTime = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.LogStoreId = 'LogStoreId' in params ? params.LogStoreId : null;
+        this.LogType = 'LogType' in params ? params.LogType : null;
+        this.Area = 'Area' in params ? params.Area : null;
+        this.UsedStorageSize = 'UsedStorageSize' in params ? params.UsedStorageSize : null;
+        this.RetentionDays = 'RetentionDays' in params ? params.RetentionDays : null;
+
+        if (params.DataSources) {
+            this.DataSources = new Array();
+            for (let z in params.DataSources) {
+                let obj = new LogStoreDataSource();
+                obj.deserialize(params.DataSources[z]);
+                this.DataSources.push(obj);
+            }
+        }
+        this.CreateTime = 'CreateTime' in params ? params.CreateTime : null;
+        this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
 
     }
 }
@@ -29173,7 +29605,7 @@ class CreateRealtimeLogDeliveryTaskResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>ID of the successfully created task.</p>
+         * <p>ID of the created task.</p>
          * @type {string || null}
          */
         this.TaskId = null;
@@ -29200,24 +29632,24 @@ class CreateRealtimeLogDeliveryTaskResponse extends  AbstractModel {
 }
 
 /**
- * Affinity configurations based on session ID.
+ * Statistics curve data item
  * @class
  */
-class SessionIdAffinityConfig extends  AbstractModel {
+class FloatTimingDataItem extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Transmission location of the session ID parameter. If left empty, it defaults to Header.</p><p>Enumeration values:</p><ul><li>Header: Pass the parameter in the request header.</li></ul><p>Default value: Header.</p>
-         * @type {string || null}
+         * Time point for returning data, in the format of Unix timestamp in seconds.
+         * @type {number || null}
          */
-        this.Source = null;
+        this.Timestamp = null;
 
         /**
-         * <p>Request header name for transmitting the session ID. Required when Source is Header.<br>If left empty, it defaults to EO-Infer-Session-Id.</p><p>Input limits: 1-64 characters in length. Only letters, digits, and hyphens are supported.</p><p>Default value: EO-Infer-Session-Id.</p>
-         * @type {string || null}
+         * Specific values.
+         * @type {number || null}
          */
-        this.HeaderName = null;
+        this.Value = null;
 
     }
 
@@ -29228,8 +29660,8 @@ class SessionIdAffinityConfig extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Source = 'Source' in params ? params.Source : null;
-        this.HeaderName = 'HeaderName' in params ? params.HeaderName : null;
+        this.Timestamp = 'Timestamp' in params ? params.Timestamp : null;
+        this.Value = 'Value' in params ? params.Value : null;
 
     }
 }
@@ -33296,6 +33728,34 @@ class SecurityType extends  AbstractModel {
 }
 
 /**
+ * DeleteLogStore response structure.
+ * @class
+ */
+class DeleteLogStoreResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * Site configuration.
  * @class
  */
@@ -34161,7 +34621,7 @@ class AccelerateType extends  AbstractModel {
 }
 
 /**
- * Real-time log delivery conditions, used to define the scope of delivered logs. Multiple items in the `DeliveryCondition` array are in an "OR" relationship, and multiple items in the inner `Conditions` array are in an "AND" relationship.
+ * Real-time log shipping conditions, used to define the scope of logs to ship. Multiple items in the DeliveryCondition array are in an "OR" relationship, while multiple items in the inner Conditions array are in an "AND" relationship.
  * @class
  */
 class DeliveryCondition extends  AbstractModel {
@@ -34169,7 +34629,11 @@ class DeliveryCondition extends  AbstractModel {
         super();
 
         /**
-         * <p>Log filter conditions. The supported conditions are as follows:<ul><li>`EdgeResponseStatusCode`: filters by the status code that the EdgeOne node returns to the client.<ul><li>Supported operators: `equal`, `great`, `less`, `great_equal`, `less_equal`</li><li>Value range: any integer greater than or equal to 0</li></ul></li><li>`OriginResponseStatusCode`: filters by the status code returned by the origin server.<ul><li>Supported operators: `equal`, `great`, `less`, `great_equal`, `less_equal`</li><li>Value range: any integer greater than or equal to -1</li></ul></li><li>`SecurityAction`: filters by the final action taken after the request hits a security rule.<ul><li>Supported operators: `equal`</li><li>Valid values:<ul><li>`-`: unknown or no rule hit</li><li>`Monitor`: Monitor</li><li>`JSChallenge`: JavaScript Challenge</li><li>`Deny`: Deny</li><li>`Allow`: Allow</li><li>`BlockIP`: Block IP</li><li>`Redirect`: Redirect</li><li>`ReturnCustomPage`: Return custom page</li><li>`ManagedChallenge`: Managed Challenge</li><li>`Silence`: Silence</li><li>`LongDelay`: Respond after a long delay</li><li>`ShortDelay`: Respond after a short delay</li></ul></li></ul></li><li>`SecurityModule`: filters by the name of the security module that finally handled the request.<ul><li>Supported operators: `equal`</li><li>Valid values:<ul><li>`-`: unknown or no rule hit</li><li>`CustomRule`: Web Security - Custom Rules</li><li>`RateLimitingCustomRule`: Web Security - Rate Limiting Rules</li><li>`ManagedRule`: Web Security - Managed Rules</li><li>`L7DDoS`: Web Security - CC Attack Defense</li><li>`BotManagement`: Bot Management - Basic Bot Management</li><li>`BotClientReputation`: Bot Management - Client Reputation Analysis</li><li>`BotBehaviorAnalysis`: Bot Management - Intelligent Bot Analysis</li><li>`BotCustomRule`: Bot Management - Custom Bot Rules</li><li>`BotActiveDetection`: Bot Management - Active Detection</li></ul></li></ul></li></ul></p>
+         * Log filter criteria. The detailed filter criteria are as follows:
+<li>EdgeResponseStatusCode: Filter by the status code returned by the EdgeOne node to the client.<br>??Supported operators: equal, great, less, great_equal, less_equal<br>??Value range: any integer greater than or equal to 0</li>
+<li>OriginResponseStatusCode: Filter by the origin server response status code.<br>??Supported operators: equal, great, less, great_equal, less_equal<br>??Value range: any integer greater than or equal to -1</li>
+<li>SecurityAction: Filter by the final action taken after a request matches a security rule.<br>??Supported operator: equal<br>??Options:<br>?? -: unknown/not matched<br>?? Monitor: Monitor<br>?? JSChallenge: JavaScript Challenge<br>?? Deny: Deny<br>?? Allow: Allow<br>?? BlockIP: IP Block<br>?? Redirect: Redirect<br>?? ReturnCustomPage: Return Custom Page<br>?? ManagedChallenge: Managed Challenge<br>?? Silence: Silence<br>?? LongDelay: Long Delay Response<br>?? ShortDelay: Short Delay Response</li>
+<li>SecurityModule: Filter by name of the security module finally handling the request.<br>??Supported operator: equal<br>??Options:<br>?? -: unknown/not matched<br>?? CustomRule: Custom Rules in Web Protection<br>?? RateLimitingCustomRule: Rate Limiting Rules in Web Protection<br>?? ManagedRule: Managed Rules in Web Protection<br>?? L7DDoS: CC Attack Defense in Web Protection<br>?? BotManagement: Bot Basic Management in Bot Management<br>?? BotClientReputation: Client Reputation Analysis in Bot Management<br>?? BotBehaviorAnalysis: Bot Intelligent Analysis in Bot Management<br>?? BotCustomRule: Custom Bot Rules in Bot Management<br>?? BotActiveDetection: Active Detection in Bot Management</li>
          * @type {Array.<QueryCondition> || null}
          */
         this.Conditions = null;
@@ -34624,6 +35088,41 @@ class CustomGroupReference extends  AbstractModel {
 }
 
 /**
+ * DeleteLogStore request structure.
+ * @class
+ */
+class DeleteLogStoreRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>The site ID to which the log store to be deleted belongs.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>The ID of the log store to be deleted.</p>
+         * @type {string || null}
+         */
+        this.LogStoreId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.LogStoreId = 'LogStoreId' in params ? params.LogStoreId : null;
+
+    }
+}
+
+/**
  * DestroyPlan response structure.
  * @class
  */
@@ -34730,7 +35229,7 @@ class TLSConfigParameters extends  AbstractModel {
 }
 
 /**
- * The query condition
+ * Query conditions
  * @class
  */
 class QueryCondition extends  AbstractModel {
@@ -34738,27 +35237,19 @@ class QueryCondition extends  AbstractModel {
         super();
 
         /**
-         * The key of QueryCondition.
+         * <p>key of the filter condition.</p>
          * @type {string || null}
          */
         this.Key = null;
 
         /**
-         * The conditional operator. Values:
-<li>`equals`: Equals</li>
-<li>`notEquals`: Does not equal</li>
-<li>`include`: Contains</li>
-<li>`notInclude`: Does not contain</li>
-<li>`startWith`: Starts with</li>
-<li>`notStartWith`: Does not start with</li>
-<li>`endWith`: Ends with</li>
-<li>`notEndWith`: Does not end with</li>
+         * <p>Filter condition operator. Valid operator types:</p><li>equals: equal to</li><li>notEquals: not equal to</li><li>include: includes</li><li>notInclude: does not include</li><li>startWith: starts with the value</li><li>notStartWith: does not start with the value</li><li>endWith: ends with the value</li><li>notEndWith: does not end with the value</li>
          * @type {string || null}
          */
         this.Operator = null;
 
         /**
-         * The value of QueryCondition.
+         * <p>Value of the filter condition.</p>
          * @type {Array.<string> || null}
          */
         this.Value = null;
@@ -35765,6 +36256,55 @@ class DescribeHostsSettingRequest extends  AbstractModel {
 }
 
 /**
+ * CreateLogStore request structure.
+ * @class
+ */
+class CreateLogStoreRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>ID of the site to which the log store belongs.</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Log type. Valid values:</p><ul><li>l7-access-logs: Layer-7 access logs;</li><li>web-attack: Managed rule logs.</li></ul><p></p>
+         * @type {string || null}
+         */
+        this.LogType = null;
+
+        /**
+         * <p>Data region. Valid values:</p><ul><li>mainland: Chinese mainland;</li><li>overseas: Global (excluding the Chinese mainland).</li></ul><p></p>
+         * @type {string || null}
+         */
+        this.Area = null;
+
+        /**
+         * <p>Retention period of logs in the log store, in the unit of days. Valid values:</p><ul><li>31;</li><li>183;</li><li>365.</li></ul><p></p>
+         * @type {number || null}
+         */
+        this.RetentionDays = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.LogType = 'LogType' in params ? params.LogType : null;
+        this.Area = 'Area' in params ? params.Area : null;
+        this.RetentionDays = 'RetentionDays' in params ? params.RetentionDays : null;
+
+    }
+}
+
+/**
  * DescribeDDoSAttackEvent request structure.
  * @class
  */
@@ -35863,62 +36403,18 @@ class DescribeDDoSAttackEventRequest extends  AbstractModel {
 }
 
 /**
- * Origin server group information
+ * ModifyLogStore response structure.
  * @class
  */
-class OriginGroup extends  AbstractModel {
+class ModifyLogStoreResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Origin server group ID.
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
          * @type {string || null}
          */
-        this.GroupId = null;
-
-        /**
-         * Origin server group name.
-         * @type {string || null}
-         */
-        this.Name = null;
-
-        /**
-         * Origin server group type. Valid values:
-<li>GENERAL: general origin group;</li>
-<li>HTTP: HTTP-specific origin group.</li>
-         * @type {string || null}
-         */
-        this.Type = null;
-
-        /**
-         * Origin server record information.
-         * @type {Array.<OriginRecord> || null}
-         */
-        this.Records = null;
-
-        /**
-         * List of instances that reference the origin group.	
-         * @type {Array.<OriginGroupReference> || null}
-         */
-        this.References = null;
-
-        /**
-         * Origin group creation time.
-         * @type {string || null}
-         */
-        this.CreateTime = null;
-
-        /**
-         * Origin-pull group update time.
-         * @type {string || null}
-         */
-        this.UpdateTime = null;
-
-        /**
-         * Origin-pull Host Header.
-         * @type {string || null}
-         */
-        this.HostHeader = null;
+        this.RequestId = null;
 
     }
 
@@ -35929,30 +36425,7 @@ class OriginGroup extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.GroupId = 'GroupId' in params ? params.GroupId : null;
-        this.Name = 'Name' in params ? params.Name : null;
-        this.Type = 'Type' in params ? params.Type : null;
-
-        if (params.Records) {
-            this.Records = new Array();
-            for (let z in params.Records) {
-                let obj = new OriginRecord();
-                obj.deserialize(params.Records[z]);
-                this.Records.push(obj);
-            }
-        }
-
-        if (params.References) {
-            this.References = new Array();
-            for (let z in params.References) {
-                let obj = new OriginGroupReference();
-                obj.deserialize(params.References[z]);
-                this.References.push(obj);
-            }
-        }
-        this.CreateTime = 'CreateTime' in params ? params.CreateTime : null;
-        this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
-        this.HostHeader = 'HostHeader' in params ? params.HostHeader : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -36402,7 +36875,7 @@ This field is deprecated.
 }
 
 /**
- * Destination information of the AWS S3 bucket. EdgeOne is authorized to deliver real-time logs to your AWS S3 bucket through an IAM role and an external ID, with no need to provide a long-term access key. For details, see [Delivering Logs to AWS S3](https://www.tencentcloud.com/document/product/1145/56251).
+ * AWS S3 destination information. Authorize EdgeOne to ship real-time logs to your AWS S3 bucket through an IAM role + External ID, without providing long-term access keys. For details, see [Shipping to AWS S3](https://www.tencentcloud.com/document/product/1552/96007?from_cn_redirect=1).
  * @class
  */
 class AWSS3 extends  AbstractModel {
@@ -36410,31 +36883,31 @@ class AWSS3 extends  AbstractModel {
         super();
 
         /**
-         * Service endpoint domain name of the AWS S3 bucket. For valid values, see [AWS Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Example: `s3.us-west-2.amazonaws.com`.
+         * <p>Service endpoint domain name corresponding to the AWS S3 bucket. For valid values, see <a href="https://docs.aws.amazon.com/zh_cn/general/latest/gr/rande.html#regional-endpoints">AWS service endpoints</a>. For example: s3.us-west-2.amazonaws.com.</p>
          * @type {string || null}
          */
         this.Endpoint = null;
 
         /**
-         * <p>Name of the AWS S3 bucket. You can view the bucket name in the Buckets list in the AWS S3 console.</p><p>It must be 3 to 63 characters in length, contain only lowercase letters, digits, periods (.), and hyphens (-), and start and end with a letter or a digit.</p>
+         * <p>Name of the AWS S3 bucket. You can view the bucket name in the Buckets list in the AWS S3 console.<br>The name must be 3–63 characters in length, and can contain only lowercase letters, digits, periods (.), and hyphens (-). It must start and end with a letter or digit.</p>
          * @type {string || null}
          */
         this.BucketName = null;
 
         /**
-         * <p>Directory path where log files are stored in the AWS S3 bucket. Multiple directory levels can be created by separating with `/`. It cannot contain relative path segments such as `./..`, and the total path length cannot exceed 1024 bytes.</p><p>If the directory path exists, it is used directly; if it does not exist, it is automatically created.</p><p>Directory names can only consist of letters, digits, and `!-_.*'()`.</p><p>Example: `eo-logs/l7-access-logs`.</p>
+         * <p>Directory path in the AWS S3 bucket where log files are stored. Use <code>/</code> as the separator to create multi-level directories. Relative path segments such as <code>./..</code> are not allowed. The total path length cannot exceed 1024 bytes.<br>If the directory path exists, it will be used directly. If it does not exist, it will be created automatically.<br>Directory names can contain only letters, digits, and <code>!-_.*&#39;()</code>.<br>Example: <code>eo-logs/l7-access-logs</code>.</p>
          * @type {string || null}
          */
         this.Path = null;
 
         /**
-         * <p>ARN of the IAM role that authorizes EdgeOne to access the AWS S3 bucket.</p><p>You need to first create an IAM role in your AWS account that grants EdgeOne write permissions (for how to create it, see <a href="https://www.tencentcloud.com/document/product/1145/56251">Delivering Logs to AWS S3</a>). After creation, you can view and copy the ARN at the top of the role details page in the AWS IAM console.</p><p>Example: `arn:aws:iam::123456789012:role/eo-logs`.</p>
+         * <p>ARN of the IAM role that authorizes EdgeOne to access the AWS S3 bucket.<br>You need to first create an IAM role in your AWS account that grants EdgeOne write permissions (for creation details, see <a href="https://www.tencentcloud.com/document/product/1552/96007?from_cn_redirect=1">Shipping to AWS S3</a>). After creation, you can view and copy the ARN of the role at the top of the role details page in the AWS IAM console.<br>Example: <code>arn:aws:iam::123456789012:role/eo-logs</code>.</p>
          * @type {string || null}
          */
         this.RoleARN = null;
 
         /**
-         * <p>Data compression type. Valid values:</p><ul><li>`gzip`: gzip compression.</li></ul>If left empty, compression is disabled.
+         * <p>Data compression type. Valid values: <ul><li> gzip: gzip compression.</li></ul>If this parameter is not specified, compression is not enabled.</p>
          * @type {string || null}
          */
         this.CompressType = null;
@@ -38193,8 +38666,8 @@ class ModifyMultiPathGatewayLineRequest extends  AbstractModel {
 }
 
 /**
- * Description key-value pair filter, which is used for conditional filtering queries and supports fuzzy query. For example, filter by ID, name, and status.
-If there are multiple Filters, the logical relationship between them is AND.
+ * Describes key-value pair filters used for conditional filtering queries and supports fuzzy queries, such as filtering by ID, name, and status.
+If there are multiple Filters, the logical relationship between the Filters is AND.
 If there are multiple Values in the same Filter, the logical relationship between the Values under the same Filter is OR.
  * @class
  */
@@ -38215,7 +38688,7 @@ class AdvancedFilter extends  AbstractModel {
         this.Values = null;
 
         /**
-         * Whether to enable fuzzy query.
+         * Indicates whether fuzzy query is enabled.
          * @type {boolean || null}
          */
         this.Fuzzy = null;
@@ -43743,6 +44216,41 @@ class DescribeMultiPathGatewayLineResponse extends  AbstractModel {
 }
 
 /**
+ * Affinity configurations based on session ID.
+ * @class
+ */
+class SessionIdAffinityConfig extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Transmission location of the session ID parameter. If left empty, it defaults to Header.</p><p>Enumeration values:</p><ul><li>Header: Pass the parameter in the request header.</li></ul><p>Default value: Header.</p>
+         * @type {string || null}
+         */
+        this.Source = null;
+
+        /**
+         * <p>Request header name for transmitting the session ID. Required when Source is Header.<br>If left empty, it defaults to EO-Infer-Session-Id.</p><p>Input limits: 1-64 characters in length. Only letters, digits, and hyphens are supported.</p><p>Default value: EO-Infer-Session-Id.</p>
+         * @type {string || null}
+         */
+        this.HeaderName = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Source = 'Source' in params ? params.Source : null;
+        this.HeaderName = 'HeaderName' in params ? params.HeaderName : null;
+
+    }
+}
+
+/**
  * The origin server groups that need to be bound in a LoadBalancer and their priorities.
  * @class
  */
@@ -49107,6 +49615,7 @@ module.exports = {
     ModifyEdgeKVNamespaceRequest: ModifyEdgeKVNamespaceRequest,
     PrepaidPlanParam: PrepaidPlanParam,
     MinimalRequestBodyTransferRate: MinimalRequestBodyTransferRate,
+    ManagedRuleAction: ManagedRuleAction,
     AccessURLRedirectQueryString: AccessURLRedirectQueryString,
     BrowserImpersonationDetectionRule: BrowserImpersonationDetectionRule,
     DescribeInferenceAPITokensRequest: DescribeInferenceAPITokensRequest,
@@ -49165,7 +49674,7 @@ module.exports = {
     IdentifyZoneResponse: IdentifyZoneResponse,
     DescribeSecurityAPIServiceRequest: DescribeSecurityAPIServiceRequest,
     UpstreamRequestQueryString: UpstreamRequestQueryString,
-    FloatTimingDataItem: FloatTimingDataItem,
+    CreateLogStoreResponse: CreateLogStoreResponse,
     DeleteJustInTimeTranscodeTemplatesRequest: DeleteJustInTimeTranscodeTemplatesRequest,
     ConfigGroupFunctionRegionSelection: ConfigGroupFunctionRegionSelection,
     ModifyLoadBalancerResponse: ModifyLoadBalancerResponse,
@@ -49213,6 +49722,7 @@ module.exports = {
     OriginGroupReference: OriginGroupReference,
     DeleteLoadBalancerRequest: DeleteLoadBalancerRequest,
     CacheKeyCookie: CacheKeyCookie,
+    ModifyLogStoreRequest: ModifyLogStoreRequest,
     DescribeInferenceServicesResponse: DescribeInferenceServicesResponse,
     ExceptUserRule: ExceptUserRule,
     SecEntry: SecEntry,
@@ -49220,6 +49730,7 @@ module.exports = {
     ModifySecurityAPIServiceRequest: ModifySecurityAPIServiceRequest,
     CreateInferenceAPITokenResponse: CreateInferenceAPITokenResponse,
     InferenceServiceDeploymentLogInfo: InferenceServiceDeploymentLogInfo,
+    LogStoreDeliveryInfo: LogStoreDeliveryInfo,
     StandardDebugParameters: StandardDebugParameters,
     ConfigGroupVersionInfo: ConfigGroupVersionInfo,
     VerifyOwnershipResponse: VerifyOwnershipResponse,
@@ -49247,6 +49758,7 @@ module.exports = {
     DeleteCustomErrorPageRequest: DeleteCustomErrorPageRequest,
     CustomField: CustomField,
     RangeOriginPullParameters: RangeOriginPullParameters,
+    ModifyCustomGroupResponse: ModifyCustomGroupResponse,
     ApplyFreeCertificateResponse: ApplyFreeCertificateResponse,
     FloatTimingTypeValue: FloatTimingTypeValue,
     BrowserImpersonationDetectionAction: BrowserImpersonationDetectionAction,
@@ -49346,6 +49858,7 @@ module.exports = {
     Task: Task,
     CreateZoneRequest: CreateZoneRequest,
     CreateInferenceAPITokenRequest: CreateInferenceAPITokenRequest,
+    LogStoreDataSource: LogStoreDataSource,
     DescribeSecurityIPGroupRequest: DescribeSecurityIPGroupRequest,
     ZoneConfig: ZoneConfig,
     DescribeTimingL7OriginPullDataRequest: DescribeTimingL7OriginPullDataRequest,
@@ -49451,6 +49964,7 @@ module.exports = {
     RuleCondition: RuleCondition,
     DescribeOverviewL7DataResponse: DescribeOverviewL7DataResponse,
     DescribeSecurityPolicyRequest: DescribeSecurityPolicyRequest,
+    OriginGroup: OriginGroup,
     DescribeTimingFunctionAnalysisDataRequest: DescribeTimingFunctionAnalysisDataRequest,
     DescribeEnvironmentsResponse: DescribeEnvironmentsResponse,
     CacheParameters: CacheParameters,
@@ -49563,10 +50077,10 @@ module.exports = {
     FailReason: FailReason,
     ConfigGroupFunctionTrigger: ConfigGroupFunctionTrigger,
     ModifyHostsCertificateRequest: ModifyHostsCertificateRequest,
-    ModifyCustomGroupResponse: ModifyCustomGroupResponse,
+    DescribeLogStoresRequest: DescribeLogStoresRequest,
     ModifyOriginGroupResponse: ModifyOriginGroupResponse,
     DeleteAccelerationDomainsRequest: DeleteAccelerationDomainsRequest,
-    ManagedRuleAction: ManagedRuleAction,
+    DescribeLogStoresResponse: DescribeLogStoresResponse,
     RenewPlanResponse: RenewPlanResponse,
     CustomErrorPage: CustomErrorPage,
     DescribeDeployHistoryRequest: DescribeDeployHistoryRequest,
@@ -49591,6 +50105,7 @@ module.exports = {
     DescribeL7AccSettingResponse: DescribeL7AccSettingResponse,
     UpstreamHTTP2Parameters: UpstreamHTTP2Parameters,
     ModifyAliasDomainRequest: ModifyAliasDomainRequest,
+    LogStore: LogStore,
     OriginInfo: OriginInfo,
     CreateDnsRecordRequest: CreateDnsRecordRequest,
     ModifyCustomGroupRequest: ModifyCustomGroupRequest,
@@ -49627,7 +50142,7 @@ module.exports = {
     CustomVariableOperationRuleAction: CustomVariableOperationRuleAction,
     FileAscriptionInfo: FileAscriptionInfo,
     CreateRealtimeLogDeliveryTaskResponse: CreateRealtimeLogDeliveryTaskResponse,
-    SessionIdAffinityConfig: SessionIdAffinityConfig,
+    FloatTimingDataItem: FloatTimingDataItem,
     DescribeTopL7CacheDataResponse: DescribeTopL7CacheDataResponse,
     DescribeFunctionRuntimeEnvironmentResponse: DescribeFunctionRuntimeEnvironmentResponse,
     DescribeInferenceServiceDeploymentLogsRequest: DescribeInferenceServiceDeploymentLogsRequest,
@@ -49698,6 +50213,7 @@ module.exports = {
     ModifyApplicationProxyResponse: ModifyApplicationProxyResponse,
     ModifySecurityIPGroupResponse: ModifySecurityIPGroupResponse,
     SecurityType: SecurityType,
+    DeleteLogStoreResponse: DeleteLogStoreResponse,
     ZoneSetting: ZoneSetting,
     ModifyL4ProxyRequest: ModifyL4ProxyRequest,
     DescribeSecurityJSInjectionRuleRequest: DescribeSecurityJSInjectionRuleRequest,
@@ -49719,6 +50235,7 @@ module.exports = {
     DescribeMultiPathGatewayResponse: DescribeMultiPathGatewayResponse,
     IPRegionInfo: IPRegionInfo,
     CustomGroupReference: CustomGroupReference,
+    DeleteLogStoreRequest: DeleteLogStoreRequest,
     DestroyPlanResponse: DestroyPlanResponse,
     CreateSecurityAPIResourceRequest: CreateSecurityAPIResourceRequest,
     TLSConfigParameters: TLSConfigParameters,
@@ -49743,8 +50260,9 @@ module.exports = {
     DescribeOriginProtectionRequest: DescribeOriginProtectionRequest,
     DeleteContentIdentifierResponse: DeleteContentIdentifierResponse,
     DescribeHostsSettingRequest: DescribeHostsSettingRequest,
+    CreateLogStoreRequest: CreateLogStoreRequest,
     DescribeDDoSAttackEventRequest: DescribeDDoSAttackEventRequest,
-    OriginGroup: OriginGroup,
+    ModifyLogStoreResponse: ModifyLogStoreResponse,
     ModifySecurityIPGroupRequest: ModifySecurityIPGroupRequest,
     DescribeFunctionReplicasRequest: DescribeFunctionReplicasRequest,
     ZoneFullConfig: ZoneFullConfig,
@@ -49893,6 +50411,7 @@ module.exports = {
     ModifyApplicationProxyStatusResponse: ModifyApplicationProxyStatusResponse,
     DescribeInferenceHardwareSpecificationsRequest: DescribeInferenceHardwareSpecificationsRequest,
     DescribeMultiPathGatewayLineResponse: DescribeMultiPathGatewayLineResponse,
+    SessionIdAffinityConfig: SessionIdAffinityConfig,
     OriginGroupInLoadBalancer: OriginGroupInLoadBalancer,
     FunctionRuleCondition: FunctionRuleCondition,
     HTTPResponseParameters: HTTPResponseParameters,

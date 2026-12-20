@@ -16,81 +16,110 @@
  */
 const models = require("./models");
 const AbstractClient = require('../../common/abstract_client')
-const DescribeTokenPlanListResponse = models.DescribeTokenPlanListResponse;
-const GlossaryItem = models.GlossaryItem;
-const BindingItem = models.BindingItem;
-const DescribeTokenPlanApiKeySecretResponse = models.DescribeTokenPlanApiKeySecretResponse;
 const TokenPlanApiKeyListItem = models.TokenPlanApiKeyListItem;
+const BindingItem = models.BindingItem;
 const CreateApiKeysResultItem = models.CreateApiKeysResultItem;
-const GlossaryEntryInput = models.GlossaryEntryInput;
-const ModifyTokenPlanApiKeySecretResponse = models.ModifyTokenPlanApiKeySecretResponse;
 const DescribeTokenPlanApiKeyListResponse = models.DescribeTokenPlanApiKeyListResponse;
-const DeleteGlossaryEntryInput = models.DeleteGlossaryEntryInput;
-const DescribeTokenPlanRequest = models.DescribeTokenPlanRequest;
-const GlossaryEntryItem = models.GlossaryEntryItem;
+const QuotasDesired = models.QuotasDesired;
 const DeleteGlossaryResponse = models.DeleteGlossaryResponse;
-const DescribeTokenPlanApiKeyResponse = models.DescribeTokenPlanApiKeyResponse;
-const ModifyTokenPlanApiKeySecretRequest = models.ModifyTokenPlanApiKeySecretRequest;
-const SubPackageBalance = models.SubPackageBalance;
 const DeleteGlossaryEntriesResponse = models.DeleteGlossaryEntriesResponse;
-const DescribeApiKeyListResponse = models.DescribeApiKeyListResponse;
 const RenewTokenPlanTeamOrderResponse = models.RenewTokenPlanTeamOrderResponse;
-const UsageRankItem = models.UsageRankItem;
-const TokenPlanApiKeyInfo = models.TokenPlanApiKeyInfo;
-const ModifyApiKeyInfoResponse = models.ModifyApiKeyInfoResponse;
-const ModifyTokenPlanApiKeyResponse = models.ModifyTokenPlanApiKeyResponse;
-const DescribeApiKeyListRequest = models.DescribeApiKeyListRequest;
+const ModelImage = models.ModelImage;
 const UsageSeries = models.UsageSeries;
-const CreateGlossaryRequest = models.CreateGlossaryRequest;
-const DescribeGlossaryEntriesResponse = models.DescribeGlossaryEntriesResponse;
-const DeleteGlossaryRequest = models.DeleteGlossaryRequest;
-const DescribeGlossaryEntriesRequest = models.DescribeGlossaryEntriesRequest;
+const DescribeTokenPlanListResponse = models.DescribeTokenPlanListResponse;
+const DescribeModelEndpointListResponse = models.DescribeModelEndpointListResponse;
 const DeleteGlossaryEntriesRequest = models.DeleteGlossaryEntriesRequest;
 const CreateGlossaryEntriesResponse = models.CreateGlossaryEntriesResponse;
 const CreateTokenPlanApiKeysResponse = models.CreateTokenPlanApiKeysResponse;
-const DescribeTokenPlanApiKeyRequest = models.DescribeTokenPlanApiKeyRequest;
-const DescribeApiKeyRequest = models.DescribeApiKeyRequest;
-const DeleteApiKeyResponse = models.DeleteApiKeyResponse;
-const ModifyGlossaryEntryInput = models.ModifyGlossaryEntryInput;
-const ModifyTokenPlanApiKeyRequest = models.ModifyTokenPlanApiKeyRequest;
-const ModifyApiKeyStatusRequest = models.ModifyApiKeyStatusRequest;
-const DescribeTokenPlanApiKeyUsageDetailResponse = models.DescribeTokenPlanApiKeyUsageDetailResponse;
-const RequestSort = models.RequestSort;
-const ModifyApiKeyInfoRequest = models.ModifyApiKeyInfoRequest;
-const TokenPlanListItem = models.TokenPlanListItem;
-const CreateGlossaryResponse = models.CreateGlossaryResponse;
+const ModelAccessInfo = models.ModelAccessInfo;
+const DescribeModelListResponse = models.DescribeModelListResponse;
+const DescribeTokenPlanPersonalPackageResponse = models.DescribeTokenPlanPersonalPackageResponse;
+const DeleteEndpointResponse = models.DeleteEndpointResponse;
 const CreateTokenPlanTeamOrderAndBuyRequest = models.CreateTokenPlanTeamOrderAndBuyRequest;
-const ModifyGlossaryEntriesRequest = models.ModifyGlossaryEntriesRequest;
-const RenewTokenPlanTeamOrderRequest = models.RenewTokenPlanTeamOrderRequest;
-const DescribeGlossariesRequest = models.DescribeGlossariesRequest;
+const DescribeModelCapabilityListRequest = models.DescribeModelCapabilityListRequest;
 const DeleteTokenPlanApiKeyResponse = models.DeleteTokenPlanApiKeyResponse;
-const DescribeTokenPlanApiKeyUsageDetailRequest = models.DescribeTokenPlanApiKeyUsageDetailRequest;
-const TokenSummaryBillingItem = models.TokenSummaryBillingItem;
-const UpgradeTokenPlanTeamOrderRequest = models.UpgradeTokenPlanTeamOrderRequest;
-const DescribeUsageRankListRequest = models.DescribeUsageRankListRequest;
-const QuotaInfo = models.QuotaInfo;
-const CreateGlossaryEntriesRequest = models.CreateGlossaryEntriesRequest;
-const ApiKeyDetail = models.ApiKeyDetail;
-const DescribeGlossariesResponse = models.DescribeGlossariesResponse;
-const ModifyApiKeyStatusResponse = models.ModifyApiKeyStatusResponse;
-const BatchCreateFailedItem = models.BatchCreateFailedItem;
-const CreateApiKeyResponse = models.CreateApiKeyResponse;
-const TokenPlanPackageInfo = models.TokenPlanPackageInfo;
-const CreateTokenPlanTeamOrderAndBuyResponse = models.CreateTokenPlanTeamOrderAndBuyResponse;
-const DeleteApiKeyRequest = models.DeleteApiKeyRequest;
-const RequestFilter = models.RequestFilter;
-const TokenSummary = models.TokenSummary;
-const DescribeTokenPlanListRequest = models.DescribeTokenPlanListRequest;
-const UpgradeTokenPlanTeamOrderResponse = models.UpgradeTokenPlanTeamOrderResponse;
+const GlossaryEntryItem = models.GlossaryEntryItem;
+const QuotaCreateItem = models.QuotaCreateItem;
 const ModifyGlossaryEntriesResponse = models.ModifyGlossaryEntriesResponse;
 const DescribeTokenPlanResponse = models.DescribeTokenPlanResponse;
-const CreateTokenPlanApiKeysRequest = models.CreateTokenPlanApiKeysRequest;
+const DescribeModelCapabilityListResponse = models.DescribeModelCapabilityListResponse;
+const EndpointDetail = models.EndpointDetail;
+const DescribeModelListRequest = models.DescribeModelListRequest;
+const DescribeTokenPlanApiKeySecretResponse = models.DescribeTokenPlanApiKeySecretResponse;
+const GlossaryEntryInput = models.GlossaryEntryInput;
+const ModifyTokenPlanApiKeySecretResponse = models.ModifyTokenPlanApiKeySecretResponse;
+const DeleteGlossaryEntryInput = models.DeleteGlossaryEntryInput;
+const QuotaInfo = models.QuotaInfo;
+const DescribeApiKeyListResponse = models.DescribeApiKeyListResponse;
+const ModifyApiKeyInfoResponse = models.ModifyApiKeyInfoResponse;
+const DeleteGlossaryRequest = models.DeleteGlossaryRequest;
+const DescribeGlossaryEntriesRequest = models.DescribeGlossaryEntriesRequest;
+const ModifyApiKeyBindingsResponse = models.ModifyApiKeyBindingsResponse;
+const DescribeTokenPlanApiKeyRequest = models.DescribeTokenPlanApiKeyRequest;
+const DeleteApiKeyResponse = models.DeleteApiKeyResponse;
+const ModifyGlossaryEntryInput = models.ModifyGlossaryEntryInput;
+const ModifyApiKeyBindingsRequest = models.ModifyApiKeyBindingsRequest;
+const DescribeTokenPlanApiKeyListRequest = models.DescribeTokenPlanApiKeyListRequest;
+const DescribeGlossariesRequest = models.DescribeGlossariesRequest;
+const DescribeTokenPlanApiKeyUsageDetailRequest = models.DescribeTokenPlanApiKeyUsageDetailRequest;
+const DescribeGlossaryEntriesResponse = models.DescribeGlossaryEntriesResponse;
+const ApiKeyDetail = models.ApiKeyDetail;
+const SubPackageBalance = models.SubPackageBalance;
+const DeleteApiKeyRequest = models.DeleteApiKeyRequest;
+const UpgradeTokenPlanTeamOrderResponse = models.UpgradeTokenPlanTeamOrderResponse;
+const TokenPlanPackageInfo = models.TokenPlanPackageInfo;
 const UsageStats = models.UsageStats;
 const DescribeUsageRankListResponse = models.DescribeUsageRankListResponse;
-const DeleteTokenPlanApiKeyRequest = models.DeleteTokenPlanApiKeyRequest;
-const DescribeApiKeyResponse = models.DescribeApiKeyResponse;
-const DescribeTokenPlanApiKeyListRequest = models.DescribeTokenPlanApiKeyListRequest;
+const DescribeModelQuotaResponse = models.DescribeModelQuotaResponse;
 const DescribeTokenPlanApiKeySecretRequest = models.DescribeTokenPlanApiKeySecretRequest;
+const DescribeModelQuotaRequest = models.DescribeModelQuotaRequest;
+const ModelChargingInfo = models.ModelChargingInfo;
+const ModifyApiKeyStatusRequest = models.ModifyApiKeyStatusRequest;
+const DescribeTokenPlanRequest = models.DescribeTokenPlanRequest;
+const GlossaryItem = models.GlossaryItem;
+const Model = models.Model;
+const ModifyTokenPlanApiKeyResponse = models.ModifyTokenPlanApiKeyResponse;
+const DescribeApiKeyListRequest = models.DescribeApiKeyListRequest;
+const UpgradeTokenPlanTeamOrderRequest = models.UpgradeTokenPlanTeamOrderRequest;
+const ModelEndpointView = models.ModelEndpointView;
+const TokenSummaryBillingItem = models.TokenSummaryBillingItem;
+const DescribeTokenPlanApiKeyUsageDetailResponse = models.DescribeTokenPlanApiKeyUsageDetailResponse;
+const ModifyApiKeyInfoRequest = models.ModifyApiKeyInfoRequest;
+const TokenPlanListItem = models.TokenPlanListItem;
+const DescribeTokenPlanPersonalPackageRequest = models.DescribeTokenPlanPersonalPackageRequest;
+const DescribeApiKeyRequest = models.DescribeApiKeyRequest;
+const DescribeUsageRankListRequest = models.DescribeUsageRankListRequest;
+const CreateGlossaryEntriesRequest = models.CreateGlossaryEntriesRequest;
+const DescribeGlossariesResponse = models.DescribeGlossariesResponse;
+const BatchCreateFailedItem = models.BatchCreateFailedItem;
+const CreateApiKeyResponse = models.CreateApiKeyResponse;
+const ModelSpec = models.ModelSpec;
+const DescribeEndpointRequest = models.DescribeEndpointRequest;
+const TokenSummary = models.TokenSummary;
+const DescribeEndpointResponse = models.DescribeEndpointResponse;
+const CreateTokenPlanApiKeysRequest = models.CreateTokenPlanApiKeysRequest;
+const DeleteTokenPlanApiKeyRequest = models.DeleteTokenPlanApiKeyRequest;
+const ModelChargingItem = models.ModelChargingItem;
+const DescribeModelEndpointListRequest = models.DescribeModelEndpointListRequest;
+const DescribeTokenPlanApiKeyResponse = models.DescribeTokenPlanApiKeyResponse;
+const DescribeTokenPlanListRequest = models.DescribeTokenPlanListRequest;
+const ModelFreeTrialInfo = models.ModelFreeTrialInfo;
+const TokenPlanApiKeyInfo = models.TokenPlanApiKeyInfo;
+const ModifyTokenPlanApiKeyRequest = models.ModifyTokenPlanApiKeyRequest;
+const CreateGlossaryRequest = models.CreateGlossaryRequest;
+const UsageRankItem = models.UsageRankItem;
+const CreateGlossaryResponse = models.CreateGlossaryResponse;
+const ModifyGlossaryEntriesRequest = models.ModifyGlossaryEntriesRequest;
+const DeleteEndpointRequest = models.DeleteEndpointRequest;
+const RenewTokenPlanTeamOrderRequest = models.RenewTokenPlanTeamOrderRequest;
+const ModelSiteRegion = models.ModelSiteRegion;
+const ModelCapability = models.ModelCapability;
+const DescribeApiKeyResponse = models.DescribeApiKeyResponse;
+const ModifyApiKeyStatusResponse = models.ModifyApiKeyStatusResponse;
+const CreateTokenPlanTeamOrderAndBuyResponse = models.CreateTokenPlanTeamOrderAndBuyResponse;
+const RequestFilter = models.RequestFilter;
+const ModifyTokenPlanApiKeySecretRequest = models.ModifyTokenPlanApiKeySecretRequest;
+const RequestSort = models.RequestSort;
 const CreateApiKeyRequest = models.CreateApiKeyRequest;
 
 
@@ -105,6 +134,19 @@ class TokenhubClient extends AbstractClient {
     }
     
     /**
+     * This API is used to query the model access point list.
+
+Display an overview of access points for all online text type models based on the model, support conditional filtering by status, billing mode, and Create Source, and use Offset/Limit for pagination.
+     * @param {DescribeModelEndpointListRequest} req
+     * @param {function(string, DescribeModelEndpointListResponse):void} cb
+     * @public
+     */
+    DescribeModelEndpointList(req, cb) {
+        let resp = new DescribeModelEndpointListResponse();
+        this.request("DescribeModelEndpointList", req, resp, cb);
+    }
+
+    /**
      * Renew a package.
 
 Initiate a renewal order for an existing Token Plan package and complete payment. Return the order ID and associated sub-orders and resource information upon success.
@@ -118,7 +160,7 @@ Initiate a renewal order for an existing Token Plan package and complete payment
     }
 
     /**
-     * Purchase a package (This API is also used to reactivate and renew expired packages. The teamId of the expired package is required. After the renewal is successful, the total cycle count of the package will include historical cycles. The actual effective cycle of the package is determined by the effective time and expiration time.)
+     * Purchase a package (reactivating an expired package renewal is also implemented through this API, and the expired package teamId is required. Note: after the renewal is successful, the total cycle count (TotalCycles) of the package will include historical cycles. The actual effective cycle of the package is based on the effective time (StartTime) and expiration time (ExpireTime)).
 
 Initiate an order for a TokenPlan package and complete payment. Return the order ID and associated sub-orders and resource information upon success.
      * @param {CreateTokenPlanTeamOrderAndBuyRequest} req
@@ -131,9 +173,9 @@ Initiate an order for a TokenPlan package and complete payment. Return the order
     }
 
     /**
-     * Query API key list.
+     * Query the API key list.
 
-Query the API key list of the current user with key values in masking display. Support pagination, filtering, and sorting.
+This API is used to check the current user's API key list with masking display of key values. Pagination, filtering, and sorting are supported.
      * @param {DescribeApiKeyListRequest} req
      * @param {function(string, DescribeApiKeyListResponse):void} cb
      * @public
@@ -141,6 +183,19 @@ Query the API key list of the current user with key values in masking display. S
     DescribeApiKeyList(req, cb) {
         let resp = new DescribeApiKeyListResponse();
         this.request("DescribeApiKeyList", req, resp, cb);
+    }
+
+    /**
+     * Queries the model list.
+
+Support filtering by model ID, model name, and other conditions, with pagination and sorting.
+     * @param {DescribeModelListRequest} req
+     * @param {function(string, DescribeModelListResponse):void} cb
+     * @public
+     */
+    DescribeModelList(req, cb) {
+        let resp = new DescribeModelListResponse();
+        this.request("DescribeModelList", req, resp, cb);
     }
 
     /**
@@ -157,7 +212,7 @@ Return the complete APIKey information (including the plaintext key) and the rem
     }
 
     /**
-     * Batch create TokenPlan API Keys.
+     * This API is used to create TokenPlan API keys in batches.
 
 Import a name prefix and quantity to automatically generate names in the `{Api Key Name}-{serial number}` format (for example, aaa-1, aaa-2). Duplicate names are allowed. Partial success is supported for up to 100 entries.
      * @param {CreateTokenPlanApiKeysRequest} req
@@ -183,9 +238,10 @@ Returns the API key list under a specified package. Keys are masked. Root accoun
     }
 
     /**
-     * Create terminology entries in batches.
+     * Batch create terminology entries.
 
-Create terminology entries in batches under the designated Termbase. You can create up to 100 entries at a time.
+Batch create terminology entries in a specified termbase. Up to 100 entries can be created at a time.
+A termbase can contain up to 10,000 term pairs by default.
      * @param {CreateGlossaryEntriesRequest} req
      * @param {function(string, CreateGlossaryEntriesResponse):void} cb
      * @public
@@ -196,7 +252,7 @@ Create terminology entries in batches under the designated Termbase. You can cre
     }
 
     /**
-     * Query the Token Plan APIKey call detail.
+     * Query the API call details of TokenPlan APIKey.
 
 This API is used to query call details under a package from CLS log service, filter by team_id, and support cursor-based pagination.
      * @param {DescribeTokenPlanApiKeyUsageDetailRequest} req
@@ -211,7 +267,7 @@ This API is used to query call details under a package from CLS log service, fil
     /**
      * Query the terminology repository list.
 
-Query the Termbase list under this application. Support paginate, filter, and sort.
+Query the termbase list under this application. Pagination, filtering, and sorting are supported.
      * @param {DescribeGlossariesRequest} req
      * @param {function(string, DescribeGlossariesResponse):void} cb
      * @public
@@ -222,9 +278,20 @@ Query the Termbase list under this application. Support paginate, filter, and so
     }
 
     /**
-     * Refresh API key information.
+     * Query the TPM and QPM quota upper limits of a specified model.
+     * @param {DescribeModelQuotaRequest} req
+     * @param {function(string, DescribeModelQuotaResponse):void} cb
+     * @public
+     */
+    DescribeModelQuota(req, cb) {
+        let resp = new DescribeModelQuotaResponse();
+        this.request("DescribeModelQuota", req, resp, cb);
+    }
 
-This API is used to update the remark information, IP allowlist and Token quota of an API key (recommended to use QuotaDesired parameter for quota modification). Passing no optional parameters means no modification.
+    /**
+     * Update API key information.
+
+This API is used to update the remark information, IP allowlist, and Token quota of an API key. To modify the quota, the QuotaDesired parameter is recommended. If all optional parameters are not passed, no modification is made.
      * @param {ModifyApiKeyInfoRequest} req
      * @param {function(string, ModifyApiKeyInfoResponse):void} cb
      * @public
@@ -237,7 +304,7 @@ This API is used to update the remark information, IP allowlist and Token quota 
     /**
      * Query the terminology entry list.
 
-Query specified entries in a Termbase. Support pagination.
+Query specified terminology entries in a termbase. Pagination is supported.
      * @param {DescribeGlossaryEntriesRequest} req
      * @param {function(string, DescribeGlossaryEntriesResponse):void} cb
      * @public
@@ -250,17 +317,19 @@ Query specified entries in a Termbase. Support pagination.
     /**
      * Query the usage ranking list.
 
-Metric family (MetricType)
+Metric type
 - `tokens` (default): Token usage statistics. Supports Dimension = apikey / endpoint / model.
-Metrics returned: TotalToken (total) / InputTotalToken (input) / OutputTotalToken (output) / CacheTotalToken (read cache).
-- `search`: [To be launched] Online search usage statistics. Supports Dimension = apikey / endpoint / model.
-Returns metrics: SearchRequestCount (search request count)/SearchCount (search engine call count).
+Returned metrics: TotalToken (total) / InputTotalToken (input) / OutputTotalToken (output) / CacheTotalToken (read cache).
+- `search`: Online search usage statistics. Supports Dimension = apikey / endpoint / model.
+Returns metrics: SearchRequestCount (search request count) / SearchCount (search engine call count).
+- `apikey_usage`: APIKey anchored usage statistics (unfolded by model or access point under an APIKey). Supports Dimension = endpoint / model.
+Returned metrics: TotalToken (total tokens) / InputTotalToken (input tokens) / OutputTotalToken (output tokens) / CacheTotalToken (read cache) / RequestCount (request count) / SuccessCount (number of successes).
 
 content
--The MetricType field is used to switch metric families. The response echoes back MetricType and MetricKeys.
--TotalStats: The aggregated value of all objects over the entire time window.
--PageStats: The aggregated value of objects on the current page.
-- TopList: A list of objects sorted by MetricKeys[0] in descending order, including the aggregated value over the entire period and point-in-time curves.
+-The MetricType field is used to switch metric families, and the response echoes back MetricType and MetricKeys.
+-TotalStats: The aggregated value of all objects within the time window.
+-PageStats: The aggregated value of the entire segment of objects on the current page.
+- TopList: A list of objects sorted by MetricKeys[0] in descending order, including the aggregated value for the entire period and the curve at each time point.
      * @param {DescribeUsageRankListRequest} req
      * @param {function(string, DescribeUsageRankListResponse):void} cb
      * @public
@@ -271,9 +340,22 @@ content
     }
 
     /**
+     * Query the details of a personal edition plan.
+
+Queries the status, limit, and renewal information of the personal edition Token Plan package for a specified product type.
+     * @param {DescribeTokenPlanPersonalPackageRequest} req
+     * @param {function(string, DescribeTokenPlanPersonalPackageResponse):void} cb
+     * @public
+     */
+    DescribeTokenPlanPersonalPackage(req, cb) {
+        let resp = new DescribeTokenPlanPersonalPackageResponse();
+        this.request("DescribeTokenPlanPersonalPackage", req, resp, cb);
+    }
+
+    /**
      * Delete terminology entries in batches.
 
-Delete terminology entries in batches under the specified Termbase. You can delete up to 200 entries at a time. If the Termbase is nonexistent or NOT_IN this application, it returns a ResourceNotFound error.
+Delete terminology entries in batches under a specified termbase. Delete up to 200 entries at a time. If the termbase does not exist or is not within this application, a ResourceNotFound error is returned.
      * @param {DeleteGlossaryEntriesRequest} req
      * @param {function(string, DeleteGlossaryEntriesResponse):void} cb
      * @public
@@ -284,7 +366,7 @@ Delete terminology entries in batches under the specified Termbase. You can dele
     }
 
     /**
-     * This API is used to enable or disable the status of an api key.
+     * Update the enable or disable status of an API key.
      * @param {ModifyApiKeyStatusRequest} req
      * @param {function(string, ModifyApiKeyStatusResponse):void} cb
      * @public
@@ -292,6 +374,19 @@ Delete terminology entries in batches under the specified Termbase. You can dele
     ModifyApiKeyStatus(req, cb) {
         let resp = new ModifyApiKeyStatusResponse();
         this.request("ModifyApiKeyStatus", req, resp, cb);
+    }
+
+    /**
+     * Update API key binding.
+
+Update the binding relationship and binding type of an API key. When BindType is all, Bindings must be empty. When BindType includes custom, Bindings is the bound list.
+     * @param {ModifyApiKeyBindingsRequest} req
+     * @param {function(string, ModifyApiKeyBindingsResponse):void} cb
+     * @public
+     */
+    ModifyApiKeyBindings(req, cb) {
+        let resp = new ModifyApiKeyBindingsResponse();
+        this.request("ModifyApiKeyBindings", req, resp, cb);
     }
 
     /**
@@ -310,7 +405,7 @@ Initiate an upgrade order for an existing Token Plan package and complete paymen
     /**
      * Create an API key.
 
-Create a new API key. Upon successful creation, return the API Key ID. Specify the platform kind, binding method, and initial state.
+Create an API key. The API Key ID will be returned upon success. Specify the platform type, binding method, and initial status.
      * @param {CreateApiKeyRequest} req
      * @param {function(string, CreateApiKeyResponse):void} cb
      * @public
@@ -321,9 +416,9 @@ Create a new API key. Upon successful creation, return the API Key ID. Specify t
     }
 
     /**
-     * Create a Termbase.
+     * This API is used to create a termbase. A single user can create up to 50 termbases by default.
 
-Create a new Termbase in this application for custom definition source to target language terminology mapping. Return the Termbase ID upon success, which can be used to carry out other management operations on terminology entries.
+Create a new translation termbase in this application to map terms from a custom source language to a target language. Return the termbase ID upon success. You can use this ID to carry out other management operations on terminology entries.
      * @param {CreateGlossaryRequest} req
      * @param {function(string, CreateGlossaryResponse):void} cb
      * @public
@@ -336,7 +431,7 @@ Create a new Termbase in this application for custom definition source to target
     /**
      * Delete a termbase.
 
-This API is used to delete specified Termbase and ALL terminology entries under it. The deletion is idempotent and returns a successful result for non-existing Termbase. After calling the API, if the corresponding Termbase cannot be found via DescribeGlossaries, it indicates successful deletion.
+Deletes a specified Termbase and all its terminology entries. The deletion is idempotent and returns success for a non-existing Termbase. After calling the API, if the corresponding Termbase cannot be queried through the DescribeGlossaries API, it indicates successful deletion.
      * @param {DeleteGlossaryRequest} req
      * @param {function(string, DeleteGlossaryResponse):void} cb
      * @public
@@ -347,7 +442,33 @@ This API is used to delete specified Termbase and ALL terminology entries under 
     }
 
     /**
-     * Reset the TokenPlan API Key.
+     * Queries the model capability list.
+
+This API is used to query the ability list of all models or a specified model with pagination.
+     * @param {DescribeModelCapabilityListRequest} req
+     * @param {function(string, DescribeModelCapabilityListResponse):void} cb
+     * @public
+     */
+    DescribeModelCapabilityList(req, cb) {
+        let resp = new DescribeModelCapabilityListResponse();
+        this.request("DescribeModelCapabilityList", req, resp, cb);
+    }
+
+    /**
+     * Query inference service details.
+
+This API is used to query detailed information of an inference service by its ID, including billing information, free quota, and API call address.
+     * @param {DescribeEndpointRequest} req
+     * @param {function(string, DescribeEndpointResponse):void} cb
+     * @public
+     */
+    DescribeEndpoint(req, cb) {
+        let resp = new DescribeEndpointResponse();
+        this.request("DescribeEndpoint", req, resp, cb);
+    }
+
+    /**
+     * Reset the TokenPlan APIKey.
 
 Regenerate the key value. The key version increments and the old key expires immediately. The API Key ID remains unchanged. After resetting, the new key can be queried through DescribeTokenPlanApiKeySecret.
      * @param {ModifyTokenPlanApiKeySecretRequest} req
@@ -357,6 +478,19 @@ Regenerate the key value. The key version increments and the old key expires imm
     ModifyTokenPlanApiKeySecret(req, cb) {
         let resp = new ModifyTokenPlanApiKeySecretResponse();
         this.request("ModifyTokenPlanApiKeySecret", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete an inference service.
+
+This API is used to delete a specified reasoning server endpoint. This operation is irreversible. After calling the API, if the corresponding endpoint cannot be queried through the DescribeEndpoint API, it indicates successful deletion.
+     * @param {DeleteEndpointRequest} req
+     * @param {function(string, DeleteEndpointResponse):void} cb
+     * @public
+     */
+    DeleteEndpoint(req, cb) {
+        let resp = new DeleteEndpointResponse();
+        this.request("DeleteEndpoint", req, resp, cb);
     }
 
     /**
@@ -373,7 +507,7 @@ Return the package basic info and the remaining quota of the package.
     }
 
     /**
-     * Modify the Token Plan APIKey configuration (field that the gateway focuses on).
+     * Modify the TokenPlan APIKey configuration (gateway focus field).
 
 After modification, automatically notify the gateway to update the cache and sync the limit center.
      * @param {ModifyTokenPlanApiKeyRequest} req
@@ -388,7 +522,7 @@ After modification, automatically notify the gateway to update the cache and syn
     /**
      * Batch modify terminology entries.
 
-This API is used to batch modify terminology entries in a designated Termbase. You can modify up to 200 entries at a time.
+Batch modify terminology entries in a specified termbase. Up to 200 entries can be modified at a time.
      * @param {ModifyGlossaryEntriesRequest} req
      * @param {function(string, ModifyGlossaryEntriesResponse):void} cb
      * @public
@@ -399,7 +533,7 @@ This API is used to batch modify terminology entries in a designated Termbase. Y
     }
 
     /**
-     * Query the list of Token Plan package options.
+     * Query the list of TokenPlan package options.
 
 Supports pagination, filtering, and sorting. Root accounts can view all packages, while sub-accounts can only view packages created by themselves. Returned results include the main limit package details associated with each package in the limit center.
      * @param {DescribeTokenPlanListRequest} req
@@ -412,7 +546,7 @@ Supports pagination, filtering, and sorting. Root accounts can view all packages
     }
 
     /**
-     * This API is used to query API Key details based on API Key ID or key value, and return the plaintext key. At least one of ApiKeyId and ApiKey must be input, with priority given to ApiKeyId.
+     * This API is used to query the details of an API key by API Key ID or key value and return the plaintext key. You need to import at least one of ApiKeyId and ApiKey, preferentially use ApiKeyId.
      * @param {DescribeApiKeyRequest} req
      * @param {function(string, DescribeApiKeyResponse):void} cb
      * @public
@@ -423,7 +557,7 @@ Supports pagination, filtering, and sorting. Root accounts can view all packages
     }
 
     /**
-     * Delete the Token Plan API key.
+     * Delete the TokenPlan API key.
 
 Simultaneously delete the limit center sub-limit package and notify the Notification Gateway to purge cache.
      * @param {DeleteTokenPlanApiKeyRequest} req
@@ -436,7 +570,7 @@ Simultaneously delete the limit center sub-limit package and notify the Notifica
     }
 
     /**
-     * This API is used to delete specified api keys and clean up associated model binding relationships.
+     * Delete the specified API key and clean up associated model binding relationships.
      * @param {DeleteApiKeyRequest} req
      * @param {function(string, DeleteApiKeyResponse):void} cb
      * @public

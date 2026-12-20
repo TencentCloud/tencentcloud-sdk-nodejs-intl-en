@@ -52,6 +52,7 @@ const HeaderAction = models.HeaderAction;
 const ModifyEdgeKVNamespaceRequest = models.ModifyEdgeKVNamespaceRequest;
 const PrepaidPlanParam = models.PrepaidPlanParam;
 const MinimalRequestBodyTransferRate = models.MinimalRequestBodyTransferRate;
+const ManagedRuleAction = models.ManagedRuleAction;
 const AccessURLRedirectQueryString = models.AccessURLRedirectQueryString;
 const BrowserImpersonationDetectionRule = models.BrowserImpersonationDetectionRule;
 const DescribeInferenceAPITokensRequest = models.DescribeInferenceAPITokensRequest;
@@ -110,7 +111,7 @@ const SwitchConfig = models.SwitchConfig;
 const IdentifyZoneResponse = models.IdentifyZoneResponse;
 const DescribeSecurityAPIServiceRequest = models.DescribeSecurityAPIServiceRequest;
 const UpstreamRequestQueryString = models.UpstreamRequestQueryString;
-const FloatTimingDataItem = models.FloatTimingDataItem;
+const CreateLogStoreResponse = models.CreateLogStoreResponse;
 const DeleteJustInTimeTranscodeTemplatesRequest = models.DeleteJustInTimeTranscodeTemplatesRequest;
 const ConfigGroupFunctionRegionSelection = models.ConfigGroupFunctionRegionSelection;
 const ModifyLoadBalancerResponse = models.ModifyLoadBalancerResponse;
@@ -158,6 +159,7 @@ const OriginACLInfo = models.OriginACLInfo;
 const OriginGroupReference = models.OriginGroupReference;
 const DeleteLoadBalancerRequest = models.DeleteLoadBalancerRequest;
 const CacheKeyCookie = models.CacheKeyCookie;
+const ModifyLogStoreRequest = models.ModifyLogStoreRequest;
 const DescribeInferenceServicesResponse = models.DescribeInferenceServicesResponse;
 const ExceptUserRule = models.ExceptUserRule;
 const SecEntry = models.SecEntry;
@@ -165,6 +167,7 @@ const ModifyCustomErrorPageResponse = models.ModifyCustomErrorPageResponse;
 const ModifySecurityAPIServiceRequest = models.ModifySecurityAPIServiceRequest;
 const CreateInferenceAPITokenResponse = models.CreateInferenceAPITokenResponse;
 const InferenceServiceDeploymentLogInfo = models.InferenceServiceDeploymentLogInfo;
+const LogStoreDeliveryInfo = models.LogStoreDeliveryInfo;
 const StandardDebugParameters = models.StandardDebugParameters;
 const ConfigGroupVersionInfo = models.ConfigGroupVersionInfo;
 const VerifyOwnershipResponse = models.VerifyOwnershipResponse;
@@ -192,6 +195,7 @@ const DeleteMultiPathGatewayRequest = models.DeleteMultiPathGatewayRequest;
 const DeleteCustomErrorPageRequest = models.DeleteCustomErrorPageRequest;
 const CustomField = models.CustomField;
 const RangeOriginPullParameters = models.RangeOriginPullParameters;
+const ModifyCustomGroupResponse = models.ModifyCustomGroupResponse;
 const ApplyFreeCertificateResponse = models.ApplyFreeCertificateResponse;
 const FloatTimingTypeValue = models.FloatTimingTypeValue;
 const BrowserImpersonationDetectionAction = models.BrowserImpersonationDetectionAction;
@@ -291,6 +295,7 @@ const BotUserRule = models.BotUserRule;
 const Task = models.Task;
 const CreateZoneRequest = models.CreateZoneRequest;
 const CreateInferenceAPITokenRequest = models.CreateInferenceAPITokenRequest;
+const LogStoreDataSource = models.LogStoreDataSource;
 const DescribeSecurityIPGroupRequest = models.DescribeSecurityIPGroupRequest;
 const ZoneConfig = models.ZoneConfig;
 const DescribeTimingL7OriginPullDataRequest = models.DescribeTimingL7OriginPullDataRequest;
@@ -396,6 +401,7 @@ const DeleteRealtimeLogDeliveryTaskResponse = models.DeleteRealtimeLogDeliveryTa
 const RuleCondition = models.RuleCondition;
 const DescribeOverviewL7DataResponse = models.DescribeOverviewL7DataResponse;
 const DescribeSecurityPolicyRequest = models.DescribeSecurityPolicyRequest;
+const OriginGroup = models.OriginGroup;
 const DescribeTimingFunctionAnalysisDataRequest = models.DescribeTimingFunctionAnalysisDataRequest;
 const DescribeEnvironmentsResponse = models.DescribeEnvironmentsResponse;
 const CacheParameters = models.CacheParameters;
@@ -508,10 +514,10 @@ const UpstreamURLRewriteParameters = models.UpstreamURLRewriteParameters;
 const FailReason = models.FailReason;
 const ConfigGroupFunctionTrigger = models.ConfigGroupFunctionTrigger;
 const ModifyHostsCertificateRequest = models.ModifyHostsCertificateRequest;
-const ModifyCustomGroupResponse = models.ModifyCustomGroupResponse;
+const DescribeLogStoresRequest = models.DescribeLogStoresRequest;
 const ModifyOriginGroupResponse = models.ModifyOriginGroupResponse;
 const DeleteAccelerationDomainsRequest = models.DeleteAccelerationDomainsRequest;
-const ManagedRuleAction = models.ManagedRuleAction;
+const DescribeLogStoresResponse = models.DescribeLogStoresResponse;
 const RenewPlanResponse = models.RenewPlanResponse;
 const CustomErrorPage = models.CustomErrorPage;
 const DescribeDeployHistoryRequest = models.DescribeDeployHistoryRequest;
@@ -536,6 +542,7 @@ const DeleteWebSecurityTemplateRequest = models.DeleteWebSecurityTemplateRequest
 const DescribeL7AccSettingResponse = models.DescribeL7AccSettingResponse;
 const UpstreamHTTP2Parameters = models.UpstreamHTTP2Parameters;
 const ModifyAliasDomainRequest = models.ModifyAliasDomainRequest;
+const LogStore = models.LogStore;
 const OriginInfo = models.OriginInfo;
 const CreateDnsRecordRequest = models.CreateDnsRecordRequest;
 const ModifyCustomGroupRequest = models.ModifyCustomGroupRequest;
@@ -572,7 +579,7 @@ const ModifyL7AccRuleResponse = models.ModifyL7AccRuleResponse;
 const CustomVariableOperationRuleAction = models.CustomVariableOperationRuleAction;
 const FileAscriptionInfo = models.FileAscriptionInfo;
 const CreateRealtimeLogDeliveryTaskResponse = models.CreateRealtimeLogDeliveryTaskResponse;
-const SessionIdAffinityConfig = models.SessionIdAffinityConfig;
+const FloatTimingDataItem = models.FloatTimingDataItem;
 const DescribeTopL7CacheDataResponse = models.DescribeTopL7CacheDataResponse;
 const DescribeFunctionRuntimeEnvironmentResponse = models.DescribeFunctionRuntimeEnvironmentResponse;
 const DescribeInferenceServiceDeploymentLogsRequest = models.DescribeInferenceServiceDeploymentLogsRequest;
@@ -643,6 +650,7 @@ const ApplicationProxy = models.ApplicationProxy;
 const ModifyApplicationProxyResponse = models.ModifyApplicationProxyResponse;
 const ModifySecurityIPGroupResponse = models.ModifySecurityIPGroupResponse;
 const SecurityType = models.SecurityType;
+const DeleteLogStoreResponse = models.DeleteLogStoreResponse;
 const ZoneSetting = models.ZoneSetting;
 const ModifyL4ProxyRequest = models.ModifyL4ProxyRequest;
 const DescribeSecurityJSInjectionRuleRequest = models.DescribeSecurityJSInjectionRuleRequest;
@@ -664,6 +672,7 @@ const EdgeKVDeleteRequest = models.EdgeKVDeleteRequest;
 const DescribeMultiPathGatewayResponse = models.DescribeMultiPathGatewayResponse;
 const IPRegionInfo = models.IPRegionInfo;
 const CustomGroupReference = models.CustomGroupReference;
+const DeleteLogStoreRequest = models.DeleteLogStoreRequest;
 const DestroyPlanResponse = models.DestroyPlanResponse;
 const CreateSecurityAPIResourceRequest = models.CreateSecurityAPIResourceRequest;
 const TLSConfigParameters = models.TLSConfigParameters;
@@ -688,8 +697,9 @@ const ModifyResponseHeaderParameters = models.ModifyResponseHeaderParameters;
 const DescribeOriginProtectionRequest = models.DescribeOriginProtectionRequest;
 const DeleteContentIdentifierResponse = models.DeleteContentIdentifierResponse;
 const DescribeHostsSettingRequest = models.DescribeHostsSettingRequest;
+const CreateLogStoreRequest = models.CreateLogStoreRequest;
 const DescribeDDoSAttackEventRequest = models.DescribeDDoSAttackEventRequest;
-const OriginGroup = models.OriginGroup;
+const ModifyLogStoreResponse = models.ModifyLogStoreResponse;
 const ModifySecurityIPGroupRequest = models.ModifySecurityIPGroupRequest;
 const DescribeFunctionReplicasRequest = models.DescribeFunctionReplicasRequest;
 const ZoneFullConfig = models.ZoneFullConfig;
@@ -838,6 +848,7 @@ const DescribeRealtimeLogDeliveryTasksResponse = models.DescribeRealtimeLogDeliv
 const ModifyApplicationProxyStatusResponse = models.ModifyApplicationProxyStatusResponse;
 const DescribeInferenceHardwareSpecificationsRequest = models.DescribeInferenceHardwareSpecificationsRequest;
 const DescribeMultiPathGatewayLineResponse = models.DescribeMultiPathGatewayLineResponse;
+const SessionIdAffinityConfig = models.SessionIdAffinityConfig;
 const OriginGroupInLoadBalancer = models.OriginGroupInLoadBalancer;
 const FunctionRuleCondition = models.FunctionRuleCondition;
 const HTTPResponseParameters = models.HTTPResponseParameters;
@@ -1049,15 +1060,14 @@ For details on purging cache tasks, see [Purge Cache](https://www.tencentcloud.c
     }
 
     /**
-     * This API is used to obtain the offline log download link for a Layer 4 proxy business.
-**Note:** EO stores offline logs and provides a download service only when the offline log feature is enabled. For specific features, see the [document](https://www.tencentcloud.com/document/product/1552/73660?from_cn_redirect=1).
-     * @param {DownloadL4LogsRequest} req
-     * @param {function(string, DownloadL4LogsResponse):void} cb
+     * This API is used to query L7 cache analysis time series traffic data. This API is to be deprecated. Please use the <a href="https://www.tencentcloud.com/document/product/1552/80648?from_cn_redirect=1">DescribeTimingL7AnalysisData</a> API.
+     * @param {DescribeTimingL7CacheDataRequest} req
+     * @param {function(string, DescribeTimingL7CacheDataResponse):void} cb
      * @public
      */
-    DownloadL4Logs(req, cb) {
-        let resp = new DownloadL4LogsResponse();
-        this.request("DownloadL4Logs", req, resp, cb);
+    DescribeTimingL7CacheData(req, cb) {
+        let resp = new DescribeTimingL7CacheDataResponse();
+        this.request("DescribeTimingL7CacheData", req, resp, cb);
     }
 
     /**
@@ -1461,6 +1471,18 @@ This API is used to obtain the CNAME domain name assigned by EdgeOne for the int
     }
 
     /**
+     * This API is used to obtain the offline log download link for a Layer 4 proxy business.
+**Note:** EO stores offline logs and provides a download service only when the offline log feature is enabled. For specific features, see the [document](https://www.tencentcloud.com/document/product/1552/73660?from_cn_redirect=1).
+     * @param {DownloadL4LogsRequest} req
+     * @param {function(string, DownloadL4LogsResponse):void} cb
+     * @public
+     */
+    DownloadL4Logs(req, cb) {
+        let resp = new DownloadL4LogsResponse();
+        this.request("DownloadL4Logs", req, resp, cb);
+    }
+
+    /**
      * This API is used to create a preheating task.
      * @param {CreatePrefetchTaskRequest} req
      * @param {function(string, CreatePrefetchTaskResponse):void} cb
@@ -1586,14 +1608,16 @@ This feature is only supported in the enterprise plan and is currently in beta t
     }
 
     /**
-     * This API is used to query the list of custom groups under a specified site. This API returns only the first 500 entries of each custom group. To query all entries in a group, use the DescribeSecurityCustomGroup API.
-     * @param {DescribeCustomGroupsRequest} req
-     * @param {function(string, DescribeCustomGroupsResponse):void} cb
+     * This API is used to delete an EdgeOne log store. Specify `ZoneId + LogStoreId` to delete a log store.
+When deleting a log store, the system checks whether data sources still exist in `LogStore.DataSources`. If so, the deletion is rejected and `ResourceInUse.LogStoreInUse` is returned.
+If you need to delete a log store that has data sources, you must first clean up the data sources. Based on the information in `LogStore.DataSources`, you can use the `DescribeRealtimeLogDeliveryTasks` API to find the corresponding real-time log delivery tasks, and then delete the delivery tasks or modify the delivery task destinations.
+     * @param {DeleteLogStoreRequest} req
+     * @param {function(string, DeleteLogStoreResponse):void} cb
      * @public
      */
-    DescribeCustomGroups(req, cb) {
-        let resp = new DescribeCustomGroupsResponse();
-        this.request("DescribeCustomGroups", req, resp, cb);
+    DeleteLogStore(req, cb) {
+        let resp = new DeleteLogStoreResponse();
+        this.request("DeleteLogStore", req, resp, cb);
     }
 
     /**
@@ -1805,22 +1829,20 @@ If your plan needs to upgrade to the Enterprise Edition, please [contact us](htt
     /**
      * This API is used to create a real-time log delivery task.
 
-**Restrictions**
+**Limits**
 
-An entity (a Layer 7 domain name, a Layer 4 proxy instance, or an Edge Function instance) under the same combination of `LogType` and `Area` can only have one task created for each `TaskType`. The mutual exclusion rules for different `LogType` values are as follows:
+For the same entity (L7 domain name, layer-4 proxy instance, or edge function instance), only one task of each `TaskType` can be created under the same `LogType` + `Area` combination. The mutual exclusion rules for different `LogType` values are as follows:
 
-| LogType | Conflicting TaskType |
-|---|---|
-| Layer 4 proxy logs, Edge Function execution logs | Choose one of `custom_endpoint`, `s3`, and `aws_s3` |
+| LogType | Mutually exclusive TaskType |
+| --- | --- |
+| Layer-4 proxy logs, edge function runtime logs | Choose one of `custom_endpoint`, `s3`, and `aws_s3` |
 
-When `TaskType` is `log_analysis`:
+When `TaskType` is `log_analysis` or `edgeone_logstore`:
 
-<ul>
-<li>Only `LogType` = `l7-access-logs` or `web-attack` is supported.</li>
-<li>Under the same combination of `ZoneId` and `Area`, only one task can be created for each `LogType`.</li>
-</ul>
+- Only `LogType` of `l7-access-logs` or `web-attack` is supported.
+- Under the same `ZoneId` + `Area`, only one task can be created for each `LogType`, and `log_analysis` and `edgeone_logstore` are mutually exclusive.
 
-**Recommendation**: Before creating a task, call the [DescribeRealtimeLogDeliveryTasks](https://www.tencentcloud.com/document/product/1145/59503) API to query existing tasks and avoid duplicate additions.
+**Suggestion**: Before creating a task, call [DescribeRealtimeLogDeliveryTasks](https://www.tencentcloud.com/document/product/1552/104110?from_cn_redirect=1) to query existing tasks to avoid duplicate additions.
      * @param {CreateRealtimeLogDeliveryTaskRequest} req
      * @param {function(string, CreateRealtimeLogDeliveryTaskResponse):void} cb
      * @public
@@ -1839,6 +1861,17 @@ When `TaskType` is `log_analysis`:
     ModifyL4Proxy(req, cb) {
         let resp = new ModifyL4ProxyResponse();
         this.request("ModifyL4Proxy", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the EdgeOne log store list. You can filter data by multiple query conditions such as log store ID (`log-store-id`), log type (`log-type`), and data area (`area`). Pagination is supported for queries.
+     * @param {DescribeLogStoresRequest} req
+     * @param {function(string, DescribeLogStoresResponse):void} cb
+     * @public
+     */
+    DescribeLogStores(req, cb) {
+        let resp = new DescribeLogStoresResponse();
+        this.request("DescribeLogStores", req, resp, cb);
     }
 
     /**
@@ -1920,14 +1953,14 @@ After triggering the free certificate application API (https://www.tencentcloud.
     }
 
     /**
-     * This API is used to query L7 cache analysis time series traffic data. This API is to be deprecated. Please use the <a href="https://www.tencentcloud.com/document/product/1552/80648?from_cn_redirect=1">DescribeTimingL7AnalysisData</a> API.
-     * @param {DescribeTimingL7CacheDataRequest} req
-     * @param {function(string, DescribeTimingL7CacheDataResponse):void} cb
+     * This API is used to query the list of custom groups under a specified site. This API returns only the first 500 entries of each custom group. To query all entries in a group, use the DescribeSecurityCustomGroup API.
+     * @param {DescribeCustomGroupsRequest} req
+     * @param {function(string, DescribeCustomGroupsResponse):void} cb
      * @public
      */
-    DescribeTimingL7CacheData(req, cb) {
-        let resp = new DescribeTimingL7CacheDataResponse();
-        this.request("DescribeTimingL7CacheData", req, resp, cb);
+    DescribeCustomGroups(req, cb) {
+        let resp = new DescribeCustomGroupsResponse();
+        this.request("DescribeCustomGroups", req, resp, cb);
     }
 
     /**
@@ -2396,6 +2429,18 @@ Note:
     }
 
     /**
+     * This API is used to create an EdgeOne log store. When creating, you need to specify the site (`ZoneId`), data region (`Area`), log type (`LogType`), and log retention period (`RetentionDays`). If the creation succeeds, the log set ID (`LogStoreId`) is returned.
+Only one log store can be created under the same `ZoneId` and the same `LogType` + `Area` combination.
+     * @param {CreateLogStoreRequest} req
+     * @param {function(string, CreateLogStoreResponse):void} cb
+     * @public
+     */
+    CreateLogStore(req, cb) {
+        let resp = new CreateLogStoreResponse();
+        this.request("CreateLogStore", req, resp, cb);
+    }
+
+    /**
      * This API is used to modify multi-channel security acceleration gateway information, such as name, gateway ID, IP, and port.
      * @param {ModifyMultiPathGatewayRequest} req
      * @param {function(string, ModifyMultiPathGatewayResponse):void} cb
@@ -2493,6 +2538,19 @@ Note:
     ModifyFunction(req, cb) {
         let resp = new ModifyFunctionResponse();
         this.request("ModifyFunction", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify a log repository.
+This API is used to modify the configuration of a log repository by specifying the site ID (ZoneId) and log repository ID (LogStoreId). The ID of the log repository to be modified can be queried through the `DescribeLogStores` API.
+Currently, the retention period of logs in a log repository (RetentionDays) can be modified.
+     * @param {ModifyLogStoreRequest} req
+     * @param {function(string, ModifyLogStoreResponse):void} cb
+     * @public
+     */
+    ModifyLogStore(req, cb) {
+        let resp = new ModifyLogStoreResponse();
+        this.request("ModifyLogStore", req, resp, cb);
     }
 
     /**
@@ -3226,13 +3284,7 @@ To learn about JIT transcoding capacity, see EdgeOne Video Instant Processing Fu
     }
 
     /**
-     * This API is used to modify the configuration of a real-time log delivery task. It has the following limits:
-<ul>
-<li>The destination type (`TaskType`) of a real-time log delivery task cannot be modified;</li>
-<li>The data delivery type (`LogType`) cannot be modified;</li>
-<li>The data delivery region (`Area`) cannot be modified;</li>
-<li>When the destination of the original real-time log delivery task is Tencent Cloud CLS, the destination details such as the log set and log topic cannot be modified.</li>
-</ul>
+     * This API is used to modify the configuration of a real-time log shipping task. The following limits apply: <li>Modifying the destination type (TaskType) of a real-time log shipping task is not supported.</li><li>Modifying the data shipping type (LogType) is not supported.</li><li>Modifying the data shipping region (Area) is not supported.</li><li>When the destination of the original real-time log shipping task is Tencent Cloud CLS, modifying the detailed destination configuration, such as the logset or log topic, is not supported.</li>
      * @param {ModifyRealtimeLogDeliveryTaskRequest} req
      * @param {function(string, ModifyRealtimeLogDeliveryTaskResponse):void} cb
      * @public

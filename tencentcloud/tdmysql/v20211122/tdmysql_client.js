@@ -30,6 +30,7 @@ const ModifyInstanceSSLStatusResponse = models.ModifyInstanceSSLStatusResponse;
 const DescribeDBEnginesRequest = models.DescribeDBEnginesRequest;
 const RestartDBInstancesResponse = models.RestartDBInstancesResponse;
 const DescribeSlowLogsRequest = models.DescribeSlowLogsRequest;
+const ModifyPasswordComplexityRequest = models.ModifyPasswordComplexityRequest;
 const ModifyInstanceNameRequest = models.ModifyInstanceNameRequest;
 const DescribeUserPrivilegesResponse = models.DescribeUserPrivilegesResponse;
 const DescribeDBSecurityGroupsResponse = models.DescribeDBSecurityGroupsResponse;
@@ -119,6 +120,7 @@ const DescribeDBSBackupStatisticsResponse = models.DescribeDBSBackupStatisticsRe
 const BackupTypeStatisticsModel = models.BackupTypeStatisticsModel;
 const DescribeDBSCloneInstancesResponse = models.DescribeDBSCloneInstancesResponse;
 const InstanceInfo = models.InstanceInfo;
+const ModifyPasswordComplexityResponse = models.ModifyPasswordComplexityResponse;
 const User = models.User;
 const DescribeDBSBackupSetsRequest = models.DescribeDBSBackupSetsRequest;
 const AnalysisInstanceInfo = models.AnalysisInstanceInfo;
@@ -595,6 +597,17 @@ class TdmysqlClient extends AbstractClient {
     DeleteDBSBackupSets(req, cb) {
         let resp = new DeleteDBSBackupSetsResponse();
         this.request("DeleteDBSBackupSets", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify password complexity.
+     * @param {ModifyPasswordComplexityRequest} req
+     * @param {function(string, ModifyPasswordComplexityResponse):void} cb
+     * @public
+     */
+    ModifyPasswordComplexity(req, cb) {
+        let resp = new ModifyPasswordComplexityResponse();
+        this.request("ModifyPasswordComplexity", req, resp, cb);
     }
 
     /**

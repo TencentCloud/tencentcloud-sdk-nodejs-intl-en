@@ -59,7 +59,9 @@ For more examples, please go to the `examples` directory.
 
 ## Proxy
 
-If there is a proxy in your environment, you need to set the system environment variable `https_proxy`; otherwise, it may not be called normally, and a connection timeout exception will be thrown.
+If your environment requires a proxy, set the standard proxy environment variables:
+
+- HTTP requests use `http_proxy` and HTTPS requests use `https_proxy` (uppercase forms are also supported). If neither is configured, `all_proxy` is used as fallback; HTTPS requests also fall back to lowercase `http_proxy` for backward compatibility. Use `no_proxy` to configure hosts, IPs or IPv4 CIDR ranges that bypass the proxy, separated by commas; leading-dot suffix matching and `*` wildcard are supported (`*.domain` prefix wildcard is not supported). An entry without a port matches any port; an entry with a port matches only that port (the URL protocol default port 80/443 is used when no port is specified). Only `http://` and `https://` proxy URLs are supported. If a lowercase variable exists but is an empty string, it explicitly disables the proxy for that scheme and does not fall back to the uppercase variable or other proxy variables.
 
 # Legacy SDK
 We recommend using the new version of the SDK for NODE.js. If you have to use a legacy SDK, please go to the [GitHub repository](https://github.com/CFETeam/qcloudapi-sdk) to download it.

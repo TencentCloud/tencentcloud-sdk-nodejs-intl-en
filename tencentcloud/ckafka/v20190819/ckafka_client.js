@@ -32,7 +32,7 @@ const DescribeInstanceAttributesRequest = models.DescribeInstanceAttributesReque
 const ConsumerGroup = models.ConsumerGroup;
 const Assignment = models.Assignment;
 const ModifyAclRuleRequest = models.ModifyAclRuleRequest;
-const DescribeAclRuleResponse = models.DescribeAclRuleResponse;
+const DescribeAccessPolicyRequest = models.DescribeAccessPolicyRequest;
 const GroupOffsetPartition = models.GroupOffsetPartition;
 const DescribeConsumerGroupResponse = models.DescribeConsumerGroupResponse;
 const InquiryDetailPrice = models.InquiryDetailPrice;
@@ -65,7 +65,7 @@ const ZoneInfo = models.ZoneInfo;
 const DescribeTopicSubscribeGroupResponse = models.DescribeTopicSubscribeGroupResponse;
 const DescribeCkafkaZoneRequest = models.DescribeCkafkaZoneRequest;
 const SaleInfo = models.SaleInfo;
-const Topic = models.Topic;
+const CreateSystemMaintenanceTimeRequest = models.CreateSystemMaintenanceTimeRequest;
 const DescribeTypeInstancesResponse = models.DescribeTypeInstancesResponse;
 const Tag = models.Tag;
 const ModifyAclRuleResponse = models.ModifyAclRuleResponse;
@@ -78,24 +78,26 @@ const CreateDatahubTopicRequest = models.CreateDatahubTopicRequest;
 const CreateInstancePostResp = models.CreateInstancePostResp;
 const ModifyGroupOffsetsRequest = models.ModifyGroupOffsetsRequest;
 const DescribeDatahubTopicResponse = models.DescribeDatahubTopicResponse;
-const DescribeConsumerGroupRequest = models.DescribeConsumerGroupRequest;
+const DeleteAclRuleRequest = models.DeleteAclRuleRequest;
 const DescribeCvmInfoRequest = models.DescribeCvmInfoRequest;
 const CreateConsumerResponse = models.CreateConsumerResponse;
 const CreatePostPaidInstanceRequest = models.CreatePostPaidInstanceRequest;
 const RouteResponse = models.RouteResponse;
 const DescribeGroupResponse = models.DescribeGroupResponse;
-const DeleteAclRuleRequest = models.DeleteAclRuleRequest;
 const ModifyInstanceAttributesConfig = models.ModifyInstanceAttributesConfig;
 const DescribeTaskStatusResponse = models.DescribeTaskStatusResponse;
 const DescribeModifyTypeRequest = models.DescribeModifyTypeRequest;
 const OperateResponseData = models.OperateResponseData;
+const DescribeInstancesDetailRequest = models.DescribeInstancesDetailRequest;
 const CreateUserResponse = models.CreateUserResponse;
 const DescribeRouteRequest = models.DescribeRouteRequest;
 const CreatePartitionResponse = models.CreatePartitionResponse;
+const Topic = models.Topic;
 const TopicAttributesResponse = models.TopicAttributesResponse;
 const TopicSubscribeGroup = models.TopicSubscribeGroup;
 const ClusterInfo = models.ClusterInfo;
 const DeleteGroupRequest = models.DeleteGroupRequest;
+const DescribeConsumerGroupRequest = models.DescribeConsumerGroupRequest;
 const DeleteInstancePostRequest = models.DeleteInstancePostRequest;
 const DeleteUserResponse = models.DeleteUserResponse;
 const DescribeTopicProduceConnectionRequest = models.DescribeTopicProduceConnectionRequest;
@@ -154,7 +156,7 @@ const DescribeDatahubTopicRequest = models.DescribeDatahubTopicRequest;
 const Config = models.Config;
 const ModifyPasswordRequest = models.ModifyPasswordRequest;
 const ModifyInstanceAttributesRequest = models.ModifyInstanceAttributesRequest;
-const DescribeAccessPolicyRequest = models.DescribeAccessPolicyRequest;
+const DescribeAclRuleResponse = models.DescribeAclRuleResponse;
 const DescribeRegionResponse = models.DescribeRegionResponse;
 const CreateTopicResponse = models.CreateTopicResponse;
 const VipEntity = models.VipEntity;
@@ -165,7 +167,7 @@ const User = models.User;
 const CreateAclRuleResponse = models.CreateAclRuleResponse;
 const DescribeTopicAttributesResponse = models.DescribeTopicAttributesResponse;
 const UpgradeBrokerVersionResponse = models.UpgradeBrokerVersionResponse;
-const CreateInstancePostData = models.CreateInstancePostData;
+const CreateSystemMaintenanceTimeResponse = models.CreateSystemMaintenanceTimeResponse;
 const DescribeGroupOffsetsRequest = models.DescribeGroupOffsetsRequest;
 const DescModifyType = models.DescModifyType;
 const ExternalAccessInfoWrapper = models.ExternalAccessInfoWrapper;
@@ -184,7 +186,7 @@ const DeleteRouteRequest = models.DeleteRouteRequest;
 const InstanceChargeParam = models.InstanceChargeParam;
 const CreateInstancePreResponse = models.CreateInstancePreResponse;
 const CvmAndIpInfo = models.CvmAndIpInfo;
-const DescribeInstancesDetailRequest = models.DescribeInstancesDetailRequest;
+const CreateInstancePostData = models.CreateInstancePostData;
 const Region = models.Region;
 const InstanceScalingDownResponse = models.InstanceScalingDownResponse;
 const CreateConsumerRequest = models.CreateConsumerRequest;
@@ -261,6 +263,17 @@ class CkafkaClient extends AbstractClient {
         super("ckafka.intl.tencentcloudapi.com", "2019-08-19", credential, region, profile);
     }
     
+    /**
+     * This API is used to create or change the system maintenance window.
+     * @param {CreateSystemMaintenanceTimeRequest} req
+     * @param {function(string, CreateSystemMaintenanceTimeResponse):void} cb
+     * @public
+     */
+    CreateSystemMaintenanceTime(req, cb) {
+        let resp = new CreateSystemMaintenanceTimeResponse();
+        this.request("CreateSystemMaintenanceTime", req, resp, cb);
+    }
+
     /**
      * This API is used to view route information.
      * @param {DescribeRouteRequest} req

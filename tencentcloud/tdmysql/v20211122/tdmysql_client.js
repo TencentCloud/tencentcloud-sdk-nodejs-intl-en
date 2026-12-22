@@ -52,6 +52,7 @@ const IsolateDBInstanceResponse = models.IsolateDBInstanceResponse;
 const DescribeInstanceSSLStatusResponse = models.DescribeInstanceSSLStatusResponse;
 const DeleteDBSBackupSetsResponse = models.DeleteDBSBackupSetsResponse;
 const DescribeFlowResponse = models.DescribeFlowResponse;
+const DescribePasswordComplexityResponse = models.DescribePasswordComplexityResponse;
 const MaintenanceWindowInfo = models.MaintenanceWindowInfo;
 const DescribeStandbyDBInstanceRelationDetailRequest = models.DescribeStandbyDBInstanceRelationDetailRequest;
 const DescribeDBSBackupStatisticsDetailResponse = models.DescribeDBSBackupStatisticsDetailResponse;
@@ -162,6 +163,7 @@ const ModifyInstanceNetworkRequest = models.ModifyInstanceNetworkRequest;
 const BackupPolicyModelInput = models.BackupPolicyModelInput;
 const DescribeDBInstancesResponse = models.DescribeDBInstancesResponse;
 const ConstraintRange = models.ConstraintRange;
+const DescribePasswordComplexityRequest = models.DescribePasswordComplexityRequest;
 const BreakStandbyDBInstanceRelationRequest = models.BreakStandbyDBInstanceRelationRequest;
 const CreateStandbyDBInstanceRequest = models.CreateStandbyDBInstanceRequest;
 const RestartDBInstancesRequest = models.RestartDBInstancesRequest;
@@ -300,6 +302,17 @@ class TdmysqlClient extends AbstractClient {
     DescribeDBEngines(req, cb) {
         let resp = new DescribeDBEnginesResponse();
         this.request("DescribeDBEngines", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the password complexity of an instance.
+     * @param {DescribePasswordComplexityRequest} req
+     * @param {function(string, DescribePasswordComplexityResponse):void} cb
+     * @public
+     */
+    DescribePasswordComplexity(req, cb) {
+        let resp = new DescribePasswordComplexityResponse();
+        this.request("DescribePasswordComplexity", req, resp, cb);
     }
 
     /**

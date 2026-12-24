@@ -64,7 +64,7 @@ const ModifyDBInstanceNameRequest = models.ModifyDBInstanceNameRequest;
 const AccountPassword = models.AccountPassword;
 const DeleteAccountRequest = models.DeleteAccountRequest;
 const DescribeDBCharsetsRequest = models.DescribeDBCharsetsRequest;
-const StartIncrementalMigrationResponse = models.StartIncrementalMigrationResponse;
+const StartDBInstanceRequest = models.StartDBInstanceRequest;
 const ModifyDBInstanceNetworkResponse = models.ModifyDBInstanceNetworkResponse;
 const AssociateSecurityGroupsResponse = models.AssociateSecurityGroupsResponse;
 const ModifyDatabaseMdfResponse = models.ModifyDatabaseMdfResponse;
@@ -86,6 +86,7 @@ const ModifyDBInstanceSSLResponse = models.ModifyDBInstanceSSLResponse;
 const DBPrivilege = models.DBPrivilege;
 const DescribeReadOnlyGroupDetailsResponse = models.DescribeReadOnlyGroupDetailsResponse;
 const ResourceTag = models.ResourceTag;
+const StartDBInstanceResponse = models.StartDBInstanceResponse;
 const InquiryPriceRenewDBInstanceRequest = models.InquiryPriceRenewDBInstanceRequest;
 const DeleteBackupMigrationResponse = models.DeleteBackupMigrationResponse;
 const DescribePublishSubscribeRequest = models.DescribePublishSubscribeRequest;
@@ -213,6 +214,7 @@ const CreateCloudDBInstancesResponse = models.CreateCloudDBInstancesResponse;
 const DeletePublishSubscribeRequest = models.DeletePublishSubscribeRequest;
 const StartBackupMigrationResponse = models.StartBackupMigrationResponse;
 const ModifyOpenWanIpResponse = models.ModifyOpenWanIpResponse;
+const DescribeBackupCommandRequest = models.DescribeBackupCommandRequest;
 const RunMigrationResponse = models.RunMigrationResponse;
 const DescribeProductConfigRequest = models.DescribeProductConfigRequest;
 const CreateAccountRequest = models.CreateAccountRequest;
@@ -274,6 +276,7 @@ const ModifyDBInstanceProjectRequest = models.ModifyDBInstanceProjectRequest;
 const MigrationStep = models.MigrationStep;
 const RenewPostpaidDBInstanceRequest = models.RenewPostpaidDBInstanceRequest;
 const DescribeMigrationDetailRequest = models.DescribeMigrationDetailRequest;
+const PauseDBInstanceRequest = models.PauseDBInstanceRequest;
 const DescribeReadOnlyGroupDetailsRequest = models.DescribeReadOnlyGroupDetailsRequest;
 const CreateDBInstancesRequest = models.CreateDBInstancesRequest;
 const ModifyCrossBackupStrategyRequest = models.ModifyCrossBackupStrategyRequest;
@@ -338,6 +341,7 @@ const ModifyDBInstanceSecurityGroupsRequest = models.ModifyDBInstanceSecurityGro
 const DescribeBackupMonitorRequest = models.DescribeBackupMonitorRequest;
 const RemoveBackupsResponse = models.RemoveBackupsResponse;
 const ModifyCloseWanIpResponse = models.ModifyCloseWanIpResponse;
+const StartIncrementalMigrationResponse = models.StartIncrementalMigrationResponse;
 const ModifyDBInstanceSecurityGroupsResponse = models.ModifyDBInstanceSecurityGroupsResponse;
 const SecurityGroup = models.SecurityGroup;
 const ReadOnlyInstance = models.ReadOnlyInstance;
@@ -356,7 +360,7 @@ const RestoreTask = models.RestoreTask;
 const DescribeUploadBackupInfoResponse = models.DescribeUploadBackupInfoResponse;
 const OldVip = models.OldVip;
 const StartMigrationCheckRequest = models.StartMigrationCheckRequest;
-const DescribeBackupCommandRequest = models.DescribeBackupCommandRequest;
+const PauseDBInstanceResponse = models.PauseDBInstanceResponse;
 const CrossSummaryDetailRes = models.CrossSummaryDetailRes;
 const DescribeInstanceParamRecordsResponse = models.DescribeInstanceParamRecordsResponse;
 const DescribeBackupSummaryRequest = models.DescribeBackupSummaryRequest;
@@ -1035,6 +1039,17 @@ class SqlserverClient extends AbstractClient {
     }
 
     /**
+     * This API is used to pause instances (single/batch combined, pause billing + disconnect traffic + shut down CVM + HA exclusion).
+     * @param {PauseDBInstanceRequest} req
+     * @param {function(string, PauseDBInstanceResponse):void} cb
+     * @public
+     */
+    PauseDBInstance(req, cb) {
+        let resp = new PauseDBInstanceResponse();
+        this.request("PauseDBInstance", req, resp, cb);
+    }
+
+    /**
      * This API is used to modify instance database permissions.
      * @param {ModifyDatabasePrivilegeRequest} req
      * @param {function(string, ModifyDatabasePrivilegeResponse):void} cb
@@ -1595,6 +1610,17 @@ Before you modify a parameter, you can use the `DescribeInstanceParams` API to q
     CreateCloudReadOnlyDBInstances(req, cb) {
         let resp = new CreateCloudReadOnlyDBInstancesResponse();
         this.request("CreateCloudReadOnlyDBInstances", req, resp, cb);
+    }
+
+    /**
+     * This API is used to start an instance (single instance, resume billing + resume traffic + power on CVM + resume HA probing).
+     * @param {StartDBInstanceRequest} req
+     * @param {function(string, StartDBInstanceResponse):void} cb
+     * @public
+     */
+    StartDBInstance(req, cb) {
+        let resp = new StartDBInstanceResponse();
+        this.request("StartDBInstance", req, resp, cb);
     }
 
     /**

@@ -362,24 +362,138 @@ class DescribeRiskItemListResponse extends  AbstractModel {
 }
 
 /**
- * StopEDRScanTask request structure.
+ * Single record in the Skill security detection alarm list
  * @class
  */
-class StopEDRScanTaskRequest extends  AbstractModel {
+class SkillScanAlertItem extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Task ID.</p>
+         * <p>Alarm record ID</p>
          * @type {number || null}
          */
-        this.TaskId = null;
+        this.ID = null;
 
         /**
-         * <p>Group account member id</p>
+         * <p>Tenant AppID</p>
+         * @type {number || null}
+         */
+        this.AppID = null;
+
+        /**
+         * <p>Host UUID</p>
+         * @type {string || null}
+         */
+        this.UUID = null;
+
+        /**
+         * <p>Host IP address</p>
+         * @type {string || null}
+         */
+        this.HostIP = null;
+
+        /**
+         * <p>Instance ID<br>Parameter format: such as ins-xxxxxxxx</p>
+         * @type {string || null}
+         */
+        this.InstanceID = null;
+
+        /**
+         * <p>Instance name.</p>
+         * @type {string || null}
+         */
+        this.InstanceName = null;
+
+        /**
+         * <p>Asset type affiliation<br>Enumeration values:<br>HOST: Host<br>CONTAINER: Container</p>
+         * @type {string || null}
+         */
+        this.BelongAssetType = null;
+
+        /**
+         * <p>Skill name</p>
+         * @type {string || null}
+         */
+        this.SkillName = null;
+
+        /**
+         * <p>Skill file path</p>
+         * @type {string || null}
+         */
+        this.SkillPath = null;
+
+        /**
+         * <p>Skill application scope</p>
+         * @type {string || null}
+         */
+        this.Scope = null;
+
+        /**
+         * <p>Skill version number</p>
+         * @type {string || null}
+         */
+        this.Version = null;
+
+        /**
+         * <p>SHA256 hash of file content<br>Parameter format: sha256:&lt;64-digit hex&gt;</p>
+         * @type {string || null}
+         */
+        this.ContentHash = null;
+
+        /**
+         * <p>Risk level<br>Enumeration values:<br>malicious: Malicious<br>suspicious: Suspicious</p>
+         * @type {string || null}
+         */
+        this.RiskLevel = null;
+
+        /**
+         * <p>Security score<br>Value range: [0, 100]</p>
+         * @type {number || null}
+         */
+        this.SecurityScore = null;
+
+        /**
+         * <p>Main matched rule ID</p>
+         * @type {string || null}
+         */
+        this.PrimaryRuleID = null;
+
+        /**
+         * <p>List of hit rule IDs (9xxxx), deduplicated by RuleID<br>The display name is translated using the RuleCatalog dictionary in the outer layer of the response<br>If historical alarms do not persist this field, an empty array is returned</p>
          * @type {Array.<string> || null}
          */
-        this.MemberId = null;
+        this.HitRules = null;
+
+        /**
+         * <p>Detection engine version number</p>
+         * @type {number || null}
+         */
+        this.EngineVersion = null;
+
+        /**
+         * <p>Processing status<br>Enumeration values:<br>0: unprocessed<br>1: processed<br>2: ignored<br>3: trusted<br>4: deleted (soft deletion)</p>
+         * @type {number || null}
+         */
+        this.Status = null;
+
+        /**
+         * <p>Alarm level<br>Enumeration values:<br>high: High risk<br>medium: Medium risk</p>
+         * @type {string || null}
+         */
+        this.Level = null;
+
+        /**
+         * <p>First detection time<br>Parameter format: YYYY-MM-DDTHH:mm:ssZ (ISO8601 format)</p>
+         * @type {string || null}
+         */
+        this.CreateTime = null;
+
+        /**
+         * <p>Last update time<br>Parameter format: YYYY-MM-DDTHH:mm:ssZ (ISO8601 format)</p>
+         * @type {string || null}
+         */
+        this.UpdateTime = null;
 
     }
 
@@ -390,8 +504,27 @@ class StopEDRScanTaskRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.TaskId = 'TaskId' in params ? params.TaskId : null;
-        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.ID = 'ID' in params ? params.ID : null;
+        this.AppID = 'AppID' in params ? params.AppID : null;
+        this.UUID = 'UUID' in params ? params.UUID : null;
+        this.HostIP = 'HostIP' in params ? params.HostIP : null;
+        this.InstanceID = 'InstanceID' in params ? params.InstanceID : null;
+        this.InstanceName = 'InstanceName' in params ? params.InstanceName : null;
+        this.BelongAssetType = 'BelongAssetType' in params ? params.BelongAssetType : null;
+        this.SkillName = 'SkillName' in params ? params.SkillName : null;
+        this.SkillPath = 'SkillPath' in params ? params.SkillPath : null;
+        this.Scope = 'Scope' in params ? params.Scope : null;
+        this.Version = 'Version' in params ? params.Version : null;
+        this.ContentHash = 'ContentHash' in params ? params.ContentHash : null;
+        this.RiskLevel = 'RiskLevel' in params ? params.RiskLevel : null;
+        this.SecurityScore = 'SecurityScore' in params ? params.SecurityScore : null;
+        this.PrimaryRuleID = 'PrimaryRuleID' in params ? params.PrimaryRuleID : null;
+        this.HitRules = 'HitRules' in params ? params.HitRules : null;
+        this.EngineVersion = 'EngineVersion' in params ? params.EngineVersion : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.Level = 'Level' in params ? params.Level : null;
+        this.CreateTime = 'CreateTime' in params ? params.CreateTime : null;
+        this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
 
     }
 }
@@ -811,42 +944,24 @@ class DescribeLicenseStatusResponse extends  AbstractModel {
 }
 
 /**
- * ModifyBruteAttackBanStatus request structure.
+ * DescribeUserSecurityLakeInfoList request structure.
  * @class
  */
-class ModifyBruteAttackBanStatusRequest extends  AbstractModel {
+class DescribeUserSecurityLakeInfoListRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Group account member id.</p>
+         * <p>Member id of the group account.</p>
          * @type {Array.<string> || null}
          */
         this.MemberId = null;
 
         /**
-         * <p>Whether to enable the intelligent over-whitening mode</p>
-         * @type {boolean || null}
+         * Filter criteria.
+         * @type {Filter || null}
          */
-        this.OpenSmartMode = null;
-
-        /**
-         * <p>Whether to block intelligence blacklisted IPs</p>
-         * @type {boolean || null}
-         */
-        this.BanBlackIp = null;
-
-        /**
-         * <p>Whether to block the black IP exploiting the vulnerability</p>
-         * @type {boolean || null}
-         */
-        this.BanVulIp = null;
-
-        /**
-         * <p>Whether to enable rule blocking</p>
-         * @type {boolean || null}
-         */
-        this.BanByRule = null;
+        this.Filter = null;
 
     }
 
@@ -858,10 +973,12 @@ class ModifyBruteAttackBanStatusRequest extends  AbstractModel {
             return;
         }
         this.MemberId = 'MemberId' in params ? params.MemberId : null;
-        this.OpenSmartMode = 'OpenSmartMode' in params ? params.OpenSmartMode : null;
-        this.BanBlackIp = 'BanBlackIp' in params ? params.BanBlackIp : null;
-        this.BanVulIp = 'BanVulIp' in params ? params.BanVulIp : null;
-        this.BanByRule = 'BanByRule' in params ? params.BanByRule : null;
+
+        if (params.Filter) {
+            let obj = new Filter();
+            obj.deserialize(params.Filter)
+            this.Filter = obj;
+        }
 
     }
 }
@@ -2092,6 +2209,41 @@ class DescribeTCRInstanceListResponse extends  AbstractModel {
 }
 
 /**
+ * StopEDRScanTask request structure.
+ * @class
+ */
+class StopEDRScanTaskRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Task ID.</p>
+         * @type {number || null}
+         */
+        this.TaskId = null;
+
+        /**
+         * <p>Group account member id</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.TaskId = 'TaskId' in params ? params.TaskId : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+    }
+}
+
+/**
  * ModifyCSIPRaspLicenseUnBinds request structure.
  * @class
  */
@@ -2513,6 +2665,34 @@ class ModifyWebhookPolicyResponse extends  AbstractModel {
 }
 
 /**
+ * Report Item Key
+ * @class
+ */
+class ReportItemKey extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Log ID List
+         * @type {Array.<string> || null}
+         */
+        this.TaskLogList = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.TaskLogList = 'TaskLogList' in params ? params.TaskLogList : null;
+
+    }
+}
+
+/**
  * ModifyMalwareTimingScanSettings response structure.
  * @class
  */
@@ -2541,7 +2721,7 @@ class ModifyMalwareTimingScanSettingsResponse extends  AbstractModel {
 }
 
 /**
- * Filter criteria
+ * Filter criteria.
  * @class
  */
 class WhereFilter extends  AbstractModel {
@@ -2561,9 +2741,9 @@ class WhereFilter extends  AbstractModel {
         this.Values = null;
 
         /**
-         * Central platform definition:
-1 equal 2 greater than 3 less than 4 greater than or equal to 5 less than or equal to 6 not equal to 9 fuzzy matching 13 exact matching 14 bitwise AND
-Enter 7 for exact match and 9 for fuzzy matching. 
+         * Defined in the middle platform:
+1: equal to; 2: greater than; 3: less than; 4: greater than or equal to; 5: less than or equal to; 6: not equal to; 9: fuzzy match; 13: non-fuzzy match; 14: bitwise AND
+Enter 7 for exact match and 9 for fuzzy match. 
 
          * @type {number || null}
          */
@@ -2830,6 +3010,56 @@ class DescribeVulItemListResponse extends  AbstractModel {
                 let obj = new VulDetailInfo();
                 obj.deserialize(params.List[z]);
                 this.List.push(obj);
+            }
+        }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DescribeLogAnalysisAccessOrganization response structure.
+ * @class
+ */
+class DescribeLogAnalysisAccessOrganizationResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Log access configuration of group members on the current page. If no member meets the criteria, an empty array is returned.</p>
+         * @type {Array.<OrganizationUserLogAccess> || null}
+         */
+        this.LogAccessList = null;
+
+        /**
+         * <p>Total number of members that meet the criteria, regardless of pagination</p>
+         * @type {number || null}
+         */
+        this.TotalCount = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.LogAccessList) {
+            this.LogAccessList = new Array();
+            for (let z in params.LogAccessList) {
+                let obj = new OrganizationUserLogAccess();
+                obj.deserialize(params.LogAccessList[z]);
+                this.LogAccessList.push(obj);
             }
         }
         this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
@@ -3133,6 +3363,12 @@ class ImageAssociatedAssetCount extends  AbstractModel {
          */
         this.OwnerUin = null;
 
+        /**
+         * <p>Number of super nodes associated with image</p>
+         * @type {number || null}
+         */
+        this.SuperNodeHostCount = null;
+
     }
 
     /**
@@ -3148,6 +3384,7 @@ class ImageAssociatedAssetCount extends  AbstractModel {
         this.OwnerAccountName = 'OwnerAccountName' in params ? params.OwnerAccountName : null;
         this.OwnerAppId = 'OwnerAppId' in params ? params.OwnerAppId : null;
         this.OwnerUin = 'OwnerUin' in params ? params.OwnerUin : null;
+        this.SuperNodeHostCount = 'SuperNodeHostCount' in params ? params.SuperNodeHostCount : null;
 
     }
 }
@@ -3469,6 +3706,34 @@ class DescribeBaselineOverviewRequest extends  AbstractModel {
 }
 
 /**
+ * DescribeLogAnalysisStoreRegion request structure.
+ * @class
+ */
+class DescribeLogAnalysisStoreRegionRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the organization account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+    }
+}
+
+/**
  * DescribeVulViewVulRiskList request structure.
  * @class
  */
@@ -3517,6 +3782,105 @@ class DescribeVulViewVulRiskListRequest extends  AbstractModel {
                 let obj = new AssetTag();
                 obj.deserialize(params.Tags[z]);
                 this.Tags.push(obj);
+            }
+        }
+
+    }
+}
+
+/**
+ * DescribeAgentRunModePolicy request structure.
+ * @class
+ */
+class DescribeAgentRunModePolicyRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the organization account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>Security-first offset. Default value: 0.</p>
+         * @type {number || null}
+         */
+        this.AdvanceOffset = null;
+
+        /**
+         * <p>Security-first page size. Default value: 20. Maximum value: 100.</p>
+         * @type {number || null}
+         */
+        this.AdvanceLimit = null;
+
+        /**
+         * <p>Fuzzy search by instance ID, instance name, private IP, or public IP of security-first machines.</p>
+         * @type {string || null}
+         */
+        this.AdvanceKeyword = null;
+
+        /**
+         * <p>Custom offset. Default value: 0.</p>
+         * @type {number || null}
+         */
+        this.CustomOffset = null;
+
+        /**
+         * <p>Custom page size. Default value: 20. Maximum value: 100.</p>
+         * @type {number || null}
+         */
+        this.CustomLimit = null;
+
+        /**
+         * <p>Fuzzy search by instance ID, instance name, private IP, or public IP of custom machines.</p>
+         * @type {string || null}
+         */
+        this.CustomKeyword = null;
+
+        /**
+         * <p>Business-first offset. Default value: 0.</p>
+         * @type {number || null}
+         */
+        this.BasicOffset = null;
+
+        /**
+         * <p>Business-first page size. Default value: 20. Maximum value: 100.</p>
+         * @type {number || null}
+         */
+        this.BasicLimit = null;
+
+        /**
+         * <p>Array of Filter conditions (Multiple filters are combined with AND; multiple Values within a Filter are combined with OR).</p>
+         * @type {Array.<Filters> || null}
+         */
+        this.BasicFilters = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.AdvanceOffset = 'AdvanceOffset' in params ? params.AdvanceOffset : null;
+        this.AdvanceLimit = 'AdvanceLimit' in params ? params.AdvanceLimit : null;
+        this.AdvanceKeyword = 'AdvanceKeyword' in params ? params.AdvanceKeyword : null;
+        this.CustomOffset = 'CustomOffset' in params ? params.CustomOffset : null;
+        this.CustomLimit = 'CustomLimit' in params ? params.CustomLimit : null;
+        this.CustomKeyword = 'CustomKeyword' in params ? params.CustomKeyword : null;
+        this.BasicOffset = 'BasicOffset' in params ? params.BasicOffset : null;
+        this.BasicLimit = 'BasicLimit' in params ? params.BasicLimit : null;
+
+        if (params.BasicFilters) {
+            this.BasicFilters = new Array();
+            for (let z in params.BasicFilters) {
+                let obj = new Filters();
+                obj.deserialize(params.BasicFilters[z]);
+                this.BasicFilters.push(obj);
             }
         }
 
@@ -5576,6 +5940,49 @@ class DescribeCWPOrderListResponse extends  AbstractModel {
 }
 
 /**
+ * DescribeLogAnalysisAccessSyncList response structure.
+ * @class
+ */
+class DescribeLogAnalysisAccessSyncListResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Accounts that can be synchronized. If there are no other accounts, this is an empty array.</p>
+         * @type {Array.<SyncAccessConfig> || null}
+         */
+        this.SyncAccessConfigList = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.SyncAccessConfigList) {
+            this.SyncAccessConfigList = new Array();
+            for (let z in params.SyncAccessConfigList) {
+                let obj = new SyncAccessConfig();
+                obj.deserialize(params.SyncAccessConfigList[z]);
+                this.SyncAccessConfigList.push(obj);
+            }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * DescribeVulRiskRelateHost request structure.
  * @class
  */
@@ -5661,18 +6068,66 @@ class DescribeVulRiskRelateHostRequest extends  AbstractModel {
 }
 
 /**
- * DescribeBaselineSyncConf response structure.
+ * Product log storage language configuration entry
  * @class
  */
-class DescribeBaselineSyncConfResponse extends  AbstractModel {
+class LogAnalysisStorageLanguageEntry extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Baseline synchronization configuration for the current account.</p>
-         * @type {BaselineSyncConf || null}
+         * <p>Product code</p>
+         * @type {string || null}
          */
-        this.SyncConf = null;
+        this.Product = null;
+
+        /**
+         * <p>Language for log storage. Valid values: zh and en.</p>
+         * @type {string || null}
+         */
+        this.Language = null;
+
+        /**
+         * <p>Member AppId</p>
+         * @type {number || null}
+         */
+        this.AppId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Product = 'Product' in params ? params.Product : null;
+        this.Language = 'Language' in params ? params.Language : null;
+        this.AppId = 'AppId' in params ? params.AppId : null;
+
+    }
+}
+
+/**
+ * DescribePodContainerList response structure.
+ * @class
+ */
+class DescribePodContainerListResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Total number of query results</p>
+         * @type {number || null}
+         */
+        this.TotalCount = null;
+
+        /**
+         * <p>Result list</p>
+         * @type {Array.<ClusterContainerListItem> || null}
+         */
+        this.List = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -5689,11 +6144,15 @@ class DescribeBaselineSyncConfResponse extends  AbstractModel {
         if (!params) {
             return;
         }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
 
-        if (params.SyncConf) {
-            let obj = new BaselineSyncConf();
-            obj.deserialize(params.SyncConf)
-            this.SyncConf = obj;
+        if (params.List) {
+            this.List = new Array();
+            for (let z in params.List) {
+                let obj = new ClusterContainerListItem();
+                obj.deserialize(params.List[z]);
+                this.List.push(obj);
+            }
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
@@ -7642,6 +8101,84 @@ class DescribeAssetInfoRequest extends  AbstractModel {
 }
 
 /**
+ * Basic host information, including machine type, IP, tags, unique host ID, and region.
+ * @class
+ */
+class AIAgentMachineInfo extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Type of the zone to which the machine belongs.</p><p>Valid values:</p><ul><li>CVM: CVM</li><li>BM: BM</li><li>ECM: ECM</li><li>LH: LH</li><li>EKS-NATIVE: TKE native node</li><li>Other: Hybrid cloud zone</li></ul>
+         * @type {string || null}
+         */
+        this.MachineType = null;
+
+        /**
+         * <p>Host agent status.</p><p>Valid values:</p><ul><li>ONLINE: Online</li><li>OFFLINE: Offline</li><li>UNINSTALL: Not installed</li></ul>
+         * @type {string || null}
+         */
+        this.AgentStatus = null;
+
+        /**
+         * <p>Public IP.</p>
+         * @type {string || null}
+         */
+        this.WanIP = null;
+
+        /**
+         * <p>Private IP.</p>
+         * @type {string || null}
+         */
+        this.PrivateIP = null;
+
+        /**
+         * <p>List of asset tags, including tag ID, key-value pair, Chinese and English names, and color.</p>
+         * @type {Array.<MiniTagItem> || null}
+         */
+        this.TagItems = null;
+
+        /**
+         * <p>Unique CVM ID.</p>
+         * @type {string || null}
+         */
+        this.Quuid = null;
+
+        /**
+         * <p>Region ID.</p>
+         * @type {number || null}
+         */
+        this.RegionId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MachineType = 'MachineType' in params ? params.MachineType : null;
+        this.AgentStatus = 'AgentStatus' in params ? params.AgentStatus : null;
+        this.WanIP = 'WanIP' in params ? params.WanIP : null;
+        this.PrivateIP = 'PrivateIP' in params ? params.PrivateIP : null;
+
+        if (params.TagItems) {
+            this.TagItems = new Array();
+            for (let z in params.TagItems) {
+                let obj = new MiniTagItem();
+                obj.deserialize(params.TagItems[z]);
+                this.TagItems.push(obj);
+            }
+        }
+        this.Quuid = 'Quuid' in params ? params.Quuid : null;
+        this.RegionId = 'RegionId' in params ? params.RegionId : null;
+
+    }
+}
+
+/**
  * Weak Password Risk Advanced Configuration
  * @class
  */
@@ -8103,36 +8640,60 @@ class DeleteDspmIdentifyComplianceCategoryRelationRequest extends  AbstractModel
 }
 
 /**
- * DescribeUebaRule response structure.
+ * CI/CD access token.
  * @class
  */
-class DescribeUebaRuleResponse extends  AbstractModel {
+class CICDToken extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Total number.
+         * <p>ID</p>
          * @type {number || null}
          */
-        this.TotalCount = null;
+        this.Id = null;
 
         /**
-         * Policy List
-         * @type {Array.<UebaRule> || null}
+         * <p>appid</p>
+         * @type {number || null}
          */
-        this.Data = null;
+        this.AppId = null;
 
         /**
-         * Enumeration of alarm types corresponding to a custom policy.
-         * @type {Array.<FilterDataObject> || null}
-         */
-        this.AlterType = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * <p>CI/CD name</p>
          * @type {string || null}
          */
-        this.RequestId = null;
+        this.Name = null;
+
+        /**
+         * <p>Token for integration</p>
+         * @type {string || null}
+         */
+        this.Token = null;
+
+        /**
+         * <p>Result storage duration of scan</p>
+         * @type {number || null}
+         */
+        this.Period = null;
+
+        /**
+         * <p>Scanned file.</p>
+         * @type {number || null}
+         */
+        this.FileCnt = null;
+
+        /**
+         * <p>Latest scan status</p>
+         * @type {string || null}
+         */
+        this.LastScanStatus = null;
+
+        /**
+         * <p>Last scan time.</p>
+         * @type {string || null}
+         */
+        this.LastScanTime = null;
 
     }
 
@@ -8143,26 +8704,14 @@ class DescribeUebaRuleResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
-
-        if (params.Data) {
-            this.Data = new Array();
-            for (let z in params.Data) {
-                let obj = new UebaRule();
-                obj.deserialize(params.Data[z]);
-                this.Data.push(obj);
-            }
-        }
-
-        if (params.AlterType) {
-            this.AlterType = new Array();
-            for (let z in params.AlterType) {
-                let obj = new FilterDataObject();
-                obj.deserialize(params.AlterType[z]);
-                this.AlterType.push(obj);
-            }
-        }
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+        this.Id = 'Id' in params ? params.Id : null;
+        this.AppId = 'AppId' in params ? params.AppId : null;
+        this.Name = 'Name' in params ? params.Name : null;
+        this.Token = 'Token' in params ? params.Token : null;
+        this.Period = 'Period' in params ? params.Period : null;
+        this.FileCnt = 'FileCnt' in params ? params.FileCnt : null;
+        this.LastScanStatus = 'LastScanStatus' in params ? params.LastScanStatus : null;
+        this.LastScanTime = 'LastScanTime' in params ? params.LastScanTime : null;
 
     }
 }
@@ -8344,7 +8893,7 @@ MONITOR: Alarm
 }
 
 /**
- * Number of alarms corresponding to the major category of EDR alarms
+ * Number of alarms corresponding to the EDR alarm category.
  * @class
  */
 class EdrAlertCategoryCount extends  AbstractModel {
@@ -8352,7 +8901,7 @@ class EdrAlertCategoryCount extends  AbstractModel {
         super();
 
         /**
-         * <p>Major category of alarm</p>
+         * <p>Alarm category (English enums: VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API/CONTAINER_ESCAPE).</p>
          * @type {string || null}
          */
         this.AlertCategory = null;
@@ -8520,18 +9069,36 @@ class DescribeEdrLogCollectPathsRequest extends  AbstractModel {
 }
 
 /**
- * CreateCFGRiskPDFReportExportJob response structure.
+ * DescribeScanTaskList response structure.
  * @class
  */
-class CreateCFGRiskPDFReportExportJobResponse extends  AbstractModel {
+class DescribeScanTaskListResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Export task ID</p>
-         * @type {string || null}
+         * Total quantity.
+         * @type {number || null}
          */
-        this.JobId = null;
+        this.TotalCount = null;
+
+        /**
+         * Task Log List
+         * @type {Array.<ScanTaskInfoList> || null}
+         */
+        this.Data = null;
+
+        /**
+         * Host Account ID List
+         * @type {Array.<string> || null}
+         */
+        this.UINList = null;
+
+        /**
+         * Health Checkup Mode Filter List
+         * @type {Array.<FilterDataObject> || null}
+         */
+        this.TaskModeList = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -8548,7 +9115,26 @@ class CreateCFGRiskPDFReportExportJobResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.JobId = 'JobId' in params ? params.JobId : null;
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+
+        if (params.Data) {
+            this.Data = new Array();
+            for (let z in params.Data) {
+                let obj = new ScanTaskInfoList();
+                obj.deserialize(params.Data[z]);
+                this.Data.push(obj);
+            }
+        }
+        this.UINList = 'UINList' in params ? params.UINList : null;
+
+        if (params.TaskModeList) {
+            this.TaskModeList = new Array();
+            for (let z in params.TaskModeList) {
+                let obj = new FilterDataObject();
+                obj.deserialize(params.TaskModeList[z]);
+                this.TaskModeList.push(obj);
+            }
+        }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -8741,6 +9327,34 @@ class DescribeAccessKeyAssetResponse extends  AbstractModel {
         }
         this.Total = 'Total' in params ? params.Total : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DescribeLogAnalysisAccessSyncTask request structure.
+ * @class
+ */
+class DescribeLogAnalysisAccessSyncTaskRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the group account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
 
     }
 }
@@ -9301,6 +9915,12 @@ class DescribeEdrAlertCountForAssetRequest extends  AbstractModel {
          */
         this.Filters = null;
 
+        /**
+         * <p>Content return mode (optional; defaults to FULL if not specified).</p><p>Enumerated values:</p><ul><li>FULL: Returns the total count (TotalCount) and counts for the four major categories; in global mode, it also includes the instance count (InstancesCount).</li><li>TOTAL_ONLY: Only the instance ID (InstanceId) and total count (TotalCount) are returned; all other count fields are always 0.</li></ul>
+         * @type {string || null}
+         */
+        this.ResponseMode = null;
+
     }
 
     /**
@@ -9321,6 +9941,7 @@ class DescribeEdrAlertCountForAssetRequest extends  AbstractModel {
                 this.Filters.push(obj);
             }
         }
+        this.ResponseMode = 'ResponseMode' in params ? params.ResponseMode : null;
 
     }
 }
@@ -9411,6 +10032,41 @@ class DescribeCosSourceIpResponse extends  AbstractModel {
 }
 
 /**
+ * Dropdown options for cloud resource configuration detection rule parameter configuration.
+ * @class
+ */
+class RiskRuleParamOption extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Value.</p>
+         * @type {string || null}
+         */
+        this.Value = null;
+
+        /**
+         * <p>Name.</p>
+         * @type {string || null}
+         */
+        this.Label = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Value = 'Value' in params ? params.Value : null;
+        this.Label = 'Label' in params ? params.Label : null;
+
+    }
+}
+
+/**
  * DescribeAIAnalysisRobotInfo response structure.
  * @class
  */
@@ -9474,6 +10130,146 @@ class DescribeAIAnalysisRobotInfoResponse extends  AbstractModel {
 }
 
 /**
+ * User Kafka Configuration
+ * @class
+ */
+class KafkaConfigDetailV2 extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Instance name, for example, Cloud Mirror test environment.</p>
+         * @type {string || null}
+         */
+        this.KafkaName = null;
+
+        /**
+         * <p>Instance ID, for example, ckafka-ce80kte5.</p>
+         * @type {string || null}
+         */
+        this.KafkaId = null;
+
+        /**
+         * <p>Access mode. 1: public domain access; 2: support environment access; 3: other access; 4: vpc access.</p>
+         * @type {number || null}
+         */
+        this.AccessMethod = null;
+
+        /**
+         * <p>Access address.</p>
+         * @type {string || null}
+         */
+        this.KafkaAddr = null;
+
+        /**
+         * <p>Username.</p>
+         * @type {string || null}
+         */
+        this.UserName = null;
+
+        /**
+         * <p>0: no password; 1: password required.</p>
+         * @type {number || null}
+         */
+        this.HasPwd = null;
+
+        /**
+         * <p>Password.</p>
+         * @type {string || null}
+         */
+        this.Password = null;
+
+        /**
+         * <p>Whether to enable SSL.</p>
+         * @type {number || null}
+         */
+        this.EnableSSL = null;
+
+        /**
+         * <p>kafka uin</p>
+         * @type {string || null}
+         */
+        this.CkafkaUin = null;
+
+        /**
+         * <p>Region.</p>
+         * @type {string || null}
+         */
+        this.Region = null;
+
+        /**
+         * <p>Peak bandwidth.</p>
+         * @type {number || null}
+         */
+        this.BandWidth = null;
+
+        /**
+         * <p>Disk capacity.</p>
+         * @type {number || null}
+         */
+        this.DiskSize = null;
+
+        /**
+         * <p>kafka version.</p>
+         * @type {string || null}
+         */
+        this.KafkaVersion = null;
+
+        /**
+         * <p>vpcid</p>
+         * @type {string || null}
+         */
+        this.VpcId = null;
+
+        /**
+         * <p>Subnet id.</p>
+         * @type {string || null}
+         */
+        this.SubnetId = null;
+
+        /**
+         * <p>Delivery status. 1: Healthy; 2: Warning; 3: Abnormal.</p>
+         * @type {number || null}
+         */
+        this.InstanceStatus = null;
+
+        /**
+         * <p>Password format type. 0: Ciphertext; 1: Plaintext.</p><p>Valid values:</p><ul><li>0: Ciphertext</li><li>1: Plaintext</li></ul>
+         * @type {number || null}
+         */
+        this.PasswordType = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.KafkaName = 'KafkaName' in params ? params.KafkaName : null;
+        this.KafkaId = 'KafkaId' in params ? params.KafkaId : null;
+        this.AccessMethod = 'AccessMethod' in params ? params.AccessMethod : null;
+        this.KafkaAddr = 'KafkaAddr' in params ? params.KafkaAddr : null;
+        this.UserName = 'UserName' in params ? params.UserName : null;
+        this.HasPwd = 'HasPwd' in params ? params.HasPwd : null;
+        this.Password = 'Password' in params ? params.Password : null;
+        this.EnableSSL = 'EnableSSL' in params ? params.EnableSSL : null;
+        this.CkafkaUin = 'CkafkaUin' in params ? params.CkafkaUin : null;
+        this.Region = 'Region' in params ? params.Region : null;
+        this.BandWidth = 'BandWidth' in params ? params.BandWidth : null;
+        this.DiskSize = 'DiskSize' in params ? params.DiskSize : null;
+        this.KafkaVersion = 'KafkaVersion' in params ? params.KafkaVersion : null;
+        this.VpcId = 'VpcId' in params ? params.VpcId : null;
+        this.SubnetId = 'SubnetId' in params ? params.SubnetId : null;
+        this.InstanceStatus = 'InstanceStatus' in params ? params.InstanceStatus : null;
+        this.PasswordType = 'PasswordType' in params ? params.PasswordType : null;
+
+    }
+}
+
+/**
  * ModifyVulScanPeriodic request structure.
  * @class
  */
@@ -9482,100 +10278,106 @@ class ModifyVulScanPeriodicRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Period scanning switch (0-off, 1-on)</p>
+         * <p>Periodic scan switch. Valid values: 0 (off) and 1 (on).</p>
          * @type {number || null}
          */
         this.Status = null;
 
         /**
-         * <p>Vulnerability type</p><p>Enumeration value:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
+         * <p>Vulnerability type.</p><p>Valid values:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
          * @type {Array.<string> || null}
          */
         this.VulCategory = null;
 
         /**
-         * <p>Vulnerability level</p><p>Enumeration value:</p><ul><li>LOW: Low risk</li><li>MEDIUM: Medium risk</li><li>HIGH: High risk</li><li>CRITICAL: Critical</li></ul>
+         * <p>Vulnerability severity.</p><p>Valid values:</p><ul><li>LOW: Low</li><li>MEDIUM: Medium</li><li>HIGH: High</li><li>CRITICAL: Critical</li></ul>
          * @type {Array.<string> || null}
          */
         this.Level = null;
 
         /**
-         * <p>Scanning method (VersionCompare: version comparison, POC: POC detection, VersionComparePOC: version comparison+POC detection)</p>
+         * <p>Scan mode. Valid values: VersionCompare (version comparison), POC (POC detection), and VersionComparePOC (version comparison + POC detection).</p>
          * @type {string || null}
          */
         this.Method = null;
 
         /**
-         * <p>Start time (09:00:00)</p>
+         * <p>Start time (09:00:00).</p>
          * @type {string || null}
          */
         this.StartTime = null;
 
         /**
-         * <p>End time (18:00:00)</p>
+         * <p>End time (18:00:00).</p>
          * @type {string || null}
          */
         this.EndTime = null;
 
         /**
-         * <p>Asset scope (0-All assets, 1-Custom assets, 2-Remove asset, 3-Automatic asset match)</p>
+         * <p>Asset scope. Valid values: 0 (all assets), 1 (selected assets), 2 (excluded assets), and 3 (automatic asset matching).</p>
          * @type {number || null}
          */
         this.AssetRange = null;
 
         /**
-         * <p>Period scanning type</p><p>Enumeration value:</p><ul><li>1: Daily</li><li>2: Weekly</li><li>3: Per month</li></ul>
+         * <p>Periodic scan type.</p><p>Valid values:</p><ul><li>1: Daily</li><li>2: Weekly</li><li>3: Monthly</li></ul>
          * @type {number || null}
          */
         this.CycleType = null;
 
         /**
-         * <p>Scan timeout duration</p><p>Measurement unit: second</p>
+         * <p>Scan timeout period.</p><p>Unit: Seconds.</p>
          * @type {number || null}
          */
         this.Timeout = null;
 
         /**
-         * <p>Cycle value</p><p>Value ranges from 1 to 31</p><p>Measurement unit: day of the week or per month</p>
+         * <p>Periodic value.</p><p>Valid range: [1, 31].</p><p>Unit: Day of the week or day of the month.</p>
          * @type {Array.<number> || null}
          */
         this.CycleValue = null;
 
         /**
-         * <p>Group account member id</p>
+         * <p>Member id of the organization account.</p>
          * @type {Array.<string> || null}
          */
         this.MemberId = null;
 
         /**
-         * <p>Asset list (instance_id list)</p>
+         * <p>Asset list (list of instance_id).</p>
          * @type {Array.<string> || null}
          */
         this.AssetList = null;
 
         /**
-         * <p>Whether to run the synchronize configuration 0-not allowed, 1-allowed</p>
+         * <p>Whether to run the synchronized configuration. Valid values: 0 (not allowed) and 1 (allowed).</p>
          * @type {number || null}
          */
         this.AllowSync = null;
 
         /**
-         * <p>Whether the admin account has enabled the auto sync configuration switch 0-Off, 1-On</p>
+         * <p>Whether the administrator account has enabled automatic configuration synchronization. Valid values: 0 (disabled) and 1 (enabled).</p>
          * @type {number || null}
          */
         this.EnableSync = null;
 
         /**
-         * <p>Configuration sync to which account appid</p>
+         * <p>AppIDs of the accounts to which the configuration is synchronized.</p>
          * @type {Array.<number> || null}
          */
         this.SyncTo = null;
 
         /**
-         * <p>Tag ID</p>
+         * <p>Tag ID.</p>
          * @type {Array.<number> || null}
          */
         this.TagIds = null;
+
+        /**
+         * <p>Prioritize the use of Tencent Cloud software sources.</p>
+         * @type {boolean || null}
+         */
+        this.PreferCloudSource = null;
 
     }
 
@@ -9602,6 +10404,7 @@ class ModifyVulScanPeriodicRequest extends  AbstractModel {
         this.EnableSync = 'EnableSync' in params ? params.EnableSync : null;
         this.SyncTo = 'SyncTo' in params ? params.SyncTo : null;
         this.TagIds = 'TagIds' in params ? params.TagIds : null;
+        this.PreferCloudSource = 'PreferCloudSource' in params ? params.PreferCloudSource : null;
 
     }
 }
@@ -9684,6 +10487,48 @@ class CreateImageAssetListExportJobRequest extends  AbstractModel {
         }
         this.Save = 'Save' in params ? params.Save : null;
         this.ExportName = 'ExportName' in params ? params.ExportName : null;
+
+    }
+}
+
+/**
+ * Currently effective custom client runtime policy parameters
+ * @class
+ */
+class CsipRunModeCustomPolicyInfo extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>CPU limit</p>
+         * @type {number || null}
+         */
+        this.Cpu = null;
+
+        /**
+         * <p>Memory limit (MB)</p>
+         * @type {number || null}
+         */
+        this.Memory = null;
+
+        /**
+         * <p>Network packet rate limit (pps)</p>
+         * @type {number || null}
+         */
+        this.NetworkPps = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Cpu = 'Cpu' in params ? params.Cpu : null;
+        this.Memory = 'Memory' in params ? params.Memory : null;
+        this.NetworkPps = 'NetworkPps' in params ? params.NetworkPps : null;
 
     }
 }
@@ -11517,7 +12362,7 @@ class DescribeImageRegistryAssetOverviewRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Group account member id</p>
+         * <p>Member id of the organization account</p>
          * @type {Array.<string> || null}
          */
         this.MemberId = null;
@@ -11999,6 +12844,48 @@ class DescribeAIScheduleStatsResponse extends  AbstractModel {
         this.ScheduleCount = 'ScheduleCount' in params ? params.ScheduleCount : null;
         this.RunningTaskCount = 'RunningTaskCount' in params ? params.RunningTaskCount : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Information of a single AI Agent on the host
+ * @class
+ */
+class AIAgentAgentInfo extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>AI Agent name, such as OpenClaw, ClaudeCode, and Hermes</p>
+         * @type {string || null}
+         */
+        this.AgentName = null;
+
+        /**
+         * <p>List of models used by the AI Agent</p>
+         * @type {Array.<string> || null}
+         */
+        this.AgentModel = null;
+
+        /**
+         * <p>Time when the Agent was discovered (first identified)</p>
+         * @type {string || null}
+         */
+        this.IdentityTimeFirst = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.AgentName = 'AgentName' in params ? params.AgentName : null;
+        this.AgentModel = 'AgentModel' in params ? params.AgentModel : null;
+        this.IdentityTimeFirst = 'IdentityTimeFirst' in params ? params.IdentityTimeFirst : null;
 
     }
 }
@@ -14235,56 +15122,6 @@ class DescribeDspmIdentifyComplianceGroupDetailRequest extends  AbstractModel {
 }
 
 /**
- * DescribeDspmExportTask response structure.
- * @class
- */
-class DescribeDspmExportTaskResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * Task list
-         * @type {Array.<ExportTask> || null}
-         */
-        this.List = null;
-
-        /**
-         * Total number of tasks
-         * @type {number || null}
-         */
-        this.TotalCount = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-
-        if (params.List) {
-            this.List = new Array();
-            for (let z in params.List) {
-                let obj = new ExportTask();
-                obj.deserialize(params.List[z]);
-                this.List.push(obj);
-            }
-        }
-        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
  * skill details of an AI Agent
  * @class
  */
@@ -14448,6 +15285,41 @@ class ClusterNodeListItem extends  AbstractModel {
         this.UniqueID = 'UniqueID' in params ? params.UniqueID : null;
         this.ClientStatus = 'ClientStatus' in params ? params.ClientStatus : null;
         this.InstanceId = 'InstanceId' in params ? params.InstanceId : null;
+
+    }
+}
+
+/**
+ * DescribeScanTaskStatus request structure.
+ * @class
+ */
+class DescribeScanTaskStatusRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Task ID</p><p>Parameter format: csip-main-task-xxxx</p>
+         * @type {string || null}
+         */
+        this.TaskID = null;
+
+        /**
+         * <p>Member id of the group account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.TaskID = 'TaskID' in params ? params.TaskID : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
 
     }
 }
@@ -14909,6 +15781,62 @@ class DeleteWebhookPoliciesResponse extends  AbstractModel {
 }
 
 /**
+ * A filter condition for group member log access
+ * @class
+ */
+class OrganizationLogAccessFilterItem extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Filter field. Multiple filter conditions are in an AND relationship. Common is in an OR relationship among Uin, NickName, and MemberId.</p>
+Valid values:
+Common: searches Uin, NickName, and MemberId simultaneously.
+Uin: root account UIN.
+NickName: account nickname.
+MemberId: member ID.
+AppId:AppId
+NodeName: department name.
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Filter value.</p>
+         * @type {Array.<string> || null}
+         */
+        this.Values = null;
+
+        /**
+         * <p>Comparison method.</p>
+Valid values:
+1: Equal to.
+6: Not equal to.
+7: In list.
+8: Not in list.
+9: Fuzzy match.
+13: Non-fuzzy match.
+         * @type {number || null}
+         */
+        this.OperatorType = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Name = 'Name' in params ? params.Name : null;
+        this.Values = 'Values' in params ? params.Values : null;
+        this.OperatorType = 'OperatorType' in params ? params.OperatorType : null;
+
+    }
+}
+
+/**
  * AI scheduled task information
  * @class
  */
@@ -15063,28 +15991,40 @@ class TaskInfo extends  AbstractModel {
         super();
 
         /**
-         * Scan time
+         * <p>Detection time</p>
          * @type {string || null}
          */
         this.ScanTime = null;
 
         /**
-         * Task ID.
+         * <p>Task ID</p>
          * @type {string || null}
          */
         this.TaskID = null;
 
         /**
-         * Task status.
+         * <p>Task status.</p><p>Valid values:</p><ul><li>completed: Task completed</li><li>failed: Task failed</li><li>running: Task in progress</li></ul>
          * @type {string || null}
          */
         this.Status = null;
 
         /**
-         * Task progress
+         * <p>Task progress</p>
          * @type {number || null}
          */
         this.Progress = null;
+
+        /**
+         * <p>Total number of subtasks</p>
+         * @type {number || null}
+         */
+        this.SubTaskTotal = null;
+
+        /**
+         * <p>Number of completed subtasks</p>
+         * @type {number || null}
+         */
+        this.SubTaskFinished = null;
 
     }
 
@@ -15099,6 +16039,8 @@ class TaskInfo extends  AbstractModel {
         this.TaskID = 'TaskID' in params ? params.TaskID : null;
         this.Status = 'Status' in params ? params.Status : null;
         this.Progress = 'Progress' in params ? params.Progress : null;
+        this.SubTaskTotal = 'SubTaskTotal' in params ? params.SubTaskTotal : null;
+        this.SubTaskFinished = 'SubTaskFinished' in params ? params.SubTaskFinished : null;
 
     }
 }
@@ -15500,6 +16442,56 @@ class DeleteIaCAccessTokenResponse extends  AbstractModel {
 }
 
 /**
+ * Cloud resource configuration check single remediation category trend
+ * @class
+ */
+class CFGRiskClassifyTrendItem extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Remediation category</p>
+         * @type {string || null}
+         */
+        this.Classify = null;
+
+        /**
+         * <p>Category name.</p>
+         * @type {string || null}
+         */
+        this.ClassifyName = null;
+
+        /**
+         * <p>Trend statistics item.</p>
+         * @type {Array.<CFGRiskTrendPoint> || null}
+         */
+        this.TrendList = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Classify = 'Classify' in params ? params.Classify : null;
+        this.ClassifyName = 'ClassifyName' in params ? params.ClassifyName : null;
+
+        if (params.TrendList) {
+            this.TrendList = new Array();
+            for (let z in params.TrendList) {
+                let obj = new CFGRiskTrendPoint();
+                obj.deserialize(params.TrendList[z]);
+                this.TrendList.push(obj);
+            }
+        }
+
+    }
+}
+
+/**
  * DescribeCheckConnectivityHostList response structure.
  * @class
  */
@@ -15550,7 +16542,7 @@ class DescribeCheckConnectivityHostListResponse extends  AbstractModel {
 }
 
 /**
- * Vulnerability repair item. Specify a vulnerability/KB patch and its target host for repair.
+ * Vulnerability fix item, specifying a vulnerability or KB patch and its target hosts.
  * @class
  */
 class VulFixItem extends  AbstractModel {
@@ -15558,19 +16550,20 @@ class VulFixItem extends  AbstractModel {
         super();
 
         /**
-         * <p>Instance ID list of hosts requiring fixing<br>Input limit: up to 1000 instance IDs per single item</p>
+         * List of host instance IDs to fix.
+Input parameter limit: Up to 3,000 instance IDs per item.
          * @type {Array.<string> || null}
          */
         this.InstanceIds = null;
 
         /**
-         * <p>Vulnerability ID. Choose either VulId or KBId</p>
+         * Vulnerability ID. Either this parameter or KBId must be specified.
          * @type {number || null}
          */
         this.VulId = null;
 
         /**
-         * <p>KB patch ID. Either VulId or KBId is required.</p>
+         * KB patch ID. Either this parameter or VulId must be specified.
          * @type {number || null}
          */
         this.KBId = null;
@@ -16150,7 +17143,7 @@ class DescribeCheckConnectivityHostListRequest extends  AbstractModel {
 }
 
 /**
- * Quantity trend periodic statistical information of exposure
+ * Exposure trend statistics by period.
  * @class
  */
 class ExposeTrendItem extends  AbstractModel {
@@ -16158,19 +17151,19 @@ class ExposeTrendItem extends  AbstractModel {
         super();
 
         /**
-         * Number of fully open ports
+         * Number of fully exposed services.
          * @type {number || null}
          */
         this.OpenCount = null;
 
         /**
-         * Number of restricted accesses
+         * Number of services with restricted access.
          * @type {number || null}
          */
         this.AclCount = null;
 
         /**
-         * Number of inaccessible instances
+         * Number of inaccessible services.
          * @type {number || null}
          */
         this.CloseCount = null;
@@ -17509,6 +18502,48 @@ class DescribeMalwareTimingScanSettingRequest extends  AbstractModel {
 }
 
 /**
+ * ModifyDspmIpInfo request structure.
+ * @class
+ */
+class ModifyDspmIpInfoRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * IP address
+         * @type {string || null}
+         */
+        this.Ip = null;
+
+        /**
+         * Group Account Member ID
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * Remarks
+         * @type {string || null}
+         */
+        this.Remark = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Ip = 'Ip' in params ? params.Ip : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.Remark = 'Remark' in params ? params.Remark : null;
+
+    }
+}
+
+/**
  * Scan Task Details
  * @class
  */
@@ -17868,6 +18903,34 @@ class DescribeDspmAccessTopologyAccountsResponse extends  AbstractModel {
             return;
         }
         this.Items = 'Items' in params ? params.Items : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DescribeLogAnalysisCLSDelivery response structure.
+ * @class
+ */
+class DescribeLogAnalysisCLSDeliveryResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -18291,6 +19354,46 @@ class ModifyCosMarkInfoRequest extends  AbstractModel {
             }
         }
         this.MarkInfo = 'MarkInfo' in params ? params.MarkInfo : null;
+
+    }
+}
+
+/**
+ * DescribeAIAgentHostList request structure.
+ * @class
+ */
+class DescribeAIAgentHostListRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the group account</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>Filter</p>
+         * @type {Filter || null}
+         */
+        this.Filter = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+        if (params.Filter) {
+            let obj = new Filter();
+            obj.deserialize(params.Filter)
+            this.Filter = obj;
+        }
 
     }
 }
@@ -18815,24 +19918,18 @@ class DeleteCSIPMalwareScanTaskRequest extends  AbstractModel {
 }
 
 /**
- * DescribeDspmAssetIds response structure.
+ * DescribeCosAuditDictionaryList response structure.
  * @class
  */
-class DescribeDspmAssetIdsResponse extends  AbstractModel {
+class DescribeCosAuditDictionaryListResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Total number of database assets
-         * @type {number || null}
+         * <p>Result set</p>
+         * @type {Array.<CosDictionary> || null}
          */
-        this.TotalCount = null;
-
-        /**
-         * Asset id information
-         * @type {Array.<DspmDbAssetId> || null}
-         */
-        this.AssetSet = null;
+        this.DataSet = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -18849,14 +19946,13 @@ class DescribeDspmAssetIdsResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
 
-        if (params.AssetSet) {
-            this.AssetSet = new Array();
-            for (let z in params.AssetSet) {
-                let obj = new DspmDbAssetId();
-                obj.deserialize(params.AssetSet[z]);
-                this.AssetSet.push(obj);
+        if (params.DataSet) {
+            this.DataSet = new Array();
+            for (let z in params.DataSet) {
+                let obj = new CosDictionary();
+                obj.deserialize(params.DataSet[z]);
+                this.DataSet.push(obj);
             }
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
@@ -19094,19 +20190,19 @@ class DescribeEdrAlertListResponse extends  AbstractModel {
         this.TotalCount = null;
 
         /**
-         * <p>List</p>
+         * <p>List.</p>
          * @type {Array.<EdrAlertItem> || null}
          */
         this.List = null;
 
         /**
-         * <p>Number of policies in the attack phase</p>
+         * <p>Number of policies corresponding to the attack phase.</p>
          * @type {Array.<AttackStageCount> || null}
          */
         this.AttackStageCounts = null;
 
         /**
-         * <p>Statistics by major category of alarm (adjust with filter criteria, excluding AlertCategory filter)</p>
+         * <p>Alert category statistics (changes with filters, excluding the AlertCategory filter).</p>
          * @type {Array.<EdrAlertCategoryCount> || null}
          */
         this.AlertCategoryCounts = null;
@@ -19268,6 +20364,41 @@ class ModifyDspmAssetAccountResponse extends  AbstractModel {
             return;
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Cloud resource configuration check analysis trend statistics
+ * @class
+ */
+class CFGRiskTrendPoint extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Date</p>
+         * @type {string || null}
+         */
+        this.Date = null;
+
+        /**
+         * <p>Number of risks</p>
+         * @type {number || null}
+         */
+        this.RiskCount = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Date = 'Date' in params ? params.Date : null;
+        this.RiskCount = 'RiskCount' in params ? params.RiskCount : null;
 
     }
 }
@@ -19891,6 +21022,55 @@ class ModifyDspmPersonalIdentifyResponse extends  AbstractModel {
 }
 
 /**
+ * Sandbox module statistics of a single host in the host list
+ * @class
+ */
+class SandboxHostStat extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Sandbox module name</p><p>Valid values:</p><ul><li>ACL: Access control</li><li>DLP: Data leakage prevention</li><li>LLM_AUDIT: LLM audit</li></ul>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Enforcement status of the rules of this module on this host</p><p>Valid values:</p><ul><li>ON: Enabled rules cover this host.</li><li>OFF: No enabled rules cover this host.</li></ul>
+         * @type {string || null}
+         */
+        this.Status = null;
+
+        /**
+         * <p>Number of host rules that cover this host (not deleted, including disabled ones)</p>
+         * @type {number || null}
+         */
+        this.RuleCount = null;
+
+        /**
+         * <p>Number of unresolved alerts on this host</p>
+         * @type {number || null}
+         */
+        this.AlertCount = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Name = 'Name' in params ? params.Name : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.RuleCount = 'RuleCount' in params ? params.RuleCount : null;
+        this.AlertCount = 'AlertCount' in params ? params.AlertCount : null;
+
+    }
+}
+
+/**
  * ModifySecurityScoreRule request structure.
  * @class
  */
@@ -20070,6 +21250,68 @@ class ModifyBaselineUserOtherConfRequest extends  AbstractModel {
             this.UserConf = obj;
         }
         this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+    }
+}
+
+/**
+ * ModifyLogAnalysisSplunkDeliveryConfig request structure.
+ * @class
+ */
+class ModifyLogAnalysisSplunkDeliveryConfigRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>SPLUNK delivery access configuration</p>
+         * @type {LogAnalysisSplunkConfig || null}
+         */
+        this.SPLUNKConfig = null;
+
+        /**
+         * <p>Delivery configuration details</p>
+         * @type {Array.<LogAnalysisDeliveryConfig> || null}
+         */
+        this.DeliveryConfigs = null;
+
+        /**
+         * <p>Member id of the organization account</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>List of member AppIds from which data is collected in multi-account scenarios</p>
+         * @type {Array.<number> || null}
+         */
+        this.SourceAppIds = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.SPLUNKConfig) {
+            let obj = new LogAnalysisSplunkConfig();
+            obj.deserialize(params.SPLUNKConfig)
+            this.SPLUNKConfig = obj;
+        }
+
+        if (params.DeliveryConfigs) {
+            this.DeliveryConfigs = new Array();
+            for (let z in params.DeliveryConfigs) {
+                let obj = new LogAnalysisDeliveryConfig();
+                obj.deserialize(params.DeliveryConfigs[z]);
+                this.DeliveryConfigs.push(obj);
+            }
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.SourceAppIds = 'SourceAppIds' in params ? params.SourceAppIds : null;
 
     }
 }
@@ -20511,6 +21753,48 @@ class DescribeBanStatusRequest extends  AbstractModel {
             return;
         }
         this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+    }
+}
+
+/**
+ * ModifySandboxAutoHookSwitch request structure.
+ * @class
+ */
+class ModifySandboxAutoHookSwitchRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Whether to deliver the configuration for enabling the hook.<br>true: Enable<br>false: Disable</p>
+         * @type {boolean || null}
+         */
+        this.Enable = null;
+
+        /**
+         * <p>Member id of the organization account</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>List of target host instance IDs. If this parameter is left empty, all AI Agent hosts under the current account are selected.<br>Input limit: Up to 1,000 elements, and no element can be an empty string.</p>
+         * @type {Array.<string> || null}
+         */
+        this.InstanceIDs = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Enable = 'Enable' in params ? params.Enable : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.InstanceIDs = 'InstanceIDs' in params ? params.InstanceIDs : null;
 
     }
 }
@@ -22950,6 +24234,84 @@ class DescribeCosRiskActionListRequest extends  AbstractModel {
 }
 
 /**
+ * DescribeLogAnalysisAccessSyncTask response structure.
+ * @class
+ */
+class DescribeLogAnalysisAccessSyncTaskResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Task ID.</p>
+         * @type {string || null}
+         */
+        this.TaskId = null;
+
+        /**
+         * <p>Task status.</p>Valid values: 0: In progress; 1: Completed; 2: Failed; 3: Timed out.
+         * @type {number || null}
+         */
+        this.Status = null;
+
+        /**
+         * <p>Number of successes.</p>
+         * @type {number || null}
+         */
+        this.SuccessCount = null;
+
+        /**
+         * <p>Number of failures.</p>
+         * @type {number || null}
+         */
+        this.FailCount = null;
+
+        /**
+         * <p>Synchronization result of each account.</p>
+         * @type {Array.<LogAccessSyncResult> || null}
+         */
+        this.AppIdResults = null;
+
+        /**
+         * <p>Error information.</p>
+         * @type {string || null}
+         */
+        this.ErrMsg = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.TaskId = 'TaskId' in params ? params.TaskId : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.SuccessCount = 'SuccessCount' in params ? params.SuccessCount : null;
+        this.FailCount = 'FailCount' in params ? params.FailCount : null;
+
+        if (params.AppIdResults) {
+            this.AppIdResults = new Array();
+            for (let z in params.AppIdResults) {
+                let obj = new LogAccessSyncResult();
+                obj.deserialize(params.AppIdResults[z]);
+                this.AppIdResults.push(obj);
+            }
+        }
+        this.ErrMsg = 'ErrMsg' in params ? params.ErrMsg : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * DescribeDspmAuditFilterStrategy response structure.
  * @class
  */
@@ -23202,34 +24564,46 @@ class DescribeExposureTrendResponse extends  AbstractModel {
         super();
 
         /**
-         * Expose periodic trend count statistics.
+         * <p>Exposure period trend statistics.</p>
          * @type {Array.<ExposeTrendItem> || null}
          */
         this.ExposeTrendList = null;
 
         /**
-         * Statistics of newly-added exposure cycles
+         * <p>Statistics on new exposures during the exposure period.</p>
          * @type {number || null}
          */
         this.ExposeIncrement = null;
 
         /**
-         * Number of fully open instances in the last 24 hours.
+         * <p>Number of fully open exposures in the last 24 hours.</p>
          * @type {number || null}
          */
         this.OpenCount = null;
 
         /**
-         * Number of restricted accesses in the last 24 hours
+         * <p>Number of restricted accesses in the last 24 hours.</p>
          * @type {number || null}
          */
         this.AclCount = null;
 
         /**
-         * Number of failures to access in the last 1 day (24h)
+         * <p>Number of inaccessible exposures in the last 24 hours.</p>
          * @type {number || null}
          */
         this.CloseCount = null;
+
+        /**
+         * <p>Total number of internet boundaries.</p>
+         * @type {number || null}
+         */
+        this.ExposeTotalCount = null;
+
+        /**
+         * <p>Number of pending boundaries.</p>
+         * @type {number || null}
+         */
+        this.ToGovernRiskCount = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -23259,6 +24633,8 @@ class DescribeExposureTrendResponse extends  AbstractModel {
         this.OpenCount = 'OpenCount' in params ? params.OpenCount : null;
         this.AclCount = 'AclCount' in params ? params.AclCount : null;
         this.CloseCount = 'CloseCount' in params ? params.CloseCount : null;
+        this.ExposeTotalCount = 'ExposeTotalCount' in params ? params.ExposeTotalCount : null;
+        this.ToGovernRiskCount = 'ToGovernRiskCount' in params ? params.ToGovernRiskCount : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -24624,6 +26000,49 @@ class IaCFile extends  AbstractModel {
 }
 
 /**
+ * DescribeVulFixSnapshotPreCheck request structure.
+ * @class
+ */
+class DescribeVulFixSnapshotPreCheckRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>List of items to fix, used to determine the actual host range selected this time.<br>Input limit: Up to 100 items, with a total of no more than 5000 instances.</p>
+         * @type {Array.<VulFixItem> || null}
+         */
+        this.FixItems = null;
+
+        /**
+         * <p>Member id of the organization account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.FixItems) {
+            this.FixItems = new Array();
+            for (let z in params.FixItems) {
+                let obj = new VulFixItem();
+                obj.deserialize(params.FixItems[z]);
+                this.FixItems.push(obj);
+            }
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+    }
+}
+
+/**
  * DescribeCosAccessPermissions request structure.
  * @class
  */
@@ -25554,6 +26973,34 @@ class ModifyAssetTagsByAssetInfoResponse extends  AbstractModel {
         }
         this.Code = 'Code' in params ? params.Code : null;
         this.Message = 'Message' in params ? params.Message : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * ModifyLogAnalysisCLSDeliveryConfig response structure.
+ * @class
+ */
+class ModifyLogAnalysisCLSDeliveryConfigResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -27042,24 +28489,30 @@ class DspmSecurityAnalyseStatusCount extends  AbstractModel {
 }
 
 /**
- * DescribeSubnetAssets request structure.
+ * DescribeSCFAliasList response structure.
  * @class
  */
-class DescribeSubnetAssetsRequest extends  AbstractModel {
+class DescribeSCFAliasListResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Group Account Member ID
-         * @type {Array.<string> || null}
+         * SCF function alias list
+         * @type {Array.<SCFAliasInfo> || null}
          */
-        this.MemberId = null;
+        this.List = null;
 
         /**
-         * Filter parameters.
-         * @type {Filter || null}
+         * Total number of aliases
+         * @type {number || null}
          */
-        this.Filter = null;
+        this.TotalCount = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
 
     }
 
@@ -27070,13 +28523,55 @@ class DescribeSubnetAssetsRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.MemberId = 'MemberId' in params ? params.MemberId : null;
 
-        if (params.Filter) {
-            let obj = new Filter();
-            obj.deserialize(params.Filter)
-            this.Filter = obj;
+        if (params.List) {
+            this.List = new Array();
+            for (let z in params.List) {
+                let obj = new SCFAliasInfo();
+                obj.deserialize(params.List[z]);
+                this.List.push(obj);
+            }
         }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Log access configuration status of a product.
+ * @class
+ */
+class ProductAccessStatus extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Product code.</p>
+         * @type {string || null}
+         */
+        this.Product = null;
+
+        /**
+         * <p>Whether access is configured for this product.</p>
+Valid values:
+0: Not configured
+1: Configured
+         * @type {number || null}
+         */
+        this.IsConfig = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Product = 'Product' in params ? params.Product : null;
+        this.IsConfig = 'IsConfig' in params ? params.IsConfig : null;
 
     }
 }
@@ -27500,6 +28995,53 @@ class DescribeUebaUserSummaryResponse extends  AbstractModel {
 }
 
 /**
+ * ModifyLogAnalysisKafkaDeliveryConfig request structure.
+ * @class
+ */
+class ModifyLogAnalysisKafkaDeliveryConfigRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>kafka access configuration</p>
+         * @type {KafkaConfigDetailV2 || null}
+         */
+        this.KafkaConfig = null;
+
+        /**
+         * <p>Member id of the organization account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>List of member AppIds from which data is collected in multi-account scenarios.</p>
+         * @type {Array.<number> || null}
+         */
+        this.SourceAppIds = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.KafkaConfig) {
+            let obj = new KafkaConfigDetailV2();
+            obj.deserialize(params.KafkaConfig)
+            this.KafkaConfig = obj;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.SourceAppIds = 'SourceAppIds' in params ? params.SourceAppIds : null;
+
+    }
+}
+
+/**
  * DescribeCWPMachineProcess request structure.
  * @class
  */
@@ -27816,6 +29358,48 @@ class VPRRatingStage extends  AbstractModel {
         }
         this.Stage = 'Stage' in params ? params.Stage : null;
         this.Result = 'Result' in params ? params.Result : null;
+
+    }
+}
+
+/**
+ * DescribeRiskRuleParams request structure.
+ * @class
+ */
+class DescribeRiskRuleParamsRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the organization account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>Rule ID.</p>
+         * @type {string || null}
+         */
+        this.RuleID = null;
+
+        /**
+         * <p>User AppID.</p>
+         * @type {Array.<number> || null}
+         */
+        this.UserAppIDs = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.RuleID = 'RuleID' in params ? params.RuleID : null;
+        this.UserAppIDs = 'UserAppIDs' in params ? params.UserAppIDs : null;
 
     }
 }
@@ -29034,7 +30618,7 @@ class DspmAssetAccessTopologyItem extends  AbstractModel {
 }
 
 /**
- * Filter criteria. Multiple Values under the same Name are in an OR relationship. Different Names are in an AND relationship with each other. Supported Name: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING)
+ * Filter conditions. Multiple Values under the same Name are in an OR relationship, while different Names are in an AND relationship. Supported Name: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING)
  * @class
  */
 class Filters extends  AbstractModel {
@@ -29042,19 +30626,19 @@ class Filters extends  AbstractModel {
         super();
 
         /**
-         * Filter criterion name. Parameter value: Status (Execution result. Values: SUCCESS/FAILED/USER_CANCELED/CHECKING)
+         * Filter condition name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING)
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * Filter condition value list
+         * List of filter condition values
          * @type {Array.<string> || null}
          */
         this.Values = null;
 
         /**
-         * Exact match: 1 - exact match; fuzzy match by default
+         * Whether to perform exact match. 1: exact match. Default: fuzzy match.
          * @type {string || null}
          */
         this.ExactMatch = null;
@@ -32031,6 +33615,69 @@ class ContainerPortItem extends  AbstractModel {
 }
 
 /**
+ * Additional Information on Machine
+ * @class
+ */
+class MachineExtraInfo extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Public IP address
+         * @type {string || null}
+         */
+        this.WanIP = null;
+
+        /**
+         * Private IP address
+         * @type {string || null}
+         */
+        this.PrivateIP = null;
+
+        /**
+         * Network type: 1-vpc network 2-basic network 3-Non-Tencent Cloud Network
+         * @type {number || null}
+         */
+        this.NetworkType = null;
+
+        /**
+         * VPC ID
+         * @type {string || null}
+         */
+        this.NetworkName = null;
+
+        /**
+         * CVM instance ID
+         * @type {string || null}
+         */
+        this.InstanceID = null;
+
+        /**
+         * Host name.
+         * @type {string || null}
+         */
+        this.HostName = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.WanIP = 'WanIP' in params ? params.WanIP : null;
+        this.PrivateIP = 'PrivateIP' in params ? params.PrivateIP : null;
+        this.NetworkType = 'NetworkType' in params ? params.NetworkType : null;
+        this.NetworkName = 'NetworkName' in params ? params.NetworkName : null;
+        this.InstanceID = 'InstanceID' in params ? params.InstanceID : null;
+        this.HostName = 'HostName' in params ? params.HostName : null;
+
+    }
+}
+
+/**
  * DescribeBucketInvokeIpList request structure.
  * @class
  */
@@ -32786,6 +34433,74 @@ class DescribeImageAssociatedContainerListRequest extends  AbstractModel {
             obj.deserialize(params.Filter)
             this.Filter = obj;
         }
+
+    }
+}
+
+/**
+ * ModifyAgentRunModePolicy request structure.
+ * @class
+ */
+class ModifyAgentRunModePolicyRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the organization account</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>Custom runtime parameters. If omitted, no update is performed.</p>
+         * @type {CsipRunModeCustomPolicyInput || null}
+         */
+        this.CustomPolicy = null;
+
+        /**
+         * <p>ID of the instance to add to security-first machines</p>
+         * @type {Array.<string> || null}
+         */
+        this.AddAdvanceModeInstanceIDs = null;
+
+        /**
+         * <p>ID of the instance to remove from security-first machines</p>
+         * @type {Array.<string> || null}
+         */
+        this.DelAdvanceModeInstanceIDs = null;
+
+        /**
+         * <p>ID of the instance to add to custom machines</p>
+         * @type {Array.<string> || null}
+         */
+        this.AddCustomModeInstanceIDs = null;
+
+        /**
+         * <p>ID of the instance to remove from custom machines</p>
+         * @type {Array.<string> || null}
+         */
+        this.DelCustomModeInstanceIDs = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+        if (params.CustomPolicy) {
+            let obj = new CsipRunModeCustomPolicyInput();
+            obj.deserialize(params.CustomPolicy)
+            this.CustomPolicy = obj;
+        }
+        this.AddAdvanceModeInstanceIDs = 'AddAdvanceModeInstanceIDs' in params ? params.AddAdvanceModeInstanceIDs : null;
+        this.DelAdvanceModeInstanceIDs = 'DelAdvanceModeInstanceIDs' in params ? params.DelAdvanceModeInstanceIDs : null;
+        this.AddCustomModeInstanceIDs = 'AddCustomModeInstanceIDs' in params ? params.AddCustomModeInstanceIDs : null;
+        this.DelCustomModeInstanceIDs = 'DelCustomModeInstanceIDs' in params ? params.DelCustomModeInstanceIDs : null;
 
     }
 }
@@ -34303,6 +36018,48 @@ class DescribeCWPTaskDurationResponse extends  AbstractModel {
         }
         this.Duration = 'Duration' in params ? params.Duration : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Skill scan statistics (tenant dimension)
+ * @class
+ */
+class SkillScanStat extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Number of unresolved alerts from skill scan</p>
+         * @type {number || null}
+         */
+        this.AlertCount = null;
+
+        /**
+         * <p>Number of new alerts today, counted by the time when alerts are first generated</p>
+         * @type {number || null}
+         */
+        this.AlertNewCount = null;
+
+        /**
+         * <p>Total number of AI Agent hosts</p>
+         * @type {number || null}
+         */
+        this.AssetCount = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.AlertCount = 'AlertCount' in params ? params.AlertCount : null;
+        this.AlertNewCount = 'AlertNewCount' in params ? params.AlertNewCount : null;
+        this.AssetCount = 'AssetCount' in params ? params.AssetCount : null;
 
     }
 }
@@ -38463,174 +40220,24 @@ Supplemental description: Reserve the first 3 and last 4 digits, replace the mid
 }
 
 /**
- * DescribeSkillScanAlertDetail response structure.
+ * DescribeCWPMachineWebLocations response structure.
  * @class
  */
-class DescribeSkillScanAlertDetailResponse extends  AbstractModel {
+class DescribeCWPMachineWebLocationsResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Alarm record ID</p>
+         * <p>Web Site List</p>
+         * @type {Array.<MachineWebLocation> || null}
+         */
+        this.WebLocations = null;
+
+        /**
+         * <p>Total.</p>
          * @type {number || null}
          */
-        this.ID = null;
-
-        /**
-         * <p>Tenant AppID</p>
-         * @type {number || null}
-         */
-        this.AppID = null;
-
-        /**
-         * <p>Host UUID</p>
-         * @type {string || null}
-         */
-        this.UUID = null;
-
-        /**
-         * <p>Host IP address</p>
-         * @type {string || null}
-         */
-        this.HostIP = null;
-
-        /**
-         * <p>Instance ID<br>Parameter format: such as ins-xxxxxxxx</p>
-         * @type {string || null}
-         */
-        this.InstanceID = null;
-
-        /**
-         * <p>Instance name.</p>
-         * @type {string || null}
-         */
-        this.InstanceName = null;
-
-        /**
-         * <p>Asset type affiliation<br>Enumeration values:<br>HOST: Host<br>CONTAINER: Container</p>
-         * @type {string || null}
-         */
-        this.BelongAssetType = null;
-
-        /**
-         * <p>Skill name</p>
-         * @type {string || null}
-         */
-        this.SkillName = null;
-
-        /**
-         * <p>Skill file path</p>
-         * @type {string || null}
-         */
-        this.SkillPath = null;
-
-        /**
-         * <p>Skill application scope</p>
-         * @type {string || null}
-         */
-        this.Scope = null;
-
-        /**
-         * <p>Skill version number</p>
-         * @type {string || null}
-         */
-        this.Version = null;
-
-        /**
-         * <p>SHA256 hash of file content<br>Parameter format: sha256:&lt;64-digit hex&gt;</p>
-         * @type {string || null}
-         */
-        this.ContentHash = null;
-
-        /**
-         * <p>Risk level<br>Enumeration values:<br>malicious: Malicious<br>suspicious: Suspicious</p>
-         * @type {string || null}
-         */
-        this.RiskLevel = null;
-
-        /**
-         * <p>Security score<br>Value range: [0, 100]</p>
-         * @type {number || null}
-         */
-        this.SecurityScore = null;
-
-        /**
-         * <p>Main matched rule ID</p>
-         * @type {string || null}
-         */
-        this.PrimaryRuleID = null;
-
-        /**
-         * <p>Detection engine version number</p>
-         * @type {number || null}
-         */
-        this.EngineVersion = null;
-
-        /**
-         * <p>Processing status<br>Enumeration values:<br>0: unprocessed<br>1: processed<br>2: ignored<br>3: trusted</p>
-         * @type {number || null}
-         */
-        this.Status = null;
-
-        /**
-         * <p>Alarm level<br>Enumeration values:<br>high: High risk<br>medium: Medium risk</p>
-         * @type {string || null}
-         */
-        this.Level = null;
-
-        /**
-         * <p>First detection time<br>Parameter format: YYYY-MM-DDTHH:mm:ssZ (ISO8601 format)</p>
-         * @type {string || null}
-         */
-        this.CreateTime = null;
-
-        /**
-         * <p>Skill feature description (engine real-time query return)</p>
-         * @type {string || null}
-         */
-        this.SkillDescription = null;
-
-        /**
-         * <p>Comprehensive risk abstract summarizing the primary risks/attack chains identified in this detection (query in real time via engine). Returns copywriting in English when Language=en-US is passed.</p>
-         * @type {string || null}
-         */
-        this.RiskDescription = null;
-
-        /**
-         * <p>Handling suggestions (real-time query by engine)</p>
-         * @type {string || null}
-         */
-        this.Mitigation = null;
-
-        /**
-         * <p>Skill capacity tag list (returned by engine real-time query)</p>
-         * @type {Array.<SkillCapabilityTag> || null}
-         */
-        this.CapabilityTags = null;
-
-        /**
-         * <p>Fusion rule directory list (returned by engine query in real time)</p>
-         * @type {Array.<SkillRuleCatalogItem> || null}
-         */
-        this.RuleCatalog = null;
-
-        /**
-         * <p>Scan result details list (returned by engine query in real time)</p>
-         * @type {Array.<SkillScanEngineResult> || null}
-         */
-        this.ScanItems = null;
-
-        /**
-         * <p>Detection report link (returned by real-time query from the engine)</p>
-         * @type {string || null}
-         */
-        this.ReportURL = null;
-
-        /**
-         * <p>Scan complete time (returned by the engine in real-time query)<br>Parameter format: ISO8601 format</p>
-         * @type {string || null}
-         */
-        this.ScannedAt = null;
+        this.Total = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -38647,57 +40254,16 @@ class DescribeSkillScanAlertDetailResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.ID = 'ID' in params ? params.ID : null;
-        this.AppID = 'AppID' in params ? params.AppID : null;
-        this.UUID = 'UUID' in params ? params.UUID : null;
-        this.HostIP = 'HostIP' in params ? params.HostIP : null;
-        this.InstanceID = 'InstanceID' in params ? params.InstanceID : null;
-        this.InstanceName = 'InstanceName' in params ? params.InstanceName : null;
-        this.BelongAssetType = 'BelongAssetType' in params ? params.BelongAssetType : null;
-        this.SkillName = 'SkillName' in params ? params.SkillName : null;
-        this.SkillPath = 'SkillPath' in params ? params.SkillPath : null;
-        this.Scope = 'Scope' in params ? params.Scope : null;
-        this.Version = 'Version' in params ? params.Version : null;
-        this.ContentHash = 'ContentHash' in params ? params.ContentHash : null;
-        this.RiskLevel = 'RiskLevel' in params ? params.RiskLevel : null;
-        this.SecurityScore = 'SecurityScore' in params ? params.SecurityScore : null;
-        this.PrimaryRuleID = 'PrimaryRuleID' in params ? params.PrimaryRuleID : null;
-        this.EngineVersion = 'EngineVersion' in params ? params.EngineVersion : null;
-        this.Status = 'Status' in params ? params.Status : null;
-        this.Level = 'Level' in params ? params.Level : null;
-        this.CreateTime = 'CreateTime' in params ? params.CreateTime : null;
-        this.SkillDescription = 'SkillDescription' in params ? params.SkillDescription : null;
-        this.RiskDescription = 'RiskDescription' in params ? params.RiskDescription : null;
-        this.Mitigation = 'Mitigation' in params ? params.Mitigation : null;
 
-        if (params.CapabilityTags) {
-            this.CapabilityTags = new Array();
-            for (let z in params.CapabilityTags) {
-                let obj = new SkillCapabilityTag();
-                obj.deserialize(params.CapabilityTags[z]);
-                this.CapabilityTags.push(obj);
+        if (params.WebLocations) {
+            this.WebLocations = new Array();
+            for (let z in params.WebLocations) {
+                let obj = new MachineWebLocation();
+                obj.deserialize(params.WebLocations[z]);
+                this.WebLocations.push(obj);
             }
         }
-
-        if (params.RuleCatalog) {
-            this.RuleCatalog = new Array();
-            for (let z in params.RuleCatalog) {
-                let obj = new SkillRuleCatalogItem();
-                obj.deserialize(params.RuleCatalog[z]);
-                this.RuleCatalog.push(obj);
-            }
-        }
-
-        if (params.ScanItems) {
-            this.ScanItems = new Array();
-            for (let z in params.ScanItems) {
-                let obj = new SkillScanEngineResult();
-                obj.deserialize(params.ScanItems[z]);
-                this.ScanItems.push(obj);
-            }
-        }
-        this.ReportURL = 'ReportURL' in params ? params.ReportURL : null;
-        this.ScannedAt = 'ScannedAt' in params ? params.ScannedAt : null;
+        this.Total = 'Total' in params ? params.Total : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -38764,6 +40330,27 @@ class DescribeRepositoryImageAssetsResponse extends  AbstractModel {
             }
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DescribeOrganizationAutoShareConfig request structure.
+ * @class
+ */
+class DescribeOrganizationAutoShareConfigRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
 
     }
 }
@@ -38933,6 +40520,46 @@ class HitRules extends  AbstractModel {
         }
         this.RuleId = 'RuleId' in params ? params.RuleId : null;
         this.RuleName = 'RuleName' in params ? params.RuleName : null;
+
+    }
+}
+
+/**
+ * DescribeNetScanQuotaInfo response structure.
+ * @class
+ */
+class DescribeNetScanQuotaInfoResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>User quota information</p>
+         * @type {UserItem || null}
+         */
+        this.UserInfo = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.UserInfo) {
+            let obj = new UserItem();
+            obj.deserialize(params.UserInfo)
+            this.UserInfo = obj;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -39203,6 +40830,68 @@ Parameter format: sha256:<64-bit hex>
         this.EngineVersion = 'EngineVersion' in params ? params.EngineVersion : null;
         this.Status = 'Status' in params ? params.Status : null;
         this.Message = 'Message' in params ? params.Message : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DescribeLogAnalysisSplunkDelivery response structure.
+ * @class
+ */
+class DescribeLogAnalysisSplunkDeliveryResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>SPLUNK delivery access configuration</p>
+         * @type {LogAnalysisSplunkConfig || null}
+         */
+        this.SPLUNKConfig = null;
+
+        /**
+         * <p>Delivery configuration details</p>
+         * @type {Array.<LogAnalysisDeliveryConfig> || null}
+         */
+        this.DeliveryConfigs = null;
+
+        /**
+         * <p>List of member AppIds from which data is collected in multi-account scenarios</p>
+         * @type {Array.<number> || null}
+         */
+        this.SourceAppIds = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.SPLUNKConfig) {
+            let obj = new LogAnalysisSplunkConfig();
+            obj.deserialize(params.SPLUNKConfig)
+            this.SPLUNKConfig = obj;
+        }
+
+        if (params.DeliveryConfigs) {
+            this.DeliveryConfigs = new Array();
+            for (let z in params.DeliveryConfigs) {
+                let obj = new LogAnalysisDeliveryConfig();
+                obj.deserialize(params.DeliveryConfigs[z]);
+                this.DeliveryConfigs.push(obj);
+            }
+        }
+        this.SourceAppIds = 'SourceAppIds' in params ? params.SourceAppIds : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -39855,7 +41544,7 @@ class CreateVulFixTaskResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Repair task ID, used for subsequent query of task status</p>
+         * <p>Fix task ID, used for subsequent query of task status</p>
          * @type {number || null}
          */
         this.TaskId = null;
@@ -40136,138 +41825,48 @@ class DescribeVulIgnoreRuleListRequest extends  AbstractModel {
 }
 
 /**
- * Single record in the Skill security detection alarm list
+ * ModifyLogAnalysisAccessAutoSyncConfig request structure.
  * @class
  */
-class SkillScanAlertItem extends  AbstractModel {
+class ModifyLogAnalysisAccessAutoSyncConfigRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Alarm record ID</p>
+         * <p>Auto sync switch. true: Enables or updates the policy; false: Disables auto sync (when disabling, only Enabled is required)</p>
+         * @type {boolean || null}
+         */
+        this.Enabled = null;
+
+        /**
+         * <p>AppId of the source account used as the configuration template (required when Enabled=true; Either this or SourceMemberId, or both, must be passed in)</p>
          * @type {number || null}
          */
-        this.ID = null;
+        this.SourceAppId = null;
 
         /**
-         * <p>Tenant AppID</p>
+         * <p>Scope of target accounts for auto sync. ALL: All member accounts in the organization (including accounts newly managed later); SPECIFIED: Specified TargetAppIds + accounts newly managed later</p>
+         * @type {string || null}
+         */
+        this.AccountScope = null;
+
+        /**
+         * <p>Sync mode. 1: Sync only accounts that are not configured; 2: Overwrite all (default: 2)</p>
          * @type {number || null}
          */
-        this.AppID = null;
+        this.SyncMode = null;
 
         /**
-         * <p>Host UUID</p>
-         * @type {string || null}
+         * <p>Whether to sync the storage language configuration as well. Default: false</p>
+         * @type {boolean || null}
          */
-        this.UUID = null;
+        this.SyncStorageLanguage = null;
 
         /**
-         * <p>Host IP address</p>
-         * @type {string || null}
+         * <p>List of AppIds of existing target members explicitly specified (optional)</p>
+         * @type {Array.<number> || null}
          */
-        this.HostIP = null;
-
-        /**
-         * <p>Instance ID<br>Parameter format: such as ins-xxxxxxxx</p>
-         * @type {string || null}
-         */
-        this.InstanceID = null;
-
-        /**
-         * <p>Instance name.</p>
-         * @type {string || null}
-         */
-        this.InstanceName = null;
-
-        /**
-         * <p>Asset type affiliation<br>Enumeration values:<br>HOST: Host<br>CONTAINER: Container</p>
-         * @type {string || null}
-         */
-        this.BelongAssetType = null;
-
-        /**
-         * <p>Skill name</p>
-         * @type {string || null}
-         */
-        this.SkillName = null;
-
-        /**
-         * <p>Skill file path</p>
-         * @type {string || null}
-         */
-        this.SkillPath = null;
-
-        /**
-         * <p>Skill application scope</p>
-         * @type {string || null}
-         */
-        this.Scope = null;
-
-        /**
-         * <p>Skill version number</p>
-         * @type {string || null}
-         */
-        this.Version = null;
-
-        /**
-         * <p>SHA256 hash of file content<br>Parameter format: sha256:&lt;64-digit hex&gt;</p>
-         * @type {string || null}
-         */
-        this.ContentHash = null;
-
-        /**
-         * <p>Risk level<br>Enumeration values:<br>malicious: Malicious<br>suspicious: Suspicious</p>
-         * @type {string || null}
-         */
-        this.RiskLevel = null;
-
-        /**
-         * <p>Security score<br>Value range: [0, 100]</p>
-         * @type {number || null}
-         */
-        this.SecurityScore = null;
-
-        /**
-         * <p>Main matched rule ID</p>
-         * @type {string || null}
-         */
-        this.PrimaryRuleID = null;
-
-        /**
-         * <p>List of hit rule IDs (9xxxx), deduplicated by RuleID<br>The display name is translated using the RuleCatalog dictionary in the outer layer of the response<br>If historical alarms do not persist this field, an empty array is returned</p>
-         * @type {Array.<string> || null}
-         */
-        this.HitRules = null;
-
-        /**
-         * <p>Detection engine version number</p>
-         * @type {number || null}
-         */
-        this.EngineVersion = null;
-
-        /**
-         * <p>Processing status<br>Enumeration values:<br>0: unprocessed<br>1: processed<br>2: ignored<br>3: trusted<br>4: deleted (soft deletion)</p>
-         * @type {number || null}
-         */
-        this.Status = null;
-
-        /**
-         * <p>Alarm level<br>Enumeration values:<br>high: High risk<br>medium: Medium risk</p>
-         * @type {string || null}
-         */
-        this.Level = null;
-
-        /**
-         * <p>First detection time<br>Parameter format: YYYY-MM-DDTHH:mm:ssZ (ISO8601 format)</p>
-         * @type {string || null}
-         */
-        this.CreateTime = null;
-
-        /**
-         * <p>Last update time<br>Parameter format: YYYY-MM-DDTHH:mm:ssZ (ISO8601 format)</p>
-         * @type {string || null}
-         */
-        this.UpdateTime = null;
+        this.TargetAppIds = null;
 
     }
 
@@ -40278,27 +41877,12 @@ class SkillScanAlertItem extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.ID = 'ID' in params ? params.ID : null;
-        this.AppID = 'AppID' in params ? params.AppID : null;
-        this.UUID = 'UUID' in params ? params.UUID : null;
-        this.HostIP = 'HostIP' in params ? params.HostIP : null;
-        this.InstanceID = 'InstanceID' in params ? params.InstanceID : null;
-        this.InstanceName = 'InstanceName' in params ? params.InstanceName : null;
-        this.BelongAssetType = 'BelongAssetType' in params ? params.BelongAssetType : null;
-        this.SkillName = 'SkillName' in params ? params.SkillName : null;
-        this.SkillPath = 'SkillPath' in params ? params.SkillPath : null;
-        this.Scope = 'Scope' in params ? params.Scope : null;
-        this.Version = 'Version' in params ? params.Version : null;
-        this.ContentHash = 'ContentHash' in params ? params.ContentHash : null;
-        this.RiskLevel = 'RiskLevel' in params ? params.RiskLevel : null;
-        this.SecurityScore = 'SecurityScore' in params ? params.SecurityScore : null;
-        this.PrimaryRuleID = 'PrimaryRuleID' in params ? params.PrimaryRuleID : null;
-        this.HitRules = 'HitRules' in params ? params.HitRules : null;
-        this.EngineVersion = 'EngineVersion' in params ? params.EngineVersion : null;
-        this.Status = 'Status' in params ? params.Status : null;
-        this.Level = 'Level' in params ? params.Level : null;
-        this.CreateTime = 'CreateTime' in params ? params.CreateTime : null;
-        this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
+        this.Enabled = 'Enabled' in params ? params.Enabled : null;
+        this.SourceAppId = 'SourceAppId' in params ? params.SourceAppId : null;
+        this.AccountScope = 'AccountScope' in params ? params.AccountScope : null;
+        this.SyncMode = 'SyncMode' in params ? params.SyncMode : null;
+        this.SyncStorageLanguage = 'SyncStorageLanguage' in params ? params.SyncStorageLanguage : null;
+        this.TargetAppIds = 'TargetAppIds' in params ? params.TargetAppIds : null;
 
     }
 }
@@ -40597,66 +42181,60 @@ class ModifyAgentRunModeResponse extends  AbstractModel {
 }
 
 /**
- * Risk result history of a detection item on an asset.
+ * DescribeAgentRunModePolicy response structure.
  * @class
  */
-class BaselineItemRiskRecord extends  AbstractModel {
+class DescribeAgentRunModePolicyResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Risk record primary key ID.</p>
+         * <p>Effective custom runtime parameters</p>
+         * @type {CsipRunModeCustomPolicyInfo || null}
+         */
+        this.CustomPolicy = null;
+
+        /**
+         * <p>List of security-first machines</p>
+         * @type {Array.<CsipRunModePolicyMachine> || null}
+         */
+        this.AdvanceMachines = null;
+
+        /**
+         * <p>Total number of security-first machines after search</p>
          * @type {number || null}
          */
-        this.ID = null;
+        this.AdvanceTotalCount = null;
 
         /**
-         * <p>Risk-hit host asset information. If no data is available, this field is null.</p>
-         * @type {BaselineHostAsset || null}
+         * <p>Custom machine list</p>
+         * @type {Array.<CsipRunModePolicyMachine> || null}
          */
-        this.HostInfo = null;
+        this.CustomMachines = null;
 
         /**
-         * <p>Cluster asset information. The value is null if no data is available.</p>
-         * @type {BaselineClusterAsset || null}
-         */
-        this.ClusterInfo = null;
-
-        /**
-         * <p>Asset type of the hit asset. Value:</p><ul><li>HOST: host</li><li>CLUSTER: cluster</li><li>POD: Pod</li><li>CONTAINER: container</li><li>IMAGE: mirror</li></ul>
-         * @type {string || null}
-         */
-        this.AssetType = null;
-
-        /**
-         * <p>Risk detection result status. Parameter values:</p><ul><li>CHECKING: in-progress detection</li><li>PASS: passed</li><li>NOT_PASS: failed</li><li>CHECK_FAILED: detection failed</li><li>NOT_INVOLVED: not involved</li><li>IGNORED: ignored</li></ul>
-         * @type {string || null}
-         */
-        this.ResultStatus = null;
-
-        /**
-         * <p>Latest check time.</p>
-         * @type {string || null}
-         */
-        this.LatestCheckTime = null;
-
-        /**
-         * <p>Baseline detection item ID.</p>
+         * <p>Total number of custom machines after search</p>
          * @type {number || null}
          */
-        this.ItemID = null;
+        this.CustomTotalCount = null;
 
         /**
-         * <p>Risk event ID, used for uniquely identifying this risk record.</p>
-         * @type {string || null}
+         * <p>Business-first mode hosts, excluding enabled security-first and custom bindings</p>
+         * @type {Array.<CsipRunModePolicyMachine> || null}
          */
-        this.RiskID = null;
+        this.BasicMachines = null;
 
         /**
-         * <p>Global JobID of this scan.</p>
+         * <p>Total number of business-first hosts after filtering</p>
+         * @type {number || null}
+         */
+        this.BasicTotalCount = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
          * @type {string || null}
          */
-        this.JobID = null;
+        this.RequestId = null;
 
     }
 
@@ -40667,25 +42245,43 @@ class BaselineItemRiskRecord extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.ID = 'ID' in params ? params.ID : null;
 
-        if (params.HostInfo) {
-            let obj = new BaselineHostAsset();
-            obj.deserialize(params.HostInfo)
-            this.HostInfo = obj;
+        if (params.CustomPolicy) {
+            let obj = new CsipRunModeCustomPolicyInfo();
+            obj.deserialize(params.CustomPolicy)
+            this.CustomPolicy = obj;
         }
 
-        if (params.ClusterInfo) {
-            let obj = new BaselineClusterAsset();
-            obj.deserialize(params.ClusterInfo)
-            this.ClusterInfo = obj;
+        if (params.AdvanceMachines) {
+            this.AdvanceMachines = new Array();
+            for (let z in params.AdvanceMachines) {
+                let obj = new CsipRunModePolicyMachine();
+                obj.deserialize(params.AdvanceMachines[z]);
+                this.AdvanceMachines.push(obj);
+            }
         }
-        this.AssetType = 'AssetType' in params ? params.AssetType : null;
-        this.ResultStatus = 'ResultStatus' in params ? params.ResultStatus : null;
-        this.LatestCheckTime = 'LatestCheckTime' in params ? params.LatestCheckTime : null;
-        this.ItemID = 'ItemID' in params ? params.ItemID : null;
-        this.RiskID = 'RiskID' in params ? params.RiskID : null;
-        this.JobID = 'JobID' in params ? params.JobID : null;
+        this.AdvanceTotalCount = 'AdvanceTotalCount' in params ? params.AdvanceTotalCount : null;
+
+        if (params.CustomMachines) {
+            this.CustomMachines = new Array();
+            for (let z in params.CustomMachines) {
+                let obj = new CsipRunModePolicyMachine();
+                obj.deserialize(params.CustomMachines[z]);
+                this.CustomMachines.push(obj);
+            }
+        }
+        this.CustomTotalCount = 'CustomTotalCount' in params ? params.CustomTotalCount : null;
+
+        if (params.BasicMachines) {
+            this.BasicMachines = new Array();
+            for (let z in params.BasicMachines) {
+                let obj = new CsipRunModePolicyMachine();
+                obj.deserialize(params.BasicMachines[z]);
+                this.BasicMachines.push(obj);
+            }
+        }
+        this.BasicTotalCount = 'BasicTotalCount' in params ? params.BasicTotalCount : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -41317,24 +42913,18 @@ class ModifyDspmIdentifyComplianceGroupRequest extends  AbstractModel {
 }
 
 /**
- * DescribePodContainerList response structure.
+ * DescribeBaselineSyncConf response structure.
  * @class
  */
-class DescribePodContainerListResponse extends  AbstractModel {
+class DescribeBaselineSyncConfResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Total number of query results</p>
-         * @type {number || null}
+         * <p>Baseline synchronization configuration for the current account.</p>
+         * @type {BaselineSyncConf || null}
          */
-        this.TotalCount = null;
-
-        /**
-         * <p>Result list</p>
-         * @type {Array.<ClusterContainerListItem> || null}
-         */
-        this.List = null;
+        this.SyncConf = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -41351,15 +42941,11 @@ class DescribePodContainerListResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
 
-        if (params.List) {
-            this.List = new Array();
-            for (let z in params.List) {
-                let obj = new ClusterContainerListItem();
-                obj.deserialize(params.List[z]);
-                this.List.push(obj);
-            }
+        if (params.SyncConf) {
+            let obj = new BaselineSyncConf();
+            obj.deserialize(params.SyncConf)
+            this.SyncConf = obj;
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
@@ -43865,7 +45451,7 @@ class ModifyBaselineIgnorePolicyResponse extends  AbstractModel {
 }
 
 /**
- * Location information of the host instance
+ * Host instance location information.
  * @class
  */
 class InstanceIDWithAppIdItem extends  AbstractModel {
@@ -43873,7 +45459,7 @@ class InstanceIDWithAppIdItem extends  AbstractModel {
         super();
 
         /**
-         * AppId of the machine
+         * AppId of the machine.
          * @type {number || null}
          */
         this.AppId = null;
@@ -44400,7 +45986,7 @@ class DescribeDspmPayInfoResponse extends  AbstractModel {
 }
 
 /**
- * Log ingestion source information
+ * Log access source information
  * @class
  */
 class LogAccessSourceEntry extends  AbstractModel {
@@ -44428,30 +46014,49 @@ class LogAccessSourceEntry extends  AbstractModel {
 }
 
 /**
- * ModifyDspmIpInfo request structure.
+ * Optional order account information
  * @class
  */
-class ModifyDspmIpInfoRequest extends  AbstractModel {
+class AutoShareOwnerAccount extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * IP address
-         * @type {string || null}
+         * Account AppID.
+         * @type {number || null}
          */
-        this.Ip = null;
+        this.AppID = null;
 
         /**
-         * Group Account Member ID
-         * @type {Array.<string> || null}
-         */
-        this.MemberId = null;
-
-        /**
-         * Remarks
+         * Account UIN.
          * @type {string || null}
          */
-        this.Remark = null;
+        this.Uin = null;
+
+        /**
+         * Account nickname. For multi-cloud accounts, the identifier name set by the account is returned first.
+         * @type {string || null}
+         */
+        this.NickName = null;
+
+        /**
+         * Cloud type of the account
+Valid values:
+0: Tencent Cloud
+1: AWS
+2: Microsoft Azure
+3: Google Cloud
+4: Alibaba Cloud
+5: Huawei Cloud
+         * @type {number || null}
+         */
+        this.CloudType = null;
+
+        /**
+         * Indicates whether the account can manage all group members. true: Can manage all members; false: A delegated administrator that can manage only some members and cannot be saved as an order account.
+         * @type {boolean || null}
+         */
+        this.ManageAllMembers = null;
 
     }
 
@@ -44462,9 +46067,11 @@ class ModifyDspmIpInfoRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Ip = 'Ip' in params ? params.Ip : null;
-        this.MemberId = 'MemberId' in params ? params.MemberId : null;
-        this.Remark = 'Remark' in params ? params.Remark : null;
+        this.AppID = 'AppID' in params ? params.AppID : null;
+        this.Uin = 'Uin' in params ? params.Uin : null;
+        this.NickName = 'NickName' in params ? params.NickName : null;
+        this.CloudType = 'CloudType' in params ? params.CloudType : null;
+        this.ManageAllMembers = 'ManageAllMembers' in params ? params.ManageAllMembers : null;
 
     }
 }
@@ -44743,6 +46350,55 @@ class DescribeBaselineUserWeakPasswordConfResponse extends  AbstractModel {
         }
         this.UserConf = 'UserConf' in params ? params.UserConf : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * ModifyRiskRuleParams request structure.
+ * @class
+ */
+class ModifyRiskRuleParamsRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Custom configuration content.</p>
+         * @type {string || null}
+         */
+        this.Params = null;
+
+        /**
+         * <p>Rule ID.</p>
+         * @type {string || null}
+         */
+        this.RuleID = null;
+
+        /**
+         * <p>Member id of the organization account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>User AppID.</p>
+         * @type {Array.<number> || null}
+         */
+        this.UserAppIDs = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Params = 'Params' in params ? params.Params : null;
+        this.RuleID = 'RuleID' in params ? params.RuleID : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.UserAppIDs = 'UserAppIDs' in params ? params.UserAppIDs : null;
 
     }
 }
@@ -45471,6 +47127,77 @@ class AssetDetailItem extends  AbstractModel {
 }
 
 /**
+ * DescribeVulFixSnapshotPreCheck response structure.
+ * @class
+ */
+class DescribeVulFixSnapshotPreCheckResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Total number of selected hosts, deduplicated by instance ID</p>
+         * @type {number || null}
+         */
+        this.TotalCount = null;
+
+        /**
+         * <p>Number of selected LH hosts</p>
+         * @type {number || null}
+         */
+        this.LighthouseCount = null;
+
+        /**
+         * <p>Number of LH hosts that hit recently reusable snapshots</p>
+         * @type {number || null}
+         */
+        this.ReusableSnapshotCount = null;
+
+        /**
+         * <p>Number of LH hosts for which snapshots cannot be created or snapshot availability cannot be confirmed</p>
+         * @type {number || null}
+         */
+        this.SnapshotUnavailableCount = null;
+
+        /**
+         * <p>Details of hosts with snapshot exceptions. An empty array is returned when there is no exception.</p>
+         * @type {Array.<VulFixSnapshotPreCheckItem> || null}
+         */
+        this.Data = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+        this.LighthouseCount = 'LighthouseCount' in params ? params.LighthouseCount : null;
+        this.ReusableSnapshotCount = 'ReusableSnapshotCount' in params ? params.ReusableSnapshotCount : null;
+        this.SnapshotUnavailableCount = 'SnapshotUnavailableCount' in params ? params.SnapshotUnavailableCount : null;
+
+        if (params.Data) {
+            this.Data = new Array();
+            for (let z in params.Data) {
+                let obj = new VulFixSnapshotPreCheckItem();
+                obj.deserialize(params.Data[z]);
+                this.Data.push(obj);
+            }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * DescribeVulFixTaskDetail response structure.
  * @class
  */
@@ -45983,6 +47710,165 @@ class ModifyBruteAttackRulesRequest extends  AbstractModel {
 }
 
 /**
+ * Host asset fingerprint - Port
+ * @class
+ */
+class MachinePort extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>IP binding</p>
+         * @type {string || null}
+         */
+        this.BindIp = null;
+
+        /**
+         * <p>First collection time (Unix timestamp).</p>
+         * @type {number || null}
+         */
+        this.FirstTime = null;
+
+        /**
+         * <p>Associated group</p>
+         * @type {string || null}
+         */
+        this.GroupName = null;
+
+        /**
+         * <p>Whether to add</p>
+         * @type {number || null}
+         */
+        this.IsNew = null;
+
+        /**
+         * <p>Host basic information</p>
+         * @type {MachineBaseInfo || null}
+         */
+        this.MachineInfo = null;
+
+        /**
+         * <p>Process MD5</p>
+         * @type {string || null}
+         */
+        this.Md5 = null;
+
+        /**
+         * <p>Startup parameters</p>
+         * @type {string || null}
+         */
+        this.Param = null;
+
+        /**
+         * <p>Parent process name.</p>
+         * @type {string || null}
+         */
+        this.ParentProcessName = null;
+
+        /**
+         * <p>Process ID</p>
+         * @type {string || null}
+         */
+        this.Pid = null;
+
+        /**
+         * <p>Port.</p>
+         * @type {string || null}
+         */
+        this.Port = null;
+
+        /**
+         * <p>Parent process PID.</p>
+         * @type {string || null}
+         */
+        this.Ppid = null;
+
+        /**
+         * <p>Process name.</p>
+         * @type {string || null}
+         */
+        this.ProcessName = null;
+
+        /**
+         * <p>Process path.</p>
+         * @type {string || null}
+         */
+        this.ProcessPath = null;
+
+        /**
+         * <p>Process version</p>
+         * @type {string || null}
+         */
+        this.ProcessVersion = null;
+
+        /**
+         * <p>Protocol</p>
+         * @type {string || null}
+         */
+        this.Proto = null;
+
+        /**
+         * <p>Startup time (Unix timestamp).</p>
+         * @type {number || null}
+         */
+        this.StartTime = null;
+
+        /**
+         * <p>TTY</p>
+         * @type {string || null}
+         */
+        this.Teletype = null;
+
+        /**
+         * <p>Data update time (Unix timestamp).</p>
+         * @type {number || null}
+         */
+        this.UpdateTime = null;
+
+        /**
+         * <p>Running user</p>
+         * @type {string || null}
+         */
+        this.User = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.BindIp = 'BindIp' in params ? params.BindIp : null;
+        this.FirstTime = 'FirstTime' in params ? params.FirstTime : null;
+        this.GroupName = 'GroupName' in params ? params.GroupName : null;
+        this.IsNew = 'IsNew' in params ? params.IsNew : null;
+
+        if (params.MachineInfo) {
+            let obj = new MachineBaseInfo();
+            obj.deserialize(params.MachineInfo)
+            this.MachineInfo = obj;
+        }
+        this.Md5 = 'Md5' in params ? params.Md5 : null;
+        this.Param = 'Param' in params ? params.Param : null;
+        this.ParentProcessName = 'ParentProcessName' in params ? params.ParentProcessName : null;
+        this.Pid = 'Pid' in params ? params.Pid : null;
+        this.Port = 'Port' in params ? params.Port : null;
+        this.Ppid = 'Ppid' in params ? params.Ppid : null;
+        this.ProcessName = 'ProcessName' in params ? params.ProcessName : null;
+        this.ProcessPath = 'ProcessPath' in params ? params.ProcessPath : null;
+        this.ProcessVersion = 'ProcessVersion' in params ? params.ProcessVersion : null;
+        this.Proto = 'Proto' in params ? params.Proto : null;
+        this.StartTime = 'StartTime' in params ? params.StartTime : null;
+        this.Teletype = 'Teletype' in params ? params.Teletype : null;
+        this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
+        this.User = 'User' in params ? params.User : null;
+
+    }
+}
+
+/**
  * DeleteLoginWhiteCustomEDR request structure.
  * @class
  */
@@ -46132,43 +48018,43 @@ class Filter extends  AbstractModel {
         super();
 
         /**
-         * Query Quantity Limit
+         * <p>Maximum number of results to return.</p>
          * @type {number || null}
          */
         this.Limit = null;
 
         /**
-         * Query Offset Position
+         * <p>Query offset.</p>
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * Sort by Ascending or Descending Order. Ascending: asc, Descending: desc.
+         * <p>Whether to sort in ascending or descending order. asc: ascending, desc: descending.</p>
          * @type {string || null}
          */
         this.Order = null;
 
         /**
-         * Fields to Sort
+         * <p>Field to sort by.</p>
          * @type {string || null}
          */
         this.By = null;
 
         /**
-         * Filtered Columns and Content
+         * <p>Columns and content to filter.</p>
          * @type {Array.<WhereFilter> || null}
          */
         this.Filters = null;
 
         /**
-         * Can be left blank. Log usage query time.
+         * <p>Can be left empty. The log query time is used.</p>
          * @type {string || null}
          */
         this.StartTime = null;
 
         /**
-         * Can be left blank. Log usage query time.
+         * <p>Can be left empty. The log query time is used.</p>
          * @type {string || null}
          */
         this.EndTime = null;
@@ -46197,6 +48083,48 @@ class Filter extends  AbstractModel {
         }
         this.StartTime = 'StartTime' in params ? params.StartTime : null;
         this.EndTime = 'EndTime' in params ? params.EndTime : null;
+
+    }
+}
+
+/**
+ * ModifyVulWhitelistSwitch request structure.
+ * @class
+ */
+class ModifyVulWhitelistSwitchRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>id list</p>
+         * @type {Array.<number> || null}
+         */
+        this.Id = null;
+
+        /**
+         * <p>Group account member id</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>Policy switch</p><p>Enumeration value:</p><ul><li>0: Turn off</li><li>1: Enable</li></ul>
+         * @type {number || null}
+         */
+        this.Switch = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Id = 'Id' in params ? params.Id : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.Switch = 'Switch' in params ? params.Switch : null;
 
     }
 }
@@ -46667,6 +48595,62 @@ class CheckIsUltimateVersionResponse extends  AbstractModel {
         this.IsUltimateVersion = 'IsUltimateVersion' in params ? params.IsUltimateVersion : null;
         this.IsNewUltimateVersion = 'IsNewUltimateVersion' in params ? params.IsNewUltimateVersion : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Information about the hosts for which the running mode has been selected.
+ * @class
+ */
+class CsipRunModePolicyMachine extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Machine UUID.</p>
+         * @type {string || null}
+         */
+        this.Quuid = null;
+
+        /**
+         * <p>Instance ID.</p>
+         * @type {string || null}
+         */
+        this.InstanceId = null;
+
+        /**
+         * <p>Instance name.</p>
+         * @type {string || null}
+         */
+        this.InstanceName = null;
+
+        /**
+         * <p>Private IP.</p>
+         * @type {string || null}
+         */
+        this.PrivateIp = null;
+
+        /**
+         * <p>Public IP.</p>
+         * @type {string || null}
+         */
+        this.PublicIp = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Quuid = 'Quuid' in params ? params.Quuid : null;
+        this.InstanceId = 'InstanceId' in params ? params.InstanceId : null;
+        this.InstanceName = 'InstanceName' in params ? params.InstanceName : null;
+        this.PrivateIp = 'PrivateIp' in params ? params.PrivateIp : null;
+        this.PublicIp = 'PublicIp' in params ? params.PublicIp : null;
 
     }
 }
@@ -47909,6 +49893,69 @@ class ComplianceChapterItem extends  AbstractModel {
 }
 
 /**
+ * DescribeLogAnalysisStoreRegion response structure.
+ * @class
+ */
+class DescribeLogAnalysisStoreRegionResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Storage region.</p>
+         * @type {string || null}
+         */
+        this.StoreRegion = null;
+
+        /**
+         * <p>Whether changes are allowed.</p>
+         * @type {boolean || null}
+         */
+        this.AllowedChangeRegion = null;
+
+        /**
+         * <p>Whether it is being changed.</p>
+         * @type {boolean || null}
+         */
+        this.ChangePending = null;
+
+        /**
+         * <p>Next time when changes are allowed.</p>
+         * @type {string || null}
+         */
+        this.NextChangeTime = null;
+
+        /**
+         * <p>Backup expiration time.</p>
+         * @type {string || null}
+         */
+        this.BackupExpireTime = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.StoreRegion = 'StoreRegion' in params ? params.StoreRegion : null;
+        this.AllowedChangeRegion = 'AllowedChangeRegion' in params ? params.AllowedChangeRegion : null;
+        this.ChangePending = 'ChangePending' in params ? params.ChangePending : null;
+        this.NextChangeTime = 'NextChangeTime' in params ? params.NextChangeTime : null;
+        this.BackupExpireTime = 'BackupExpireTime' in params ? params.BackupExpireTime : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * Repairable host information
  * @class
  */
@@ -48711,6 +50758,68 @@ class CosRiskAlarmInfo extends  AbstractModel {
 }
 
 /**
+ * Details of LH hosts for which snapshots cannot be created or whose snapshot availability cannot be confirmed.
+ * @class
+ */
+class VulFixSnapshotPreCheckItem extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Host instance ID
+Parameter format: lhins-xxxxxxxx.
+         * @type {string || null}
+         */
+        this.InstanceId = null;
+
+        /**
+         * Host name
+         * @type {string || null}
+         */
+        this.MachineName = null;
+
+        /**
+         * Host region
+         * @type {string || null}
+         */
+        this.Region = null;
+
+        /**
+         * Snapshot exception reason code
+Valid values:
+SNAPSHOT_QUOTA_EXHAUSTED: Snapshot quota exhausted
+SNAPSHOT_QUOTA_INSUFFICIENT: Remaining quota is insufficient to cover this task
+SNAPSHOT_BUNDLE_NOT_SUPPORTED: The current instance bundle does not support snapshot creation
+SNAPSHOT_CHECK_FAILED: Snapshot availability check failed.
+         * @type {string || null}
+         */
+        this.ReasonCode = null;
+
+        /**
+         * Snapshot exception reason description
+         * @type {string || null}
+         */
+        this.ReasonMessage = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.InstanceId = 'InstanceId' in params ? params.InstanceId : null;
+        this.MachineName = 'MachineName' in params ? params.MachineName : null;
+        this.Region = 'Region' in params ? params.Region : null;
+        this.ReasonCode = 'ReasonCode' in params ? params.ReasonCode : null;
+        this.ReasonMessage = 'ReasonMessage' in params ? params.ReasonMessage : null;
+
+    }
+}
+
+/**
  * DescribeDspmAssetAccountPresetPrivileges request structure.
  * @class
  */
@@ -49117,30 +51226,42 @@ class ModifyImageSensitiveWhitelistRequest extends  AbstractModel {
 }
 
 /**
- * ModifyVulWhitelistSwitch request structure.
+ * DescribeUserSecurityLakeInfoList response structure.
  * @class
  */
-class ModifyVulWhitelistSwitchRequest extends  AbstractModel {
+class DescribeUserSecurityLakeInfoListResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>id list</p>
-         * @type {Array.<number> || null}
+         * Account security lake list
+         * @type {Array.<UserSecurityLakeInfo> || null}
          */
-        this.Id = null;
+        this.List = null;
 
         /**
-         * <p>Group account member id</p>
-         * @type {Array.<string> || null}
-         */
-        this.MemberId = null;
-
-        /**
-         * <p>Policy switch</p><p>Enumeration value:</p><ul><li>0: Turn off</li><li>1: Enable</li></ul>
+         * Log access volume of selected accounts
          * @type {number || null}
          */
-        this.Switch = null;
+        this.SelectedLogIngestion = null;
+
+        /**
+         * Log storage volume of selected accounts
+         * @type {number || null}
+         */
+        this.SelectedLogStorage = null;
+
+        /**
+         * Number of security lakes
+         * @type {number || null}
+         */
+        this.Count = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
 
     }
 
@@ -49151,9 +51272,19 @@ class ModifyVulWhitelistSwitchRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Id = 'Id' in params ? params.Id : null;
-        this.MemberId = 'MemberId' in params ? params.MemberId : null;
-        this.Switch = 'Switch' in params ? params.Switch : null;
+
+        if (params.List) {
+            this.List = new Array();
+            for (let z in params.List) {
+                let obj = new UserSecurityLakeInfo();
+                obj.deserialize(params.List[z]);
+                this.List.push(obj);
+            }
+        }
+        this.SelectedLogIngestion = 'SelectedLogIngestion' in params ? params.SelectedLogIngestion : null;
+        this.SelectedLogStorage = 'SelectedLogStorage' in params ? params.SelectedLogStorage : null;
+        this.Count = 'Count' in params ? params.Count : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -49719,6 +51850,41 @@ class AssetFilterConfig extends  AbstractModel {
                 this.Options.push(obj);
             }
         }
+
+    }
+}
+
+/**
+ * DescribeCFGRiskClassifyTrend request structure.
+ * @class
+ */
+class DescribeCFGRiskClassifyTrendRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the organization account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>Time period.</p>
+         * @type {number || null}
+         */
+        this.Period = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.Period = 'Period' in params ? params.Period : null;
 
     }
 }
@@ -50717,6 +52883,49 @@ class DescribeCosSourceIpRequest extends  AbstractModel {
 }
 
 /**
+ * ModifyLogAnalysisStorageLanguage request structure.
+ * @class
+ */
+class ModifyLogAnalysisStorageLanguageRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Group Account Member ID
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>List of product log storage language configurations to modify</p>
+         * @type {Array.<LogAnalysisStorageLanguageEntry> || null}
+         */
+        this.StorageLanguageList = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+        if (params.StorageLanguageList) {
+            this.StorageLanguageList = new Array();
+            for (let z in params.StorageLanguageList) {
+                let obj = new LogAnalysisStorageLanguageEntry();
+                obj.deserialize(params.StorageLanguageList[z]);
+                this.StorageLanguageList.push(obj);
+            }
+        }
+
+    }
+}
+
+/**
  * DescribeUserAKInfoList response structure.
  * @class
  */
@@ -51081,6 +53290,48 @@ class WebsiteRisk extends  AbstractModel {
 }
 
 /**
+ * SyncLogAnalysisAccessConfig request structure.
+ * @class
+ */
+class SyncLogAnalysisAccessConfigRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Synchronization mode.</p>
+         * @type {number || null}
+         */
+        this.SyncMode = null;
+
+        /**
+         * <p>Target appID.</p>
+         * @type {Array.<number> || null}
+         */
+        this.TargetAppIds = null;
+
+        /**
+         * <p>Member id of the group account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.SyncMode = 'SyncMode' in params ? params.SyncMode : null;
+        this.TargetAppIds = 'TargetAppIds' in params ? params.TargetAppIds : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+    }
+}
+
+/**
  * Dspm risk statistics count
  * @class
  */
@@ -51348,6 +53599,48 @@ class Location extends  AbstractModel {
         this.Country = 'Country' in params ? params.Country : null;
         this.Region = 'Region' in params ? params.Region : null;
         this.City = 'City' in params ? params.City : null;
+
+    }
+}
+
+/**
+ * DescribeSecurityGroupBindCVMs response structure.
+ * @class
+ */
+class DescribeSecurityGroupBindCVMsResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>List of IDs of Cloud Virtual Machine (CVM) instances bound to the security group.<br>Note: A maximum of 2,000 instance IDs can be returned per request. Any excess instance IDs will not be returned.</p>
+         * @type {Array.<string> || null}
+         */
+        this.InstanceIDs = null;
+
+        /**
+         * <p>Number of returned instance IDs, that is, the number of elements in InstanceIDs.<br>Valid range: [0, 2000]</p>
+         * @type {number || null}
+         */
+        this.TotalCount = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.InstanceIDs = 'InstanceIDs' in params ? params.InstanceIDs : null;
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -53754,6 +56047,41 @@ class DescribeAlertListResponse extends  AbstractModel {
 }
 
 /**
+ * AI Agent asset statistics item (grouped by host asset AgentName)
+ * @class
+ */
+class AIAgentStat extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>AI Agent name</p>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Number of host assets under this AgentName</p>
+         * @type {number || null}
+         */
+        this.Count = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Name = 'Name' in params ? params.Name : null;
+        this.Count = 'Count' in params ? params.Count : null;
+
+    }
+}
+
+/**
  * UpdateAlertStatusList request structure.
  * @class
  */
@@ -53909,6 +56237,18 @@ class DescribeLogAnalysisAccessConfigResponse extends  AbstractModel {
         super();
 
         /**
+         * <p>Log format version of LogAccessList. If there are multiple members, the version of the first member is used.</p>Valid values: 1: old version; 2: new version.
+         * @type {number || null}
+         */
+        this.ActiveVersion = null;
+
+        /**
+         * <p>Currently configurable products used on the storage and delivery pages. The structure is the same as LogAccessList. Merged by member: LogAccessList is taken first, and then products that do not yet appear in V1LogAccessList (hosts, containers, etc. in V2) are added. For the same product, the entire entry in LogAccessList prevails, and legacy historical groups are not merged. For V1 accounts, it is the same as LogAccessList.</p>
+         * @type {Array.<LogAccessSourceEntry> || null}
+         */
+        this.ConfigLogAccessList = null;
+
+        /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
          * @type {string || null}
          */
@@ -53922,6 +56262,16 @@ class DescribeLogAnalysisAccessConfigResponse extends  AbstractModel {
     deserialize(params) {
         if (!params) {
             return;
+        }
+        this.ActiveVersion = 'ActiveVersion' in params ? params.ActiveVersion : null;
+
+        if (params.ConfigLogAccessList) {
+            this.ConfigLogAccessList = new Array();
+            for (let z in params.ConfigLogAccessList) {
+                let obj = new LogAccessSourceEntry();
+                obj.deserialize(params.ConfigLogAccessList[z]);
+                this.ConfigLogAccessList.push(obj);
+            }
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
@@ -55567,6 +57917,146 @@ class DeleteBaselineIgnorePolicyRequest extends  AbstractModel {
 }
 
 /**
+ * Configuration of the splunk delivery target.
+ * @class
+ */
+class LogAnalysisSplunkConfig extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Network type. Valid values: 1 (private network) and 2 (public network).</p>
+         * @type {number || null}
+         */
+        this.NetworkType = null;
+
+        /**
+         * <p>Service type. Valid values: 1 (CLB), 2 (CVM), 3 (CCN), and 4 (Direct Connect gateway).</p>
+         * @type {number || null}
+         */
+        this.ServiceType = null;
+
+        /**
+         * <p>clbVip of HEC on the destination account side or public HEC IP.</p>
+         * @type {string || null}
+         */
+        this.HECIp = null;
+
+        /**
+         * <p>HEC port on the destination account side.</p>
+         * @type {number || null}
+         */
+        this.HECPort = null;
+
+        /**
+         * <p>HEC Token</p>
+         * @type {string || null}
+         */
+        this.HECToken = null;
+
+        /**
+         * <p>Custom URI.</p>
+         * @type {string || null}
+         */
+        this.CustomUri = null;
+
+        /**
+         * <p>Source type.</p>
+         * @type {string || null}
+         */
+        this.SourceType = null;
+
+        /**
+         * <p>Index name.</p>
+         * @type {string || null}
+         */
+        this.IndexName = null;
+
+        /**
+         * <p>Destination account UIN.</p>
+         * @type {string || null}
+         */
+        this.SPLUNKUin = null;
+
+        /**
+         * <p>Region.</p>
+         * @type {string || null}
+         */
+        this.Region = null;
+
+        /**
+         * <p>Region.</p>
+         * @type {string || null}
+         */
+        this.Zone = null;
+
+        /**
+         * <p>AZ.</p>
+         * @type {string || null}
+         */
+        this.Az = null;
+
+        /**
+         * <p>VPC.</p>
+         * @type {string || null}
+         */
+        this.VpcId = null;
+
+        /**
+         * <p>Delivery status. 1: Healthy, 2: Warning, 3: Abnormal.</p>
+         * @type {number || null}
+         */
+        this.InstanceStatus = null;
+
+        /**
+         * <p>Authentication method. 0: None, 1: SSL.</p>
+         * @type {number || null}
+         */
+        this.AuthType = null;
+
+        /**
+         * <p>Whether to enable the indexer. 0/1</p>
+         * @type {number || null}
+         */
+        this.EnableIndexer = null;
+
+        /**
+         * <p>Data source.</p>
+         * @type {string || null}
+         */
+        this.Source = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.NetworkType = 'NetworkType' in params ? params.NetworkType : null;
+        this.ServiceType = 'ServiceType' in params ? params.ServiceType : null;
+        this.HECIp = 'HECIp' in params ? params.HECIp : null;
+        this.HECPort = 'HECPort' in params ? params.HECPort : null;
+        this.HECToken = 'HECToken' in params ? params.HECToken : null;
+        this.CustomUri = 'CustomUri' in params ? params.CustomUri : null;
+        this.SourceType = 'SourceType' in params ? params.SourceType : null;
+        this.IndexName = 'IndexName' in params ? params.IndexName : null;
+        this.SPLUNKUin = 'SPLUNKUin' in params ? params.SPLUNKUin : null;
+        this.Region = 'Region' in params ? params.Region : null;
+        this.Zone = 'Zone' in params ? params.Zone : null;
+        this.Az = 'Az' in params ? params.Az : null;
+        this.VpcId = 'VpcId' in params ? params.VpcId : null;
+        this.InstanceStatus = 'InstanceStatus' in params ? params.InstanceStatus : null;
+        this.AuthType = 'AuthType' in params ? params.AuthType : null;
+        this.EnableIndexer = 'EnableIndexer' in params ? params.EnableIndexer : null;
+        this.Source = 'Source' in params ? params.Source : null;
+
+    }
+}
+
+/**
  * ModifySandboxFileRule request structure.
  * @class
  */
@@ -56073,6 +58563,140 @@ class DescribeDspmAssetDatabasesResponse extends  AbstractModel {
 }
 
 /**
+ * DescribeLogAnalysisPayInfo response structure.
+ * @class
+ */
+class DescribeLogAnalysisPayInfoResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>AppID of the tenant to which the order belongs.</p>
+         * @type {number || null}
+         */
+        this.AppID = null;
+
+        /**
+         * <p>Account ID.</p>
+         * @type {string || null}
+         */
+        this.Uin = null;
+
+        /**
+         * <p>Account nickname.</p>
+         * @type {string || null}
+         */
+        this.NickName = null;
+
+        /**
+         * <p>Available log collection volume (GB).</p>
+         * @type {number || null}
+         */
+        this.LogIngestion = null;
+
+        /**
+         * <p>Available log storage volume (GB), including both paid and complimentary storage.</p>
+         * @type {number || null}
+         */
+        this.LogStorage = null;
+
+        /**
+         * <p>Used volume (GB).</p>
+         * @type {number || null}
+         */
+        this.UsedLogStorage = null;
+
+        /**
+         * <p>Service start time.</p>
+         * @type {string || null}
+         */
+        this.BeginTime = null;
+
+        /**
+         * <p>Service expiration time, whichever is later between paid and complimentary services.</p>
+         * @type {string || null}
+         */
+        this.EndTime = null;
+
+        /**
+         * <p>Current server time.</p>
+         * @type {string || null}
+         */
+        this.TimeNow = null;
+
+        /**
+         * <p>Whether there is a paid order. Valid values: 1 (self-purchased), 2 (not self-purchased), and 3 (other self-purchased).</p>
+         * @type {number || null}
+         */
+        this.IsSelfBuy = null;
+
+        /**
+         * <p>Whether the resource is shared with other accounts. Valid values: 1 (shared), 2 (not shared), and 3 (other shared).</p>
+         * @type {number || null}
+         */
+        this.IsShareToOther = null;
+
+        /**
+         * <p>End time of the open beta.</p>
+         * @type {string || null}
+         */
+        this.BetaEndTime = null;
+
+        /**
+         * <p>Benefit details, one for paid and one for complimentary.</p>
+         * @type {Array.<LogAnalysisPayItem> || null}
+         */
+        this.Items = null;
+
+        /**
+         * <p>Order status.</p><p>Valid values:</p><ul><li>2: Isolated</li><li>1: Normal</li><li>3: Destroyed</li></ul>
+         * @type {number || null}
+         */
+        this.OrderStatus = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.AppID = 'AppID' in params ? params.AppID : null;
+        this.Uin = 'Uin' in params ? params.Uin : null;
+        this.NickName = 'NickName' in params ? params.NickName : null;
+        this.LogIngestion = 'LogIngestion' in params ? params.LogIngestion : null;
+        this.LogStorage = 'LogStorage' in params ? params.LogStorage : null;
+        this.UsedLogStorage = 'UsedLogStorage' in params ? params.UsedLogStorage : null;
+        this.BeginTime = 'BeginTime' in params ? params.BeginTime : null;
+        this.EndTime = 'EndTime' in params ? params.EndTime : null;
+        this.TimeNow = 'TimeNow' in params ? params.TimeNow : null;
+        this.IsSelfBuy = 'IsSelfBuy' in params ? params.IsSelfBuy : null;
+        this.IsShareToOther = 'IsShareToOther' in params ? params.IsShareToOther : null;
+        this.BetaEndTime = 'BetaEndTime' in params ? params.BetaEndTime : null;
+
+        if (params.Items) {
+            this.Items = new Array();
+            for (let z in params.Items) {
+                let obj = new LogAnalysisPayItem();
+                obj.deserialize(params.Items[z]);
+                this.Items.push(obj);
+            }
+        }
+        this.OrderStatus = 'OrderStatus' in params ? params.OrderStatus : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * DescribeAssetDetail response structure.
  * @class
  */
@@ -56135,36 +58759,24 @@ class DescribeAssetDetailResponse extends  AbstractModel {
 }
 
 /**
- * DescribeTaskLogURL request structure.
+ * Cloud resource configuration detection check type statistics
  * @class
  */
-class DescribeTaskLogURLRequest extends  AbstractModel {
+class ComplianceCheckTypeItem extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * 0: Preview; 1: Download
+         * <p>Check type</p>
+         * @type {string || null}
+         */
+        this.CheckType = null;
+
+        /**
+         * <p>Number of associated check items</p>
          * @type {number || null}
          */
-        this.Type = null;
-
-        /**
-         * Group Account Member ID
-         * @type {Array.<string> || null}
-         */
-        this.MemberId = null;
-
-        /**
-         * Task Report ID List
-         * @type {Array.<ReportItemKey> || null}
-         */
-        this.ReportItemKeyList = null;
-
-        /**
-         * List of Task IDs in the Report
-         * @type {Array.<ReportTaskIdList> || null}
-         */
-        this.ReportTaskIdList = null;
+        this.Count = null;
 
     }
 
@@ -56175,26 +58787,8 @@ class DescribeTaskLogURLRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Type = 'Type' in params ? params.Type : null;
-        this.MemberId = 'MemberId' in params ? params.MemberId : null;
-
-        if (params.ReportItemKeyList) {
-            this.ReportItemKeyList = new Array();
-            for (let z in params.ReportItemKeyList) {
-                let obj = new ReportItemKey();
-                obj.deserialize(params.ReportItemKeyList[z]);
-                this.ReportItemKeyList.push(obj);
-            }
-        }
-
-        if (params.ReportTaskIdList) {
-            this.ReportTaskIdList = new Array();
-            for (let z in params.ReportTaskIdList) {
-                let obj = new ReportTaskIdList();
-                obj.deserialize(params.ReportTaskIdList[z]);
-                this.ReportTaskIdList.push(obj);
-            }
-        }
+        this.CheckType = 'CheckType' in params ? params.CheckType : null;
+        this.Count = 'Count' in params ? params.Count : null;
 
     }
 }
@@ -56694,6 +59288,65 @@ class ModifyBaselineUserOtherConfResponse extends  AbstractModel {
             return;
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * 
+ * @class
+ */
+class RuleContentFileOperation extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * 
+         * @type {RuleContentProcessInfo || null}
+         */
+        this.Process = null;
+
+        /**
+         * 
+         * @type {RuleContentProcessInfo || null}
+         */
+        this.ParentProcess = null;
+
+        /**
+         * 
+         * @type {string || null}
+         */
+        this.FilePath = null;
+
+        /**
+         * 
+         * @type {Array.<string> || null}
+         */
+        this.FileActions = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.Process) {
+            let obj = new RuleContentProcessInfo();
+            obj.deserialize(params.Process)
+            this.Process = obj;
+        }
+
+        if (params.ParentProcess) {
+            let obj = new RuleContentProcessInfo();
+            obj.deserialize(params.ParentProcess)
+            this.ParentProcess = obj;
+        }
+        this.FilePath = 'FilePath' in params ? params.FilePath : null;
+        this.FileActions = 'FileActions' in params ? params.FileActions : null;
 
     }
 }
@@ -59808,6 +62461,41 @@ class DescribeVulHostRelateComponentResponse extends  AbstractModel {
 }
 
 /**
+ * ModifyLogAnalysisCLSDeliveryConfig request structure.
+ * @class
+ */
+class ModifyLogAnalysisCLSDeliveryConfigRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the group account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>List of member AppIds from which data is collected in multi-account scenarios.</p>
+         * @type {Array.<number> || null}
+         */
+        this.SourceAppIds = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.SourceAppIds = 'SourceAppIds' in params ? params.SourceAppIds : null;
+
+    }
+}
+
+/**
  * CreateImageSensitiveInfoListExportJob request structure.
  * @class
  */
@@ -59857,6 +62545,111 @@ class CreateImageSensitiveInfoListExportJobRequest extends  AbstractModel {
         }
         this.Save = 'Save' in params ? params.Save : null;
         this.ExportName = 'ExportName' in params ? params.ExportName : null;
+
+    }
+}
+
+/**
+ * Account security lake quantity information.
+ * @class
+ */
+class UserSecurityLakeInfo extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * APPID
+         * @type {number || null}
+         */
+        this.AppID = null;
+
+        /**
+         * UIN
+         * @type {string || null}
+         */
+        this.Uin = null;
+
+        /**
+         * Account nickname.
+         * @type {string || null}
+         */
+        this.NickName = null;
+
+        /**
+         * Affiliated department.
+         * @type {string || null}
+         */
+        this.NodeName = null;
+
+        /**
+         * Log access volume under the account.
+         * @type {number || null}
+         */
+        this.LogIngestion = null;
+
+        /**
+         * Log storage volume under the account.
+         * @type {number || null}
+         */
+        this.LogStorage = null;
+
+        /**
+         * Whether it is shared. 1: shared; 2: not shared.
+         * @type {number || null}
+         */
+        this.IsShared = null;
+
+        /**
+         * Whether it is purchased separately. 1-Purchased separately; 2-Not purchased separately.
+         * @type {number || null}
+         */
+        this.IsSelfBuy = null;
+
+        /**
+         * Quota source account.
+         * @type {number || null}
+         */
+        this.ShareFromAppID = null;
+
+        /**
+         * Whether it is isolated.
+         * @type {boolean || null}
+         */
+        this.IsIsolating = null;
+
+        /**
+         * Whether it is being cleaned.
+         * @type {boolean || null}
+         */
+        this.IsDataCleaning = null;
+
+        /**
+         * Cloud type.
+         * @type {number || null}
+         */
+        this.CloudType = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.AppID = 'AppID' in params ? params.AppID : null;
+        this.Uin = 'Uin' in params ? params.Uin : null;
+        this.NickName = 'NickName' in params ? params.NickName : null;
+        this.NodeName = 'NodeName' in params ? params.NodeName : null;
+        this.LogIngestion = 'LogIngestion' in params ? params.LogIngestion : null;
+        this.LogStorage = 'LogStorage' in params ? params.LogStorage : null;
+        this.IsShared = 'IsShared' in params ? params.IsShared : null;
+        this.IsSelfBuy = 'IsSelfBuy' in params ? params.IsSelfBuy : null;
+        this.ShareFromAppID = 'ShareFromAppID' in params ? params.ShareFromAppID : null;
+        this.IsIsolating = 'IsIsolating' in params ? params.IsIsolating : null;
+        this.IsDataCleaning = 'IsDataCleaning' in params ? params.IsDataCleaning : null;
+        this.CloudType = 'CloudType' in params ? params.CloudType : null;
 
     }
 }
@@ -60040,6 +62833,76 @@ class OperateRiskResponse extends  AbstractModel {
         }
         this.Message = 'Message' in params ? params.Message : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Overview page sandbox module statistics (asset scope: hosts only)
+ * @class
+ */
+class SandboxStat extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Sandbox module name</p><p>Valid values:</p><ul><li>ACL: Access control</li><li>DLP: Data leakage prevention</li><li>LLM_AUDIT: LLM audit</li></ul>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Number of enabled rules</p>
+         * @type {number || null}
+         */
+        this.RuleEnabledCount = null;
+
+        /**
+         * <p>Total number of rules, that is, the number of custom rules that are not deleted</p>
+         * @type {number || null}
+         */
+        this.RuleCount = null;
+
+        /**
+         * <p>Number of effective assets, that is, the number of hosts covered by at least one enabled host rule of this module</p>
+         * @type {number || null}
+         */
+        this.AssetEnabledCount = null;
+
+        /**
+         * <p>Total number of assets, that is, the number of AI Agent hosts</p>
+         * @type {number || null}
+         */
+        this.AssetCount = null;
+
+        /**
+         * <p>Number of unresolved alerts</p>
+         * @type {number || null}
+         */
+        this.AlertCount = null;
+
+        /**
+         * <p>Number of new alerts today, counted by the time when alerts are first generated</p>
+         * @type {number || null}
+         */
+        this.AlertNewCount = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Name = 'Name' in params ? params.Name : null;
+        this.RuleEnabledCount = 'RuleEnabledCount' in params ? params.RuleEnabledCount : null;
+        this.RuleCount = 'RuleCount' in params ? params.RuleCount : null;
+        this.AssetEnabledCount = 'AssetEnabledCount' in params ? params.AssetEnabledCount : null;
+        this.AssetCount = 'AssetCount' in params ? params.AssetCount : null;
+        this.AlertCount = 'AlertCount' in params ? params.AlertCount : null;
+        this.AlertNewCount = 'AlertNewCount' in params ? params.AlertNewCount : null;
 
     }
 }
@@ -60603,7 +63466,7 @@ class ModifyPolicyStatusResponse extends  AbstractModel {
 }
 
 /**
- * Cluster location information
+ * Cluster location information.
  * @class
  */
 class ClusterIDWithAppIdItem extends  AbstractModel {
@@ -60611,13 +63474,13 @@ class ClusterIDWithAppIdItem extends  AbstractModel {
         super();
 
         /**
-         * Cluster ID
+         * Cluster ID.
          * @type {string || null}
          */
         this.ClusterID = null;
 
         /**
-         * AppId of the cluster
+         * AppId of the cluster.
          * @type {number || null}
          */
         this.AppId = null;
@@ -61066,6 +63929,48 @@ class DescribeRiskCenterVULViewVULRiskListRequest extends  AbstractModel {
 }
 
 /**
+ * ModifyOrganizationAutoShareConfig response structure.
+ * @class
+ */
+class ModifyOrganizationAutoShareConfigResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Request processing result. Valid value: 0 (configuration saved).</p>
+         * @type {number || null}
+         */
+        this.Result = null;
+
+        /**
+         * <p>Description of the save result. If the save is successful, the value is success.</p>
+         * @type {string || null}
+         */
+        this.Msg = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Result = 'Result' in params ? params.Result : null;
+        this.Msg = 'Msg' in params ? params.Msg : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * DisableAISchedule response structure.
  * @class
  */
@@ -61323,6 +64228,119 @@ class DescribeBaselineItemRiskListResponse extends  AbstractModel {
 }
 
 /**
+ * Cloud resource detection rule threshold form
+ * @class
+ */
+class RiskRuleParamField extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Parameter name</p>
+         * @type {string || null}
+         */
+        this.Key = null;
+
+        /**
+         * <p>Value type</p>
+         * @type {string || null}
+         */
+        this.Type = null;
+
+        /**
+         * <p>Control type</p>
+         * @type {string || null}
+         */
+        this.InputType = null;
+
+        /**
+         * <p>Threshold name</p>
+         * @type {string || null}
+         */
+        this.Label = null;
+
+        /**
+         * <p>Threshold description</p>
+         * @type {string || null}
+         */
+        this.Description = null;
+
+        /**
+         * <p>Default value</p>
+         * @type {string || null}
+         */
+        this.DefaultValue = null;
+
+        /**
+         * <p>Optional</p>
+         * @type {Array.<RiskRuleParamOption> || null}
+         */
+        this.SelectOption = null;
+
+        /**
+         * <p>Format validator name</p>
+         * @type {string || null}
+         */
+        this.Rule = null;
+
+        /**
+         * <p>Minimum value</p>
+         * @type {number || null}
+         */
+        this.Min = null;
+
+        /**
+         * <p>Maximum value</p>
+         * @type {number || null}
+         */
+        this.Max = null;
+
+        /**
+         * <p>Minimum number of elements</p>
+         * @type {number || null}
+         */
+        this.MinItems = null;
+
+        /**
+         * <p>Maximum number of elements</p>
+         * @type {number || null}
+         */
+        this.MaxItems = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Key = 'Key' in params ? params.Key : null;
+        this.Type = 'Type' in params ? params.Type : null;
+        this.InputType = 'InputType' in params ? params.InputType : null;
+        this.Label = 'Label' in params ? params.Label : null;
+        this.Description = 'Description' in params ? params.Description : null;
+        this.DefaultValue = 'DefaultValue' in params ? params.DefaultValue : null;
+
+        if (params.SelectOption) {
+            this.SelectOption = new Array();
+            for (let z in params.SelectOption) {
+                let obj = new RiskRuleParamOption();
+                obj.deserialize(params.SelectOption[z]);
+                this.SelectOption.push(obj);
+            }
+        }
+        this.Rule = 'Rule' in params ? params.Rule : null;
+        this.Min = 'Min' in params ? params.Min : null;
+        this.Max = 'Max' in params ? params.Max : null;
+        this.MinItems = 'MinItems' in params ? params.MinItems : null;
+        this.MaxItems = 'MaxItems' in params ? params.MaxItems : null;
+
+    }
+}
+
+/**
  * ModifyMachinesLoginType response structure.
  * @class
  */
@@ -61494,6 +64512,34 @@ class DescribeCloudFunctionListResponse extends  AbstractModel {
                 obj.deserialize(params.RegionList[z]);
                 this.RegionList.push(obj);
             }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * ModifyAgentSecurityConfig response structure.
+ * @class
+ */
+class ModifyAgentSecurityConfigResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
@@ -61857,12 +64903,78 @@ class ModifyIaCTokenPeriodRequest extends  AbstractModel {
 }
 
 /**
- * DescribeCspmShardConfig request structure.
+ * Details of a single log analysis entitlement.
  * @class
  */
-class DescribeCspmShardConfigRequest extends  AbstractModel {
+class LogAnalysisPayItem extends  AbstractModel {
     constructor(){
         super();
+
+        /**
+         * Entitlement type. Valid values: paid: paid order; granted: granted entitlement.
+         * @type {string || null}
+         */
+        this.ItemType = null;
+
+        /**
+         * Log storage capacity (GB).
+         * @type {number || null}
+         */
+        this.LogStorage = null;
+
+        /**
+         * Log collection volume (GB).
+         * @type {number || null}
+         */
+        this.LogIngestion = null;
+
+        /**
+         * Entitlement effective time.
+         * @type {string || null}
+         */
+        this.BeginTime = null;
+
+        /**
+         * Entitlement expiration time.
+         * @type {string || null}
+         */
+        this.EndTime = null;
+
+        /**
+         * Order status. Valid values: 0: Not purchased; 1: Normal; 2: Isolated; 3: Destroyed.
+         * @type {number || null}
+         */
+        this.OrderStatus = null;
+
+        /**
+         * Payment mode. Valid values: 0: postpaid; 1: prepaid.
+         * @type {number || null}
+         */
+        this.PayMode = null;
+
+        /**
+         * Auto-renewal flag. Valid values: 0: Not set; 1: Auto-renewal; 2: No auto-renewal (the value is always 0 for granted entitlements).
+         * @type {number || null}
+         */
+        this.AutoRenew = null;
+
+        /**
+         * Purchase duration.
+         * @type {number || null}
+         */
+        this.TimeSpan = null;
+
+        /**
+         * Duration unit.
+         * @type {string || null}
+         */
+        this.TimeUnit = null;
+
+        /**
+         * Resource ID
+         * @type {string || null}
+         */
+        this.ResourceId = null;
 
     }
 
@@ -61873,6 +64985,60 @@ class DescribeCspmShardConfigRequest extends  AbstractModel {
         if (!params) {
             return;
         }
+        this.ItemType = 'ItemType' in params ? params.ItemType : null;
+        this.LogStorage = 'LogStorage' in params ? params.LogStorage : null;
+        this.LogIngestion = 'LogIngestion' in params ? params.LogIngestion : null;
+        this.BeginTime = 'BeginTime' in params ? params.BeginTime : null;
+        this.EndTime = 'EndTime' in params ? params.EndTime : null;
+        this.OrderStatus = 'OrderStatus' in params ? params.OrderStatus : null;
+        this.PayMode = 'PayMode' in params ? params.PayMode : null;
+        this.AutoRenew = 'AutoRenew' in params ? params.AutoRenew : null;
+        this.TimeSpan = 'TimeSpan' in params ? params.TimeSpan : null;
+        this.TimeUnit = 'TimeUnit' in params ? params.TimeUnit : null;
+        this.ResourceId = 'ResourceId' in params ? params.ResourceId : null;
+
+    }
+}
+
+/**
+ * DescribeLogAnalysisCategoryTree response structure.
+ * @class
+ */
+class DescribeLogAnalysisCategoryTreeResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Log type.
+         * @type {Array.<LogAnalysisProductCategory> || null}
+         */
+        this.CategoryList = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.CategoryList) {
+            this.CategoryList = new Array();
+            for (let z in params.CategoryList) {
+                let obj = new LogAnalysisProductCategory();
+                obj.deserialize(params.CategoryList[z]);
+                this.CategoryList.push(obj);
+            }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -62596,24 +65762,18 @@ class DeleteSandboxFileRuleResponse extends  AbstractModel {
 }
 
 /**
- * DescribeScanTaskRecordList response structure.
+ * CheckCWPExposePathPermission response structure.
  * @class
  */
-class DescribeScanTaskRecordListResponse extends  AbstractModel {
+class CheckCWPExposePathPermissionResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Total record count.</p>
-         * @type {number || null}
+         * <p>User flagship version information.</p>
+         * @type {Array.<UltimateAppItem> || null}
          */
-        this.TotalCount = null;
-
-        /**
-         * <p>Task record list</p>
-         * @type {Array.<ScanTaskRecordItem> || null}
-         */
-        this.TaskRecordList = null;
+        this.UltimateList = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -62630,14 +65790,13 @@ class DescribeScanTaskRecordListResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
 
-        if (params.TaskRecordList) {
-            this.TaskRecordList = new Array();
-            for (let z in params.TaskRecordList) {
-                let obj = new ScanTaskRecordItem();
-                obj.deserialize(params.TaskRecordList[z]);
-                this.TaskRecordList.push(obj);
+        if (params.UltimateList) {
+            this.UltimateList = new Array();
+            for (let z in params.UltimateList) {
+                let obj = new UltimateAppItem();
+                obj.deserialize(params.UltimateList[z]);
+                this.UltimateList.push(obj);
             }
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
@@ -63579,60 +66738,36 @@ class CreateClusterListExportJobRequest extends  AbstractModel {
 }
 
 /**
- * CI/CD access token.
+ * DescribeUebaRule response structure.
  * @class
  */
-class CICDToken extends  AbstractModel {
+class DescribeUebaRuleResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>ID</p>
+         * Total number.
          * @type {number || null}
          */
-        this.Id = null;
+        this.TotalCount = null;
 
         /**
-         * <p>appid</p>
-         * @type {number || null}
+         * Policy List
+         * @type {Array.<UebaRule> || null}
          */
-        this.AppId = null;
+        this.Data = null;
 
         /**
-         * <p>CI/CD name</p>
+         * Enumeration of alarm types corresponding to a custom policy.
+         * @type {Array.<FilterDataObject> || null}
+         */
+        this.AlterType = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
          * @type {string || null}
          */
-        this.Name = null;
-
-        /**
-         * <p>Token for integration</p>
-         * @type {string || null}
-         */
-        this.Token = null;
-
-        /**
-         * <p>Result storage duration of scan</p>
-         * @type {number || null}
-         */
-        this.Period = null;
-
-        /**
-         * <p>Scanned file.</p>
-         * @type {number || null}
-         */
-        this.FileCnt = null;
-
-        /**
-         * <p>Latest scan status</p>
-         * @type {string || null}
-         */
-        this.LastScanStatus = null;
-
-        /**
-         * <p>Last scan time.</p>
-         * @type {string || null}
-         */
-        this.LastScanTime = null;
+        this.RequestId = null;
 
     }
 
@@ -63643,14 +66778,26 @@ class CICDToken extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Id = 'Id' in params ? params.Id : null;
-        this.AppId = 'AppId' in params ? params.AppId : null;
-        this.Name = 'Name' in params ? params.Name : null;
-        this.Token = 'Token' in params ? params.Token : null;
-        this.Period = 'Period' in params ? params.Period : null;
-        this.FileCnt = 'FileCnt' in params ? params.FileCnt : null;
-        this.LastScanStatus = 'LastScanStatus' in params ? params.LastScanStatus : null;
-        this.LastScanTime = 'LastScanTime' in params ? params.LastScanTime : null;
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+
+        if (params.Data) {
+            this.Data = new Array();
+            for (let z in params.Data) {
+                let obj = new UebaRule();
+                obj.deserialize(params.Data[z]);
+                this.Data.push(obj);
+            }
+        }
+
+        if (params.AlterType) {
+            this.AlterType = new Array();
+            for (let z in params.AlterType) {
+                let obj = new FilterDataObject();
+                obj.deserialize(params.AlterType[z]);
+                this.AlterType.push(obj);
+            }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -63966,6 +67113,160 @@ class DspmDbAccountPrivilege extends  AbstractModel {
 }
 
 /**
+ * Vulnerability risk information
+ * @class
+ */
+class NetScanVulRiskItem extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Asset type</p>
+         * @type {string || null}
+         */
+        this.InstanceType = null;
+
+        /**
+         * <p>Instance ID.</p>
+         * @type {string || null}
+         */
+        this.InstanceId = null;
+
+        /**
+         * <p>Instance name.</p>
+         * @type {string || null}
+         */
+        this.InstanceName = null;
+
+        /**
+         * <p>First discovery time</p>
+         * @type {string || null}
+         */
+        this.FirstFindTime = null;
+
+        /**
+         * <p>Last discovery time</p>
+         * @type {string || null}
+         */
+        this.LastFindTime = null;
+
+        /**
+         * <p>Cloud account</p>
+         * @type {string || null}
+         */
+        this.Uin = null;
+
+        /**
+         * <p>appid</p>
+         * @type {number || null}
+         */
+        this.Appid = null;
+
+        /**
+         * <p>Processing status</p>
+         * @type {number || null}
+         */
+        this.Status = null;
+
+        /**
+         * <p>Vulnerability name</p>
+         * @type {string || null}
+         */
+        this.VulName = null;
+
+        /**
+         * <p>Vulnerability URL</p>
+         * @type {string || null}
+         */
+        this.VulUrl = null;
+
+        /**
+         * <p>AI analysis</p>
+         * @type {string || null}
+         */
+        this.AIJudge = null;
+
+        /**
+         * <p>Vulnerability details</p>
+         * @type {string || null}
+         */
+        this.VulDetail = null;
+
+        /**
+         * <p>Risk level.</p>
+         * @type {string || null}
+         */
+        this.RiskLevel = null;
+
+        /**
+         * <p>Risk ID</p>
+         * @type {string || null}
+         */
+        this.RiskId = null;
+
+        /**
+         * <p>EM risk ID</p>
+         * @type {number || null}
+         */
+        this.EmRiskId = null;
+
+        /**
+         * <p>Host information, IP or domain name</p>
+         * @type {string || null}
+         */
+        this.Host = null;
+
+        /**
+         * <p>Port</p>
+         * @type {number || null}
+         */
+        this.Port = null;
+
+        /**
+         * <p>Cloud vendor</p>
+         * @type {string || null}
+         */
+        this.Provider = null;
+
+        /**
+         * <p>Asset type icon</p>
+         * @type {string || null}
+         */
+        this.AssetTypeIconURL = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.InstanceType = 'InstanceType' in params ? params.InstanceType : null;
+        this.InstanceId = 'InstanceId' in params ? params.InstanceId : null;
+        this.InstanceName = 'InstanceName' in params ? params.InstanceName : null;
+        this.FirstFindTime = 'FirstFindTime' in params ? params.FirstFindTime : null;
+        this.LastFindTime = 'LastFindTime' in params ? params.LastFindTime : null;
+        this.Uin = 'Uin' in params ? params.Uin : null;
+        this.Appid = 'Appid' in params ? params.Appid : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.VulName = 'VulName' in params ? params.VulName : null;
+        this.VulUrl = 'VulUrl' in params ? params.VulUrl : null;
+        this.AIJudge = 'AIJudge' in params ? params.AIJudge : null;
+        this.VulDetail = 'VulDetail' in params ? params.VulDetail : null;
+        this.RiskLevel = 'RiskLevel' in params ? params.RiskLevel : null;
+        this.RiskId = 'RiskId' in params ? params.RiskId : null;
+        this.EmRiskId = 'EmRiskId' in params ? params.EmRiskId : null;
+        this.Host = 'Host' in params ? params.Host : null;
+        this.Port = 'Port' in params ? params.Port : null;
+        this.Provider = 'Provider' in params ? params.Provider : null;
+        this.AssetTypeIconURL = 'AssetTypeIconURL' in params ? params.AssetTypeIconURL : null;
+
+    }
+}
+
+/**
  * User information.
  * @class
  */
@@ -63974,70 +67275,76 @@ class UserItem extends  AbstractModel {
         super();
 
         /**
-         * <p>Login user appid</p>
+         * <p>appid of the logged-in user.</p>
          * @type {number || null}
          */
         this.AppID = null;
 
         /**
-         * <p>Type of user</p>
+         * <p>User type.</p>
          * @type {number || null}
          */
         this.AccountType = null;
 
         /**
-         * <p>User payment mode</p>
+         * <p>User payment type.</p>
          * @type {number || null}
          */
         this.PayType = null;
 
         /**
-         * <p>Total quota count</p>
+         * <p>Total quota.</p>
          * @type {number || null}
          */
         this.TotalQuota = null;
 
         /**
-         * <p>Consumed quota count</p>
+         * <p>Consumed quota.</p>
          * @type {number || null}
          */
         this.CostQuota = null;
 
         /**
-         * <p>Cloud vendor information</p>
+         * <p>Cloud vendor information.</p>
          * @type {Array.<string> || null}
          */
         this.Providers = null;
 
         /**
-         * <p>refresh: update next time; expire: no longer update next time</p>
+         * <p>refresh: refreshed next time; expire: not refreshed next time.</p>
          * @type {string || null}
          */
         this.QuotaFlushType = null;
 
         /**
-         * <p>Next quota refresh time</p>
+         * <p>Next quota refresh time.</p>
          * @type {string || null}
          */
         this.QuotaFlushTime = null;
 
         /**
-         * <p>Purchase type</p>
+         * <p>Purchase type.</p>
          * @type {number || null}
          */
         this.QuotaSource = null;
 
         /**
-         * <p>The appid of the sharing party when shared, or 0 when purchased or out of quota</p>
+         * <p>appid of the sharing party if shared, or 0 if self-purchased or no quota.</p>
          * @type {number || null}
          */
         this.ShareFromAppID = null;
 
         /**
-         * <p>Quota sharing party account</p>
+         * <p>Account of the quota sharing party.</p>
          * @type {string || null}
          */
         this.ShareFromUser = null;
+
+        /**
+         * <p>Whether it is a trial order.</p>
+         * @type {number || null}
+         */
+        this.IsTrialOrder = null;
 
     }
 
@@ -64059,6 +67366,7 @@ class UserItem extends  AbstractModel {
         this.QuotaSource = 'QuotaSource' in params ? params.QuotaSource : null;
         this.ShareFromAppID = 'ShareFromAppID' in params ? params.ShareFromAppID : null;
         this.ShareFromUser = 'ShareFromUser' in params ? params.ShareFromUser : null;
+        this.IsTrialOrder = 'IsTrialOrder' in params ? params.IsTrialOrder : null;
 
     }
 }
@@ -64450,6 +67758,34 @@ class ScanBaselineItemListResponse extends  AbstractModel {
 }
 
 /**
+ * ModifyLogAnalysisKafkaDeliveryConfig response structure.
+ * @class
+ */
+class ModifyLogAnalysisKafkaDeliveryConfigResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * DescribeSCFFunctionList response structure.
  * @class
  */
@@ -64560,6 +67896,88 @@ class DescribeDspmAccessTopologySummaryRequest extends  AbstractModel {
             return;
         }
         this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+    }
+}
+
+/**
+ * DescribeAIAgentOverview response structure.
+ * @class
+ */
+class DescribeAIAgentOverviewResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>AI Agent asset statistics list (grouped by host asset AgentName).</p>
+         * @type {Array.<AIAgentStat> || null}
+         */
+        this.AIAgentStat = null;
+
+        /**
+         * <p>Sandbox module statistics list (ACL/DLP/LLM_AUDIT), including the number of enabled rules, host coverage, unresolved alerts, and new alerts today.</p>
+         * @type {Array.<SandboxStat> || null}
+         */
+        this.SandboxStat = null;
+
+        /**
+         * <p>Skill scan statistics.</p>
+         * @type {SkillScanStat || null}
+         */
+        this.SkillScanStat = null;
+
+        /**
+         * <p>Asset credential statistics (number of credential groups deduplicated by credential fingerprint).</p>
+         * @type {CredStat || null}
+         */
+        this.CredStat = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.AIAgentStat) {
+            this.AIAgentStat = new Array();
+            for (let z in params.AIAgentStat) {
+                let obj = new AIAgentStat();
+                obj.deserialize(params.AIAgentStat[z]);
+                this.AIAgentStat.push(obj);
+            }
+        }
+
+        if (params.SandboxStat) {
+            this.SandboxStat = new Array();
+            for (let z in params.SandboxStat) {
+                let obj = new SandboxStat();
+                obj.deserialize(params.SandboxStat[z]);
+                this.SandboxStat.push(obj);
+            }
+        }
+
+        if (params.SkillScanStat) {
+            let obj = new SkillScanStat();
+            obj.deserialize(params.SkillScanStat)
+            this.SkillScanStat = obj;
+        }
+
+        if (params.CredStat) {
+            let obj = new CredStat();
+            obj.deserialize(params.CredStat)
+            this.CredStat = obj;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -65168,6 +68586,34 @@ class CsipRiskCenterStatistics extends  AbstractModel {
 }
 
 /**
+ * ModifyReverseShellSystemPolicyConfig response structure.
+ * @class
+ */
+class ModifyReverseShellSystemPolicyConfigResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * DescribeCWPMachineDetail request structure.
  * @class
  */
@@ -65385,18 +68831,24 @@ class CustomRiskRuleDetailItem extends  AbstractModel {
 }
 
 /**
- * Report Item Key
+ * DescribeLogAnalysisStorageLanguage response structure.
  * @class
  */
-class ReportItemKey extends  AbstractModel {
+class DescribeLogAnalysisStorageLanguageResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Log ID List
-         * @type {Array.<string> || null}
+         * <p>List of product log storage language configurations</p>
+         * @type {Array.<LogAnalysisStorageLanguageEntry> || null}
          */
-        this.TaskLogList = null;
+        this.StorageLanguageList = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
 
     }
 
@@ -65407,7 +68859,16 @@ class ReportItemKey extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.TaskLogList = 'TaskLogList' in params ? params.TaskLogList : null;
+
+        if (params.StorageLanguageList) {
+            this.StorageLanguageList = new Array();
+            for (let z in params.StorageLanguageList) {
+                let obj = new LogAnalysisStorageLanguageEntry();
+                obj.deserialize(params.StorageLanguageList[z]);
+                this.StorageLanguageList.push(obj);
+            }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -67913,56 +71374,6 @@ class ModifyExposureAutoTagRuleResponse extends  AbstractModel {
 }
 
 /**
- * DescribeSCFAliasList response structure.
- * @class
- */
-class DescribeSCFAliasListResponse extends  AbstractModel {
-    constructor(){
-        super();
-
-        /**
-         * SCF function alias list
-         * @type {Array.<SCFAliasInfo> || null}
-         */
-        this.List = null;
-
-        /**
-         * Total number of aliases
-         * @type {number || null}
-         */
-        this.TotalCount = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
-
-    }
-
-    /**
-     * @private
-     */
-    deserialize(params) {
-        if (!params) {
-            return;
-        }
-
-        if (params.List) {
-            this.List = new Array();
-            for (let z in params.List) {
-                let obj = new SCFAliasInfo();
-                obj.deserialize(params.List[z]);
-                this.List.push(obj);
-            }
-        }
-        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
-
-    }
-}
-
-/**
  * DescribeCloudFunctionList request structure.
  * @class
  */
@@ -70301,6 +73712,41 @@ class LoginWhitePlaceInput extends  AbstractModel {
 }
 
 /**
+ * ModifyRiskRuleParams response structure.
+ * @class
+ */
+class ModifyRiskRuleParamsResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Custom risk rule return information.</p>
+         * @type {string || null}
+         */
+        this.Message = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Message = 'Message' in params ? params.Message : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * DescribeMandatoryVulSet response structure.
  * @class
  */
@@ -72055,6 +75501,116 @@ class UserAKInfo extends  AbstractModel {
 }
 
 /**
+ * Host asset fingerprint - Web application
+ * @class
+ */
+class MachineWebApp extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Application description.</p>
+         * @type {string || null}
+         */
+        this.Desc = null;
+
+        /**
+         * <p>Domain name.</p>
+         * @type {string || null}
+         */
+        this.Domain = null;
+
+        /**
+         * <p>First collection time (Unix timestamp).</p>
+         * @type {number || null}
+         */
+        this.FirstTime = null;
+
+        /**
+         * <p>Whether to add</p>
+         * @type {number || null}
+         */
+        this.IsNew = null;
+
+        /**
+         * <p>Host basic information</p>
+         * @type {MachineBaseInfo || null}
+         */
+        this.MachineInfo = null;
+
+        /**
+         * <p>Name.</p>
+         * @type {string || null}
+         */
+        this.Name = null;
+
+        /**
+         * <p>Number of plug-ins</p>
+         * @type {number || null}
+         */
+        this.PluginCount = null;
+
+        /**
+         * <p>Root path</p>
+         * @type {string || null}
+         */
+        this.RootPath = null;
+
+        /**
+         * <p>Service type</p>
+         * @type {string || null}
+         */
+        this.ServiceType = null;
+
+        /**
+         * <p>Data update time (Unix timestamp).</p>
+         * @type {number || null}
+         */
+        this.UpdateTime = null;
+
+        /**
+         * <p>Version.</p>
+         * @type {string || null}
+         */
+        this.Version = null;
+
+        /**
+         * <p>Virtual path</p>
+         * @type {string || null}
+         */
+        this.VirtualPath = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Desc = 'Desc' in params ? params.Desc : null;
+        this.Domain = 'Domain' in params ? params.Domain : null;
+        this.FirstTime = 'FirstTime' in params ? params.FirstTime : null;
+        this.IsNew = 'IsNew' in params ? params.IsNew : null;
+
+        if (params.MachineInfo) {
+            let obj = new MachineBaseInfo();
+            obj.deserialize(params.MachineInfo)
+            this.MachineInfo = obj;
+        }
+        this.Name = 'Name' in params ? params.Name : null;
+        this.PluginCount = 'PluginCount' in params ? params.PluginCount : null;
+        this.RootPath = 'RootPath' in params ? params.RootPath : null;
+        this.ServiceType = 'ServiceType' in params ? params.ServiceType : null;
+        this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
+        this.Version = 'Version' in params ? params.Version : null;
+        this.VirtualPath = 'VirtualPath' in params ? params.VirtualPath : null;
+
+    }
+}
+
+/**
  * Host list
  * @class
  */
@@ -72601,126 +76157,18 @@ class DescribeProcessDaemonHostRequest extends  AbstractModel {
 }
 
 /**
- * Host asset fingerprint - Port
+ * DescribeLogAnalysisPayInfo request structure.
  * @class
  */
-class MachinePort extends  AbstractModel {
+class DescribeLogAnalysisPayInfoRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>IP binding</p>
-         * @type {string || null}
+         * <p>Member id of the group account.</p>
+         * @type {Array.<string> || null}
          */
-        this.BindIp = null;
-
-        /**
-         * <p>First collection time (Unix timestamp).</p>
-         * @type {number || null}
-         */
-        this.FirstTime = null;
-
-        /**
-         * <p>Associated group</p>
-         * @type {string || null}
-         */
-        this.GroupName = null;
-
-        /**
-         * <p>Whether to add</p>
-         * @type {number || null}
-         */
-        this.IsNew = null;
-
-        /**
-         * <p>Host basic information</p>
-         * @type {MachineBaseInfo || null}
-         */
-        this.MachineInfo = null;
-
-        /**
-         * <p>Process MD5</p>
-         * @type {string || null}
-         */
-        this.Md5 = null;
-
-        /**
-         * <p>Startup parameters</p>
-         * @type {string || null}
-         */
-        this.Param = null;
-
-        /**
-         * <p>Parent process name.</p>
-         * @type {string || null}
-         */
-        this.ParentProcessName = null;
-
-        /**
-         * <p>Process ID</p>
-         * @type {string || null}
-         */
-        this.Pid = null;
-
-        /**
-         * <p>Port.</p>
-         * @type {string || null}
-         */
-        this.Port = null;
-
-        /**
-         * <p>Parent process PID.</p>
-         * @type {string || null}
-         */
-        this.Ppid = null;
-
-        /**
-         * <p>Process name.</p>
-         * @type {string || null}
-         */
-        this.ProcessName = null;
-
-        /**
-         * <p>Process path.</p>
-         * @type {string || null}
-         */
-        this.ProcessPath = null;
-
-        /**
-         * <p>Process version</p>
-         * @type {string || null}
-         */
-        this.ProcessVersion = null;
-
-        /**
-         * <p>Protocol</p>
-         * @type {string || null}
-         */
-        this.Proto = null;
-
-        /**
-         * <p>Startup time (Unix timestamp).</p>
-         * @type {number || null}
-         */
-        this.StartTime = null;
-
-        /**
-         * <p>TTY</p>
-         * @type {string || null}
-         */
-        this.Teletype = null;
-
-        /**
-         * <p>Data update time (Unix timestamp).</p>
-         * @type {number || null}
-         */
-        this.UpdateTime = null;
-
-        /**
-         * <p>Running user</p>
-         * @type {string || null}
-         */
-        this.User = null;
+        this.MemberId = null;
 
     }
 
@@ -72731,30 +76179,7 @@ class MachinePort extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.BindIp = 'BindIp' in params ? params.BindIp : null;
-        this.FirstTime = 'FirstTime' in params ? params.FirstTime : null;
-        this.GroupName = 'GroupName' in params ? params.GroupName : null;
-        this.IsNew = 'IsNew' in params ? params.IsNew : null;
-
-        if (params.MachineInfo) {
-            let obj = new MachineBaseInfo();
-            obj.deserialize(params.MachineInfo)
-            this.MachineInfo = obj;
-        }
-        this.Md5 = 'Md5' in params ? params.Md5 : null;
-        this.Param = 'Param' in params ? params.Param : null;
-        this.ParentProcessName = 'ParentProcessName' in params ? params.ParentProcessName : null;
-        this.Pid = 'Pid' in params ? params.Pid : null;
-        this.Port = 'Port' in params ? params.Port : null;
-        this.Ppid = 'Ppid' in params ? params.Ppid : null;
-        this.ProcessName = 'ProcessName' in params ? params.ProcessName : null;
-        this.ProcessPath = 'ProcessPath' in params ? params.ProcessPath : null;
-        this.ProcessVersion = 'ProcessVersion' in params ? params.ProcessVersion : null;
-        this.Proto = 'Proto' in params ? params.Proto : null;
-        this.StartTime = 'StartTime' in params ? params.StartTime : null;
-        this.Teletype = 'Teletype' in params ? params.Teletype : null;
-        this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
-        this.User = 'User' in params ? params.User : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
 
     }
 }
@@ -72796,13 +76221,13 @@ class AttackStageCount extends  AbstractModel {
         super();
 
         /**
-         * <p>Attack phase</p>
+         * <p>Attack phase.</p>
          * @type {string || null}
          */
         this.AttackStage = null;
 
         /**
-         * <p>Policy count</p>
+         * <p>Number of policies.</p>
          * @type {number || null}
          */
         this.Count = null;
@@ -72818,6 +76243,134 @@ class AttackStageCount extends  AbstractModel {
         }
         this.AttackStage = 'AttackStage' in params ? params.AttackStage : null;
         this.Count = 'Count' in params ? params.Count : null;
+
+    }
+}
+
+/**
+ * AI Agent host information.
+ * @class
+ */
+class AIAgentHost extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Host UUID.</p>
+         * @type {string || null}
+         */
+        this.UUID = null;
+
+        /**
+         * <p>Instance ID.</p>
+         * @type {string || null}
+         */
+        this.InstanceID = null;
+
+        /**
+         * <p>Instance name.</p>
+         * @type {string || null}
+         */
+        this.InstanceName = null;
+
+        /**
+         * <p>List of AI Agents on the host.</p>
+         * @type {Array.<AIAgentAgentInfo> || null}
+         */
+        this.AgentList = null;
+
+        /**
+         * <p>List of host metadata risks. A risk is counted if any Agent on the host is hit.</p><p>Valid values:</p><ul><li>AK_TMP: Temporary keys can be obtained from metadata.</li><li>USER_DATA: User data can be obtained from metadata.</li></ul>
+         * @type {Array.<string> || null}
+         */
+        this.MetadataRiskList = null;
+
+        /**
+         * <p>First detection time.</p>
+         * @type {string || null}
+         */
+        this.IdentityTimeFirst = null;
+
+        /**
+         * <p>Last detection time.</p>
+         * @type {string || null}
+         */
+        this.IdentityTimeLast = null;
+
+        /**
+         * <p>Asset identification method.</p><p>Valid values:</p><ul><li>ASSET: Asset identification</li><li>NETWORK: Network identification</li></ul>
+         * @type {string || null}
+         */
+        this.IdentityMethod = null;
+
+        /**
+         * <p>Sandbox information of the host: Traffic/command sandbox plugin status and statistics of each module.</p>
+         * @type {AIAgentHostSandbox || null}
+         */
+        this.SandboxStat = null;
+
+        /**
+         * <p>Skill scan statistics of the host.</p>
+         * @type {SkillHostStat || null}
+         */
+        this.SkillStat = null;
+
+        /**
+         * <p>Host paid edition.</p><p>Valid values:</p><ul><li>Empty (unknown paid edition: CVM information missing)</li><li>BASIC: Basic</li><li>PRO: Pro</li><li>ULTIMATE: Ultimate</li><li>CHEAP_PRO: Inclusive Pro</li></ul>
+         * @type {string || null}
+         */
+        this.PayStatus = null;
+
+        /**
+         * <p>Basic host information, including machine type, IP, tags, unique host ID, and region.</p>
+         * @type {AIAgentMachineInfo || null}
+         */
+        this.MachineInfo = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.UUID = 'UUID' in params ? params.UUID : null;
+        this.InstanceID = 'InstanceID' in params ? params.InstanceID : null;
+        this.InstanceName = 'InstanceName' in params ? params.InstanceName : null;
+
+        if (params.AgentList) {
+            this.AgentList = new Array();
+            for (let z in params.AgentList) {
+                let obj = new AIAgentAgentInfo();
+                obj.deserialize(params.AgentList[z]);
+                this.AgentList.push(obj);
+            }
+        }
+        this.MetadataRiskList = 'MetadataRiskList' in params ? params.MetadataRiskList : null;
+        this.IdentityTimeFirst = 'IdentityTimeFirst' in params ? params.IdentityTimeFirst : null;
+        this.IdentityTimeLast = 'IdentityTimeLast' in params ? params.IdentityTimeLast : null;
+        this.IdentityMethod = 'IdentityMethod' in params ? params.IdentityMethod : null;
+
+        if (params.SandboxStat) {
+            let obj = new AIAgentHostSandbox();
+            obj.deserialize(params.SandboxStat)
+            this.SandboxStat = obj;
+        }
+
+        if (params.SkillStat) {
+            let obj = new SkillHostStat();
+            obj.deserialize(params.SkillStat)
+            this.SkillStat = obj;
+        }
+        this.PayStatus = 'PayStatus' in params ? params.PayStatus : null;
+
+        if (params.MachineInfo) {
+            let obj = new AIAgentMachineInfo();
+            obj.deserialize(params.MachineInfo)
+            this.MachineInfo = obj;
+        }
 
     }
 }
@@ -73837,6 +77390,46 @@ class DescribeAssetTagsRequest extends  AbstractModel {
 }
 
 /**
+ * DescribeSubnetAssets request structure.
+ * @class
+ */
+class DescribeSubnetAssetsRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Group Account Member ID
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * Filter parameters.
+         * @type {Filter || null}
+         */
+        this.Filter = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+        if (params.Filter) {
+            let obj = new Filter();
+            obj.deserialize(params.Filter)
+            this.Filter = obj;
+        }
+
+    }
+}
+
+/**
  * DescribeBaselinePolicyList response structure.
  * @class
  */
@@ -74274,40 +77867,46 @@ class CreateVulFixTaskRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Repair item list. Each item specifies a vulnerability/KB patch and its hosts requiring fixing<br>Input limit: up to 100 items, and the total number of instances cannot exceed 5000</p>
+         * <p>List of fix items. Each item specifies a vulnerability or KB patch and the hosts to fix.<br>Input parameter limit: Up to 100 items, with a total of no more than 5,000 instances.</p>
          * @type {Array.<VulFixItem> || null}
          */
         this.FixItems = null;
 
         /**
-         * <p>Maximum repair time<br>Unit: second<br>Default value: 3600</p>
+         * <p>Member id of the organization account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>Maximum fix time.<br>Unit: second.<br>Default value: 3600.</p>
          * @type {number || null}
          */
         this.Timeout = null;
 
         /**
-         * <p>Create a disk snapshot before repair<br>Default value: false</p>
+         * <p>Whether to create a disk snapshot before the fix.<br>Default value: false.</p>
          * @type {boolean || null}
          */
         this.CreateSnapshot = null;
 
         /**
-         * <p>Snapshot name. Valid when CreateSnapshot is true. Input limits: up to 60 characters, with automatic truncation for overly long ones.</p>
+         * <p>Snapshot name. This parameter is valid only when CreateSnapshot is true. Input parameter limit: Up to 60 characters. If the name exceeds this limit, it will be automatically truncated.</p>
          * @type {string || null}
          */
         this.SnapshotName = null;
 
         /**
-         * <p>Snapshot retention days. Valid when CreateSnapshot is true</p>
+         * <p>Number of days to retain the snapshot. This parameter is valid only when CreateSnapshot is true.</p>
          * @type {number || null}
          */
         this.SaveDays = null;
 
         /**
-         * Group Account Member ID
+         * <p>ID of the instance for which no snapshot is created.</p>
          * @type {Array.<string> || null}
          */
-        this.MemberId = null;
+        this.SkipSnapshotInstanceIds = null;
 
     }
 
@@ -74327,11 +77926,12 @@ class CreateVulFixTaskRequest extends  AbstractModel {
                 this.FixItems.push(obj);
             }
         }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
         this.Timeout = 'Timeout' in params ? params.Timeout : null;
         this.CreateSnapshot = 'CreateSnapshot' in params ? params.CreateSnapshot : null;
         this.SnapshotName = 'SnapshotName' in params ? params.SnapshotName : null;
         this.SaveDays = 'SaveDays' in params ? params.SaveDays : null;
-        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.SkipSnapshotInstanceIds = 'SkipSnapshotInstanceIds' in params ? params.SkipSnapshotInstanceIds : null;
 
     }
 }
@@ -75309,7 +78909,7 @@ class DescribeImageVirusWhitelistDetailResponse extends  AbstractModel {
 }
 
 /**
- * Task execution log
+ * Execution task record.
  * @class
  */
 class AiScheduleTaskInfo extends  AbstractModel {
@@ -75323,19 +78923,19 @@ class AiScheduleTaskInfo extends  AbstractModel {
         this.TaskId = null;
 
         /**
-         * <p>ID of the AI scheduled task it belongs to.</p>
+         * <p>ID of the associated AI scheduled task.</p>
          * @type {string || null}
          */
         this.ScheduleId = null;
 
         /**
-         * <p>ID of the trigger that triggers the task.</p>
+         * <p>ID of the trigger that triggered this task.</p>
          * @type {string || null}
          */
         this.TriggerId = null;
 
         /**
-         * <p>Unique conversation ID of the Agent call.</p>
+         * <p>Unique session ID for the Agent call.</p>
          * @type {string || null}
          */
         this.SessionId = null;
@@ -75347,37 +78947,37 @@ class AiScheduleTaskInfo extends  AbstractModel {
         this.Status = null;
 
         /**
-         * <p>Agent output result or error detail.</p>
+         * <p>Agent output or error details.</p>
          * @type {string || null}
          */
         this.Result = null;
 
         /**
-         * <p>Planned trigger time, Unix millisecond timestamp.</p>
+         * <p>Scheduled trigger time, Unix timestamp in milliseconds.</p>
          * @type {number || null}
          */
         this.ScheduledTime = null;
 
         /**
-         * <p>Actual start execution time, Unix millisecond timestamp.</p>
+         * <p>Actual start time, Unix timestamp in milliseconds.</p>
          * @type {number || null}
          */
         this.StartTime = null;
 
         /**
-         * <p>Execution completion time, Unix millisecond timestamp.</p>
+         * <p>Completion time, Unix timestamp in milliseconds.</p>
          * @type {number || null}
          */
         this.EndTime = null;
 
         /**
-         * <p>Creation time, Unix millisecond timestamp.</p>
+         * <p>Creation time, Unix timestamp in milliseconds.</p>
          * @type {number || null}
          */
         this.CreateTime = null;
 
         /**
-         * <p>Update time, Unix millisecond timestamp.</p>
+         * <p>Update time, Unix timestamp in milliseconds.</p>
          * @type {number || null}
          */
         this.UpdateTime = null;
@@ -75393,6 +78993,12 @@ class AiScheduleTaskInfo extends  AbstractModel {
          * @type {string || null}
          */
         this.Prompts = null;
+
+        /**
+         * <p>Task type</p><p>Enum values:</p><ul><li>HUNT: Hunting analysis scheduled task</li><li>SELFDEF: Custom scheduled task</li></ul>
+         * @type {string || null}
+         */
+        this.ScheduleType = null;
 
     }
 
@@ -75416,6 +79022,7 @@ class AiScheduleTaskInfo extends  AbstractModel {
         this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
         this.TaskName = 'TaskName' in params ? params.TaskName : null;
         this.Prompts = 'Prompts' in params ? params.Prompts : null;
+        this.ScheduleType = 'ScheduleType' in params ? params.ScheduleType : null;
 
     }
 }
@@ -75457,7 +79064,7 @@ class CheckRiskRequest extends  AbstractModel {
         super();
 
         /**
-         * Risk ID
+         * <p>Risk ID</p>
          * @type {number || null}
          */
         this.RiskDetailId = null;
@@ -75478,6 +79085,34 @@ class CheckRiskRequest extends  AbstractModel {
             return;
         }
         this.RiskDetailId = 'RiskDetailId' in params ? params.RiskDetailId : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+    }
+}
+
+/**
+ * DescribeLogAnalysisAccessSyncList request structure.
+ * @class
+ */
+class DescribeLogAnalysisAccessSyncListRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the organization account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
         this.MemberId = 'MemberId' in params ? params.MemberId : null;
 
     }
@@ -75703,31 +79338,31 @@ class DescribeEdrAlertListRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Group account member id</p>
+         * <p>Member id of the group account.</p>
          * @type {Array.<string> || null}
          */
         this.MemberId = null;
 
         /**
-         * <p>PolicyType - int - required: no - policy typePolicyName - string - required: no - policy nameDomain - string - required: no - Domain name (URL-encode the Domain name first, then base64-encode it)PolicyAction- int - required: no - policy actionIsEnabled - int - required: no - whether it takes effect</p>
+         * <p>Filter criteria. Supported Name values are as follows:<br/>[Resource attribute filtering] (prefix fuzzy match; the backend automatically queries assets and filters by instance)<br/>InstanceName - string - optional - Asset name (prefix match)<br/>InstanceID - string - optional - Instance ID (prefix match)<br/>IP - string - optional - IP address, supporting private/public IPs (prefix match)<br/>Tags - string - optional - Tencent Cloud tag, in the format tagKey$tagValue (effective only in single-account scenarios)<br/>CSIPTag - string - optional - Security Center tag name (prefix match, matching Chinese/English fields based on the language environment)<br/>AssetTagIds - string - optional - Security Center asset tag ID (exact match, with an OR relationship between multiple tag IDs; tag IDs can be obtained through the asset center tag tree API DescribeAssetTagTree)<br/>[Container dimension filtering] (prefix fuzzy match; only container alerts are returned after a match)<br/>ClusterName - string - optional - Cluster name (prefix match)<br/>ContainerName - string - optional - Container name (prefix match)<br/>[Alert field filtering] (exact match, supporting multiple values)<br/>Status - int - optional - Processing status<br/>Level - int - optional - Threat level<br/>AlertCategory - string - optional - Alert category<br/>AlertSubType - string - optional - Alert subtype<br/>AttackStage - string - optional - Attack stage<br/>DetectMode - string - optional - Detection mode<br/>AlertSource - string - optional - Alert source (HOST/CONTAINER)<br/>AlertId - string - optional - Alert ID<br/>InstanceId - string - optional - Instance ID (exact match)<br/>ContainerId - string - optional - Container ID (exact match)<br/>ClusterId - string - optional - Cluster ID (exact match)<br/>[Time range]<br/>StartTime - string - optional - Start time, in the format 2006-01-02 15:04:05 (default: last 180 days)<br/>EndTime - string - optional - End time, in the format 2006-01-02 15:04:05 (default: current time)</p>
          * @type {Array.<EDRFilter> || null}
          */
         this.Filters = null;
 
         /**
-         * <p>Limit number, default 10, maximum 100</p>
+         * <p>Maximum number of entries to return. Default value: 10. Maximum value: 100.</p>
          * @type {number || null}
          */
         this.Limit = null;
 
         /**
-         * <p>Offset. Default: 0</p>
+         * <p>Offset. Default value: 0.</p>
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * <p>Sorting method: [ASC: Ascending | DESC: Descending]</p>
+         * <p>Sorting order: [ASC: ascending | DESC: descending]</p>
          * @type {string || null}
          */
         this.Order = null;
@@ -76110,7 +79745,7 @@ class CreateIaCFileExportJobResponse extends  AbstractModel {
 }
 
 /**
- * Brief account information
+ * Account brief information.
  * @class
  */
 class AccountBriefInfo extends  AbstractModel {
@@ -76118,19 +79753,19 @@ class AccountBriefInfo extends  AbstractModel {
         super();
 
         /**
-         * <p>Account AppID</p>
+         * <p>Account AppID.</p>
          * @type {number || null}
          */
         this.AppID = null;
 
         /**
-         * <p>Account nickname</p>
+         * <p>Account nickname.</p>
          * @type {string || null}
          */
         this.Nick = null;
 
         /**
-         * <p>Account Uin</p>
+         * <p>Account Uin.</p>
          * @type {string || null}
          */
         this.Uin = null;
@@ -77495,30 +81130,18 @@ class UserDspmInfo extends  AbstractModel {
 }
 
 /**
- * DescribeSandboxACLAlertList response structure.
+ * DescribeSecurityRiskTrend request structure.
  * @class
  */
-class DescribeSandboxACLAlertListResponse extends  AbstractModel {
+class DescribeSecurityRiskTrendRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Alarm list
-         * @type {Array.<TrafficSandboxACLAlertInfo> || null}
+         * <p>Group account member id</p>
+         * @type {Array.<string> || null}
          */
-        this.Data = null;
-
-        /**
-         * Total number.
-         * @type {number || null}
-         */
-        this.TotalCount = null;
-
-        /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
-         */
-        this.RequestId = null;
+        this.MemberId = null;
 
     }
 
@@ -77529,17 +81152,7 @@ class DescribeSandboxACLAlertListResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-
-        if (params.Data) {
-            this.Data = new Array();
-            for (let z in params.Data) {
-                let obj = new TrafficSandboxACLAlertInfo();
-                obj.deserialize(params.Data[z]);
-                this.Data.push(obj);
-            }
-        }
-        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
 
     }
 }
@@ -77726,6 +81339,55 @@ class DescribeKBDetailResponse extends  AbstractModel {
 }
 
 /**
+ * ModifyOrganizationAutoShareConfig request structure.
+ * @class
+ */
+class ModifyOrganizationAutoShareConfigRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Auto-share switch. true indicates enabling or modifying the auto-share configuration, and false indicates disabling auto-share.<br>Note: When disabling, only Enabled=false can be passed in. Passing in other fields returns a parameter error. Disabling only stops subsequent auto-sharing and does not revoke existing shares.</p>
+         * @type {boolean || null}
+         */
+        this.Enabled = null;
+
+        /**
+         * <p>AppID of the order account that serves as the sharing source.<br>Note: This parameter is required when Enabled is true. It must be the administrator or delegated administrator account of the current organization, and it must be able to manage all organization members (a delegated administrator that can manage only some members cannot be selected). You can obtain this value through the DescribeOrganizationAutoShareConfig API.</p>
+         * @type {number || null}
+         */
+        this.OwnerAppID = null;
+
+        /**
+         * <p>Account scope for auto-sharing. Valid values:<br>ALL: All organization accounts<br>ADMIN: Administrator and delegated administrators<br>Note: This parameter is required when Enabled is true.</p>
+         * @type {string || null}
+         */
+        this.AccountScope = null;
+
+        /**
+         * <p>List of billing modules for which auto-sharing is enabled.<br>Valid values:<br>AKSK: Cloud API anomaly monitoring<br>DNS: DNS threat monitoring<br>SDL: Log analysis<br>DSPM: Data security posture management<br>CSPM: Cloud security posture management<br>CWP: Host security<br>IMAGE_SCAN: Container image scanning<br>CONTAINER: Container security<br>NET_SCAN: Network vulnerability scanning<br>RASP: Application protection<br>Note: This parameter is required when Enabled is true. Pass in at least one item, up to 9 items, and duplicates are not supported. Modules of the same order table cannot be passed in at the same time. COS audit does not support organization auto-sharing. Use the ModifyCosAuditMonitorAccount API to maintain sharing.</p>
+         * @type {Array.<string> || null}
+         */
+        this.ModuleList = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Enabled = 'Enabled' in params ? params.Enabled : null;
+        this.OwnerAppID = 'OwnerAppID' in params ? params.OwnerAppID : null;
+        this.AccountScope = 'AccountScope' in params ? params.AccountScope : null;
+        this.ModuleList = 'ModuleList' in params ? params.ModuleList : null;
+
+    }
+}
+
+/**
  * List column permission information
  * @class
  */
@@ -77853,84 +81515,24 @@ class ModifyDspmIdentifyLevelGroupResponse extends  AbstractModel {
 }
 
 /**
- * Host asset fingerprint - Web application
+ * DescribeLogAnalysisAccessOrganization request structure.
  * @class
  */
-class MachineWebApp extends  AbstractModel {
+class DescribeLogAnalysisAccessOrganizationRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Application description.</p>
-         * @type {string || null}
+         * <p>Member id of the organization account.</p>
+         * @type {Array.<string> || null}
          */
-        this.Desc = null;
+        this.MemberId = null;
 
         /**
-         * <p>Domain name.</p>
-         * @type {string || null}
+         * <p>Filtering and pagination. If not specified, the first 100 entries are returned.</p>
+         * @type {OrganizationLogAccessFilter || null}
          */
-        this.Domain = null;
-
-        /**
-         * <p>First collection time (Unix timestamp).</p>
-         * @type {number || null}
-         */
-        this.FirstTime = null;
-
-        /**
-         * <p>Whether to add</p>
-         * @type {number || null}
-         */
-        this.IsNew = null;
-
-        /**
-         * <p>Host basic information</p>
-         * @type {MachineBaseInfo || null}
-         */
-        this.MachineInfo = null;
-
-        /**
-         * <p>Name.</p>
-         * @type {string || null}
-         */
-        this.Name = null;
-
-        /**
-         * <p>Number of plug-ins</p>
-         * @type {number || null}
-         */
-        this.PluginCount = null;
-
-        /**
-         * <p>Root path</p>
-         * @type {string || null}
-         */
-        this.RootPath = null;
-
-        /**
-         * <p>Service type</p>
-         * @type {string || null}
-         */
-        this.ServiceType = null;
-
-        /**
-         * <p>Data update time (Unix timestamp).</p>
-         * @type {number || null}
-         */
-        this.UpdateTime = null;
-
-        /**
-         * <p>Version.</p>
-         * @type {string || null}
-         */
-        this.Version = null;
-
-        /**
-         * <p>Virtual path</p>
-         * @type {string || null}
-         */
-        this.VirtualPath = null;
+        this.Filter = null;
 
     }
 
@@ -77941,23 +81543,13 @@ class MachineWebApp extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Desc = 'Desc' in params ? params.Desc : null;
-        this.Domain = 'Domain' in params ? params.Domain : null;
-        this.FirstTime = 'FirstTime' in params ? params.FirstTime : null;
-        this.IsNew = 'IsNew' in params ? params.IsNew : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
 
-        if (params.MachineInfo) {
-            let obj = new MachineBaseInfo();
-            obj.deserialize(params.MachineInfo)
-            this.MachineInfo = obj;
+        if (params.Filter) {
+            let obj = new OrganizationLogAccessFilter();
+            obj.deserialize(params.Filter)
+            this.Filter = obj;
         }
-        this.Name = 'Name' in params ? params.Name : null;
-        this.PluginCount = 'PluginCount' in params ? params.PluginCount : null;
-        this.RootPath = 'RootPath' in params ? params.RootPath : null;
-        this.ServiceType = 'ServiceType' in params ? params.ServiceType : null;
-        this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
-        this.Version = 'Version' in params ? params.Version : null;
-        this.VirtualPath = 'VirtualPath' in params ? params.VirtualPath : null;
 
     }
 }
@@ -78515,6 +82107,34 @@ class LicenseBindTaskDetail extends  AbstractModel {
             obj.deserialize(params.MachineExtraInfo)
             this.MachineExtraInfo = obj;
         }
+
+    }
+}
+
+/**
+ * ModifySandboxAutoHookSwitch response structure.
+ * @class
+ */
+class ModifySandboxAutoHookSwitchResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -79338,6 +82958,34 @@ Filter:{
 }
 
 /**
+ * DescribeLogAnalysisSplunkDelivery request structure.
+ * @class
+ */
+class DescribeLogAnalysisSplunkDeliveryRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the group account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+    }
+}
+
+/**
  * ModifyBaselinePolicyEnable response structure.
  * @class
  */
@@ -79424,6 +83072,83 @@ class ContainerProcessItem extends  AbstractModel {
         this.ProcessPath = 'ProcessPath' in params ? params.ProcessPath : null;
         this.RunAs = 'RunAs' in params ? params.RunAs : null;
         this.StartTime = 'StartTime' in params ? params.StartTime : null;
+
+    }
+}
+
+/**
+ * ModifyAgentSecurityConfig request structure.
+ * @class
+ */
+class ModifyAgentSecurityConfigRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the organization account</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>Enhanced log mode: 0: disabled, 1: enabled. If omitted, no modification is made.</p>
+         * @type {number || null}
+         */
+        this.EnhanceLogMode = null;
+
+        /**
+         * <p>Adaptive threat detection: 0: Disabled, 1: Enabled. If omitted, no modification is made.</p>
+         * @type {number || null}
+         */
+        this.MalwarePocMode = null;
+
+        /**
+         * <p>Log collection types: tcp_src_port, tcp_ingress, http_egress, http_ingress, app_access. If omitted, no modification is made. To select none, pass ["none"] or an explicit empty array. "none" cannot be mixed with other types.</p>
+         * @type {Array.<string> || null}
+         */
+        this.LogCollectSettings = null;
+
+        /**
+         * <p>Asset selection method: all, tag, or direct. If omitted, the scope is not modified. Required when updating the scope.</p>
+         * @type {string || null}
+         */
+        this.AssetSelectionType = null;
+
+        /**
+         * <p>ID of the tag selected in tag mode</p>
+         * @type {Array.<string> || null}
+         */
+        this.TagIds = null;
+
+        /**
+         * <p>ID of the host instance directly selected in direct mode</p>
+         * @type {Array.<string> || null}
+         */
+        this.InstanceIDs = null;
+
+        /**
+         * <p>IDs of host instances excluded in all mode</p>
+         * @type {Array.<string> || null}
+         */
+        this.ExcludeInstanceIDs = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.EnhanceLogMode = 'EnhanceLogMode' in params ? params.EnhanceLogMode : null;
+        this.MalwarePocMode = 'MalwarePocMode' in params ? params.MalwarePocMode : null;
+        this.LogCollectSettings = 'LogCollectSettings' in params ? params.LogCollectSettings : null;
+        this.AssetSelectionType = 'AssetSelectionType' in params ? params.AssetSelectionType : null;
+        this.TagIds = 'TagIds' in params ? params.TagIds : null;
+        this.InstanceIDs = 'InstanceIDs' in params ? params.InstanceIDs : null;
+        this.ExcludeInstanceIDs = 'ExcludeInstanceIDs' in params ? params.ExcludeInstanceIDs : null;
 
     }
 }
@@ -81575,24 +85300,36 @@ class ImageScanRegistryFilter extends  AbstractModel {
 }
 
 /**
- * Cloud resource configuration detection check type statistics
+ * DescribeTaskLogURL request structure.
  * @class
  */
-class ComplianceCheckTypeItem extends  AbstractModel {
+class DescribeTaskLogURLRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Check type</p>
-         * @type {string || null}
-         */
-        this.CheckType = null;
-
-        /**
-         * <p>Number of associated check items</p>
+         * 0: Preview; 1: Download
          * @type {number || null}
          */
-        this.Count = null;
+        this.Type = null;
+
+        /**
+         * Group Account Member ID
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * Task Report ID List
+         * @type {Array.<ReportItemKey> || null}
+         */
+        this.ReportItemKeyList = null;
+
+        /**
+         * List of Task IDs in the Report
+         * @type {Array.<ReportTaskIdList> || null}
+         */
+        this.ReportTaskIdList = null;
 
     }
 
@@ -81603,8 +85340,26 @@ class ComplianceCheckTypeItem extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.CheckType = 'CheckType' in params ? params.CheckType : null;
-        this.Count = 'Count' in params ? params.Count : null;
+        this.Type = 'Type' in params ? params.Type : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+        if (params.ReportItemKeyList) {
+            this.ReportItemKeyList = new Array();
+            for (let z in params.ReportItemKeyList) {
+                let obj = new ReportItemKey();
+                obj.deserialize(params.ReportItemKeyList[z]);
+                this.ReportItemKeyList.push(obj);
+            }
+        }
+
+        if (params.ReportTaskIdList) {
+            this.ReportTaskIdList = new Array();
+            for (let z in params.ReportTaskIdList) {
+                let obj = new ReportTaskIdList();
+                obj.deserialize(params.ReportTaskIdList[z]);
+                this.ReportTaskIdList.push(obj);
+            }
+        }
 
     }
 }
@@ -82047,6 +85802,34 @@ class DescribeVULRiskAdvanceCFGListResponse extends  AbstractModel {
 }
 
 /**
+ * DescribeAgentSecurityConfig request structure.
+ * @class
+ */
+class DescribeAgentSecurityConfigRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the organization account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+    }
+}
+
+/**
  * DescribeCWPSummary response structure.
  * @class
  */
@@ -82276,13 +86059,13 @@ class CreateDspmAssetAccessTopologyExportJobRequest extends  AbstractModel {
 }
 
 /**
- * Description key-value pair filter, which is used for conditional filtering queries. For example, filter by ID, name, and status.
+ * Describes key-value pair filters used for conditional filtering queries, such as filtering by ID, name, status, etc.
 
-If there are multiple Filters, the logical relationship between them is AND.
-If there are multiple Values in the same Filter, the logical relationship between the Values under the same Filter is OR.
+If multiple filters exist, the relationship between them is logical AND.
+If the same Filter has multiple Values, the relationship between the Values under the same Filter is logical OR.
 
-* A maximum of 5 Filters are allowed.
-* If multiple Values exist for the same Filter, the number of Values cannot exceed 5.
+* A maximum of 5 Filters is allowed.
+* If the same Filter has multiple Values, the number of Values cannot exceed 5.
 
  * @class
  */
@@ -82291,7 +86074,7 @@ class EDRFilter extends  AbstractModel {
         super();
 
         /**
-         * <p>Name of filter key.</p>
+         * <p>Name of the filter key.</p>
          * @type {string || null}
          */
         this.Name = null;
@@ -82737,7 +86520,7 @@ class DescribeExposureTrendRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Group account member id</p>
+         * <p>Member id of the group account.</p>
          * @type {Array.<string> || null}
          */
         this.MemberId = null;
@@ -83397,6 +87180,101 @@ class CreateScanTaskRequest extends  AbstractModel {
 }
 
 /**
+ * DescribeAIAgentHostList response structure.
+ * @class
+ */
+class DescribeAIAgentHostListResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>AI Agent host list</p>
+         * @type {Array.<AIAgentHost> || null}
+         */
+        this.HostList = null;
+
+        /**
+         * <p>Total number of hosts</p>
+         * @type {number || null}
+         */
+        this.TotalCount = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.HostList) {
+            this.HostList = new Array();
+            for (let z in params.HostList) {
+                let obj = new AIAgentHost();
+                obj.deserialize(params.HostList[z]);
+                this.HostList.push(obj);
+            }
+        }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Auto-sharing module information.
+ * @class
+ */
+class AutoShareModule extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Billing module
+Valid values:
+AKSK: Cloud API anomaly monitoring
+DNS: DNS threat monitoring
+SDL: Log analysis
+DSPM: Data security posture management
+CSPM: Cloud security posture management
+CWP: Host security
+IMAGE_SCAN: Container image scanning
+CONTAINER: Container security
+NET_SCAN: Network vulnerability scanning.
+         * @type {string || null}
+         */
+        this.Module = null;
+
+        /**
+         * Indicates whether the module is enabled in the saved configuration. true indicates that automatic sharing is enabled, and false indicates that it is not enabled.
+         * @type {boolean || null}
+         */
+        this.Enabled = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Module = 'Module' in params ? params.Module : null;
+        this.Enabled = 'Enabled' in params ? params.Enabled : null;
+
+    }
+}
+
+/**
  * Statistical information of rules
  * @class
  */
@@ -83647,6 +87525,41 @@ class ComplianceTermItem extends  AbstractModel {
         this.RuleCount = 'RuleCount' in params ? params.RuleCount : null;
         this.Rationale = 'Rationale' in params ? params.Rationale : null;
         this.Sn = 'Sn' in params ? params.Sn : null;
+
+    }
+}
+
+/**
+ * SyncLogAnalysisAccessConfig response structure.
+ * @class
+ */
+class SyncLogAnalysisAccessConfigResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Task ID.</p>
+         * @type {string || null}
+         */
+        this.TaskId = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.TaskId = 'TaskId' in params ? params.TaskId : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -84532,6 +88445,49 @@ class DescribeImageAssociatedContainerListResponse extends  AbstractModel {
 }
 
 /**
+ * ModifyLogAnalysisKafkaDeliveryDetail request structure.
+ * @class
+ */
+class ModifyLogAnalysisKafkaDeliveryDetailRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the group account</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>Delivery configuration aggregated by log category</p>
+         * @type {Array.<LogAnalysisDeliveryCategory> || null}
+         */
+        this.DeliveryCategories = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+        if (params.DeliveryCategories) {
+            this.DeliveryCategories = new Array();
+            for (let z in params.DeliveryCategories) {
+                let obj = new LogAnalysisDeliveryCategory();
+                obj.deserialize(params.DeliveryCategories[z]);
+                this.DeliveryCategories.push(obj);
+            }
+        }
+
+    }
+}
+
+/**
  * Host asset fingerprint - Environment variable
  * @class
  */
@@ -85146,7 +89102,7 @@ class EdrAlertItem extends  AbstractModel {
         super();
 
         /**
-         * <p>Alarm table id</p>
+         * <p>Alarm table id.</p>
          * @type {number || null}
          */
         this.Id = null;
@@ -85158,19 +89114,19 @@ class EdrAlertItem extends  AbstractModel {
         this.AppId = null;
 
         /**
-         * <p>Alarm ID</p>
+         * <p>Alarm ID.</p>
          * @type {string || null}
          */
         this.AlertId = null;
 
         /**
-         * <p>Major category of alarm</p>
+         * <p>Alarm category.</p>
          * @type {string || null}
          */
         this.AlertCategory = null;
 
         /**
-         * <p>Alarm subcategory</p>
+         * <p>Alarm subcategory.</p>
          * @type {string || null}
          */
         this.AlertSubType = null;
@@ -85182,7 +89138,7 @@ class EdrAlertItem extends  AbstractModel {
         this.RuleId = null;
 
         /**
-         * <p>Policy type</p>
+         * <p>Policy type.</p>
          * @type {number || null}
          */
         this.RuleType = null;
@@ -85194,19 +89150,19 @@ class EdrAlertItem extends  AbstractModel {
         this.Level = null;
 
         /**
-         * <p>Alarm status</p>
+         * <p>Alarm status.</p>
          * @type {string || null}
          */
         this.Status = null;
 
         /**
-         * <p>Attack phase</p>
+         * <p>Attack phase.</p>
          * @type {string || null}
          */
         this.AttackStage = null;
 
         /**
-         * <p>Detection mode</p>
+         * <p>Detection mode.</p>
          * @type {string || null}
          */
         this.DetectMode = null;
@@ -85224,19 +89180,19 @@ class EdrAlertItem extends  AbstractModel {
         this.Quuid = null;
 
         /**
-         * <p>Whether to pay</p>
+         * <p>Whether it is paid.</p>
          * @type {number || null}
          */
         this.IsProVersion = null;
 
         /**
-         * <p>Alarm source</p>
+         * <p>Alarm source.</p>
          * @type {string || null}
          */
         this.AlertSource = null;
 
         /**
-         * <p>Machine type (specific to the list API; not limited to container alerts, and the same is returned for host alerts). Enriched from machines.machine_type by Quuid. The original enumeration value is passed through as-is without i18n translation, and the frontend performs row mapping for display. Parameter values include CVM / LH / Other / EKS-NATIVE. If no corresponding machine information is found, it is downgraded to an empty string "" (consistent with the downgrade action for asset enrichment fields such as InstanceName / PublicIp / PrivateIp). This field will not be returned by the alert details API (DescribeEdrAlertInfo)</p>
+         * <p>Machine type (specific to the list API; not limited to container alarms, but also returned for host alarms). Enriched from machines.machine_type by Quuid. The original enum values are passed through as-is without i18n translation, and the frontend maps and displays them. Example values: CVM / LH / Other / EKS-NATIVE. If no corresponding machine information is found, it degrades to an empty string "" (consistent with the degradation behavior of asset enrichment fields such as InstanceName / PublicIp / PrivateIp). The alarm details API (DescribeEdrAlertInfo) does not return this field.</p>
          * @type {string || null}
          */
         this.MachineType = null;
@@ -85266,13 +89222,13 @@ class EdrAlertItem extends  AbstractModel {
         this.EventCount = null;
 
         /**
-         * <p>Initial discovery time</p>
+         * <p>Initial discovery time.</p>
          * @type {string || null}
          */
         this.FirstDetectTime = null;
 
         /**
-         * <p>Most recent discovery time</p>
+         * <p>Latest discovery time.</p>
          * @type {string || null}
          */
         this.LatestDetectTime = null;
@@ -85284,19 +89240,19 @@ class EdrAlertItem extends  AbstractModel {
         this.RuleName = null;
 
         /**
-         * <p>Policy type</p>
+         * <p>Policy type.</p>
          * @type {string || null}
          */
         this.ContentType = null;
 
         /**
-         * <p>Instance name</p>
+         * <p>Instance name.</p>
          * @type {string || null}
          */
         this.InstanceName = null;
 
         /**
-         * <p>Public IP</p>
+         * <p>Public IP address.</p>
          * @type {string || null}
          */
         this.PublicIp = null;
@@ -85308,7 +89264,7 @@ class EdrAlertItem extends  AbstractModel {
         this.PrivateIp = null;
 
         /**
-         * <p>Whether application protection is enabled for this machine</p>
+         * <p>Indicates whether application protection is enabled for this machine.</p>
          * @type {boolean || null}
          */
         this.RaspOpen = null;
@@ -85320,7 +89276,7 @@ class EdrAlertItem extends  AbstractModel {
         this.ContainerName = null;
 
         /**
-         * <p>Container image name</p>
+         * <p>Container image name.</p>
          * @type {string || null}
          */
         this.ImageName = null;
@@ -85670,6 +89626,62 @@ class DeleteDspmIdentifyComplianceRuleRelationRequest extends  AbstractModel {
         this.RuleIds = 'RuleIds' in params ? params.RuleIds : null;
         this.MemberId = 'MemberId' in params ? params.MemberId : null;
         this.OperationSource = 'OperationSource' in params ? params.OperationSource : null;
+
+    }
+}
+
+/**
+ * Cloud resource configuration check for a single account parameter configuration
+ * @class
+ */
+class RiskRuleAccountParams extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>User AppID.</p>
+         * @type {number || null}
+         */
+        this.AppID = null;
+
+        /**
+         * <p>Custom configuration parameter information.</p>
+         * @type {string || null}
+         */
+        this.Params = null;
+
+        /**
+         * <p>Indicates whether it is configured.</p>
+         * @type {boolean || null}
+         */
+        this.IsCustomized = null;
+
+        /**
+         * <p>Invalid parameter key.</p>
+         * @type {Array.<string> || null}
+         */
+        this.InvalidKeys = null;
+
+        /**
+         * <p>Latest update time.</p>
+         * @type {string || null}
+         */
+        this.UpdateTime = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.AppID = 'AppID' in params ? params.AppID : null;
+        this.Params = 'Params' in params ? params.Params : null;
+        this.IsCustomized = 'IsCustomized' in params ? params.IsCustomized : null;
+        this.InvalidKeys = 'InvalidKeys' in params ? params.InvalidKeys : null;
+        this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
 
     }
 }
@@ -86422,7 +90434,7 @@ class CheckRiskResponse extends  AbstractModel {
         super();
 
         /**
-         * Risk operation return information
+         * <p>Risk operation response information.</p><p>Valid values:</p><ul><li>Success: The operation succeeded.</li><li>Failed: The operation failed.</li></ul>
          * @type {string || null}
          */
         this.Message = null;
@@ -86662,6 +90674,41 @@ class DescribeDspmIdentifyDistributionStatisticsResponse extends  AbstractModel 
             }
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DescribeNetScanVulRiskDetail request structure.
+ * @class
+ */
+class DescribeNetScanVulRiskDetailRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Risk ID</p>
+         * @type {string || null}
+         */
+        this.RiskID = null;
+
+        /**
+         * <p>Member id of the organization account</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RiskID = 'RiskID' in params ? params.RiskID : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
 
     }
 }
@@ -87019,6 +91066,34 @@ class CreateHostImageListExportJobResponse extends  AbstractModel {
 }
 
 /**
+ * DescribeLogAnalysisCLSDelivery request structure.
+ * @class
+ */
+class DescribeLogAnalysisCLSDeliveryRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Group account member id</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+    }
+}
+
+/**
  * Dspm asset instance
  * @class
  */
@@ -87338,6 +91413,34 @@ class ModifyExposureAutoTagRuleStatusRequest extends  AbstractModel {
 }
 
 /**
+ * Skill scanning statistics of a single host in the host list
+ * @class
+ */
+class SkillHostStat extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Number of unhandled alerts from skill scanning for this host</p>
+         * @type {number || null}
+         */
+        this.AlertCount = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.AlertCount = 'AlertCount' in params ? params.AlertCount : null;
+
+    }
+}
+
+/**
  * DescribeUserInfo response structure.
  * @class
  */
@@ -87496,7 +91599,7 @@ class DescribeLogAnalysisAccessConfigRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Member id of the group account</p>
+         * <p>Member id of the group account.</p>
          * @type {Array.<string> || null}
          */
         this.MemberId = null;
@@ -88107,6 +92210,90 @@ class DescribeVulFixedListResponse extends  AbstractModel {
 }
 
 /**
+ * DescribeAgentSecurityConfig response structure.
+ * @class
+ */
+class DescribeAgentSecurityConfigResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Enhanced log mode: 0: Disabled, 1: Enabled</p>
+         * @type {number || null}
+         */
+        this.EnhanceLogMode = null;
+
+        /**
+         * <p>Adaptive threat detection: 0: Disabled, 1: Enabled</p>
+         * @type {number || null}
+         */
+        this.MalwarePocMode = null;
+
+        /**
+         * <p>Report source port: 0: Disabled, 1: Enabled</p>
+         * @type {number || null}
+         */
+        this.ReportSourcePort = null;
+
+        /**
+         * <p>Enabled log collection types</p>
+         * @type {Array.<string> || null}
+         */
+        this.LogCollectSettings = null;
+
+        /**
+         * <p>Asset selection method: all, tag, or direct. If not configured, all is used.</p>
+         * @type {string || null}
+         */
+        this.AssetSelectionType = null;
+
+        /**
+         * <p>Tag ID when selecting by tag</p>
+         * @type {Array.<string> || null}
+         */
+        this.TagIds = null;
+
+        /**
+         * <p>ID of the directly selected host instance</p>
+         * @type {Array.<string> || null}
+         */
+        this.InstanceIDs = null;
+
+        /**
+         * <p>IDs of host instances excluded in all-asset mode</p>
+         * @type {Array.<string> || null}
+         */
+        this.ExcludeInstanceIDs = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.EnhanceLogMode = 'EnhanceLogMode' in params ? params.EnhanceLogMode : null;
+        this.MalwarePocMode = 'MalwarePocMode' in params ? params.MalwarePocMode : null;
+        this.ReportSourcePort = 'ReportSourcePort' in params ? params.ReportSourcePort : null;
+        this.LogCollectSettings = 'LogCollectSettings' in params ? params.LogCollectSettings : null;
+        this.AssetSelectionType = 'AssetSelectionType' in params ? params.AssetSelectionType : null;
+        this.TagIds = 'TagIds' in params ? params.TagIds : null;
+        this.InstanceIDs = 'InstanceIDs' in params ? params.InstanceIDs : null;
+        this.ExcludeInstanceIDs = 'ExcludeInstanceIDs' in params ? params.ExcludeInstanceIDs : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * TestWebhookReceiver request structure.
  * @class
  */
@@ -88137,6 +92324,34 @@ class TestWebhookReceiverRequest extends  AbstractModel {
         }
         this.ID = 'ID' in params ? params.ID : null;
         this.Data = 'Data' in params ? params.Data : null;
+
+    }
+}
+
+/**
+ * DescribeNetScanQuotaInfo request structure.
+ * @class
+ */
+class DescribeNetScanQuotaInfoRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the organization account</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
 
     }
 }
@@ -89897,6 +94112,56 @@ class ModifyNotifyAssetConfigResponse extends  AbstractModel {
 }
 
 /**
+ * Log ingestion filtering and pagination for organization members. If not specified, Offset is 0 and Limit is 100.
+ * @class
+ */
+class OrganizationLogAccessFilter extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Filter conditions. Unrecognized fields are ignored.</p>
+         * @type {Array.<OrganizationLogAccessFilterItem> || null}
+         */
+        this.Filters = null;
+
+        /**
+         * <p>Offset. If not specified, the value is 0.</p>
+         * @type {number || null}
+         */
+        this.Offset = null;
+
+        /**
+         * <p>Number of returned results. If not specified or set to 0, 100 results are returned.</p>
+         * @type {number || null}
+         */
+        this.Limit = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.Filters) {
+            this.Filters = new Array();
+            for (let z in params.Filters) {
+                let obj = new OrganizationLogAccessFilterItem();
+                obj.deserialize(params.Filters[z]);
+                this.Filters.push(obj);
+            }
+        }
+        this.Offset = 'Offset' in params ? params.Offset : null;
+        this.Limit = 'Limit' in params ? params.Limit : null;
+
+    }
+}
+
+/**
  * DescribeDspmBackupLogList response structure.
  * @class
  */
@@ -90677,6 +94942,48 @@ class DescribeCWPMachineEnvsRequest extends  AbstractModel {
 }
 
 /**
+ * ModifyLogAnalysisStorageLanguage response structure.
+ * @class
+ */
+class ModifyLogAnalysisStorageLanguageResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Modification result code. 0 indicates success.</p>
+         * @type {number || null}
+         */
+        this.ReturnCode = null;
+
+        /**
+         * <p>Modification result information</p>
+         * @type {string || null}
+         */
+        this.ReturnMessage = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ReturnCode = 'ReturnCode' in params ? params.ReturnCode : null;
+        this.ReturnMessage = 'ReturnMessage' in params ? params.ReturnMessage : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * DescribePortScanTaskCount request structure.
  * @class
  */
@@ -91405,31 +95712,31 @@ class LogAnalysisDeliveryRuleGroup extends  AbstractModel {
         super();
 
         /**
-         * <p>Log subcategories delivered by this group.</p>
+         * <p>Log subcategories delivered by this group</p>
          * @type {Array.<string> || null}
          */
         this.LogSubCategory = null;
 
         /**
-         * <p>Whether to deliver all subcategories under this category. 0: No; 1: Yes.</p>
+         * <p>Whether to deliver all subcategories under this category. 0: No; 1: Yes</p>
          * @type {number || null}
          */
         this.IsAllSubCategory = null;
 
         /**
-         * <p>Target region.</p>
+         * <p>Target region</p>
          * @type {string || null}
          */
         this.Region = null;
 
         /**
-         * <p>Logset ID.</p>
+         * <p>Logset ID</p>
          * @type {string || null}
          */
         this.LogsetId = null;
 
         /**
-         * <p>Logset name.</p>
+         * <p>Logset name</p>
          * @type {string || null}
          */
         this.LogsetName = null;
@@ -91447,25 +95754,25 @@ class LogAnalysisDeliveryRuleGroup extends  AbstractModel {
         this.TopicName = null;
 
         /**
-         * <p>CLS delivery task ID. Read-only field, ignored when writing.</p>
+         * <p>CLS delivery task ID. Read-only field, ignored when writing</p>
          * @type {string || null}
          */
         this.InstanceId = null;
 
         /**
-         * <p>Delivery status of this rule group. Read-only field, ignored when writing.</p>
+         * <p>Delivery status of this rule group. Read-only field, ignored when writing</p>
          * @type {number || null}
          */
         this.DeliveryStatus = null;
 
         /**
-         * <p>Error message of this rule group. Read-only field, ignored when writing.</p>
+         * <p>Error message of this rule group. Read-only field, ignored when writing</p>
          * @type {string || null}
          */
         this.ErrorInfo = null;
 
         /**
-         * <p>Last updated time. Read-only field, ignored when writing.</p>
+         * <p>Last updated time. Read-only field, ignored when writing</p>
          * @type {string || null}
          */
         this.UpdateTime = null;
@@ -94002,6 +98309,48 @@ class DescribePublicCloudAssetsResponse extends  AbstractModel {
 }
 
 /**
+ * ModifyLogAnalysisAccessAutoSyncConfig response structure.
+ * @class
+ */
+class ModifyLogAnalysisAccessAutoSyncConfigResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Save result. 0 indicates success</p>
+         * @type {number || null}
+         */
+        this.Result = null;
+
+        /**
+         * <p>Result description</p>
+         * @type {string || null}
+         */
+        this.Msg = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Result = 'Result' in params ? params.Result : null;
+        this.Msg = 'Msg' in params ? params.Msg : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * ModifyEdrAlertIsolation response structure.
  * @class
  */
@@ -95013,36 +99362,114 @@ class DescribeExposeRiskStatisticsRequest extends  AbstractModel {
 }
 
 /**
- * Vulnerability risk information
+ * Delivery Details
  * @class
  */
-class VULRiskInfo extends  AbstractModel {
+class LogAnalysisDeliveryConfig extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Fixing suggestion
+         * <p>Product name</p>
          * @type {string || null}
          */
-        this.Fix = null;
+        this.Product = null;
 
         /**
-         * Technical reference/Reference link
+         * <p>Log category.</p>
          * @type {string || null}
          */
-        this.References = null;
+        this.LogCategory = null;
 
         /**
-         * Vulnerability description
+         * <p>Delivery switch. 1: Enabled. 0: Disabled.</p>
+         * @type {number || null}
+         */
+        this.Switch = null;
+
+        /**
+         * <p>topic name.</p>
          * @type {string || null}
          */
-        this.Describe = null;
+        this.TopicName = null;
 
         /**
-         * Affected component
-         * @type {Array.<VulImpactComponentInfo> || null}
+         * <p>Instance ID.</p>
+         * @type {string || null}
          */
-        this.ImpactComponent = null;
+        this.InstanceId = null;
+
+        /**
+         * <p>Log subcategory.</p>
+         * @type {Array.<string> || null}
+         */
+        this.LogSubCategory = null;
+
+        /**
+         * <p>Whether to include all categories.</p>
+         * @type {number || null}
+         */
+        this.IsAllSubCategory = null;
+
+        /**
+         * <p>Log topic ID.</p>
+         * @type {string || null}
+         */
+        this.TopicId = null;
+
+        /**
+         * <p>Region.</p>
+         * @type {string || null}
+         */
+        this.Region = null;
+
+        /**
+         * <p>Log name.</p>
+         * @type {string || null}
+         */
+        this.LogsetName = null;
+
+        /**
+         * <p>Logset ID.</p>
+         * @type {string || null}
+         */
+        this.LogsetId = null;
+
+        /**
+         * <p>List of source account UINs.</p>
+         * @type {Array.<string> || null}
+         */
+        this.Uin = null;
+
+        /**
+         * <p>Member IDs corresponding to the delivery configuration.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>Delivery status. 1: Normal. 2: With errors. 3: Failed.</p>
+         * @type {number || null}
+         */
+        this.DeliveryStatus = null;
+
+        /**
+         * <p>Error information.</p>
+         * @type {string || null}
+         */
+        this.ErrorInfo = null;
+
+        /**
+         * <p>Last update time (read-only field).</p>
+         * @type {string || null}
+         */
+        this.UpdateTime = null;
+
+        /**
+         * <p>List of source account AppIDs.</p>
+         * @type {Array.<string> || null}
+         */
+        this.AppId = null;
 
     }
 
@@ -95053,18 +99480,23 @@ class VULRiskInfo extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.Fix = 'Fix' in params ? params.Fix : null;
-        this.References = 'References' in params ? params.References : null;
-        this.Describe = 'Describe' in params ? params.Describe : null;
-
-        if (params.ImpactComponent) {
-            this.ImpactComponent = new Array();
-            for (let z in params.ImpactComponent) {
-                let obj = new VulImpactComponentInfo();
-                obj.deserialize(params.ImpactComponent[z]);
-                this.ImpactComponent.push(obj);
-            }
-        }
+        this.Product = 'Product' in params ? params.Product : null;
+        this.LogCategory = 'LogCategory' in params ? params.LogCategory : null;
+        this.Switch = 'Switch' in params ? params.Switch : null;
+        this.TopicName = 'TopicName' in params ? params.TopicName : null;
+        this.InstanceId = 'InstanceId' in params ? params.InstanceId : null;
+        this.LogSubCategory = 'LogSubCategory' in params ? params.LogSubCategory : null;
+        this.IsAllSubCategory = 'IsAllSubCategory' in params ? params.IsAllSubCategory : null;
+        this.TopicId = 'TopicId' in params ? params.TopicId : null;
+        this.Region = 'Region' in params ? params.Region : null;
+        this.LogsetName = 'LogsetName' in params ? params.LogsetName : null;
+        this.LogsetId = 'LogsetId' in params ? params.LogsetId : null;
+        this.Uin = 'Uin' in params ? params.Uin : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.DeliveryStatus = 'DeliveryStatus' in params ? params.DeliveryStatus : null;
+        this.ErrorInfo = 'ErrorInfo' in params ? params.ErrorInfo : null;
+        this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
+        this.AppId = 'AppId' in params ? params.AppId : null;
 
     }
 }
@@ -95728,6 +100160,41 @@ class StopPreventUninstallResponse extends  AbstractModel {
         }
         this.TaskId = 'TaskId' in params ? params.TaskId : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Asset credential statistics (number of credential groups deduplicated by credential fingerprint)
+ * @class
+ */
+class CredStat extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Number of unmanaged credential groups (deduplicated by credential fingerprint)</p>
+         * @type {number || null}
+         */
+        this.LocalCount = null;
+
+        /**
+         * <p>Number of managed credential groups (deduplicated by credential fingerprint)</p>
+         * @type {number || null}
+         */
+        this.EscrowCount = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.LocalCount = 'LocalCount' in params ? params.LocalCount : null;
+        this.EscrowCount = 'EscrowCount' in params ? params.EscrowCount : null;
 
     }
 }
@@ -96423,7 +100890,7 @@ class DescribeVulScanPeriodicRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Group account member id</p>
+         * <p>Member id of the organization account.</p>
          * @type {Array.<string> || null}
          */
         this.MemberId = null;
@@ -96523,36 +100990,18 @@ class DescribeSubUserInfoResponse extends  AbstractModel {
 }
 
 /**
- * 
+ * DescribeLogAnalysisCategoryTree request structure.
  * @class
  */
-class RuleContentFileOperation extends  AbstractModel {
+class DescribeLogAnalysisCategoryTreeRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * 
-         * @type {RuleContentProcessInfo || null}
-         */
-        this.Process = null;
-
-        /**
-         * 
-         * @type {RuleContentProcessInfo || null}
-         */
-        this.ParentProcess = null;
-
-        /**
-         * 
-         * @type {string || null}
-         */
-        this.FilePath = null;
-
-        /**
-         * 
+         * <p>Member id of the organization account.</p>
          * @type {Array.<string> || null}
          */
-        this.FileActions = null;
+        this.MemberId = null;
 
     }
 
@@ -96563,20 +101012,35 @@ class RuleContentFileOperation extends  AbstractModel {
         if (!params) {
             return;
         }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
 
-        if (params.Process) {
-            let obj = new RuleContentProcessInfo();
-            obj.deserialize(params.Process)
-            this.Process = obj;
-        }
+    }
+}
 
-        if (params.ParentProcess) {
-            let obj = new RuleContentProcessInfo();
-            obj.deserialize(params.ParentProcess)
-            this.ParentProcess = obj;
+/**
+ * ModifyAgentRunModePolicy response structure.
+ * @class
+ */
+class ModifyAgentRunModePolicyResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
         }
-        this.FilePath = 'FilePath' in params ? params.FilePath : null;
-        this.FileActions = 'FileActions' in params ? params.FileActions : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -97600,6 +102064,84 @@ class DescribeRiskBucketListResponse extends  AbstractModel {
             }
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Host sandbox information: plugin status is host-level, and ModuleStat is the statistics of each sandbox module.
+ * @class
+ */
+class AIAgentHostSandbox extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Traffic sandbox plugin installation status</p><p>Valid values:</p><ul><li>UNINSTALL: Not installed</li><li>INSTALLING: Installing</li><li>INSTALLED: Installed</li><li>INSTALL_FAIL: Installation failed</li></ul>
+         * @type {string || null}
+         */
+        this.TrafficPluginInstallStatus = null;
+
+        /**
+         * <p>Last active time of the traffic sandbox plugin</p>
+         * @type {string || null}
+         */
+        this.TrafficPluginActivityTime = null;
+
+        /**
+         * <p>Detailed status of the traffic sandbox plugin. The specific reason is provided when installation fails.</p><p>Valid values:</p><ul><li>SUCCESS: Succeeded</li><li>NOT_SUPPORT: cgroup/netns/kernel not supported</li><li>CONTAINER_NOT_FOUND: Container not found</li><li>REQUIRE_RESTART: Target process restart required</li><li>CA_FAILED: Failed to install the CA certificate</li><li>EBPF_FAILED: Failed to mount eBPF</li><li>IPTABLE_FAILED: Failed to install iptables rules</li><li>REDIRECT_FAILED: Redirector invalid</li></ul>
+         * @type {string || null}
+         */
+        this.TrafficPluginStatus = null;
+
+        /**
+         * <p>Status message of the traffic sandbox plugin (generated from the detailed status in the requested language)</p>
+         * @type {string || null}
+         */
+        this.TrafficPluginMessage = null;
+
+        /**
+         * <p>Command sandbox plugin installation status</p><p>Valid values:</p><ul><li>UNINSTALL: Not installed</li><li>INSTALLING: Installing</li><li>INSTALLED: Installed</li><li>INSTALL_FAIL: Installation failed</li></ul>
+         * @type {string || null}
+         */
+        this.CommandPluginInstallStatus = null;
+
+        /**
+         * <p>Automatic hook switch of the traffic sandbox. true: enabled; false: disabled</p>
+         * @type {boolean || null}
+         */
+        this.AutoHookEnable = null;
+
+        /**
+         * <p>Statistics of each sandbox module (ACL/DLP/LLM_AUDIT)</p>
+         * @type {Array.<SandboxHostStat> || null}
+         */
+        this.ModuleStat = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.TrafficPluginInstallStatus = 'TrafficPluginInstallStatus' in params ? params.TrafficPluginInstallStatus : null;
+        this.TrafficPluginActivityTime = 'TrafficPluginActivityTime' in params ? params.TrafficPluginActivityTime : null;
+        this.TrafficPluginStatus = 'TrafficPluginStatus' in params ? params.TrafficPluginStatus : null;
+        this.TrafficPluginMessage = 'TrafficPluginMessage' in params ? params.TrafficPluginMessage : null;
+        this.CommandPluginInstallStatus = 'CommandPluginInstallStatus' in params ? params.CommandPluginInstallStatus : null;
+        this.AutoHookEnable = 'AutoHookEnable' in params ? params.AutoHookEnable : null;
+
+        if (params.ModuleStat) {
+            this.ModuleStat = new Array();
+            for (let z in params.ModuleStat) {
+                let obj = new SandboxHostStat();
+                obj.deserialize(params.ModuleStat[z]);
+                this.ModuleStat.push(obj);
+            }
+        }
 
     }
 }
@@ -98808,6 +103350,68 @@ class DspmSupportedAssetType extends  AbstractModel {
         this.ProductDisplayName = 'ProductDisplayName' in params ? params.ProductDisplayName : null;
         this.ProductGroup = 'ProductGroup' in params ? params.ProductGroup : null;
         this.AssetTotal = 'AssetTotal' in params ? params.AssetTotal : null;
+
+    }
+}
+
+/**
+ * DescribeLogAnalysisKafkaDelivery response structure.
+ * @class
+ */
+class DescribeLogAnalysisKafkaDeliveryResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>List of member AppIds from which data is collected in multi-account scenarios.</p>
+         * @type {Array.<number> || null}
+         */
+        this.SourceAppIds = null;
+
+        /**
+         * <p>kafka access configuration.</p>
+         * @type {KafkaConfigDetailV2 || null}
+         */
+        this.KafkaConfig = null;
+
+        /**
+         * <p>Delivery configuration aggregated by log category.</p>
+         * @type {Array.<LogAnalysisDeliveryCategory> || null}
+         */
+        this.DeliveryCategories = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.SourceAppIds = 'SourceAppIds' in params ? params.SourceAppIds : null;
+
+        if (params.KafkaConfig) {
+            let obj = new KafkaConfigDetailV2();
+            obj.deserialize(params.KafkaConfig)
+            this.KafkaConfig = obj;
+        }
+
+        if (params.DeliveryCategories) {
+            this.DeliveryCategories = new Array();
+            for (let z in params.DeliveryCategories) {
+                let obj = new LogAnalysisDeliveryCategory();
+                obj.deserialize(params.DeliveryCategories[z]);
+                this.DeliveryCategories.push(obj);
+            }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -100517,6 +105121,49 @@ class DescribeNetAttackSettingResponse extends  AbstractModel {
 }
 
 /**
+ * DescribeCFGRiskClassifyTrend response structure.
+ * @class
+ */
+class DescribeCFGRiskClassifyTrendResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Cloud resource configuration check disposal classification trend.</p>
+         * @type {Array.<CFGRiskClassifyTrendItem> || null}
+         */
+        this.ClassifyTrendList = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.ClassifyTrendList) {
+            this.ClassifyTrendList = new Array();
+            for (let z in params.ClassifyTrendList) {
+                let obj = new CFGRiskClassifyTrendItem();
+                obj.deserialize(params.ClassifyTrendList[z]);
+                this.ClassifyTrendList.push(obj);
+            }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * DescribeCosIpInvokeRecordFile request structure.
  * @class
  */
@@ -101598,6 +106245,34 @@ class DeleteAssetTagRequest extends  AbstractModel {
 }
 
 /**
+ * DescribeAIAgentOverview request structure.
+ * @class
+ */
+class DescribeAIAgentOverviewRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the group account</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+    }
+}
+
+/**
  * Products about to expire
  * @class
  */
@@ -102015,6 +106690,12 @@ class ImageRegistryInfo extends  AbstractModel {
          */
         this.UserName = null;
 
+        /**
+         * <p>Connection status</p><p>Enumeration values:</p><ul><li>status_connected: Connection successful</li><li>status_connecting: Connecting</li><li>status_connect_failed: Connection failure</li><li>status_partial_failed: Partial connection failure</li></ul>
+         * @type {string || null}
+         */
+        this.ConnStatus = null;
+
     }
 
     /**
@@ -102057,6 +106738,7 @@ class ImageRegistryInfo extends  AbstractModel {
             this.RegionInfo = obj;
         }
         this.UserName = 'UserName' in params ? params.UserName : null;
+        this.ConnStatus = 'ConnStatus' in params ? params.ConnStatus : null;
 
     }
 }
@@ -102593,6 +107275,111 @@ RuleName: Search by rule name
                 this.Filters.push(obj);
             }
         }
+
+    }
+}
+
+/**
+ * Log storage status of organization members.
+ * @class
+ */
+class OrganizationUserLogAccess extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Account AppID.</p>
+         * @type {number || null}
+         */
+        this.AppId = null;
+
+        /**
+         * <p>Account Uin information.</p>
+         * @type {string || null}
+         */
+        this.Uin = null;
+
+        /**
+         * <p>Nickname.</p>
+         * @type {string || null}
+         */
+        this.NickName = null;
+
+        /**
+         * <p>Department.</p>
+         * @type {string || null}
+         */
+        this.NodeName = null;
+
+        /**
+         * <p>Join method.</p>
+         * @type {string || null}
+         */
+        this.JoinType = null;
+
+        /**
+         * <p>List of enabled products.</p>
+         * @type {Array.<string> || null}
+         */
+        this.ProductList = null;
+
+        /**
+         * <p>Cloud account type.</p>
+         * @type {number || null}
+         */
+        this.CloudType = null;
+
+        /**
+         * <p>Member ID.</p>
+         * @type {string || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>Whether it is shared: 1 indicates shared, and 2 indicates not shared.</p>
+         * @type {number || null}
+         */
+        this.IsShared = null;
+
+        /**
+         * <p>Whether it is self-purchased: 1 indicates self-purchased, and 2 indicates not self-purchased.</p>
+         * @type {number || null}
+         */
+        this.IsSelfBuy = null;
+
+        /**
+         * <p>Version of the currently written log format. If no version is recorded, it is V1.</p>Valid values: V1: old version; V2: new version.
+         * @type {string || null}
+         */
+        this.Version = null;
+
+        /**
+         * <p>Upgrade phase. If this parameter is empty, no upgrade is in progress, and the version during upgrade remains the current write version.</p>Valid values: Empty: Not upgrading; PREPARING: Creating resources of the new version; HANDOVER: Switching.
+         * @type {string || null}
+         */
+        this.MigrationPhase = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.AppId = 'AppId' in params ? params.AppId : null;
+        this.Uin = 'Uin' in params ? params.Uin : null;
+        this.NickName = 'NickName' in params ? params.NickName : null;
+        this.NodeName = 'NodeName' in params ? params.NodeName : null;
+        this.JoinType = 'JoinType' in params ? params.JoinType : null;
+        this.ProductList = 'ProductList' in params ? params.ProductList : null;
+        this.CloudType = 'CloudType' in params ? params.CloudType : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.IsShared = 'IsShared' in params ? params.IsShared : null;
+        this.IsSelfBuy = 'IsSelfBuy' in params ? params.IsSelfBuy : null;
+        this.Version = 'Version' in params ? params.Version : null;
+        this.MigrationPhase = 'MigrationPhase' in params ? params.MigrationPhase : null;
 
     }
 }
@@ -103647,6 +108434,34 @@ class ModifySandboxDLPRuleStatusResponse extends  AbstractModel {
 }
 
 /**
+ * DescribeLogAnalysisKafkaDelivery request structure.
+ * @class
+ */
+class DescribeLogAnalysisKafkaDeliveryRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the organization account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+    }
+}
+
+/**
  * ModifyLoginWhiteLearnEDR response structure.
  * @class
  */
@@ -104128,6 +108943,48 @@ class DescribeRiskCallRecordRequest extends  AbstractModel {
             obj.deserialize(params.Filter)
             this.Filter = obj;
         }
+
+    }
+}
+
+/**
+ * Reason for task scan failure.
+ * @class
+ */
+class TaskFailedReason extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>User AppID.</p>
+         * @type {number || null}
+         */
+        this.AppID = null;
+
+        /**
+         * <p>User nickname.</p>
+         * @type {string || null}
+         */
+        this.Nickname = null;
+
+        /**
+         * <p>Failure reason.</p>
+         * @type {string || null}
+         */
+        this.Reason = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.AppID = 'AppID' in params ? params.AppID : null;
+        this.Nickname = 'Nickname' in params ? params.Nickname : null;
+        this.Reason = 'Reason' in params ? params.Reason : null;
 
     }
 }
@@ -106655,19 +111512,19 @@ class DescribeAIScheduleTaskListRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>AI scheduled task ID for filtering. You can obtain it through the DescribeAIScheduleList API.</p>
+         * <p>AI scheduled task ID, used for filtering. You can obtain it through the DescribeAIScheduleList API.</p>
          * @type {string || null}
          */
         this.ScheduleId = null;
 
         /**
-         * <p>Pagination offset. Default: 0.</p>
+         * <p>Pagination offset. Default value: 0.</p>
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * <p>Page size. Default: 20. Maximum: 100.</p>
+         * <p>Pagination size. Default value: 20. Maximum value: 100.</p>
          * @type {number || null}
          */
         this.Limit = null;
@@ -106953,7 +111810,7 @@ class DescribeAIScheduleTaskListResponse extends  AbstractModel {
         this.TaskSet = null;
 
         /**
-         * <p>Total quantity.</p>
+         * <p>Total count.</p>
          * @type {number || null}
          */
         this.TotalCount = null;
@@ -109193,36 +114050,18 @@ class UpdateClusterOwnerRequest extends  AbstractModel {
 }
 
 /**
- * DescribeScanTaskList response structure.
+ * CreateCFGRiskPDFReportExportJob response structure.
  * @class
  */
-class DescribeScanTaskListResponse extends  AbstractModel {
+class CreateCFGRiskPDFReportExportJobResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Total quantity.
-         * @type {number || null}
+         * <p>Export task ID</p>
+         * @type {string || null}
          */
-        this.TotalCount = null;
-
-        /**
-         * Task Log List
-         * @type {Array.<ScanTaskInfoList> || null}
-         */
-        this.Data = null;
-
-        /**
-         * Host Account ID List
-         * @type {Array.<string> || null}
-         */
-        this.UINList = null;
-
-        /**
-         * Health Checkup Mode Filter List
-         * @type {Array.<FilterDataObject> || null}
-         */
-        this.TaskModeList = null;
+        this.JobId = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -109239,26 +114078,7 @@ class DescribeScanTaskListResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
-
-        if (params.Data) {
-            this.Data = new Array();
-            for (let z in params.Data) {
-                let obj = new ScanTaskInfoList();
-                obj.deserialize(params.Data[z]);
-                this.Data.push(obj);
-            }
-        }
-        this.UINList = 'UINList' in params ? params.UINList : null;
-
-        if (params.TaskModeList) {
-            this.TaskModeList = new Array();
-            for (let z in params.TaskModeList) {
-                let obj = new FilterDataObject();
-                obj.deserialize(params.TaskModeList[z]);
-                this.TaskModeList.push(obj);
-            }
-        }
+        this.JobId = 'JobId' in params ? params.JobId : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -109559,6 +114379,48 @@ class ModifyDspmBackupSettingResponse extends  AbstractModel {
             return;
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * Log access synchronization result.
+ * @class
+ */
+class LogAccessSyncResult extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>User AppID.</p>
+         * @type {number || null}
+         */
+        this.AppId = null;
+
+        /**
+         * <p>Whether it is successful.</p>
+         * @type {boolean || null}
+         */
+        this.Success = null;
+
+        /**
+         * <p>Error information.</p>
+         * @type {string || null}
+         */
+        this.ErrMsg = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.AppId = 'AppId' in params ? params.AppId : null;
+        this.Success = 'Success' in params ? params.Success : null;
+        this.ErrMsg = 'ErrMsg' in params ? params.ErrMsg : null;
 
     }
 }
@@ -111428,18 +116290,24 @@ class Machine extends  AbstractModel {
 }
 
 /**
- * DescribeCosAuditDictionaryList response structure.
+ * DescribeDspmAssetIds response structure.
  * @class
  */
-class DescribeCosAuditDictionaryListResponse extends  AbstractModel {
+class DescribeDspmAssetIdsResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Result set</p>
-         * @type {Array.<CosDictionary> || null}
+         * Total number of database assets
+         * @type {number || null}
          */
-        this.DataSet = null;
+        this.TotalCount = null;
+
+        /**
+         * Asset id information
+         * @type {Array.<DspmDbAssetId> || null}
+         */
+        this.AssetSet = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -111456,13 +116324,14 @@ class DescribeCosAuditDictionaryListResponse extends  AbstractModel {
         if (!params) {
             return;
         }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
 
-        if (params.DataSet) {
-            this.DataSet = new Array();
-            for (let z in params.DataSet) {
-                let obj = new CosDictionary();
-                obj.deserialize(params.DataSet[z]);
-                this.DataSet.push(obj);
+        if (params.AssetSet) {
+            this.AssetSet = new Array();
+            for (let z in params.AssetSet) {
+                let obj = new DspmDbAssetId();
+                obj.deserialize(params.AssetSet[z]);
+                this.AssetSet.push(obj);
             }
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
@@ -112039,6 +116908,108 @@ class EdrAlertDetail extends  AbstractModel {
         this.PodWorkloadType = 'PodWorkloadType' in params ? params.PodWorkloadType : null;
         this.ClusterCaMD5 = 'ClusterCaMD5' in params ? params.ClusterCaMD5 : null;
         this.PodUniqueId = 'PodUniqueId' in params ? params.PodUniqueId : null;
+
+    }
+}
+
+/**
+ * DescribeOrganizationAutoShareConfig response structure.
+ * @class
+ */
+class DescribeOrganizationAutoShareConfigResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Auto share switch. true indicates that auto share is enabled, and false indicates that it is disabled. If no configuration has been saved, false is returned.
+         * @type {boolean || null}
+         */
+        this.Enabled = null;
+
+        /**
+         * AppID of the order account that serves as the share source. If no configuration has been saved, the AppID of the current account is returned.
+         * @type {number || null}
+         */
+        this.OwnerAppID = null;
+
+        /**
+         * Reason why the saved order account is invalid. An empty string indicates that the account is normal or no configuration has been saved.
+Valid values:
+OWNER_LEFT_ORGANIZATION: The order account has left the organization.
+OWNER_NOT_ADMIN: The order account is still in the organization but is no longer an admin or delegated admin.
+Note: During the invalidity period, auto share is suspended, the original configuration is still displayed, and you need to select an order account again and save it.
+         * @type {string || null}
+         */
+        this.OwnerInvalidReason = null;
+
+        /**
+         * Indicates whether the order account can manage all organization members. true indicates that the order account can manage all members, and false indicates that the order account can manage only some members or has become invalid.
+Note: If OwnerInvalidReason is empty and this field is false, the order account manages only some members. Auto share is still executed based on its management scope, but you need to select an order account that can manage all organization members before saving again.
+         * @type {boolean || null}
+         */
+        this.OwnerManageAllMembers = null;
+
+        /**
+         * Account scope of auto share
+Valid values:
+ALL: All organization accounts
+ADMIN: Admin and delegated admin
+Note: An empty string is returned if no configuration has been saved.
+         * @type {string || null}
+         */
+        this.AccountScope = null;
+
+        /**
+         * Auto share configuration of the unified share billing module, returned in ascending order by module enum values. There are 8 modules in total, excluding COS audit. Enabled indicates whether auto share is enabled for the module. To share COS audit, use the ModifyCosAuditMonitorAccount API.
+         * @type {Array.<AutoShareModule> || null}
+         */
+        this.ModuleList = null;
+
+        /**
+         * List of account information that can be used as the source order account for sharing. It includes the current account itself or accounts within its management scope among the current organization admins and delegated admins. Delegated admins that manage only some members are also returned, and are distinguished by ManageAllMembers. Such accounts cannot be saved as order accounts. If a saved order account is not in the list, select an order account from the list again and save it.
+         * @type {Array.<AutoShareOwnerAccount> || null}
+         */
+        this.OwnerAccountList = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Enabled = 'Enabled' in params ? params.Enabled : null;
+        this.OwnerAppID = 'OwnerAppID' in params ? params.OwnerAppID : null;
+        this.OwnerInvalidReason = 'OwnerInvalidReason' in params ? params.OwnerInvalidReason : null;
+        this.OwnerManageAllMembers = 'OwnerManageAllMembers' in params ? params.OwnerManageAllMembers : null;
+        this.AccountScope = 'AccountScope' in params ? params.AccountScope : null;
+
+        if (params.ModuleList) {
+            this.ModuleList = new Array();
+            for (let z in params.ModuleList) {
+                let obj = new AutoShareModule();
+                obj.deserialize(params.ModuleList[z]);
+                this.ModuleList.push(obj);
+            }
+        }
+
+        if (params.OwnerAccountList) {
+            this.OwnerAccountList = new Array();
+            for (let z in params.OwnerAccountList) {
+                let obj = new AutoShareOwnerAccount();
+                obj.deserialize(params.OwnerAccountList[z]);
+                this.OwnerAccountList.push(obj);
+            }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -112848,6 +117819,34 @@ class ModifyUebaRuleSwitchRequest extends  AbstractModel {
 }
 
 /**
+ * DescribeLogAnalysisStorageLanguage request structure.
+ * @class
+ */
+class DescribeLogAnalysisStorageLanguageRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Member id of the group account.</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+    }
+}
+
+/**
  * DescribeAssetBaselineRiskList response structure.
  * @class
  */
@@ -112893,6 +117892,27 @@ class DescribeAssetBaselineRiskListResponse extends  AbstractModel {
         }
         this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DescribeCspmShardConfig request structure.
+ * @class
+ */
+class DescribeCspmShardConfigRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
 
     }
 }
@@ -113302,6 +118322,48 @@ class RegistryConnDetectResult extends  AbstractModel {
         this.Quuid = 'Quuid' in params ? params.Quuid : null;
         this.Solution = 'Solution' in params ? params.Solution : null;
         this.Uuid = 'Uuid' in params ? params.Uuid : null;
+
+    }
+}
+
+/**
+ * Custom client running policy parameters to update.
+ * @class
+ */
+class CsipRunModeCustomPolicyInput extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>CPU limit. Valid values: 10/20/30/40/50/60.</p>
+         * @type {number || null}
+         */
+        this.Cpu = null;
+
+        /**
+         * <p>Memory limit (MB). Valid values: 0/200/300/500.</p>
+         * @type {number || null}
+         */
+        this.Memory = null;
+
+        /**
+         * <p>Network packet rate limit (pps).</p>
+         * @type {number || null}
+         */
+        this.NetworkPps = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Cpu = 'Cpu' in params ? params.Cpu : null;
+        this.Memory = 'Memory' in params ? params.Memory : null;
+        this.NetworkPps = 'NetworkPps' in params ? params.NetworkPps : null;
 
     }
 }
@@ -115275,6 +120337,247 @@ class RelatedEvent extends  AbstractModel {
 }
 
 /**
+ * DescribeSkillScanAlertDetail response structure.
+ * @class
+ */
+class DescribeSkillScanAlertDetailResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Alarm record ID</p>
+         * @type {number || null}
+         */
+        this.ID = null;
+
+        /**
+         * <p>Tenant AppID</p>
+         * @type {number || null}
+         */
+        this.AppID = null;
+
+        /**
+         * <p>Host UUID</p>
+         * @type {string || null}
+         */
+        this.UUID = null;
+
+        /**
+         * <p>Host IP address</p>
+         * @type {string || null}
+         */
+        this.HostIP = null;
+
+        /**
+         * <p>Instance ID<br>Parameter format: such as ins-xxxxxxxx</p>
+         * @type {string || null}
+         */
+        this.InstanceID = null;
+
+        /**
+         * <p>Instance name.</p>
+         * @type {string || null}
+         */
+        this.InstanceName = null;
+
+        /**
+         * <p>Asset type affiliation<br>Enumeration values:<br>HOST: Host<br>CONTAINER: Container</p>
+         * @type {string || null}
+         */
+        this.BelongAssetType = null;
+
+        /**
+         * <p>Skill name</p>
+         * @type {string || null}
+         */
+        this.SkillName = null;
+
+        /**
+         * <p>Skill file path</p>
+         * @type {string || null}
+         */
+        this.SkillPath = null;
+
+        /**
+         * <p>Skill application scope</p>
+         * @type {string || null}
+         */
+        this.Scope = null;
+
+        /**
+         * <p>Skill version number</p>
+         * @type {string || null}
+         */
+        this.Version = null;
+
+        /**
+         * <p>SHA256 hash of file content<br>Parameter format: sha256:&lt;64-digit hex&gt;</p>
+         * @type {string || null}
+         */
+        this.ContentHash = null;
+
+        /**
+         * <p>Risk level<br>Enumeration values:<br>malicious: Malicious<br>suspicious: Suspicious</p>
+         * @type {string || null}
+         */
+        this.RiskLevel = null;
+
+        /**
+         * <p>Security score<br>Value range: [0, 100]</p>
+         * @type {number || null}
+         */
+        this.SecurityScore = null;
+
+        /**
+         * <p>Main matched rule ID</p>
+         * @type {string || null}
+         */
+        this.PrimaryRuleID = null;
+
+        /**
+         * <p>Detection engine version number</p>
+         * @type {number || null}
+         */
+        this.EngineVersion = null;
+
+        /**
+         * <p>Processing status<br>Enumeration values:<br>0: unprocessed<br>1: processed<br>2: ignored<br>3: trusted</p>
+         * @type {number || null}
+         */
+        this.Status = null;
+
+        /**
+         * <p>Alarm level<br>Enumeration values:<br>high: High risk<br>medium: Medium risk</p>
+         * @type {string || null}
+         */
+        this.Level = null;
+
+        /**
+         * <p>First detection time<br>Parameter format: YYYY-MM-DDTHH:mm:ssZ (ISO8601 format)</p>
+         * @type {string || null}
+         */
+        this.CreateTime = null;
+
+        /**
+         * <p>Skill feature description (engine real-time query return)</p>
+         * @type {string || null}
+         */
+        this.SkillDescription = null;
+
+        /**
+         * <p>Comprehensive risk abstract summarizing the primary risks/attack chains identified in this detection (query in real time via engine). Returns copywriting in English when Language=en-US is passed.</p>
+         * @type {string || null}
+         */
+        this.RiskDescription = null;
+
+        /**
+         * <p>Handling suggestions (real-time query by engine)</p>
+         * @type {string || null}
+         */
+        this.Mitigation = null;
+
+        /**
+         * <p>Skill capacity tag list (returned by engine real-time query)</p>
+         * @type {Array.<SkillCapabilityTag> || null}
+         */
+        this.CapabilityTags = null;
+
+        /**
+         * <p>Fusion rule directory list (returned by engine query in real time)</p>
+         * @type {Array.<SkillRuleCatalogItem> || null}
+         */
+        this.RuleCatalog = null;
+
+        /**
+         * <p>Scan result details list (returned by engine query in real time)</p>
+         * @type {Array.<SkillScanEngineResult> || null}
+         */
+        this.ScanItems = null;
+
+        /**
+         * <p>Detection report link (returned by real-time query from the engine)</p>
+         * @type {string || null}
+         */
+        this.ReportURL = null;
+
+        /**
+         * <p>Scan complete time (returned by the engine in real-time query)<br>Parameter format: ISO8601 format</p>
+         * @type {string || null}
+         */
+        this.ScannedAt = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ID = 'ID' in params ? params.ID : null;
+        this.AppID = 'AppID' in params ? params.AppID : null;
+        this.UUID = 'UUID' in params ? params.UUID : null;
+        this.HostIP = 'HostIP' in params ? params.HostIP : null;
+        this.InstanceID = 'InstanceID' in params ? params.InstanceID : null;
+        this.InstanceName = 'InstanceName' in params ? params.InstanceName : null;
+        this.BelongAssetType = 'BelongAssetType' in params ? params.BelongAssetType : null;
+        this.SkillName = 'SkillName' in params ? params.SkillName : null;
+        this.SkillPath = 'SkillPath' in params ? params.SkillPath : null;
+        this.Scope = 'Scope' in params ? params.Scope : null;
+        this.Version = 'Version' in params ? params.Version : null;
+        this.ContentHash = 'ContentHash' in params ? params.ContentHash : null;
+        this.RiskLevel = 'RiskLevel' in params ? params.RiskLevel : null;
+        this.SecurityScore = 'SecurityScore' in params ? params.SecurityScore : null;
+        this.PrimaryRuleID = 'PrimaryRuleID' in params ? params.PrimaryRuleID : null;
+        this.EngineVersion = 'EngineVersion' in params ? params.EngineVersion : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.Level = 'Level' in params ? params.Level : null;
+        this.CreateTime = 'CreateTime' in params ? params.CreateTime : null;
+        this.SkillDescription = 'SkillDescription' in params ? params.SkillDescription : null;
+        this.RiskDescription = 'RiskDescription' in params ? params.RiskDescription : null;
+        this.Mitigation = 'Mitigation' in params ? params.Mitigation : null;
+
+        if (params.CapabilityTags) {
+            this.CapabilityTags = new Array();
+            for (let z in params.CapabilityTags) {
+                let obj = new SkillCapabilityTag();
+                obj.deserialize(params.CapabilityTags[z]);
+                this.CapabilityTags.push(obj);
+            }
+        }
+
+        if (params.RuleCatalog) {
+            this.RuleCatalog = new Array();
+            for (let z in params.RuleCatalog) {
+                let obj = new SkillRuleCatalogItem();
+                obj.deserialize(params.RuleCatalog[z]);
+                this.RuleCatalog.push(obj);
+            }
+        }
+
+        if (params.ScanItems) {
+            this.ScanItems = new Array();
+            for (let z in params.ScanItems) {
+                let obj = new SkillScanEngineResult();
+                obj.deserialize(params.ScanItems[z]);
+                this.ScanItems.push(obj);
+            }
+        }
+        this.ReportURL = 'ReportURL' in params ? params.ReportURL : null;
+        this.ScannedAt = 'ScannedAt' in params ? params.ScannedAt : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * AI Agent command sandbox plug-in status
  * @class
  */
@@ -115432,6 +120735,34 @@ Enumeration value:
         this.IDs = 'IDs' in params ? params.IDs : null;
         this.Status = 'Status' in params ? params.Status : null;
         this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+    }
+}
+
+/**
+ * ModifyLogAnalysisSplunkDeliveryConfig response structure.
+ * @class
+ */
+class ModifyLogAnalysisSplunkDeliveryConfigResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -115929,6 +121260,63 @@ class DescribeIaCFileReportResponse extends  AbstractModel {
 }
 
 /**
+ * DescribeScanTaskStatus response structure.
+ * @class
+ */
+class DescribeScanTaskStatusResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Failure reason</p>
+         * @type {Array.<TaskFailedReason> || null}
+         */
+        this.FailedReasons = null;
+
+        /**
+         * <p>Task ID</p>
+         * @type {string || null}
+         */
+        this.TaskID = null;
+
+        /**
+         * <p>Task status</p><p>Valid values:</p><ul><li>completed: The task is completed.</li><li>failed: The task failed.</li><li>running: The task is in progress.</li></ul>
+         * @type {string || null}
+         */
+        this.Status = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+
+        if (params.FailedReasons) {
+            this.FailedReasons = new Array();
+            for (let z in params.FailedReasons) {
+                let obj = new TaskFailedReason();
+                obj.deserialize(params.FailedReasons[z]);
+                this.FailedReasons.push(obj);
+            }
+        }
+        this.TaskID = 'TaskID' in params ? params.TaskID : null;
+        this.Status = 'Status' in params ? params.Status : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * CreateComplianceRiskExportJob response structure.
  * @class
  */
@@ -116385,7 +121773,7 @@ class StopVulScanTaskResponse extends  AbstractModel {
 }
 
 /**
- * Brief asset tag element for internal CSIP use.
+ * Brief asset tag element, used internally by CSIP.
  * @class
  */
 class MiniTagItem extends  AbstractModel {
@@ -116455,18 +121843,24 @@ class MiniTagItem extends  AbstractModel {
 }
 
 /**
- * CheckCWPExposePathPermission response structure.
+ * DescribeScanTaskRecordList response structure.
  * @class
  */
-class CheckCWPExposePathPermissionResponse extends  AbstractModel {
+class DescribeScanTaskRecordListResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>User flagship version information.</p>
-         * @type {Array.<UltimateAppItem> || null}
+         * <p>Total record count.</p>
+         * @type {number || null}
          */
-        this.UltimateList = null;
+        this.TotalCount = null;
+
+        /**
+         * <p>Task record list</p>
+         * @type {Array.<ScanTaskRecordItem> || null}
+         */
+        this.TaskRecordList = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -116483,13 +121877,14 @@ class CheckCWPExposePathPermissionResponse extends  AbstractModel {
         if (!params) {
             return;
         }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
 
-        if (params.UltimateList) {
-            this.UltimateList = new Array();
-            for (let z in params.UltimateList) {
-                let obj = new UltimateAppItem();
-                obj.deserialize(params.UltimateList[z]);
-                this.UltimateList.push(obj);
+        if (params.TaskRecordList) {
+            this.TaskRecordList = new Array();
+            for (let z in params.TaskRecordList) {
+                let obj = new ScanTaskRecordItem();
+                obj.deserialize(params.TaskRecordList[z]);
+                this.TaskRecordList.push(obj);
             }
         }
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
@@ -117140,6 +122535,105 @@ STATIC: static analysis engine
                 this.RuleList.push(obj);
             }
         }
+
+    }
+}
+
+/**
+ * A governed account whose log access configuration can be synced.
+ * @class
+ */
+class SyncAccessConfig extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Account AppId.</p>
+         * @type {number || null}
+         */
+        this.AppId = null;
+
+        /**
+         * <p>Account UIN.</p>
+         * @type {string || null}
+         */
+        this.Uin = null;
+
+        /**
+         * <p>Account nickname.</p>
+         * @type {string || null}
+         */
+        this.NickName = null;
+
+        /**
+         * <p>ID of the group member that the account belongs to.</p>
+         * @type {string || null}
+         */
+        this.MemberId = null;
+
+        /**
+         * <p>Indicates whether log access is configured. It is considered configured if any product is configured.</p>Valid values: 0: Not configured; 1: Configured.
+         * @type {number || null}
+         */
+        this.IsConfig = null;
+
+        /**
+         * <p>Indicates whether there is a topic being created. A change in the retention period is not considered as creation in progress.</p>Valid values: 0: No; 1: Yes.
+         * @type {number || null}
+         */
+        this.ExistCreating = null;
+
+        /**
+         * <p>Access configuration status by product. The product scope includes products that appear in this result.</p>
+         * @type {Array.<ProductAccessStatus> || null}
+         */
+        this.ProductAccessStatus = null;
+
+        /**
+         * <p>Indicates whether the region is the same as that of the current account. Currently, this parameter always returns true.</p>
+         * @type {boolean || null}
+         */
+        this.IsSameRegion = null;
+
+        /**
+         * <p>Version of the log format currently written. If no version is recorded, it is V1.</p>Valid values: V1: Legacy; V2: New.
+         * @type {string || null}
+         */
+        this.Version = null;
+
+        /**
+         * <p>Upgrade phase. If empty, no upgrade is in progress. During the upgrade, the version remains the current write version.</p>Valid values: Empty: No upgrade in progress; PREPARING: Creating resources of the new version; HANDOVER: Switching.
+         * @type {string || null}
+         */
+        this.MigrationPhase = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.AppId = 'AppId' in params ? params.AppId : null;
+        this.Uin = 'Uin' in params ? params.Uin : null;
+        this.NickName = 'NickName' in params ? params.NickName : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.IsConfig = 'IsConfig' in params ? params.IsConfig : null;
+        this.ExistCreating = 'ExistCreating' in params ? params.ExistCreating : null;
+
+        if (params.ProductAccessStatus) {
+            this.ProductAccessStatus = new Array();
+            for (let z in params.ProductAccessStatus) {
+                let obj = new ProductAccessStatus();
+                obj.deserialize(params.ProductAccessStatus[z]);
+                this.ProductAccessStatus.push(obj);
+            }
+        }
+        this.IsSameRegion = 'IsSameRegion' in params ? params.IsSameRegion : null;
+        this.Version = 'Version' in params ? params.Version : null;
+        this.MigrationPhase = 'MigrationPhase' in params ? params.MigrationPhase : null;
 
     }
 }
@@ -119730,18 +125224,42 @@ class CopyBaselinePolicyResponse extends  AbstractModel {
 }
 
 /**
- * ModifyReverseShellSystemPolicyConfig response structure.
+ * ModifyBruteAttackBanStatus request structure.
  * @class
  */
-class ModifyReverseShellSystemPolicyConfigResponse extends  AbstractModel {
+class ModifyBruteAttackBanStatusRequest extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
-         * @type {string || null}
+         * <p>Group account member id.</p>
+         * @type {Array.<string> || null}
          */
-        this.RequestId = null;
+        this.MemberId = null;
+
+        /**
+         * <p>Whether to enable the intelligent over-whitening mode</p>
+         * @type {boolean || null}
+         */
+        this.OpenSmartMode = null;
+
+        /**
+         * <p>Whether to block intelligence blacklisted IPs</p>
+         * @type {boolean || null}
+         */
+        this.BanBlackIp = null;
+
+        /**
+         * <p>Whether to block the black IP exploiting the vulnerability</p>
+         * @type {boolean || null}
+         */
+        this.BanVulIp = null;
+
+        /**
+         * <p>Whether to enable rule blocking</p>
+         * @type {boolean || null}
+         */
+        this.BanByRule = null;
 
     }
 
@@ -119752,7 +125270,11 @@ class ModifyReverseShellSystemPolicyConfigResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+        this.OpenSmartMode = 'OpenSmartMode' in params ? params.OpenSmartMode : null;
+        this.BanBlackIp = 'BanBlackIp' in params ? params.BanBlackIp : null;
+        this.BanVulIp = 'BanVulIp' in params ? params.BanVulIp : null;
+        this.BanByRule = 'BanByRule' in params ? params.BanByRule : null;
 
     }
 }
@@ -119793,24 +125315,24 @@ class DescribeClusterAssetSyncTaskStatusRequest extends  AbstractModel {
 }
 
 /**
- * DescribeCWPMachineWebLocations response structure.
+ * DescribeDspmExportTask response structure.
  * @class
  */
-class DescribeCWPMachineWebLocationsResponse extends  AbstractModel {
+class DescribeDspmExportTaskResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Web Site List</p>
-         * @type {Array.<MachineWebLocation> || null}
+         * Task list
+         * @type {Array.<ExportTask> || null}
          */
-        this.WebLocations = null;
+        this.List = null;
 
         /**
-         * <p>Total.</p>
+         * Total number of tasks
          * @type {number || null}
          */
-        this.Total = null;
+        this.TotalCount = null;
 
         /**
          * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -119828,15 +125350,15 @@ class DescribeCWPMachineWebLocationsResponse extends  AbstractModel {
             return;
         }
 
-        if (params.WebLocations) {
-            this.WebLocations = new Array();
-            for (let z in params.WebLocations) {
-                let obj = new MachineWebLocation();
-                obj.deserialize(params.WebLocations[z]);
-                this.WebLocations.push(obj);
+        if (params.List) {
+            this.List = new Array();
+            for (let z in params.List) {
+                let obj = new ExportTask();
+                obj.deserialize(params.List[z]);
+                this.List.push(obj);
             }
         }
-        this.Total = 'Total' in params ? params.Total : null;
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
@@ -120153,6 +125675,27 @@ class CreateImageAssociatedHostListExportJobResponse extends  AbstractModel {
         }
         this.JobID = 'JobID' in params ? params.JobID : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
+ * DescribeLogAnalysisAccessAutoSyncConfig request structure.
+ * @class
+ */
+class DescribeLogAnalysisAccessAutoSyncConfigRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
 
     }
 }
@@ -120663,48 +126206,24 @@ class DescribeDspmIdentifyRuleListResponse extends  AbstractModel {
 }
 
 /**
- * Additional Information on Machine
+ * DescribeNetScanVulRiskDetail response structure.
  * @class
  */
-class MachineExtraInfo extends  AbstractModel {
+class DescribeNetScanVulRiskDetailResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * Public IP address
-         * @type {string || null}
+         * <p>Vulnerability information.</p>
+         * @type {NetScanVulRiskItem || null}
          */
-        this.WanIP = null;
+        this.VulRisk = null;
 
         /**
-         * Private IP address
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
          * @type {string || null}
          */
-        this.PrivateIP = null;
-
-        /**
-         * Network type: 1-vpc network 2-basic network 3-Non-Tencent Cloud Network
-         * @type {number || null}
-         */
-        this.NetworkType = null;
-
-        /**
-         * VPC ID
-         * @type {string || null}
-         */
-        this.NetworkName = null;
-
-        /**
-         * CVM instance ID
-         * @type {string || null}
-         */
-        this.InstanceID = null;
-
-        /**
-         * Host name.
-         * @type {string || null}
-         */
-        this.HostName = null;
+        this.RequestId = null;
 
     }
 
@@ -120715,12 +126234,13 @@ class MachineExtraInfo extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.WanIP = 'WanIP' in params ? params.WanIP : null;
-        this.PrivateIP = 'PrivateIP' in params ? params.PrivateIP : null;
-        this.NetworkType = 'NetworkType' in params ? params.NetworkType : null;
-        this.NetworkName = 'NetworkName' in params ? params.NetworkName : null;
-        this.InstanceID = 'InstanceID' in params ? params.InstanceID : null;
-        this.HostName = 'HostName' in params ? params.HostName : null;
+
+        if (params.VulRisk) {
+            let obj = new NetScanVulRiskItem();
+            obj.deserialize(params.VulRisk)
+            this.VulRisk = obj;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -121535,31 +127055,31 @@ class DescribeImageRegistryAssetOverviewResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Total number of images</p>
+         * <p>Total number of images.</p>
          * @type {number || null}
          */
         this.ImageCnt = null;
 
         /**
-         * <p>Scanned image count</p>
+         * <p>Number of scanned images.</p>
          * @type {number || null}
          */
         this.ImageScannedCnt = null;
 
         /**
-         * <p>Number of components</p>
+         * <p>Number of components.</p>
          * @type {number || null}
          */
         this.ComponentCnt = null;
 
         /**
-         * <p>Number of vulnerabilities</p>
+         * <p>Number of vulnerabilities.</p>
          * @type {number || null}
          */
         this.VulCnt = null;
 
         /**
-         * <p>Number of trojans</p>
+         * <p>Number of trojans.</p>
          * @type {number || null}
          */
         this.VirusCnt = null;
@@ -121571,67 +127091,67 @@ class DescribeImageRegistryAssetOverviewResponse extends  AbstractModel {
         this.SensitiveCnt = null;
 
         /**
-         * <p>Number of scheduled scan configurations</p>
+         * <p>Number of scheduled scan configurations.</p>
          * @type {number || null}
          */
         this.TimedScanTaskConfigCnt = null;
 
         /**
-         * <p>Total quota</p>
+         * <p>Total quota.</p>
          * @type {number || null}
          */
         this.TotalQuota = null;
 
         /**
-         * <p>Used quota</p>
+         * <p>Used quota.</p>
          * @type {number || null}
          */
         this.UsedQuota = null;
 
         /**
-         * <p>Remaining quota</p>
+         * <p>Remaining quota.</p>
          * @type {number || null}
          */
         this.RemainingQuota = null;
 
         /**
-         * <p>Trial use quota</p>
+         * <p>Trial quota.</p>
          * @type {number || null}
          */
         this.TrialQuota = null;
 
         /**
-         * <p>Number of risky images</p>
+         * <p>Number of images at risk.</p>
          * @type {number || null}
          */
         this.RiskImageCnt = null;
 
         /**
-         * <p>Number of CICD images</p>
+         * <p>Number of CICD images.</p>
          * @type {number || null}
          */
         this.CICDImageCnt = null;
 
         /**
-         * <p>Number of scanned CICD images</p>
+         * <p>Number of scanned CICD images.</p>
          * @type {number || null}
          */
         this.CICDImageScannedCnt = null;
 
         /**
-         * <p>Number of risky CICD images</p>
+         * <p>Number of CICD images at risk.</p>
          * @type {number || null}
          */
         this.RiskCICDImageCnt = null;
 
         /**
-         * <p>Number of sensitive files</p>
+         * <p>Number of sensitive files.</p>
          * @type {number || null}
          */
         this.SecretFileCnt = null;
 
         /**
-         * <p>Number of build risks</p>
+         * <p>Number of build risks.</p>
          * @type {number || null}
          */
         this.BuildRiskCnt = null;
@@ -121983,6 +127503,63 @@ class DescribeOtherCloudAssetsRequest extends  AbstractModel {
 }
 
 /**
+ * Vulnerability risk information
+ * @class
+ */
+class VULRiskInfo extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Fixing suggestion
+         * @type {string || null}
+         */
+        this.Fix = null;
+
+        /**
+         * Technical reference/Reference link
+         * @type {string || null}
+         */
+        this.References = null;
+
+        /**
+         * Vulnerability description
+         * @type {string || null}
+         */
+        this.Describe = null;
+
+        /**
+         * Affected component
+         * @type {Array.<VulImpactComponentInfo> || null}
+         */
+        this.ImpactComponent = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Fix = 'Fix' in params ? params.Fix : null;
+        this.References = 'References' in params ? params.References : null;
+        this.Describe = 'Describe' in params ? params.Describe : null;
+
+        if (params.ImpactComponent) {
+            this.ImpactComponent = new Array();
+            for (let z in params.ImpactComponent) {
+                let obj = new VulImpactComponentInfo();
+                obj.deserialize(params.ImpactComponent[z]);
+                this.ImpactComponent.push(obj);
+            }
+        }
+
+    }
+}
+
+/**
  * DescribeCWPMachineWebServices request structure.
  * @class
  */
@@ -122156,18 +127733,30 @@ class DescribeAILinkSettingResponse extends  AbstractModel {
 }
 
 /**
- * DescribeSecurityRiskTrend request structure.
+ * DescribeSandboxACLAlertList response structure.
  * @class
  */
-class DescribeSecurityRiskTrendRequest extends  AbstractModel {
+class DescribeSandboxACLAlertListResponse extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * <p>Group account member id</p>
-         * @type {Array.<string> || null}
+         * Alarm list
+         * @type {Array.<TrafficSandboxACLAlertInfo> || null}
          */
-        this.MemberId = null;
+        this.Data = null;
+
+        /**
+         * Total number.
+         * @type {number || null}
+         */
+        this.TotalCount = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
 
     }
 
@@ -122178,7 +127767,17 @@ class DescribeSecurityRiskTrendRequest extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.MemberId = 'MemberId' in params ? params.MemberId : null;
+
+        if (params.Data) {
+            this.Data = new Array();
+            for (let z in params.Data) {
+                let obj = new TrafficSandboxACLAlertInfo();
+                obj.deserialize(params.Data[z]);
+                this.Data.push(obj);
+            }
+        }
+        this.TotalCount = 'TotalCount' in params ? params.TotalCount : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -122712,7 +128311,7 @@ class DescribeWebhookPolicyListRequest extends  AbstractModel {
 }
 
 /**
- * Delivery configuration of a log category
+ * Delivery configuration of a log category.
  * @class
  */
 class LogAnalysisDeliveryCategory extends  AbstractModel {
@@ -122732,19 +128331,19 @@ class LogAnalysisDeliveryCategory extends  AbstractModel {
         this.LogCategory = null;
 
         /**
-         * <p>Category-level shipping switch. 0: Disabled; 1: Enabled.</p>
+         * <p>Category-level delivery switch. 0: off; 1: on.</p>
          * @type {number || null}
          */
         this.Switch = null;
 
         /**
-         * <p>Category-level aggregation shipping status. Read-only field, ignored when writing. 0: Not configured; 1: Normal; 2: Abnormal; 4: Disabled.</p>
+         * <p>Category-level aggregated delivery status. Read-only field, ignored when writing. 0: not configured; 1: normal; 2: abnormal; 4: closed.</p>
          * @type {number || null}
          */
         this.DeliveryStatus = null;
 
         /**
-         * <p>All shipping rule groups under this category. The request is the complete set: Rule groups that exist in the database but are not submitted this time will be deleted.</p>
+         * <p>All delivery rule groups under this category. The request represents the complete set: Rule groups that exist in the database but are not submitted this time will be deleted.</p>
          * @type {Array.<LogAnalysisDeliveryRuleGroup> || null}
          */
         this.RuleGroups = null;
@@ -123582,7 +129181,7 @@ class ModifyLogAnalysisAccessConfigRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Member id of the organization account</p>
+         * <p>Member id of the group account</p>
          * @type {Array.<string> || null}
          */
         this.MemberId = null;
@@ -124041,7 +129640,13 @@ class ModifyLogAnalysisAccessConfigResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Modification result information</p>
+         * <p>Modification result code.</p>
+         * @type {number || null}
+         */
+        this.ReturnCode = null;
+
+        /**
+         * <p>Modification result information.</p>
          * @type {string || null}
          */
         this.ReturnMessage = null;
@@ -124061,6 +129666,7 @@ class ModifyLogAnalysisAccessConfigResponse extends  AbstractModel {
         if (!params) {
             return;
         }
+        this.ReturnCode = 'ReturnCode' in params ? params.ReturnCode : null;
         this.ReturnMessage = 'ReturnMessage' in params ? params.ReturnMessage : null;
         this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
@@ -125725,6 +131331,83 @@ class DescribeClusterPodListRequest extends  AbstractModel {
             this.Filter = obj;
         }
         this.ClusterCaMD5 = 'ClusterCaMD5' in params ? params.ClusterCaMD5 : null;
+
+    }
+}
+
+/**
+ * DescribeLogAnalysisAccessAutoSyncConfig response structure.
+ * @class
+ */
+class DescribeLogAnalysisAccessAutoSyncConfigResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Auto-sync switch. true: enabled; false: disabled.</p>
+         * @type {boolean || null}
+         */
+        this.Enabled = null;
+
+        /**
+         * <p>AppId of the source account used as the configuration template.</p>
+         * @type {number || null}
+         */
+        this.SourceAppId = null;
+
+        /**
+         * <p>Scope of accounts for auto-sync. ALL: all member accounts in the organization; SPECIFIED: specified members + newly managed accounts are automatically included.</p>
+         * @type {string || null}
+         */
+        this.AccountScope = null;
+
+        /**
+         * <p>Sync mode. 1: Sync only accounts that are not configured; 2: Overwrite all.</p>
+         * @type {number || null}
+         */
+        this.SyncMode = null;
+
+        /**
+         * <p>Indicates whether to sync the storage language configuration.</p>
+         * @type {boolean || null}
+         */
+        this.SyncStorageLanguage = null;
+
+        /**
+         * <p>List of AppIds of explicitly specified target members (can be empty when AccountScope is ALL).</p>
+         * @type {Array.<number> || null}
+         */
+        this.TargetAppIds = null;
+
+        /**
+         * <p>Time when the policy was last updated.</p>
+         * @type {string || null}
+         */
+        this.UpdateTime = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Enabled = 'Enabled' in params ? params.Enabled : null;
+        this.SourceAppId = 'SourceAppId' in params ? params.SourceAppId : null;
+        this.AccountScope = 'AccountScope' in params ? params.AccountScope : null;
+        this.SyncMode = 'SyncMode' in params ? params.SyncMode : null;
+        this.SyncStorageLanguage = 'SyncStorageLanguage' in params ? params.SyncStorageLanguage : null;
+        this.TargetAppIds = 'TargetAppIds' in params ? params.TargetAppIds : null;
+        this.UpdateTime = 'UpdateTime' in params ? params.UpdateTime : null;
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
 
     }
 }
@@ -127548,85 +133231,85 @@ class DescribeVulScanPeriodicResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Periodic scan switch (0-Disable, 1-Enable)</p>
+         * <p>Periodic scan switch (0-off, 1-on).</p>
          * @type {number || null}
          */
         this.Status = null;
 
         /**
-         * <p>Vulnerability type</p><p>Enumeration values:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
+         * <p>Vulnerability type.</p><p>Valid values:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
          * @type {Array.<string> || null}
          */
         this.VulCategory = null;
 
         /**
-         * <p>Vulnerability level (INVALID: invalid, INFO: notification, LOW: low risk, MEDIUM: medium risk, HIGH: high risk, CRITICAL: critical)</p>
+         * <p>Vulnerability severity (INVALID: invalid, INFO: informational, LOW: low, MEDIUM: medium, HIGH: high, CRITICAL: critical).</p>
          * @type {Array.<string> || null}
          */
         this.Level = null;
 
         /**
-         * <p>Scan mode (VersionCompare: version comparison, POC: POC detection, VersionComparePOC: version comparison + POC detection)</p>
+         * <p>Scan mode (VersionCompare: version comparison, POC: POC detection, VersionComparePOC: version comparison + POC detection).</p>
          * @type {string || null}
          */
         this.Method = null;
 
         /**
-         * <p>Periodic scan type</p><p>Enumeration values:</p><ul><li>1: Daily</li><li>2: Weekly</li><li>3: Per month</li></ul>
+         * <p>Periodic scan type.</p><p>Valid values:</p><ul><li>1: Daily</li><li>2: Weekly</li><li>3: Monthly</li></ul>
          * @type {number || null}
          */
         this.CycleType = null;
 
         /**
-         * <p>Start time (09:00:00)</p>
+         * <p>Start time (09:00:00).</p>
          * @type {string || null}
          */
         this.StartTime = null;
 
         /**
-         * <p>End time (18:00:00)</p>
+         * <p>End time (18:00:00).</p>
          * @type {string || null}
          */
         this.EndTime = null;
 
         /**
-         * <p>Asset scope (0 - all assets, 1 - custom asset, 2 - remove asset)</p>
+         * <p>Asset scope (0-all assets, 1-selected assets, 2-excluded assets).</p>
          * @type {number || null}
          */
         this.AssetRange = null;
 
         /**
-         * <p>Asset list (instance_id list)</p>
+         * <p>Asset list (list of instance_id).</p>
          * @type {Array.<string> || null}
          */
         this.AssetList = null;
 
         /**
-         * <p>Cycle value</p><p>Unit: day of the week or day per month</p>
+         * <p>Periodic value.</p><p>Unit: Day of the week or day of the month</p>
          * @type {Array.<number> || null}
          */
         this.CycleValue = null;
 
         /**
-         * <p>Timeout duration</p><p>Unit: seconds</p>
+         * <p>Timeout period.</p><p>Unit: Second</p>
          * @type {number || null}
          */
         this.Timeout = null;
 
         /**
-         * <p>Whether to run the synchronized configuration. 0: not allowed, 1: allowed</p>
+         * <p>Whether to run the synchronized configuration. 0-Not allowed, 1-Allowed</p>
          * @type {number || null}
          */
         this.AllowSync = null;
 
         /**
-         * <p>Whether automatic synchronization is enabled for the admin account. 0: disabled, 1: enabled</p>
+         * <p>Whether the auto-sync configuration switch is enabled for the admin account. 0-Disabled, 1-Enabled</p>
          * @type {number || null}
          */
         this.EnableSync = null;
 
         /**
-         * <p>Which account the configuration message comes from. Being empty indicates it is set by oneself.</p>
+         * <p>Account from which the configuration information comes. Empty indicates self-configuration.</p>
          * @type {AccountBriefInfo || null}
          */
         this.AdminInfo = null;
@@ -127638,7 +133321,7 @@ class DescribeVulScanPeriodicResponse extends  AbstractModel {
         this.TagIds = null;
 
         /**
-         * <p>Whether to prefer Tencent Cloud software sources</p>
+         * <p>Prioritize Tencent Cloud software sources</p>
          * @type {boolean || null}
          */
         this.PreferCloudSource = null;
@@ -129528,6 +135211,78 @@ class DescribeClusterContainerAppListRequest extends  AbstractModel {
 }
 
 /**
+ * DescribeRiskRuleParams response structure.
+ * @class
+ */
+class DescribeRiskRuleParamsResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Rule ID.</p>
+         * @type {string || null}
+         */
+        this.RuleID = null;
+
+        /**
+         * <p>rule name</p>
+         * @type {string || null}
+         */
+        this.RuleName = null;
+
+        /**
+         * <p>Custom field configuration.</p>
+         * @type {Array.<RiskRuleParamField> || null}
+         */
+        this.Fields = null;
+
+        /**
+         * <p>Current account configuration information.</p>
+         * @type {Array.<RiskRuleAccountParams> || null}
+         */
+        this.AccountParams = null;
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RuleID = 'RuleID' in params ? params.RuleID : null;
+        this.RuleName = 'RuleName' in params ? params.RuleName : null;
+
+        if (params.Fields) {
+            this.Fields = new Array();
+            for (let z in params.Fields) {
+                let obj = new RiskRuleParamField();
+                obj.deserialize(params.Fields[z]);
+                this.Fields.push(obj);
+            }
+        }
+
+        if (params.AccountParams) {
+            this.AccountParams = new Array();
+            for (let z in params.AccountParams) {
+                let obj = new RiskRuleAccountParams();
+                obj.deserialize(params.AccountParams[z]);
+                this.AccountParams.push(obj);
+            }
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * ModifyCspmShardConfig request structure.
  * @class
  */
@@ -129668,6 +135423,70 @@ class BaselineUserOtherConf extends  AbstractModel {
         this.AllowSync = 'AllowSync' in params ? params.AllowSync : null;
         this.CleanRiskWhenOffline = 'CleanRiskWhenOffline' in params ? params.CleanRiskWhenOffline : null;
         this.AgentScanTimeout = 'AgentScanTimeout' in params ? params.AgentScanTimeout : null;
+
+    }
+}
+
+/**
+ * Log category.
+ * @class
+ */
+class LogAnalysisProductCategory extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * Product name.
+         * @type {string || null}
+         */
+        this.Product = null;
+
+        /**
+         * Product name.
+         * @type {string || null}
+         */
+        this.ProductName = null;
+
+        /**
+         * Product category.
+         * @type {string || null}
+         */
+        this.LogCategory = null;
+
+        /**
+         * Product category name.
+         * @type {string || null}
+         */
+        this.LogCategoryName = null;
+
+        /**
+         * Product subcategory.
+         * @type {Array.<KeyValue> || null}
+         */
+        this.LogSubCategory = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.Product = 'Product' in params ? params.Product : null;
+        this.ProductName = 'ProductName' in params ? params.ProductName : null;
+        this.LogCategory = 'LogCategory' in params ? params.LogCategory : null;
+        this.LogCategoryName = 'LogCategoryName' in params ? params.LogCategoryName : null;
+
+        if (params.LogSubCategory) {
+            this.LogSubCategory = new Array();
+            for (let z in params.LogSubCategory) {
+                let obj = new KeyValue();
+                obj.deserialize(params.LogSubCategory[z]);
+                this.LogSubCategory.push(obj);
+            }
+        }
 
     }
 }
@@ -130249,6 +136068,41 @@ class DownloadDspmExportLogRequest extends  AbstractModel {
         }
         this.MemberId = 'MemberId' in params ? params.MemberId : null;
         this.TaskId = 'TaskId' in params ? params.TaskId : null;
+
+    }
+}
+
+/**
+ * DescribeSecurityGroupBindCVMs request structure.
+ * @class
+ */
+class DescribeSecurityGroupBindCVMsRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Security group ID<br>Parameter format: In the format of sg-xxxxxxxx<br>Input limit: Cannot be empty and cannot exceed 64 characters<br>Value reference: Obtained from the security group asset list in Asset Center</p>
+         * @type {string || null}
+         */
+        this.SecurityGroupID = null;
+
+        /**
+         * <p>Member id of the group account</p>
+         * @type {Array.<string> || null}
+         */
+        this.MemberId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.SecurityGroupID = 'SecurityGroupID' in params ? params.SecurityGroupID : null;
+        this.MemberId = 'MemberId' in params ? params.MemberId : null;
 
     }
 }
@@ -131340,6 +137194,34 @@ class DescribeDspmLogListResponse extends  AbstractModel {
 }
 
 /**
+ * ModifyLogAnalysisKafkaDeliveryDetail response structure.
+ * @class
+ */
+class ModifyLogAnalysisKafkaDeliveryDetailResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * DescribeSCFNamespaceList response structure.
  * @class
  */
@@ -131578,6 +137460,34 @@ class BatchModifyBaselinePolicyResponse extends  AbstractModel {
 }
 
 /**
+ * ModifyBaselineSyncConf response structure.
+ * @class
+ */
+class ModifyBaselineSyncConfResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * DescribeAssumeRole response structure.
  * @class
  */
@@ -131613,18 +137523,66 @@ class DescribeAssumeRoleResponse extends  AbstractModel {
 }
 
 /**
- * ModifyBaselineSyncConf response structure.
+ * Risk result history of a detection item on an asset.
  * @class
  */
-class ModifyBaselineSyncConfResponse extends  AbstractModel {
+class BaselineItemRiskRecord extends  AbstractModel {
     constructor(){
         super();
 
         /**
-         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * <p>Risk record primary key ID.</p>
+         * @type {number || null}
+         */
+        this.ID = null;
+
+        /**
+         * <p>Risk-hit host asset information. If no data is available, this field is null.</p>
+         * @type {BaselineHostAsset || null}
+         */
+        this.HostInfo = null;
+
+        /**
+         * <p>Cluster asset information. The value is null if no data is available.</p>
+         * @type {BaselineClusterAsset || null}
+         */
+        this.ClusterInfo = null;
+
+        /**
+         * <p>Asset type of the hit asset. Value:</p><ul><li>HOST: host</li><li>CLUSTER: cluster</li><li>POD: Pod</li><li>CONTAINER: container</li><li>IMAGE: mirror</li></ul>
          * @type {string || null}
          */
-        this.RequestId = null;
+        this.AssetType = null;
+
+        /**
+         * <p>Risk detection result status. Parameter values:</p><ul><li>CHECKING: in-progress detection</li><li>PASS: passed</li><li>NOT_PASS: failed</li><li>CHECK_FAILED: detection failed</li><li>NOT_INVOLVED: not involved</li><li>IGNORED: ignored</li></ul>
+         * @type {string || null}
+         */
+        this.ResultStatus = null;
+
+        /**
+         * <p>Latest check time.</p>
+         * @type {string || null}
+         */
+        this.LatestCheckTime = null;
+
+        /**
+         * <p>Baseline detection item ID.</p>
+         * @type {number || null}
+         */
+        this.ItemID = null;
+
+        /**
+         * <p>Risk event ID, used for uniquely identifying this risk record.</p>
+         * @type {string || null}
+         */
+        this.RiskID = null;
+
+        /**
+         * <p>Global JobID of this scan.</p>
+         * @type {string || null}
+         */
+        this.JobID = null;
 
     }
 
@@ -131635,7 +137593,25 @@ class ModifyBaselineSyncConfResponse extends  AbstractModel {
         if (!params) {
             return;
         }
-        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+        this.ID = 'ID' in params ? params.ID : null;
+
+        if (params.HostInfo) {
+            let obj = new BaselineHostAsset();
+            obj.deserialize(params.HostInfo)
+            this.HostInfo = obj;
+        }
+
+        if (params.ClusterInfo) {
+            let obj = new BaselineClusterAsset();
+            obj.deserialize(params.ClusterInfo)
+            this.ClusterInfo = obj;
+        }
+        this.AssetType = 'AssetType' in params ? params.AssetType : null;
+        this.ResultStatus = 'ResultStatus' in params ? params.ResultStatus : null;
+        this.LatestCheckTime = 'LatestCheckTime' in params ? params.LatestCheckTime : null;
+        this.ItemID = 'ItemID' in params ? params.ItemID : null;
+        this.RiskID = 'RiskID' in params ? params.RiskID : null;
+        this.JobID = 'JobID' in params ? params.JobID : null;
 
     }
 }
@@ -131649,11 +137625,11 @@ module.exports = {
     DescribeLoginWhiteHostListRequest: DescribeLoginWhiteHostListRequest,
     AbTestUserItem: AbTestUserItem,
     DescribeRiskItemListResponse: DescribeRiskItemListResponse,
-    StopEDRScanTaskRequest: StopEDRScanTaskRequest,
+    SkillScanAlertItem: SkillScanAlertItem,
     AuditLogInfo: AuditLogInfo,
     CreateAccessKeySyncTaskRequest: CreateAccessKeySyncTaskRequest,
     DescribeLicenseStatusResponse: DescribeLicenseStatusResponse,
-    ModifyBruteAttackBanStatusRequest: ModifyBruteAttackBanStatusRequest,
+    DescribeUserSecurityLakeInfoListRequest: DescribeUserSecurityLakeInfoListRequest,
     DescribeCosBucketBillingInfoResponse: DescribeCosBucketBillingInfoResponse,
     DescribeExposeRulesRequest: DescribeExposeRulesRequest,
     CreateImageVulSummaryListExportJobResponse: CreateImageVulSummaryListExportJobResponse,
@@ -131677,6 +137653,7 @@ module.exports = {
     NotifySetting: NotifySetting,
     DescribeCosBucketBillingInfoRequest: DescribeCosBucketBillingInfoRequest,
     DescribeTCRInstanceListResponse: DescribeTCRInstanceListResponse,
+    StopEDRScanTaskRequest: StopEDRScanTaskRequest,
     ModifyCSIPRaspLicenseUnBindsRequest: ModifyCSIPRaspLicenseUnBindsRequest,
     DescribeDspmRiskTendencyRequest: DescribeDspmRiskTendencyRequest,
     AddNewBindRoleUserRequest: AddNewBindRoleUserRequest,
@@ -131688,6 +137665,7 @@ module.exports = {
     ComplianceStandardRuleCount: ComplianceStandardRuleCount,
     DescribeImageRegistryScanSubTaskListRequest: DescribeImageRegistryScanSubTaskListRequest,
     ModifyWebhookPolicyResponse: ModifyWebhookPolicyResponse,
+    ReportItemKey: ReportItemKey,
     ModifyMalwareTimingScanSettingsResponse: ModifyMalwareTimingScanSettingsResponse,
     WhereFilter: WhereFilter,
     ModifyCosAuditObjectIdentifyStatusResponse: ModifyCosAuditObjectIdentifyStatusResponse,
@@ -131695,6 +137673,7 @@ module.exports = {
     MachineSystemPkg: MachineSystemPkg,
     DeleteImageRegistryRequest: DeleteImageRegistryRequest,
     DescribeVulItemListResponse: DescribeVulItemListResponse,
+    DescribeLogAnalysisAccessOrganizationResponse: DescribeLogAnalysisAccessOrganizationResponse,
     ClusterCustomParameters: ClusterCustomParameters,
     DeleteWebhookPoliciesRequest: DeleteWebhookPoliciesRequest,
     DescribeNotifySettingAkRequest: DescribeNotifySettingAkRequest,
@@ -131708,7 +137687,9 @@ module.exports = {
     ImageComponent: ImageComponent,
     DescribeSkillScanPayInfoResponse: DescribeSkillScanPayInfoResponse,
     DescribeBaselineOverviewRequest: DescribeBaselineOverviewRequest,
+    DescribeLogAnalysisStoreRegionRequest: DescribeLogAnalysisStoreRegionRequest,
     DescribeVulViewVulRiskListRequest: DescribeVulViewVulRiskListRequest,
+    DescribeAgentRunModePolicyRequest: DescribeAgentRunModePolicyRequest,
     DescribeRiskRulesRequest: DescribeRiskRulesRequest,
     DescribeAssetComponentRelatedImageListResponse: DescribeAssetComponentRelatedImageListResponse,
     DescribeCWPExposuresResponse: DescribeCWPExposuresResponse,
@@ -131751,8 +137732,10 @@ module.exports = {
     CreateDspmPersonalIdentifyResponse: CreateDspmPersonalIdentifyResponse,
     CreateImageSensitiveWhitelistRequest: CreateImageSensitiveWhitelistRequest,
     DescribeCWPOrderListResponse: DescribeCWPOrderListResponse,
+    DescribeLogAnalysisAccessSyncListResponse: DescribeLogAnalysisAccessSyncListResponse,
     DescribeVulRiskRelateHostRequest: DescribeVulRiskRelateHostRequest,
-    DescribeBaselineSyncConfResponse: DescribeBaselineSyncConfResponse,
+    LogAnalysisStorageLanguageEntry: LogAnalysisStorageLanguageEntry,
+    DescribePodContainerListResponse: DescribePodContainerListResponse,
     DescribeCFGRiskStatisticsResponse: DescribeCFGRiskStatisticsResponse,
     DescribeImageVirusWhitelistDetailRequest: DescribeImageVirusWhitelistDetailRequest,
     UebaUserSummaryElement: UebaUserSummaryElement,
@@ -131787,6 +137770,7 @@ module.exports = {
     DescribeTopAttackInfoResponse: DescribeTopAttackInfoResponse,
     CreatePublicAssetsExportJobRequest: CreatePublicAssetsExportJobRequest,
     DescribeAssetInfoRequest: DescribeAssetInfoRequest,
+    AIAgentMachineInfo: AIAgentMachineInfo,
     TaskCenterWeakPwdRiskInputParam: TaskCenterWeakPwdRiskInputParam,
     DescribeVulScanTaskListResponse: DescribeVulScanTaskListResponse,
     DescribeSecurityScoreRuleResponse: DescribeSecurityScoreRuleResponse,
@@ -131796,7 +137780,7 @@ module.exports = {
     ModifyDspmAssetAccountPrivilegesResponse: ModifyDspmAssetAccountPrivilegesResponse,
     AssetBaselineRisk: AssetBaselineRisk,
     DeleteDspmIdentifyComplianceCategoryRelationRequest: DeleteDspmIdentifyComplianceCategoryRelationRequest,
-    DescribeUebaRuleResponse: DescribeUebaRuleResponse,
+    CICDToken: CICDToken,
     DescribeAssetTreeResponse: DescribeAssetTreeResponse,
     ModifyBaselineSyncConfRequest: ModifyBaselineSyncConfRequest,
     CreateSandboxLLMAuditRuleRequest: CreateSandboxLLMAuditRuleRequest,
@@ -131805,11 +137789,12 @@ module.exports = {
     DeleteDspmAssetAccountResponse: DeleteDspmAssetAccountResponse,
     ModifyDspmCkafkaStopResponse: ModifyDspmCkafkaStopResponse,
     DescribeEdrLogCollectPathsRequest: DescribeEdrLogCollectPathsRequest,
-    CreateCFGRiskPDFReportExportJobResponse: CreateCFGRiskPDFReportExportJobResponse,
+    DescribeScanTaskListResponse: DescribeScanTaskListResponse,
     DescribeAssetLastSyncTimeResponse: DescribeAssetLastSyncTimeResponse,
     CreateAssetViewRisksExportJobResponse: CreateAssetViewRisksExportJobResponse,
     DescribePublicCloudAssetsRequest: DescribePublicCloudAssetsRequest,
     DescribeAccessKeyAssetResponse: DescribeAccessKeyAssetResponse,
+    DescribeLogAnalysisAccessSyncTaskRequest: DescribeLogAnalysisAccessSyncTaskRequest,
     DescribeSubnetAssetsResponse: DescribeSubnetAssetsResponse,
     DescribeRiskCenterAssetViewPortRiskListRequest: DescribeRiskCenterAssetViewPortRiskListRequest,
     AssetViewFilter: AssetViewFilter,
@@ -131822,10 +137807,13 @@ module.exports = {
     DescribeEdrAlertCountForAssetRequest: DescribeEdrAlertCountForAssetRequest,
     CreateDspmAssetAccessTopologyExportJobResponse: CreateDspmAssetAccessTopologyExportJobResponse,
     DescribeCosSourceIpResponse: DescribeCosSourceIpResponse,
+    RiskRuleParamOption: RiskRuleParamOption,
     DescribeAIAnalysisRobotInfoResponse: DescribeAIAnalysisRobotInfoResponse,
+    KafkaConfigDetailV2: KafkaConfigDetailV2,
     ModifyVulScanPeriodicRequest: ModifyVulScanPeriodicRequest,
     DeleteDspmBackupLogListResponse: DeleteDspmBackupLogListResponse,
     CreateImageAssetListExportJobRequest: CreateImageAssetListExportJobRequest,
+    CsipRunModeCustomPolicyInfo: CsipRunModeCustomPolicyInfo,
     BaselineOverviewStatistic: BaselineOverviewStatistic,
     DescribeCosAlarmTrendDataRequest: DescribeCosAlarmTrendDataRequest,
     ModifyDspmWhitelistStrategyRequest: ModifyDspmWhitelistStrategyRequest,
@@ -131870,6 +137858,7 @@ module.exports = {
     CreateCloudFunctionExportJobRequest: CreateCloudFunctionExportJobRequest,
     ModifyOrganizationAccountStatusRequest: ModifyOrganizationAccountStatusRequest,
     DescribeAIScheduleStatsResponse: DescribeAIScheduleStatsResponse,
+    AIAgentAgentInfo: AIAgentAgentInfo,
     CosInvokeDetailInfo: CosInvokeDetailInfo,
     DescribeDspmAccessTopologyAssetsResponse: DescribeDspmAccessTopologyAssetsResponse,
     DeleteEDRRulesResponse: DeleteEDRRulesResponse,
@@ -131910,9 +137899,9 @@ module.exports = {
     DescribeIaCFileListRequest: DescribeIaCFileListRequest,
     CosAkSet: CosAkSet,
     DescribeDspmIdentifyComplianceGroupDetailRequest: DescribeDspmIdentifyComplianceGroupDetailRequest,
-    DescribeDspmExportTaskResponse: DescribeDspmExportTaskResponse,
     AIAgentSkillInfo: AIAgentSkillInfo,
     ClusterNodeListItem: ClusterNodeListItem,
+    DescribeScanTaskStatusRequest: DescribeScanTaskStatusRequest,
     DescribeDspmAssetDatabasesRequest: DescribeDspmAssetDatabasesRequest,
     DescribeLoginWhiteHostListResponse: DescribeLoginWhiteHostListResponse,
     DescribeClbTargetsResponse: DescribeClbTargetsResponse,
@@ -131923,6 +137912,7 @@ module.exports = {
     DescribeImageVulSummaryListResponse: DescribeImageVulSummaryListResponse,
     DeleteDspmShareUserDataResponse: DeleteDspmShareUserDataResponse,
     DeleteWebhookPoliciesResponse: DeleteWebhookPoliciesResponse,
+    OrganizationLogAccessFilterItem: OrganizationLogAccessFilterItem,
     AiScheduleInfo: AiScheduleInfo,
     DescribeBackendScanEngineRegionListRequest: DescribeBackendScanEngineRegionListRequest,
     TaskInfo: TaskInfo,
@@ -131934,6 +137924,7 @@ module.exports = {
     ImageScanAssetTarget: ImageScanAssetTarget,
     TaskIdListKey: TaskIdListKey,
     DeleteIaCAccessTokenResponse: DeleteIaCAccessTokenResponse,
+    CFGRiskClassifyTrendItem: CFGRiskClassifyTrendItem,
     DescribeCheckConnectivityHostListResponse: DescribeCheckConnectivityHostListResponse,
     VulFixItem: VulFixItem,
     InstallKeySandboxSkillResponse: InstallKeySandboxSkillResponse,
@@ -131964,12 +137955,14 @@ module.exports = {
     DescribeEdrLogCollectPathsResponse: DescribeEdrLogCollectPathsResponse,
     DescribeClusterBaselineRiskPolicyListRequest: DescribeClusterBaselineRiskPolicyListRequest,
     DescribeMalwareTimingScanSettingRequest: DescribeMalwareTimingScanSettingRequest,
+    ModifyDspmIpInfoRequest: ModifyDspmIpInfoRequest,
     ScanTaskInfo: ScanTaskInfo,
     TrafficPluginState: TrafficPluginState,
     DescribeCWPExposuresRequest: DescribeCWPExposuresRequest,
     DescribeAccessKeyAlarmDetailRequest: DescribeAccessKeyAlarmDetailRequest,
     ModifyDspmRiskInfoRequest: ModifyDspmRiskInfoRequest,
     DescribeDspmAccessTopologyAccountsResponse: DescribeDspmAccessTopologyAccountsResponse,
+    DescribeLogAnalysisCLSDeliveryResponse: DescribeLogAnalysisCLSDeliveryResponse,
     CreateDspmIdentifyComplianceRuleRelationResponse: CreateDspmIdentifyComplianceRuleRelationResponse,
     CreateCSIPManualMalwareScanResponse: CreateCSIPManualMalwareScanResponse,
     DescribeAssetRiskListRequest: DescribeAssetRiskListRequest,
@@ -131979,6 +137972,7 @@ module.exports = {
     DescribeDspmAssetAccountsRequest: DescribeDspmAssetAccountsRequest,
     DeleteDspmIdentifyCategoryRequest: DeleteDspmIdentifyCategoryRequest,
     ModifyCosMarkInfoRequest: ModifyCosMarkInfoRequest,
+    DescribeAIAgentHostListRequest: DescribeAIAgentHostListRequest,
     DescribeAIAnalysisSMTPResponse: DescribeAIAnalysisSMTPResponse,
     DeleteWebhookReceiversResponse: DeleteWebhookReceiversResponse,
     CreateDspmIdentifyRuleRequest: CreateDspmIdentifyRuleRequest,
@@ -131989,7 +137983,7 @@ module.exports = {
     ModifyNotifyAssetConfigRequest: ModifyNotifyAssetConfigRequest,
     DescribeCWPMachineUsersRequest: DescribeCWPMachineUsersRequest,
     DeleteCSIPMalwareScanTaskRequest: DeleteCSIPMalwareScanTaskRequest,
-    DescribeDspmAssetIdsResponse: DescribeDspmAssetIdsResponse,
+    DescribeCosAuditDictionaryListResponse: DescribeCosAuditDictionaryListResponse,
     ModifyDspmAssetSecurityAnalysisSwitchResponse: ModifyDspmAssetSecurityAnalysisSwitchResponse,
     BaselineAggregatedItem: BaselineAggregatedItem,
     ImageVulWhitelist: ImageVulWhitelist,
@@ -131997,6 +137991,7 @@ module.exports = {
     RiskTrendItem: RiskTrendItem,
     ModifyDspmCkafkaStopRequest: ModifyDspmCkafkaStopRequest,
     ModifyDspmAssetAccountResponse: ModifyDspmAssetAccountResponse,
+    CFGRiskTrendPoint: CFGRiskTrendPoint,
     DescribeCosActionListRequest: DescribeCosActionListRequest,
     CreateAllAssetsExportJobRequest: CreateAllAssetsExportJobRequest,
     LogKeyValueInfo: LogKeyValueInfo,
@@ -132008,10 +138003,12 @@ module.exports = {
     CosAlarmTrendInfo: CosAlarmTrendInfo,
     RevertDspmAssetAccountResponse: RevertDspmAssetAccountResponse,
     ModifyDspmPersonalIdentifyResponse: ModifyDspmPersonalIdentifyResponse,
+    SandboxHostStat: SandboxHostStat,
     ModifySecurityScoreRuleRequest: ModifySecurityScoreRuleRequest,
     DescribeDspmRiskTendencyResponse: DescribeDspmRiskTendencyResponse,
     DescribeRiskCenterRiskTrendAnalysisResponse: DescribeRiskCenterRiskTrendAnalysisResponse,
     ModifyBaselineUserOtherConfRequest: ModifyBaselineUserOtherConfRequest,
+    ModifyLogAnalysisSplunkDeliveryConfigRequest: ModifyLogAnalysisSplunkDeliveryConfigRequest,
     DescribeAccessKeyAlarmDetailResponse: DescribeAccessKeyAlarmDetailResponse,
     RuleContentProcessNetwork: RuleContentProcessNetwork,
     ModifyDspmApproveStatusResponse: ModifyDspmApproveStatusResponse,
@@ -132023,6 +138020,7 @@ module.exports = {
     ModifyEdrAlertPermanentIgnoreResponse: ModifyEdrAlertPermanentIgnoreResponse,
     ModifyDspmIdentifyInfoRequest: ModifyDspmIdentifyInfoRequest,
     DescribeBanStatusRequest: DescribeBanStatusRequest,
+    ModifySandboxAutoHookSwitchRequest: ModifySandboxAutoHookSwitchRequest,
     DescribeAIAgentAssetListRequest: DescribeAIAgentAssetListRequest,
     NewAlertKey: NewAlertKey,
     DescribeAssetFilterViewsRequest: DescribeAssetFilterViewsRequest,
@@ -132058,6 +138056,7 @@ module.exports = {
     CreateExposuresExportJobResponse: CreateExposuresExportJobResponse,
     DescribeExportJobManageListResponse: DescribeExportJobManageListResponse,
     DescribeCosRiskActionListRequest: DescribeCosRiskActionListRequest,
+    DescribeLogAnalysisAccessSyncTaskResponse: DescribeLogAnalysisAccessSyncTaskResponse,
     DescribeDspmAuditFilterStrategyResponse: DescribeDspmAuditFilterStrategyResponse,
     DeleteVulWhitelistRequest: DeleteVulWhitelistRequest,
     ScoreRuleItem: ScoreRuleItem,
@@ -132085,6 +138084,7 @@ module.exports = {
     RiskCenterStatusKey: RiskCenterStatusKey,
     TaskAssetObject: TaskAssetObject,
     IaCFile: IaCFile,
+    DescribeVulFixSnapshotPreCheckRequest: DescribeVulFixSnapshotPreCheckRequest,
     DescribeCosAccessPermissionsRequest: DescribeCosAccessPermissionsRequest,
     CosIdentifyRuleDetail: CosIdentifyRuleDetail,
     UltimateAppItem: UltimateAppItem,
@@ -132100,6 +138100,7 @@ module.exports = {
     CFGViewCFGRisk: CFGViewCFGRisk,
     DescribeCWPMachinesResponse: DescribeCWPMachinesResponse,
     ModifyAssetTagsByAssetInfoResponse: ModifyAssetTagsByAssetInfoResponse,
+    ModifyLogAnalysisCLSDeliveryConfigResponse: ModifyLogAnalysisCLSDeliveryConfigResponse,
     CreateIaCFileExportJobRequest: CreateIaCFileExportJobRequest,
     LicenseBindFilter: LicenseBindFilter,
     SensitiveDetail: SensitiveDetail,
@@ -132127,7 +138128,8 @@ module.exports = {
     DeleteDspmExportTaskRequest: DeleteDspmExportTaskRequest,
     AIAgentAsset: AIAgentAsset,
     DspmSecurityAnalyseStatusCount: DspmSecurityAnalyseStatusCount,
-    DescribeSubnetAssetsRequest: DescribeSubnetAssetsRequest,
+    DescribeSCFAliasListResponse: DescribeSCFAliasListResponse,
+    ProductAccessStatus: ProductAccessStatus,
     OperateRiskRequest: OperateRiskRequest,
     DescribeDspmRiskStrategyRequest: DescribeDspmRiskStrategyRequest,
     UninstallClusterAgentRequest: UninstallClusterAgentRequest,
@@ -132139,12 +138141,14 @@ module.exports = {
     ModifyDspmAuditFilterStrategyResponse: ModifyDspmAuditFilterStrategyResponse,
     DescribeRiskDetailListResponse: DescribeRiskDetailListResponse,
     DescribeUebaUserSummaryResponse: DescribeUebaUserSummaryResponse,
+    ModifyLogAnalysisKafkaDeliveryConfigRequest: ModifyLogAnalysisKafkaDeliveryConfigRequest,
     DescribeCWPMachineProcessRequest: DescribeCWPMachineProcessRequest,
     DescribeRiskCenterCFGViewCFGRiskListResponse: DescribeRiskCenterCFGViewCFGRiskListResponse,
     DescribeComplianceStatisticsRequest: DescribeComplianceStatisticsRequest,
     DescribeDspmIdentifyRuleTestResultResponse: DescribeDspmIdentifyRuleTestResultResponse,
     InstallKeySandboxSkillRequest: InstallKeySandboxSkillRequest,
     VPRRatingStage: VPRRatingStage,
+    DescribeRiskRuleParamsRequest: DescribeRiskRuleParamsRequest,
     CreateSandboxFileRuleRequest: CreateSandboxFileRuleRequest,
     RegionInfo: RegionInfo,
     DescribePolicyHitDataResponse: DescribePolicyHitDataResponse,
@@ -132214,6 +138218,7 @@ module.exports = {
     DescribeLastScanTaskInfoRequest: DescribeLastScanTaskInfoRequest,
     DescribeClusterDetailRequest: DescribeClusterDetailRequest,
     ContainerPortItem: ContainerPortItem,
+    MachineExtraInfo: MachineExtraInfo,
     DescribeBucketInvokeIpListRequest: DescribeBucketInvokeIpListRequest,
     OrganizationInfo: OrganizationInfo,
     TrafficSandboxLLMAuditAlertInfo: TrafficSandboxLLMAuditAlertInfo,
@@ -132225,6 +138230,7 @@ module.exports = {
     ScanCSIPTaskAgainResponse: ScanCSIPTaskAgainResponse,
     DescribeVulIgnoreRuleListResponse: DescribeVulIgnoreRuleListResponse,
     DescribeImageAssociatedContainerListRequest: DescribeImageAssociatedContainerListRequest,
+    ModifyAgentRunModePolicyRequest: ModifyAgentRunModePolicyRequest,
     DescribeAIScheduleListRequest: DescribeAIScheduleListRequest,
     VulVendorProduct: VulVendorProduct,
     VulFixTaskInfo: VulFixTaskInfo,
@@ -132251,6 +138257,7 @@ module.exports = {
     CreateEdrLessAlertExportJobRequest: CreateEdrLessAlertExportJobRequest,
     DescribeAssetTreeRequest: DescribeAssetTreeRequest,
     DescribeCWPTaskDurationResponse: DescribeCWPTaskDurationResponse,
+    SkillScanStat: SkillScanStat,
     ModifyBaselinePolicyRequest: ModifyBaselinePolicyRequest,
     VulRiskItem: VulRiskItem,
     ModifyDspmBackupSettingRequest: ModifyDspmBackupSettingRequest,
@@ -132316,18 +138323,21 @@ module.exports = {
     DeleteSandboxDLPRuleRequest: DeleteSandboxDLPRuleRequest,
     DescribeBaselineAggregatedItemListRequest: DescribeBaselineAggregatedItemListRequest,
     STSCredentialOutput: STSCredentialOutput,
-    DescribeSkillScanAlertDetailResponse: DescribeSkillScanAlertDetailResponse,
+    DescribeCWPMachineWebLocationsResponse: DescribeCWPMachineWebLocationsResponse,
     DescribeRepositoryImageAssetsResponse: DescribeRepositoryImageAssetsResponse,
+    DescribeOrganizationAutoShareConfigRequest: DescribeOrganizationAutoShareConfigRequest,
     DeleteClusterRequest: DeleteClusterRequest,
     DescribeBaselineSubTaskListResponse: DescribeBaselineSubTaskListResponse,
     CreateDspmIdentifyComplianceGroupResponse: CreateDspmIdentifyComplianceGroupResponse,
     HitRules: HitRules,
+    DescribeNetScanQuotaInfoResponse: DescribeNetScanQuotaInfoResponse,
     DescribeVULRiskAdvanceCFGListRequest: DescribeVULRiskAdvanceCFGListRequest,
     DescribeCosAssetSyncTaskResponse: DescribeCosAssetSyncTaskResponse,
     DescribeImageExportJobListRequest: DescribeImageExportJobListRequest,
     TopicInfo: TopicInfo,
     ModifyCspmShardConfigResponse: ModifyCspmShardConfigResponse,
     CreateSkillScanResponse: CreateSkillScanResponse,
+    DescribeLogAnalysisSplunkDeliveryResponse: DescribeLogAnalysisSplunkDeliveryResponse,
     DescribeDspmPayInfoRequest: DescribeDspmPayInfoRequest,
     CreateHighBaseLineRisksExportJobResponse: CreateHighBaseLineRisksExportJobResponse,
     ModifyAssetFilterViewRequest: ModifyAssetFilterViewRequest,
@@ -132341,12 +138351,12 @@ module.exports = {
     DescribeImageSensitiveInfoListResponse: DescribeImageSensitiveInfoListResponse,
     CosBucketBillingInfo: CosBucketBillingInfo,
     DescribeVulIgnoreRuleListRequest: DescribeVulIgnoreRuleListRequest,
-    SkillScanAlertItem: SkillScanAlertItem,
+    ModifyLogAnalysisAccessAutoSyncConfigRequest: ModifyLogAnalysisAccessAutoSyncConfigRequest,
     DspmIp: DspmIp,
     DescribeCWPMachineVersionStatisticsResponse: DescribeCWPMachineVersionStatisticsResponse,
     DescribeCLSLogListV3Response: DescribeCLSLogListV3Response,
     ModifyAgentRunModeResponse: ModifyAgentRunModeResponse,
-    BaselineItemRiskRecord: BaselineItemRiskRecord,
+    DescribeAgentRunModePolicyResponse: DescribeAgentRunModePolicyResponse,
     DescribeAssetTagAttributesResponse: DescribeAssetTagAttributesResponse,
     StopPreventUninstallRequest: StopPreventUninstallRequest,
     DescribeCosIpInvokeRecordFileResponse: DescribeCosIpInvokeRecordFileResponse,
@@ -132358,7 +138368,7 @@ module.exports = {
     CreateCFGRiskPDFReportExportJobRequest: CreateCFGRiskPDFReportExportJobRequest,
     ModifyDspmIdentifyInfoResponse: ModifyDspmIdentifyInfoResponse,
     ModifyDspmIdentifyComplianceGroupRequest: ModifyDspmIdentifyComplianceGroupRequest,
-    DescribePodContainerListResponse: DescribePodContainerListResponse,
+    DescribeBaselineSyncConfResponse: DescribeBaselineSyncConfResponse,
     DescribeDspmIdentifyIdListResponse: DescribeDspmIdentifyIdListResponse,
     AIRecommendAction: AIRecommendAction,
     VulScanTask: VulScanTask,
@@ -132397,12 +138407,13 @@ module.exports = {
     DescribeCosOverviewRequest: DescribeCosOverviewRequest,
     DescribeDspmPayInfoResponse: DescribeDspmPayInfoResponse,
     LogAccessSourceEntry: LogAccessSourceEntry,
-    ModifyDspmIpInfoRequest: ModifyDspmIpInfoRequest,
+    AutoShareOwnerAccount: AutoShareOwnerAccount,
     DescribeLicenseStatusRequest: DescribeLicenseStatusRequest,
     VulFixTaskItem: VulFixTaskItem,
     ModifyNotifyAgentOfflineDurationRequest: ModifyNotifyAgentOfflineDurationRequest,
     DescribePreventUninstallGlobalConfRequest: DescribePreventUninstallGlobalConfRequest,
     DescribeBaselineUserWeakPasswordConfResponse: DescribeBaselineUserWeakPasswordConfResponse,
+    ModifyRiskRuleParamsRequest: ModifyRiskRuleParamsRequest,
     DspmTablePrivilege: DspmTablePrivilege,
     DescribeSearchBugInfoResponse: DescribeSearchBugInfoResponse,
     EdrAlertTagItem: EdrAlertTagItem,
@@ -132411,6 +138422,7 @@ module.exports = {
     BaselinePolicy: BaselinePolicy,
     DescribeImageRegistryNamespaceListResponse: DescribeImageRegistryNamespaceListResponse,
     AssetDetailItem: AssetDetailItem,
+    DescribeVulFixSnapshotPreCheckResponse: DescribeVulFixSnapshotPreCheckResponse,
     DescribeVulFixTaskDetailResponse: DescribeVulFixTaskDetailResponse,
     DeleteImageRegistryTimedScanTaskConfigResponse: DeleteImageRegistryTimedScanTaskConfigResponse,
     CreateClusterListExportJobResponse: CreateClusterListExportJobResponse,
@@ -132421,14 +138433,17 @@ module.exports = {
     RiskCallRecord: RiskCallRecord,
     ModifyAgentConfigSettingRequest: ModifyAgentConfigSettingRequest,
     ModifyBruteAttackRulesRequest: ModifyBruteAttackRulesRequest,
+    MachinePort: MachinePort,
     DeleteLoginWhiteCustomEDRRequest: DeleteLoginWhiteCustomEDRRequest,
     ModifyDspmAuditFilterStrategyRequest: ModifyDspmAuditFilterStrategyRequest,
     Filter: Filter,
+    ModifyVulWhitelistSwitchRequest: ModifyVulWhitelistSwitchRequest,
     ModifyCSIPRaspLicenseUnBindsResponse: ModifyCSIPRaspLicenseUnBindsResponse,
     DescribeDspmUserCkafkaInstanceListResponse: DescribeDspmUserCkafkaInstanceListResponse,
     AssetCluster: AssetCluster,
     ExportTask: ExportTask,
     CheckIsUltimateVersionResponse: CheckIsUltimateVersionResponse,
+    CsipRunModePolicyMachine: CsipRunModePolicyMachine,
     MachineClearHistory: MachineClearHistory,
     CreateDspmPersonalIdentifyRequest: CreateDspmPersonalIdentifyRequest,
     CreateCosPolicyRequest: CreateCosPolicyRequest,
@@ -132451,6 +138466,7 @@ module.exports = {
     KBFixSummaryItem: KBFixSummaryItem,
     ModifyReverseShellSystemPolicyConfigRequest: ModifyReverseShellSystemPolicyConfigRequest,
     ComplianceChapterItem: ComplianceChapterItem,
+    DescribeLogAnalysisStoreRegionResponse: DescribeLogAnalysisStoreRegionResponse,
     VulFixableMachineItem: VulFixableMachineItem,
     DescribeClusterAssetsRequest: DescribeClusterAssetsRequest,
     DescribeAIScheduleListResponse: DescribeAIScheduleListResponse,
@@ -132463,6 +138479,7 @@ module.exports = {
     DescribeAssetProcessListRequest: DescribeAssetProcessListRequest,
     ModifyClusterDefendStatusRequest: ModifyClusterDefendStatusRequest,
     CosRiskAlarmInfo: CosRiskAlarmInfo,
+    VulFixSnapshotPreCheckItem: VulFixSnapshotPreCheckItem,
     DescribeDspmAssetAccountPresetPrivilegesRequest: DescribeDspmAssetAccountPresetPrivilegesRequest,
     ModifyDspmIdentifyCategoryRequest: ModifyDspmIdentifyCategoryRequest,
     DescribeCWPMachineUsersResponse: DescribeCWPMachineUsersResponse,
@@ -132471,7 +138488,7 @@ module.exports = {
     DescribeAbTestUserResponse: DescribeAbTestUserResponse,
     DspmIdentifyCategoryRuleRelateDetailItem: DspmIdentifyCategoryRuleRelateDetailItem,
     ModifyImageSensitiveWhitelistRequest: ModifyImageSensitiveWhitelistRequest,
-    ModifyVulWhitelistSwitchRequest: ModifyVulWhitelistSwitchRequest,
+    DescribeUserSecurityLakeInfoListResponse: DescribeUserSecurityLakeInfoListResponse,
     DescribeDspmSyncUsersStatusResponse: DescribeDspmSyncUsersStatusResponse,
     DescribeSearchBugInfoRequest: DescribeSearchBugInfoRequest,
     DescribeBaselinePolicyNameExistAppidListResponse: DescribeBaselinePolicyNameExistAppidListResponse,
@@ -132483,6 +138500,7 @@ module.exports = {
     ModifyExposureAutoTagRuleRequest: ModifyExposureAutoTagRuleRequest,
     ModifyUebaRuleSwitchResponse: ModifyUebaRuleSwitchResponse,
     AssetFilterConfig: AssetFilterConfig,
+    DescribeCFGRiskClassifyTrendRequest: DescribeCFGRiskClassifyTrendRequest,
     DescribeHostVulOverviewRequest: DescribeHostVulOverviewRequest,
     DescribeSecurityGroupPolicyRequest: DescribeSecurityGroupPolicyRequest,
     CopyBaselinePolicyRequest: CopyBaselinePolicyRequest,
@@ -132499,16 +138517,19 @@ module.exports = {
     StartOrModifyProcessDaemonResponse: StartOrModifyProcessDaemonResponse,
     BaselineFixRecord: BaselineFixRecord,
     DescribeCosSourceIpRequest: DescribeCosSourceIpRequest,
+    ModifyLogAnalysisStorageLanguageRequest: ModifyLogAnalysisStorageLanguageRequest,
     DescribeUserAKInfoListResponse: DescribeUserAKInfoListResponse,
     DescribeEdrExcludeNetworkSegmentsResponse: DescribeEdrExcludeNetworkSegmentsResponse,
     DescribeCVMAssetInfoRequest: DescribeCVMAssetInfoRequest,
     CreateImageLayerVulListExportJobRequest: CreateImageLayerVulListExportJobRequest,
     WebsiteRisk: WebsiteRisk,
+    SyncLogAnalysisAccessConfigRequest: SyncLogAnalysisAccessConfigRequest,
     DspmRiskCount: DspmRiskCount,
     DescribeClusterContainerProcessListRequest: DescribeClusterContainerProcessListRequest,
     DescribeDspmAssetAccountRecycledPrivilegesResponse: DescribeDspmAssetAccountRecycledPrivilegesResponse,
     DescribeAIAgentCredentialListResponse: DescribeAIAgentCredentialListResponse,
     Location: Location,
+    DescribeSecurityGroupBindCVMsResponse: DescribeSecurityGroupBindCVMsResponse,
     ModifyBaselinePolicyResponse: ModifyBaselinePolicyResponse,
     DescribeDspmCkafkaTopicListResponse: DescribeDspmCkafkaTopicListResponse,
     DescribeCWPMachineSystemPkgsResponse: DescribeCWPMachineSystemPkgsResponse,
@@ -132546,6 +138567,7 @@ module.exports = {
     AKInfo: AKInfo,
     ExportJobItem: ExportJobItem,
     DescribeAlertListResponse: DescribeAlertListResponse,
+    AIAgentStat: AIAgentStat,
     UpdateAlertStatusListRequest: UpdateAlertStatusListRequest,
     DeleteBaselineIgnorePolicyResponse: DeleteBaselineIgnorePolicyResponse,
     DescribeLoginWhiteCombinedListRequest: DescribeLoginWhiteCombinedListRequest,
@@ -132574,6 +138596,7 @@ module.exports = {
     DescribeCFGRiskStatisticsRequest: DescribeCFGRiskStatisticsRequest,
     DescribeDspmAssetSecurityAnalyseStatusResponse: DescribeDspmAssetSecurityAnalyseStatusResponse,
     DeleteBaselineIgnorePolicyRequest: DeleteBaselineIgnorePolicyRequest,
+    LogAnalysisSplunkConfig: LogAnalysisSplunkConfig,
     ModifySandboxFileRuleRequest: ModifySandboxFileRuleRequest,
     ImageIDWithAppIdItem: ImageIDWithAppIdItem,
     MultiAttackStageItem: MultiAttackStageItem,
@@ -132582,8 +138605,9 @@ module.exports = {
     DescribeImageVulWhitelistResponse: DescribeImageVulWhitelistResponse,
     DescribeBaselineAggregatedItemListResponse: DescribeBaselineAggregatedItemListResponse,
     DescribeDspmAssetDatabasesResponse: DescribeDspmAssetDatabasesResponse,
+    DescribeLogAnalysisPayInfoResponse: DescribeLogAnalysisPayInfoResponse,
     DescribeAssetDetailResponse: DescribeAssetDetailResponse,
-    DescribeTaskLogURLRequest: DescribeTaskLogURLRequest,
+    ComplianceCheckTypeItem: ComplianceCheckTypeItem,
     ModifyCosAuditMonitorAccountResponse: ModifyCosAuditMonitorAccountResponse,
     DescribeKBUpdatableMachineListResponse: DescribeKBUpdatableMachineListResponse,
     DescribeCustomAssetTagCountRequest: DescribeCustomAssetTagCountRequest,
@@ -132592,6 +138616,7 @@ module.exports = {
     DescribeBanModeResponse: DescribeBanModeResponse,
     AccessKeyAlarmInfo: AccessKeyAlarmInfo,
     ModifyBaselineUserOtherConfResponse: ModifyBaselineUserOtherConfResponse,
+    RuleContentFileOperation: RuleContentFileOperation,
     ModifyWebhookPolicyStatusRequest: ModifyWebhookPolicyStatusRequest,
     DownloadDspmExportLogResponse: DownloadDspmExportLogResponse,
     DescribeSourceIPDetailResponse: DescribeSourceIPDetailResponse,
@@ -132642,11 +138667,14 @@ module.exports = {
     DescribeAIScheduleStatsRequest: DescribeAIScheduleStatsRequest,
     DescribeTaskPredictCostQuotaRequest: DescribeTaskPredictCostQuotaRequest,
     DescribeVulHostRelateComponentResponse: DescribeVulHostRelateComponentResponse,
+    ModifyLogAnalysisCLSDeliveryConfigRequest: ModifyLogAnalysisCLSDeliveryConfigRequest,
     CreateImageSensitiveInfoListExportJobRequest: CreateImageSensitiveInfoListExportJobRequest,
+    UserSecurityLakeInfo: UserSecurityLakeInfo,
     DescribeAssetBaselineRiskListRequest: DescribeAssetBaselineRiskListRequest,
     DeleteDspmIdentifyComplianceGroupRequest: DeleteDspmIdentifyComplianceGroupRequest,
     ModifyAlarmRiskStatusResponse: ModifyAlarmRiskStatusResponse,
     OperateRiskResponse: OperateRiskResponse,
+    SandboxStat: SandboxStat,
     TimedScanTaskPreviewInfo: TimedScanTaskPreviewInfo,
     AssetClusterPod: AssetClusterPod,
     StopEDRScanTaskResponse: StopEDRScanTaskResponse,
@@ -132664,23 +138692,27 @@ module.exports = {
     AssetTypeStatisticsInfo: AssetTypeStatisticsInfo,
     CreateScanTaskResponse: CreateScanTaskResponse,
     DescribeRiskCenterVULViewVULRiskListRequest: DescribeRiskCenterVULViewVULRiskListRequest,
+    ModifyOrganizationAutoShareConfigResponse: ModifyOrganizationAutoShareConfigResponse,
     DisableAIScheduleResponse: DisableAIScheduleResponse,
     DescribeExposeRisksResponse: DescribeExposeRisksResponse,
     DimensionTrendData: DimensionTrendData,
     DescribeDefaultSecurityScoreRuleResponse: DescribeDefaultSecurityScoreRuleResponse,
     DescribeCWPMachineJarsRequest: DescribeCWPMachineJarsRequest,
     DescribeBaselineItemRiskListResponse: DescribeBaselineItemRiskListResponse,
+    RiskRuleParamField: RiskRuleParamField,
     ModifyMachinesLoginTypeResponse: ModifyMachinesLoginTypeResponse,
     CreateImageRegistryTimedScanTaskConfigResponse: CreateImageRegistryTimedScanTaskConfigResponse,
     DescribeClusterContainerPortListResponse: DescribeClusterContainerPortListResponse,
     DescribeCloudFunctionListResponse: DescribeCloudFunctionListResponse,
+    ModifyAgentSecurityConfigResponse: ModifyAgentSecurityConfigResponse,
     ModifyNotifySettingRequest: ModifyNotifySettingRequest,
     CreateAssetProcessExportJobRequest: CreateAssetProcessExportJobRequest,
     CreateSkillScanRequest: CreateSkillScanRequest,
     SCFFunctionInfo: SCFFunctionInfo,
     DescribeVulScanTaskDetailRequest: DescribeVulScanTaskDetailRequest,
     ModifyIaCTokenPeriodRequest: ModifyIaCTokenPeriodRequest,
-    DescribeCspmShardConfigRequest: DescribeCspmShardConfigRequest,
+    LogAnalysisPayItem: LogAnalysisPayItem,
+    DescribeLogAnalysisCategoryTreeResponse: DescribeLogAnalysisCategoryTreeResponse,
     DescribeDspmRiskRequest: DescribeDspmRiskRequest,
     EDRRule: EDRRule,
     ModifySandboxLLMAuditRuleStatusResponse: ModifySandboxLLMAuditRuleStatusResponse,
@@ -132690,7 +138722,7 @@ module.exports = {
     DspmDatabasePrivilege: DspmDatabasePrivilege,
     ImageRegistryScanSubTaskInfo: ImageRegistryScanSubTaskInfo,
     DeleteSandboxFileRuleResponse: DeleteSandboxFileRuleResponse,
-    DescribeScanTaskRecordListResponse: DescribeScanTaskRecordListResponse,
+    CheckCWPExposePathPermissionResponse: CheckCWPExposePathPermissionResponse,
     CreateRiskDetailExportJobRequest: CreateRiskDetailExportJobRequest,
     DescribeClusterPodDetailRequest: DescribeClusterPodDetailRequest,
     UninstallKeySandboxSkillRequest: UninstallKeySandboxSkillRequest,
@@ -132708,21 +138740,24 @@ module.exports = {
     DescribeAKAnalysisDetailRequest: DescribeAKAnalysisDetailRequest,
     DescribeDspmStatisticsResponse: DescribeDspmStatisticsResponse,
     CreateClusterListExportJobRequest: CreateClusterListExportJobRequest,
-    CICDToken: CICDToken,
+    DescribeUebaRuleResponse: DescribeUebaRuleResponse,
     DescribeImageRegistryTimedScanTaskPreviewResponse: DescribeImageRegistryTimedScanTaskPreviewResponse,
     NetworkCardInfo: NetworkCardInfo,
     CloudFromCnt: CloudFromCnt,
     BatchModifyImageRegistryTimedScanTaskConfigResponse: BatchModifyImageRegistryTimedScanTaskConfigResponse,
     DescribeCWPMachineWebAppsRequest: DescribeCWPMachineWebAppsRequest,
     DspmDbAccountPrivilege: DspmDbAccountPrivilege,
+    NetScanVulRiskItem: NetScanVulRiskItem,
     UserItem: UserItem,
     ClbListenerListInfo: ClbListenerListInfo,
     AccessKeyUser: AccessKeyUser,
     ProductSupport: ProductSupport,
     ScanBaselineItemListResponse: ScanBaselineItemListResponse,
+    ModifyLogAnalysisKafkaDeliveryConfigResponse: ModifyLogAnalysisKafkaDeliveryConfigResponse,
     DescribeSCFFunctionListResponse: DescribeSCFFunctionListResponse,
     WebhookCustomField: WebhookCustomField,
     DescribeDspmAccessTopologySummaryRequest: DescribeDspmAccessTopologySummaryRequest,
+    DescribeAIAgentOverviewResponse: DescribeAIAgentOverviewResponse,
     CreateCosPolicyResponse: CreateCosPolicyResponse,
     ExposeAssetTypeItem: ExposeAssetTypeItem,
     DescribeNotifySettingAkResponse: DescribeNotifySettingAkResponse,
@@ -132730,6 +138765,7 @@ module.exports = {
     ScanBaselineAssetItemListRequest: ScanBaselineAssetItemListRequest,
     LogSearchResult: LogSearchResult,
     CsipRiskCenterStatistics: CsipRiskCenterStatistics,
+    ModifyReverseShellSystemPolicyConfigResponse: ModifyReverseShellSystemPolicyConfigResponse,
     DescribeCWPMachineDetailRequest: DescribeCWPMachineDetailRequest,
     DeleteClusterResponse: DeleteClusterResponse,
     ModifyBruteAttackBanStatusResponse: ModifyBruteAttackBanStatusResponse,
@@ -132737,7 +138773,7 @@ module.exports = {
     ModifyNotifyAgentOfflineDurationResponse: ModifyNotifyAgentOfflineDurationResponse,
     DeleteExposureAutoTagRuleResponse: DeleteExposureAutoTagRuleResponse,
     CustomRiskRuleDetailItem: CustomRiskRuleDetailItem,
-    ReportItemKey: ReportItemKey,
+    DescribeLogAnalysisStorageLanguageResponse: DescribeLogAnalysisStorageLanguageResponse,
     HostLoginWhiteObj: HostLoginWhiteObj,
     ImageVirusWhitelistDetail: ImageVirusWhitelistDetail,
     DescribePortDetectListResponse: DescribePortDetectListResponse,
@@ -132782,7 +138818,6 @@ module.exports = {
     TrafficSandboxLLMAuditRuleInfo: TrafficSandboxLLMAuditRuleInfo,
     ModifyRuleItem: ModifyRuleItem,
     ModifyExposureAutoTagRuleResponse: ModifyExposureAutoTagRuleResponse,
-    DescribeSCFAliasListResponse: DescribeSCFAliasListResponse,
     DescribeCloudFunctionListRequest: DescribeCloudFunctionListRequest,
     DescribeKeySandboxCredentialListResponse: DescribeKeySandboxCredentialListResponse,
     DescribeNFSScanHostResponse: DescribeNFSScanHostResponse,
@@ -132825,6 +138860,7 @@ module.exports = {
     CosDictionary: CosDictionary,
     DescribeWebhookPolicyListResponse: DescribeWebhookPolicyListResponse,
     LoginWhitePlaceInput: LoginWhitePlaceInput,
+    ModifyRiskRuleParamsResponse: ModifyRiskRuleParamsResponse,
     DescribeMandatoryVulSetResponse: DescribeMandatoryVulSetResponse,
     DescribeBaselinePolicyItemListRequest: DescribeBaselinePolicyItemListRequest,
     VulHostBriefInfo: VulHostBriefInfo,
@@ -132849,12 +138885,14 @@ module.exports = {
     DescribeClusterPodDetailResponse: DescribeClusterPodDetailResponse,
     DescribeCSPMPayInfoResponse: DescribeCSPMPayInfoResponse,
     UserAKInfo: UserAKInfo,
+    MachineWebApp: MachineWebApp,
     MachineDetail: MachineDetail,
     DescribeCWPMachineInitServicesResponse: DescribeCWPMachineInitServicesResponse,
     DescribeProcessDaemonHostRequest: DescribeProcessDaemonHostRequest,
-    MachinePort: MachinePort,
+    DescribeLogAnalysisPayInfoRequest: DescribeLogAnalysisPayInfoRequest,
     ModifyNetAttackSettingResponse: ModifyNetAttackSettingResponse,
     AttackStageCount: AttackStageCount,
+    AIAgentHost: AIAgentHost,
     BaselinePolicySubCategoryConf: BaselinePolicySubCategoryConf,
     ImageLayerVul: ImageLayerVul,
     DescribeBaselinePolicyCategoryListResponse: DescribeBaselinePolicyCategoryListResponse,
@@ -132868,6 +138906,7 @@ module.exports = {
     DescribeDspmIdentifyLevelGroupListRequest: DescribeDspmIdentifyLevelGroupListRequest,
     CreateHostVulExportJobRequest: CreateHostVulExportJobRequest,
     DescribeAssetTagsRequest: DescribeAssetTagsRequest,
+    DescribeSubnetAssetsRequest: DescribeSubnetAssetsRequest,
     DescribeBaselinePolicyListResponse: DescribeBaselinePolicyListResponse,
     ModifyRaspLicenseBindsResponse: ModifyRaspLicenseBindsResponse,
     DescribeEDRScanRecordListResponse: DescribeEDRScanRecordListResponse,
@@ -132897,6 +138936,7 @@ module.exports = {
     AiScheduleTaskInfo: AiScheduleTaskInfo,
     DescribeProcessDaemonGlobalConfRequest: DescribeProcessDaemonGlobalConfRequest,
     CheckRiskRequest: CheckRiskRequest,
+    DescribeLogAnalysisAccessSyncListRequest: DescribeLogAnalysisAccessSyncListRequest,
     DescribeRiskRuleDetailResponse: DescribeRiskRuleDetailResponse,
     DescribeDspmBackupSettingResponse: DescribeDspmBackupSettingResponse,
     DescribeCosAkAssetResponse: DescribeCosAkAssetResponse,
@@ -132926,14 +138966,15 @@ module.exports = {
     DescribeCWPMachineDatabasesRequest: DescribeCWPMachineDatabasesRequest,
     DeleteEdrLogCollectPathsRequest: DeleteEdrLogCollectPathsRequest,
     UserDspmInfo: UserDspmInfo,
-    DescribeSandboxACLAlertListResponse: DescribeSandboxACLAlertListResponse,
+    DescribeSecurityRiskTrendRequest: DescribeSecurityRiskTrendRequest,
     WebhookReceiver: WebhookReceiver,
     RuleContentCmdLine: RuleContentCmdLine,
     DescribeKBDetailResponse: DescribeKBDetailResponse,
+    ModifyOrganizationAutoShareConfigRequest: ModifyOrganizationAutoShareConfigRequest,
     DspmColumnPrivilege: DspmColumnPrivilege,
     DescribeCosBucketListResponse: DescribeCosBucketListResponse,
     ModifyDspmIdentifyLevelGroupResponse: ModifyDspmIdentifyLevelGroupResponse,
-    MachineWebApp: MachineWebApp,
+    DescribeLogAnalysisAccessOrganizationRequest: DescribeLogAnalysisAccessOrganizationRequest,
     CreateHighBaseLineRisksExportJobRequest: CreateHighBaseLineRisksExportJobRequest,
     DescribeExposeRulesResponse: DescribeExposeRulesResponse,
     CosRiskInfo: CosRiskInfo,
@@ -132944,6 +138985,7 @@ module.exports = {
     MachineBaseInfo: MachineBaseInfo,
     DescribeVulFixRecommendListResponse: DescribeVulFixRecommendListResponse,
     LicenseBindTaskDetail: LicenseBindTaskDetail,
+    ModifySandboxAutoHookSwitchResponse: ModifySandboxAutoHookSwitchResponse,
     StopProcessDaemonResponse: StopProcessDaemonResponse,
     BatchModifyImageVulWhitelistResponse: BatchModifyImageVulWhitelistResponse,
     DescribeCosPolicyRequest: DescribeCosPolicyRequest,
@@ -132960,8 +139002,10 @@ module.exports = {
     DescribeWebhookReceiverListResponse: DescribeWebhookReceiverListResponse,
     DescribeDspmUserCkafkaInstanceListRequest: DescribeDspmUserCkafkaInstanceListRequest,
     DescribeDspmAssetAccessTopologyRequest: DescribeDspmAssetAccessTopologyRequest,
+    DescribeLogAnalysisSplunkDeliveryRequest: DescribeLogAnalysisSplunkDeliveryRequest,
     ModifyBaselinePolicyEnableResponse: ModifyBaselinePolicyEnableResponse,
     ContainerProcessItem: ContainerProcessItem,
+    ModifyAgentSecurityConfigRequest: ModifyAgentSecurityConfigRequest,
     AssetViewPortRisk: AssetViewPortRisk,
     DspmArea: DspmArea,
     DescribeDspmRiskStrategyGroupResponse: DescribeDspmRiskStrategyGroupResponse,
@@ -132997,7 +139041,7 @@ module.exports = {
     DescribeImageVirusListResponse: DescribeImageVirusListResponse,
     DescribeSCFAliasListRequest: DescribeSCFAliasListRequest,
     ImageScanRegistryFilter: ImageScanRegistryFilter,
-    ComplianceCheckTypeItem: ComplianceCheckTypeItem,
+    DescribeTaskLogURLRequest: DescribeTaskLogURLRequest,
     DeleteImageVulWhitelistResponse: DeleteImageVulWhitelistResponse,
     CreateImageAssociatedContainerListExportJobResponse: CreateImageAssociatedContainerListExportJobResponse,
     AddDspmAssetManagerResponse: AddDspmAssetManagerResponse,
@@ -133007,6 +139051,7 @@ module.exports = {
     DescribeCWPMachineSystemPkgsRequest: DescribeCWPMachineSystemPkgsRequest,
     DescribeCosOverviewResponse: DescribeCosOverviewResponse,
     DescribeVULRiskAdvanceCFGListResponse: DescribeVULRiskAdvanceCFGListResponse,
+    DescribeAgentSecurityConfigRequest: DescribeAgentSecurityConfigRequest,
     DescribeCWPSummaryResponse: DescribeCWPSummaryResponse,
     DescribeRepositoryImageAssetsRequest: DescribeRepositoryImageAssetsRequest,
     DescribeImageRegistryTimedScanTaskConfigResponse: DescribeImageRegistryTimedScanTaskConfigResponse,
@@ -133021,10 +139066,13 @@ module.exports = {
     AssetViewVULRisk: AssetViewVULRisk,
     LoginWhiteItem: LoginWhiteItem,
     CreateScanTaskRequest: CreateScanTaskRequest,
+    DescribeAIAgentHostListResponse: DescribeAIAgentHostListResponse,
+    AutoShareModule: AutoShareModule,
     RuleStatisticsItem: RuleStatisticsItem,
     BehaviorInfo: BehaviorInfo,
     DspmAssetSecurityAnalyseStatus: DspmAssetSecurityAnalyseStatus,
     ComplianceTermItem: ComplianceTermItem,
+    SyncLogAnalysisAccessConfigResponse: SyncLogAnalysisAccessConfigResponse,
     BackupLog: BackupLog,
     CreateEdrLessAlertExportJobResponse: CreateEdrLessAlertExportJobResponse,
     ClusterBaselinePolicy: ClusterBaselinePolicy,
@@ -133039,6 +139087,7 @@ module.exports = {
     DescribeDspmAssetFieldListResponse: DescribeDspmAssetFieldListResponse,
     ModifyWebhookPolicyRequest: ModifyWebhookPolicyRequest,
     DescribeImageAssociatedContainerListResponse: DescribeImageAssociatedContainerListResponse,
+    ModifyLogAnalysisKafkaDeliveryDetailRequest: ModifyLogAnalysisKafkaDeliveryDetailRequest,
     MachineEnv: MachineEnv,
     ModifyImageRegistryTimedScanTaskConfigResponse: ModifyImageRegistryTimedScanTaskConfigResponse,
     DescribeAccessKeyUserListRequest: DescribeAccessKeyUserListRequest,
@@ -133059,6 +139108,7 @@ module.exports = {
     TaskLogURL: TaskLogURL,
     DescribeVulLabelListResponse: DescribeVulLabelListResponse,
     DeleteDspmIdentifyComplianceRuleRelationRequest: DeleteDspmIdentifyComplianceRuleRelationRequest,
+    RiskRuleAccountParams: RiskRuleAccountParams,
     LogItem: LogItem,
     TrafficSandboxLLMAuditSystemRuleItem: TrafficSandboxLLMAuditSystemRuleItem,
     CreateDspmWhitelistStrategyRequest: CreateDspmWhitelistStrategyRequest,
@@ -133076,6 +139126,7 @@ module.exports = {
     DescribeDspmResourceRequest: DescribeDspmResourceRequest,
     LogIndexRuleInfo: LogIndexRuleInfo,
     DescribeDspmIdentifyDistributionStatisticsResponse: DescribeDspmIdentifyDistributionStatisticsResponse,
+    DescribeNetScanVulRiskDetailRequest: DescribeNetScanVulRiskDetailRequest,
     DescribePublicIpAssetsRequest: DescribePublicIpAssetsRequest,
     DescribeImageLayerListRequest: DescribeImageLayerListRequest,
     DescribeVulLabelListRequest: DescribeVulLabelListRequest,
@@ -133085,12 +139136,14 @@ module.exports = {
     AIAnalysisSession: AIAnalysisSession,
     DeleteDspmRestoreLogListResponse: DeleteDspmRestoreLogListResponse,
     CreateHostImageListExportJobResponse: CreateHostImageListExportJobResponse,
+    DescribeLogAnalysisCLSDeliveryRequest: DescribeLogAnalysisCLSDeliveryRequest,
     DspmAssetInstance: DspmAssetInstance,
     CreateDspmIdentifyInfoListExportJobResponse: CreateDspmIdentifyInfoListExportJobResponse,
     TaskCenterVulRiskInputParam: TaskCenterVulRiskInputParam,
     ModifyImageSensitiveWhitelistResponse: ModifyImageSensitiveWhitelistResponse,
     CreateEDRManualScanRequest: CreateEDRManualScanRequest,
     ModifyExposureAutoTagRuleStatusRequest: ModifyExposureAutoTagRuleStatusRequest,
+    SkillHostStat: SkillHostStat,
     DescribeUserInfoResponse: DescribeUserInfoResponse,
     Tags: Tags,
     DescribeAssetComponentListRequest: DescribeAssetComponentListRequest,
@@ -133108,7 +139161,9 @@ module.exports = {
     ExportCSIPMalwareScanTaskDetailResponse: ExportCSIPMalwareScanTaskDetailResponse,
     ClusterNamespaceListItem: ClusterNamespaceListItem,
     DescribeVulFixedListResponse: DescribeVulFixedListResponse,
+    DescribeAgentSecurityConfigResponse: DescribeAgentSecurityConfigResponse,
     TestWebhookReceiverRequest: TestWebhookReceiverRequest,
+    DescribeNetScanQuotaInfoRequest: DescribeNetScanQuotaInfoRequest,
     DescribeVULRiskDetailRequest: DescribeVULRiskDetailRequest,
     DynamicTab: DynamicTab,
     ModifyDspmRestoreLogTaskResponse: ModifyDspmRestoreLogTaskResponse,
@@ -133137,6 +139192,7 @@ module.exports = {
     DeleteSandboxLLMAuditRuleRequest: DeleteSandboxLLMAuditRuleRequest,
     DescribeKBDetailRequest: DescribeKBDetailRequest,
     ModifyNotifyAssetConfigResponse: ModifyNotifyAssetConfigResponse,
+    OrganizationLogAccessFilter: OrganizationLogAccessFilter,
     DescribeDspmBackupLogListResponse: DescribeDspmBackupLogListResponse,
     EdrContainerGlobalCount: EdrContainerGlobalCount,
     DescribeImageRegistryConnectivityTaskResultRequest: DescribeImageRegistryConnectivityTaskResultRequest,
@@ -133151,6 +139207,7 @@ module.exports = {
     InstallClusterAgentRequest: InstallClusterAgentRequest,
     CreateEDRManualScanResponse: CreateEDRManualScanResponse,
     DescribeCWPMachineEnvsRequest: DescribeCWPMachineEnvsRequest,
+    ModifyLogAnalysisStorageLanguageResponse: ModifyLogAnalysisStorageLanguageResponse,
     DescribePortScanTaskCountRequest: DescribePortScanTaskCountRequest,
     CreateDspmRiskExportJobRequest: CreateDspmRiskExportJobRequest,
     DspmAssetDataScanDetail: DspmAssetDataScanDetail,
@@ -133204,6 +139261,7 @@ module.exports = {
     DescribeBaselineMainTaskListRequest: DescribeBaselineMainTaskListRequest,
     DeleteAIAnalysisSMTPAccessResponse: DeleteAIAnalysisSMTPAccessResponse,
     DescribePublicCloudAssetsResponse: DescribePublicCloudAssetsResponse,
+    ModifyLogAnalysisAccessAutoSyncConfigResponse: ModifyLogAnalysisAccessAutoSyncConfigResponse,
     ModifyEdrAlertIsolationResponse: ModifyEdrAlertIsolationResponse,
     DspmIdentifyCategoryDetail: DspmIdentifyCategoryDetail,
     AccessKeyAlarm: AccessKeyAlarm,
@@ -133220,7 +139278,7 @@ module.exports = {
     SecurityGroupPolicyItem: SecurityGroupPolicyItem,
     DescribeDspmAccessTopologyAssetsRequest: DescribeDspmAccessTopologyAssetsRequest,
     DescribeExposeRiskStatisticsRequest: DescribeExposeRiskStatisticsRequest,
-    VULRiskInfo: VULRiskInfo,
+    LogAnalysisDeliveryConfig: LogAnalysisDeliveryConfig,
     CreateAssetBaselineRiskExportJobRequest: CreateAssetBaselineRiskExportJobRequest,
     DescribePublicIpAssetsResponse: DescribePublicIpAssetsResponse,
     EnableAIScheduleRequest: EnableAIScheduleRequest,
@@ -133232,6 +139290,7 @@ module.exports = {
     DescribeVulFixTaskListRequest: DescribeVulFixTaskListRequest,
     DescribeNotifyAssetConfigRequest: DescribeNotifyAssetConfigRequest,
     StopPreventUninstallResponse: StopPreventUninstallResponse,
+    CredStat: CredStat,
     ModifyDspmIdentifyLevelGroupRequest: ModifyDspmIdentifyLevelGroupRequest,
     ModifyDspmApplyingIdentifyComplianceGroupResponse: ModifyDspmApplyingIdentifyComplianceGroupResponse,
     DescribeDspmExportTaskRequest: DescribeDspmExportTaskRequest,
@@ -133249,7 +139308,8 @@ module.exports = {
     CreateAssetFilterViewResponse: CreateAssetFilterViewResponse,
     DescribeVulScanPeriodicRequest: DescribeVulScanPeriodicRequest,
     DescribeSubUserInfoResponse: DescribeSubUserInfoResponse,
-    RuleContentFileOperation: RuleContentFileOperation,
+    DescribeLogAnalysisCategoryTreeRequest: DescribeLogAnalysisCategoryTreeRequest,
+    ModifyAgentRunModePolicyResponse: ModifyAgentRunModePolicyResponse,
     DescribeDomainAssetsResponse: DescribeDomainAssetsResponse,
     DescribeNICAssetsResponse: DescribeNICAssetsResponse,
     DeleteDspmRiskStrategyRequest: DeleteDspmRiskStrategyRequest,
@@ -133271,6 +139331,7 @@ module.exports = {
     DescribeCSIPLicenseBindScheduleResponse: DescribeCSIPLicenseBindScheduleResponse,
     BaselineRiskLevelStatistic: BaselineRiskLevelStatistic,
     DescribeRiskBucketListResponse: DescribeRiskBucketListResponse,
+    AIAgentHostSandbox: AIAgentHostSandbox,
     DescribeBaselineFixRecordListRequest: DescribeBaselineFixRecordListRequest,
     DeleteRiskScanTaskRequest: DeleteRiskScanTaskRequest,
     DescribeHostVulRiskListResponse: DescribeHostVulRiskListResponse,
@@ -133292,6 +139353,7 @@ module.exports = {
     CommandSandboxFileRule: CommandSandboxFileRule,
     DescribeVulFixRecommendListRequest: DescribeVulFixRecommendListRequest,
     DspmSupportedAssetType: DspmSupportedAssetType,
+    DescribeLogAnalysisKafkaDeliveryResponse: DescribeLogAnalysisKafkaDeliveryResponse,
     DescribeExposureStatisticsItem: DescribeExposureStatisticsItem,
     DspmAccountCount: DspmAccountCount,
     ModifyDspmRiskStrategyRequest: ModifyDspmRiskStrategyRequest,
@@ -133315,6 +139377,7 @@ module.exports = {
     DescribeDspmDictionaryListRequest: DescribeDspmDictionaryListRequest,
     CheckViewRiskItem: CheckViewRiskItem,
     DescribeNetAttackSettingResponse: DescribeNetAttackSettingResponse,
+    DescribeCFGRiskClassifyTrendResponse: DescribeCFGRiskClassifyTrendResponse,
     DescribeCosIpInvokeRecordFileRequest: DescribeCosIpInvokeRecordFileRequest,
     ExportCSIPMalwareScanTaskDetailRequest: ExportCSIPMalwareScanTaskDetailRequest,
     CreateImageVulWhitelistRequest: CreateImageVulWhitelistRequest,
@@ -133333,6 +139396,7 @@ module.exports = {
     SendDspmAssetLoginSmsCodeResponse: SendDspmAssetLoginSmsCodeResponse,
     DescribeRiskCenterAssetViewCFGRiskListResponse: DescribeRiskCenterAssetViewCFGRiskListResponse,
     DeleteAssetTagRequest: DeleteAssetTagRequest,
+    DescribeAIAgentOverviewRequest: DescribeAIAgentOverviewRequest,
     ExpiringProduct: ExpiringProduct,
     DescribeDspmLogDeliveryTypeRequest: DescribeDspmLogDeliveryTypeRequest,
     CreateImageRegistryListExportJobResponse: CreateImageRegistryListExportJobResponse,
@@ -133351,6 +139415,7 @@ module.exports = {
     DescribeSourceIPAssetRequest: DescribeSourceIPAssetRequest,
     TrafficSandboxACLSystemRuleItem: TrafficSandboxACLSystemRuleItem,
     DescribeSandboxACLSystemRuleListRequest: DescribeSandboxACLSystemRuleListRequest,
+    OrganizationUserLogAccess: OrganizationUserLogAccess,
     DeleteLoginWhiteListResponse: DeleteLoginWhiteListResponse,
     RepositoryImageVO: RepositoryImageVO,
     UpdateClusterOwnerResponse: UpdateClusterOwnerResponse,
@@ -133369,6 +139434,7 @@ module.exports = {
     CustomRiskRuleItem: CustomRiskRuleItem,
     DescribeDspmAssetSupportedPrivilegesRequest: DescribeDspmAssetSupportedPrivilegesRequest,
     ModifySandboxDLPRuleStatusResponse: ModifySandboxDLPRuleStatusResponse,
+    DescribeLogAnalysisKafkaDeliveryRequest: DescribeLogAnalysisKafkaDeliveryRequest,
     ModifyLoginWhiteLearnEDRResponse: ModifyLoginWhiteLearnEDRResponse,
     TrafficSandboxDLPURLRuleItem: TrafficSandboxDLPURLRuleItem,
     DescribeEdrAlertCountForAssetResponse: DescribeEdrAlertCountForAssetResponse,
@@ -133381,6 +139447,7 @@ module.exports = {
     DescribeGatewayAssetsRequest: DescribeGatewayAssetsRequest,
     DeleteAssetFilterViewResponse: DeleteAssetFilterViewResponse,
     DescribeRiskCallRecordRequest: DescribeRiskCallRecordRequest,
+    TaskFailedReason: TaskFailedReason,
     SeverityItem: SeverityItem,
     ModifyRiskCenterRiskStatusResponse: ModifyRiskCenterRiskStatusResponse,
     DescribeBaselinePolicyNameExistAppidListRequest: DescribeBaselinePolicyNameExistAppidListRequest,
@@ -133466,7 +139533,7 @@ module.exports = {
     CreateCosObjectScanTaskRequest: CreateCosObjectScanTaskRequest,
     ScanBaselinePolicyListResponse: ScanBaselinePolicyListResponse,
     UpdateClusterOwnerRequest: UpdateClusterOwnerRequest,
-    DescribeScanTaskListResponse: DescribeScanTaskListResponse,
+    CreateCFGRiskPDFReportExportJobResponse: CreateCFGRiskPDFReportExportJobResponse,
     LicenseUnbindFailedItem: LicenseUnbindFailedItem,
     DeleteDspmApplyOrderResponse: DeleteDspmApplyOrderResponse,
     RevertDspmAssetAccountRequest: RevertDspmAssetAccountRequest,
@@ -133475,6 +139542,7 @@ module.exports = {
     DescribeAILinkSettingRequest: DescribeAILinkSettingRequest,
     DescribeEdrMalwareFileRequest: DescribeEdrMalwareFileRequest,
     ModifyDspmBackupSettingResponse: ModifyDspmBackupSettingResponse,
+    LogAccessSyncResult: LogAccessSyncResult,
     DescribeAIAgentAssetListResponse: DescribeAIAgentAssetListResponse,
     ModifyDspmIdentifyComplianceGroupStatusRequest: ModifyDspmIdentifyComplianceGroupStatusRequest,
     ModifyDspmAssetDataScanTaskRequest: ModifyDspmAssetDataScanTaskRequest,
@@ -133501,12 +139569,13 @@ module.exports = {
     DeleteSandboxDLPRuleResponse: DeleteSandboxDLPRuleResponse,
     StopImageRegistryScanTaskResponse: StopImageRegistryScanTaskResponse,
     Machine: Machine,
-    DescribeCosAuditDictionaryListResponse: DescribeCosAuditDictionaryListResponse,
+    DescribeDspmAssetIdsResponse: DescribeDspmAssetIdsResponse,
     DeleteAIAnalysisSMTPAccessRequest: DeleteAIAnalysisSMTPAccessRequest,
     ModifySandboxFileRuleStatusRequest: ModifySandboxFileRuleStatusRequest,
     DescribeComplianceStandardTermTreeRequest: DescribeComplianceStandardTermTreeRequest,
     CreateClusterNamespaceListExportJobResponse: CreateClusterNamespaceListExportJobResponse,
     EdrAlertDetail: EdrAlertDetail,
+    DescribeOrganizationAutoShareConfigResponse: DescribeOrganizationAutoShareConfigResponse,
     DescribeSCFNamespaceListRequest: DescribeSCFNamespaceListRequest,
     NotPassItemStatistic: NotPassItemStatistic,
     DescribeNFSScanConfRequest: DescribeNFSScanConfRequest,
@@ -133519,7 +139588,9 @@ module.exports = {
     DescribePodContainerListRequest: DescribePodContainerListRequest,
     DescribeCWPMachineInitServicesRequest: DescribeCWPMachineInitServicesRequest,
     ModifyUebaRuleSwitchRequest: ModifyUebaRuleSwitchRequest,
+    DescribeLogAnalysisStorageLanguageRequest: DescribeLogAnalysisStorageLanguageRequest,
     DescribeAssetBaselineRiskListResponse: DescribeAssetBaselineRiskListResponse,
+    DescribeCspmShardConfigRequest: DescribeCspmShardConfigRequest,
     DescribeScanStatisticRequest: DescribeScanStatisticRequest,
     DescribeCFGRiskReportStatisticsRequest: DescribeCFGRiskReportStatisticsRequest,
     ModifyNotifySettingAlertResponse: ModifyNotifySettingAlertResponse,
@@ -133528,6 +139599,7 @@ module.exports = {
     StopVulScanTaskRequest: StopVulScanTaskRequest,
     DescribeClbTargetsRequest: DescribeClbTargetsRequest,
     RegistryConnDetectResult: RegistryConnDetectResult,
+    CsipRunModeCustomPolicyInput: CsipRunModeCustomPolicyInput,
     DescribeClbListenerListRequest: DescribeClbListenerListRequest,
     SkillCapabilityTag: SkillCapabilityTag,
     DescribeRiskCenterAssetViewWeakPasswordRiskListResponse: DescribeRiskCenterAssetViewWeakPasswordRiskListResponse,
@@ -133548,10 +139620,12 @@ module.exports = {
     CreateImageAssetListExportJobResponse: CreateImageAssetListExportJobResponse,
     NatSnatRuleItem: NatSnatRuleItem,
     RelatedEvent: RelatedEvent,
+    DescribeSkillScanAlertDetailResponse: DescribeSkillScanAlertDetailResponse,
     CommandPluginState: CommandPluginState,
     EnableAIScheduleResponse: EnableAIScheduleResponse,
     DescribeLoginWhiteLearnListEDRResponse: DescribeLoginWhiteLearnListEDRResponse,
     ModifySkillScanAlertStatusRequest: ModifySkillScanAlertStatusRequest,
+    ModifyLogAnalysisSplunkDeliveryConfigResponse: ModifyLogAnalysisSplunkDeliveryConfigResponse,
     DescribeBaselineSystemCategoryListResponse: DescribeBaselineSystemCategoryListResponse,
     ProtectionDetail: ProtectionDetail,
     DescribeImageLayerListResponse: DescribeImageLayerListResponse,
@@ -133562,6 +139636,7 @@ module.exports = {
     DescribeNotifyAssetConfigResponse: DescribeNotifyAssetConfigResponse,
     VerifyDspmAssetLoginCodeRequest: VerifyDspmAssetLoginCodeRequest,
     DescribeIaCFileReportResponse: DescribeIaCFileReportResponse,
+    DescribeScanTaskStatusResponse: DescribeScanTaskStatusResponse,
     CreateComplianceRiskExportJobResponse: CreateComplianceRiskExportJobResponse,
     DescribeDefaultSecurityScoreRuleRequest: DescribeDefaultSecurityScoreRuleRequest,
     DescribeDspmPersonApplyHistoryResponse: DescribeDspmPersonApplyHistoryResponse,
@@ -133573,7 +139648,7 @@ module.exports = {
     ComplianceStandardOverview: ComplianceStandardOverview,
     StopVulScanTaskResponse: StopVulScanTaskResponse,
     MiniTagItem: MiniTagItem,
-    CheckCWPExposePathPermissionResponse: CheckCWPExposePathPermissionResponse,
+    DescribeScanTaskRecordListResponse: DescribeScanTaskRecordListResponse,
     ImageVulSummary: ImageVulSummary,
     DescribeDspmRiskDetailResponse: DescribeDspmRiskDetailResponse,
     DescribeCosRiskScanTaskRequest: DescribeCosRiskScanTaskRequest,
@@ -133583,6 +139658,7 @@ module.exports = {
     ModifySandboxFileRuleStatusResponse: ModifySandboxFileRuleStatusResponse,
     DeleteCosPolicyResponse: DeleteCosPolicyResponse,
     SkillScanEngineResult: SkillScanEngineResult,
+    SyncAccessConfig: SyncAccessConfig,
     DescribeMultiCloudAssetCountRequest: DescribeMultiCloudAssetCountRequest,
     ModifySandboxDLPRuleRequest: ModifySandboxDLPRuleRequest,
     DescribeClusterServiceListResponse: DescribeClusterServiceListResponse,
@@ -133618,22 +139694,23 @@ module.exports = {
     DescribePortDetectListRequest: DescribePortDetectListRequest,
     DescribeEdrAlertMultiAttackStagesResponse: DescribeEdrAlertMultiAttackStagesResponse,
     CopyBaselinePolicyResponse: CopyBaselinePolicyResponse,
-    ModifyReverseShellSystemPolicyConfigResponse: ModifyReverseShellSystemPolicyConfigResponse,
+    ModifyBruteAttackBanStatusRequest: ModifyBruteAttackBanStatusRequest,
     DescribeClusterAssetSyncTaskStatusRequest: DescribeClusterAssetSyncTaskStatusRequest,
-    DescribeCWPMachineWebLocationsResponse: DescribeCWPMachineWebLocationsResponse,
+    DescribeDspmExportTaskResponse: DescribeDspmExportTaskResponse,
     CommandSandboxFileRuleBase: CommandSandboxFileRuleBase,
     DescribeRiskCenterPortViewPortRiskListRequest: DescribeRiskCenterPortViewPortRiskListRequest,
     DescribeAccessKeyUserDetailRequest: DescribeAccessKeyUserDetailRequest,
     DescribeTCRInstanceListRequest: DescribeTCRInstanceListRequest,
     DescribeAlertListRequest: DescribeAlertListRequest,
     CreateImageAssociatedHostListExportJobResponse: CreateImageAssociatedHostListExportJobResponse,
+    DescribeLogAnalysisAccessAutoSyncConfigRequest: DescribeLogAnalysisAccessAutoSyncConfigRequest,
     ExposesItem: ExposesItem,
     CreateDynamicAssetsExportJobResponse: CreateDynamicAssetsExportJobResponse,
     DescribeBruteAttackRulesRequest: DescribeBruteAttackRulesRequest,
     DescribeDspmIdentifyRuleDetailResponse: DescribeDspmIdentifyRuleDetailResponse,
     ModifyBruteAttackRulesResponse: ModifyBruteAttackRulesResponse,
     DescribeDspmIdentifyRuleListResponse: DescribeDspmIdentifyRuleListResponse,
-    MachineExtraInfo: MachineExtraInfo,
+    DescribeNetScanVulRiskDetailResponse: DescribeNetScanVulRiskDetailResponse,
     ScanTaskInfoList: ScanTaskInfoList,
     ModifyDspmAssetDataScanTaskStatusResponse: ModifyDspmAssetDataScanTaskStatusResponse,
     ScanBaselineRiskListRequest: ScanBaselineRiskListRequest,
@@ -133650,9 +139727,10 @@ module.exports = {
     VulAffectedComponent: VulAffectedComponent,
     TrafficSandboxInactiveAsset: TrafficSandboxInactiveAsset,
     DescribeOtherCloudAssetsRequest: DescribeOtherCloudAssetsRequest,
+    VULRiskInfo: VULRiskInfo,
     DescribeCWPMachineWebServicesRequest: DescribeCWPMachineWebServicesRequest,
     DescribeAILinkSettingResponse: DescribeAILinkSettingResponse,
-    DescribeSecurityRiskTrendRequest: DescribeSecurityRiskTrendRequest,
+    DescribeSandboxACLAlertListResponse: DescribeSandboxACLAlertListResponse,
     ModifySandboxLLMAuditRuleRequest: ModifySandboxLLMAuditRuleRequest,
     CosAlarmRiskIdInfo: CosAlarmRiskIdInfo,
     DescribeClusterAssetsResponse: DescribeClusterAssetsResponse,
@@ -133719,6 +139797,7 @@ module.exports = {
     ImageRegistryConnectivityTaskResult: ImageRegistryConnectivityTaskResult,
     DescribeAgentRunModeResponse: DescribeAgentRunModeResponse,
     DescribeClusterPodListRequest: DescribeClusterPodListRequest,
+    DescribeLogAnalysisAccessAutoSyncConfigResponse: DescribeLogAnalysisAccessAutoSyncConfigResponse,
     CreateImageAssociatedHostListExportJobRequest: CreateImageAssociatedHostListExportJobRequest,
     SyncDspmAssetsRequest: SyncDspmAssetsRequest,
     DescribeScanReportListResponse: DescribeScanReportListResponse,
@@ -133780,9 +139859,11 @@ module.exports = {
     CreateAssetTagRequest: CreateAssetTagRequest,
     MachineUser: MachineUser,
     DescribeClusterContainerAppListRequest: DescribeClusterContainerAppListRequest,
+    DescribeRiskRuleParamsResponse: DescribeRiskRuleParamsResponse,
     ModifyCspmShardConfigRequest: ModifyCspmShardConfigRequest,
     CreateScanStatisticExportJobRequest: CreateScanStatisticExportJobRequest,
     BaselineUserOtherConf: BaselineUserOtherConf,
+    LogAnalysisProductCategory: LogAnalysisProductCategory,
     DescribeVulFixedHostDetailResponse: DescribeVulFixedHostDetailResponse,
     DescribeSandboxLLMAuditRuleListResponse: DescribeSandboxLLMAuditRuleListResponse,
     DescribeHostKBRiskListRequest: DescribeHostKBRiskListRequest,
@@ -133794,6 +139875,7 @@ module.exports = {
     MachineInitService: MachineInitService,
     DescribeDspmAuditFilterStrategyRequest: DescribeDspmAuditFilterStrategyRequest,
     DownloadDspmExportLogRequest: DownloadDspmExportLogRequest,
+    DescribeSecurityGroupBindCVMsRequest: DescribeSecurityGroupBindCVMsRequest,
     DisableAIScheduleRequest: DisableAIScheduleRequest,
     DescribeClusterBaselineRiskPolicyListResponse: DescribeClusterBaselineRiskPolicyListResponse,
     DescribeLastScanTaskInfoResponse: DescribeLastScanTaskInfoResponse,
@@ -133813,11 +139895,13 @@ module.exports = {
     ModifyCSIPRaspLicenseBindsResponse: ModifyCSIPRaspLicenseBindsResponse,
     CosAlarmInfo: CosAlarmInfo,
     DescribeDspmLogListResponse: DescribeDspmLogListResponse,
+    ModifyLogAnalysisKafkaDeliveryDetailResponse: ModifyLogAnalysisKafkaDeliveryDetailResponse,
     DescribeSCFNamespaceListResponse: DescribeSCFNamespaceListResponse,
     DeleteDspmWhitelistStrategyRequest: DeleteDspmWhitelistStrategyRequest,
     DescribeRiskCenterAssetViewPortRiskListResponse: DescribeRiskCenterAssetViewPortRiskListResponse,
     BatchModifyBaselinePolicyResponse: BatchModifyBaselinePolicyResponse,
-    DescribeAssumeRoleResponse: DescribeAssumeRoleResponse,
     ModifyBaselineSyncConfResponse: ModifyBaselineSyncConfResponse,
+    DescribeAssumeRoleResponse: DescribeAssumeRoleResponse,
+    BaselineItemRiskRecord: BaselineItemRiskRecord,
 
 }

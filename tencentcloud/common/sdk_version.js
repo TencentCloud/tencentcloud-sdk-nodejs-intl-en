@@ -1,2 +1,2 @@
-const sdkVersion = "3.0.1498";
+const sdkVersion = "3.0.1499";
 module.exports = sdkVersion

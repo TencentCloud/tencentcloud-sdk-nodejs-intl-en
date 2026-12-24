@@ -1136,6 +1136,19 @@ Note: This field may return null, indicating that no valid values can be obtaine
         this.WarnInfo = null;
 
         /**
+         * Card Warning Information
+
+-9101 Alarm for covered certificate
+-9102 Alarm for photocopied certificate
+-9103 Alarm for photographed certificate
+-9104 Alarm for tamper certificate
+-9107 Alarm for reflective certificate
+-9108 Alarm for blurry certificate 
+         * @type {Array.<number> || null}
+         */
+        this.WarnCardInfos = null;
+
+        /**
          * Country or region of the document.
 Note: This field may return null, indicating that no valid values can be obtained.
          * @type {string || null}
@@ -1185,6 +1198,7 @@ Note: This field may return null, indicating that no valid values can be obtaine
         }
         this.Status = 'Status' in params ? params.Status : null;
         this.WarnInfo = 'WarnInfo' in params ? params.WarnInfo : null;
+        this.WarnCardInfos = 'WarnCardInfos' in params ? params.WarnCardInfos : null;
         this.Nationality = 'Nationality' in params ? params.Nationality : null;
 
         if (params.CardInfo) {
@@ -4429,7 +4443,7 @@ class ApplyCardVerificationExternalRequest extends  AbstractModel {
         this.Nationality = null;
 
         /**
-         * Document type. Supported values: ID_CARD, PASSPORT, DRIVING_LICENSE, RESIDENCE_PERMIT (only supported in certain countries/regions, including Australia, Canada, Germany, New Zealand, Nigeria, Singapore).
+         * Document type. Supported values: ID_CARD, PASSPORT, DRIVING_LICENSE, RESIDENCE_PERMIT
          * @type {string || null}
          */
         this.CardType = null;
@@ -6565,13 +6579,13 @@ class RecognizeSingaporeIDCardOCRResponse extends  AbstractModel {
         /**
          * Card Warning Information
 
--9101 Alarm for covered certificate,
--9102 Alarm for photocopied certificate,
--9103 Alarm for photographed certificate,
--9104 Alarm for PS certificate,
--9107 Alarm for reflective certificate,
--9108 Alarm for blurry image,
--9109 This capability is not enabled.
+-9101 Alarm for covered certificate
+-9102 Alarm for photocopied certificate
+-9103 Alarm for photographed certificate
+-9104 Alarm for tamper certificate
+-9107 Alarm for reflective certificate
+-9108 Alarm for blurry certificate 
+-9109 This capability is not enabled. Please contact customer support to activate the alert service.
          * @type {Array.<number> || null}
          */
         this.WarnCardInfos = null;
@@ -7359,7 +7373,7 @@ Only effective for Hong Kong, China ID card recognition. This field is gradually
 }
 
 /**
- * 
+ * Back side fields of Mainland Travel Permits for Hong Kong, Macao and Taiwan Residents
  * @class
  */
 class MainlandTravelPermitBackInfos extends  AbstractModel {
@@ -7367,25 +7381,25 @@ class MainlandTravelPermitBackInfos extends  AbstractModel {
         super();
 
         /**
-         * 
+         * String ID Type, e.g., Mainland Travel Permit for Taiwan Residents, Mainland Travel Permit for Hong Kong and Macao Residents
          * @type {string || null}
          */
         this.Type = null;
 
         /**
-         * 
+         * Chinese Name on the back side of the card
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * 
+         * ID Number on the back side of the card
          * @type {string || null}
          */
         this.IDNumber = null;
 
         /**
-         * 
+         * Previous Permit Number
          * @type {string || null}
          */
         this.HistoryNumber = null;
@@ -7984,12 +7998,10 @@ class MLIDCardOCRResponse extends  AbstractModel {
 
         /**
          * Certificate type: 
-- MyKad: ID card 
-- MyPR: Permanent resident card 
-- MyTentera: Military identity card 
-- MyKAS: Temporary ID card 
-- POLIS: Police card 
-- IKAD: Work permit 
+- MyKad: ID card
+- MyPR: Permanent resident card
+- MyTentera: Military identity card
+- MyKAS: Temporary ID card
 - MyKid: Child ID card
          * @type {string || null}
          */
@@ -8010,13 +8022,13 @@ class MLIDCardOCRResponse extends  AbstractModel {
         /**
          * Card Warning Information
 
--9101 Alarm for covered certificate,
--9102 Alarm for photocopied certificate,
--9103 Alarm for photographed certificate,
--9104 Alarm for PS certificate,
--9107 Alarm for reflective certificate,
--9108 Alarm for blurry image,
--9109 This capability is not enabled.
+-9101 Alarm for covered certificate
+-9102 Alarm for photocopied certificate
+-9103 Alarm for photographed certificate
+-9104 Alarm for tamper certificate
+-9107 Alarm for reflective certificate
+-9108 Alarm for blurry certificate 
+-9109 This capability is not enabled. Please contact customer support to activate the alert service.
          * @type {Array.<number> || null}
          */
         this.WarnCardInfos = null;
@@ -8315,12 +8327,12 @@ class RecognizeThaiPinkCardResponse extends  AbstractModel {
         /**
          * Card Warning Information
 
--9101 Alarm for covered certificate,
--9102 Alarm for photocopied certificate,
--9103 Alarm for photographed certificate,
--9107 Alarm for reflective certificate,
--9108 Alarm for blurry image,
--9109 This capability is not enabled.
+-9101 Alarm for covered certificate
+-9102 Alarm for photocopied certificate
+-9103 Alarm for photographed certificate
+-9107 Alarm for reflective certificate
+-9108 Alarm for blurry certificate 
+-9109 This capability is not enabled. Please contact customer support to activate the alert service.
          * @type {Array.<number> || null}
          */
         this.WarnCardInfos = null;

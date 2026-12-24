@@ -19999,6 +19999,18 @@ class DeliverRule extends  AbstractModel {
          */
         this.DataScope = null;
 
+        /**
+         * <p>Start time</p><p>Measurement unit: unix second-level timestamp</p><p>Required when DataScope=2</p>
+         * @type {number || null}
+         */
+        this.StartTime = null;
+
+        /**
+         * <p>End time. If not specified, continuous delivery applies.</p><p>Unit: unix second-level timestamp</p>
+         * @type {number || null}
+         */
+        this.EndTime = null;
+
     }
 
     /**
@@ -20009,6 +20021,8 @@ class DeliverRule extends  AbstractModel {
             return;
         }
         this.DataScope = 'DataScope' in params ? params.DataScope : null;
+        this.StartTime = 'StartTime' in params ? params.StartTime : null;
+        this.EndTime = 'EndTime' in params ? params.EndTime : null;
 
     }
 }

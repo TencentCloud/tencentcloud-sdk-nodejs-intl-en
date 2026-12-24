@@ -493,7 +493,7 @@ A maximum of 20 requests can be initiated per second for this API.
     }
 
     /**
-     * This API is used to recognize a Philippine SSSID/UMID card.
+     * This API is used to recognize a Philippine SSSID card.
      * @param {RecognizePhilippinesSssIDOCRRequest} req
      * @param {function(string, RecognizePhilippinesSssIDOCRResponse):void} cb
      * @public

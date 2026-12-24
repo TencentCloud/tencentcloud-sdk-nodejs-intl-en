@@ -1,0 +1,1670 @@
+/*
+ * Copyright (c) 2018 Tencent. All Rights Reserved.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+const models = require("./models");
+const AbstractClient = require('../../common/abstract_client')
+const CreateOrModifyCloudNativeAPIGatewayIPRestrictionRequest = models.CreateOrModifyCloudNativeAPIGatewayIPRestrictionRequest;
+const CustomGuardrailPolicyBinding = models.CustomGuardrailPolicyBinding;
+const AIGWRedisConfig = models.AIGWRedisConfig;
+const CustomGuardrailBindableResource = models.CustomGuardrailBindableResource;
+const DescribeAIGWLLMModelBillingCatalogsResponse = models.DescribeAIGWLLMModelBillingCatalogsResponse;
+const AIGWIntentRoute = models.AIGWIntentRoute;
+const AIGWTimeWindowConfig = models.AIGWTimeWindowConfig;
+const AIGWBasicCredentialConfig = models.AIGWBasicCredentialConfig;
+const AIGWGatewayVerifyOAuthConfig = models.AIGWGatewayVerifyOAuthConfig;
+const AIGWConsumerGroupBrief = models.AIGWConsumerGroupBrief;
+const DescribeCloudNativeAPIGatewayLLMTokenUsageStatisticsRequest = models.DescribeCloudNativeAPIGatewayLLMTokenUsageStatisticsRequest;
+const RemoveCloudNativeAPIGatewayConsumerGroupAuthResponse = models.RemoveCloudNativeAPIGatewayConsumerGroupAuthResponse;
+const AIGWRerankMaxDocumentsConfig = models.AIGWRerankMaxDocumentsConfig;
+const AIGWMCPToolDBConfig = models.AIGWMCPToolDBConfig;
+const KeyValue = models.KeyValue;
+const AIGWLLMCacheConfig = models.AIGWLLMCacheConfig;
+const CNAPIGwAIServiceSourceList = models.CNAPIGwAIServiceSourceList;
+const AIGWACLSubject = models.AIGWACLSubject;
+const AIGWDBMappingConfig = models.AIGWDBMappingConfig;
+const CreateCloudNativeAPIGatewayMCPRouteRequest = models.CreateCloudNativeAPIGatewayMCPRouteRequest;
+const ModifyCloudNativeAPIGatewayLLMModelServiceRequest = models.ModifyCloudNativeAPIGatewayLLMModelServiceRequest;
+const ModifyCloudNativeAPIGatewayMCPServerRequest = models.ModifyCloudNativeAPIGatewayMCPServerRequest;
+const AIGWMCPServerList = models.AIGWMCPServerList;
+const AIGWJWTCredentialConfig = models.AIGWJWTCredentialConfig;
+const DescribeCloudNativeAPIGatewayLLMModelPriceListRequest = models.DescribeCloudNativeAPIGatewayLLMModelPriceListRequest;
+const DescribeCloudNativeAPIGatewayLLMCacheOverviewRequest = models.DescribeCloudNativeAPIGatewayLLMCacheOverviewRequest;
+const AIGWOIDCAuthPluginConfig = models.AIGWOIDCAuthPluginConfig;
+const ModifyCloudNativeAPIGatewayMCPToolRequest = models.ModifyCloudNativeAPIGatewayMCPToolRequest;
+const CustomGuardrailPolicyFilter = models.CustomGuardrailPolicyFilter;
+const CreateCloudNativeAPIGatewayLLMModelAPIRequest = models.CreateCloudNativeAPIGatewayLLMModelAPIRequest;
+const DescribeAIGWCustomGuardrailCapabilitiesResponse = models.DescribeAIGWCustomGuardrailCapabilitiesResponse;
+const KongServiceWithRoutes = models.KongServiceWithRoutes;
+const CreateCloudNativeAPIGatewayConsumerRequest = models.CreateCloudNativeAPIGatewayConsumerRequest;
+const CloudNativeAPIGatewayLLMModelAPI = models.CloudNativeAPIGatewayLLMModelAPI;
+const CustomGuardrailResourceRefInput = models.CustomGuardrailResourceRefInput;
+const AIGWQuota = models.AIGWQuota;
+const AIGWLogDesensitizeConfig = models.AIGWLogDesensitizeConfig;
+const AIGWQuotaSubItem = models.AIGWQuotaSubItem;
+const AIGWMCPSessionConfig = models.AIGWMCPSessionConfig;
+const DeleteCloudNativeAPIGatewayLLMModelServiceResponse = models.DeleteCloudNativeAPIGatewayLLMModelServiceResponse;
+const AIGWIntentRouteRule = models.AIGWIntentRouteRule;
+const DescribeCloudNativeAPIGatewayMCPToolImportTaskResponse = models.DescribeCloudNativeAPIGatewayMCPToolImportTaskResponse;
+const AIGWQuotaList = models.AIGWQuotaList;
+const DescribeCloudNativeAPIGatewayMCPToolsFromFileRequest = models.DescribeCloudNativeAPIGatewayMCPToolsFromFileRequest;
+const KongTarget = models.KongTarget;
+const CustomGuardrailFieldMappingInput = models.CustomGuardrailFieldMappingInput;
+const AIGWCreateMCPRouteResult = models.AIGWCreateMCPRouteResult;
+const KVMapping = models.KVMapping;
+const ApplyCloudNativeAPIGatewayLLMCacheRequest = models.ApplyCloudNativeAPIGatewayLLMCacheRequest;
+const DescribeAIGWMAGListRequest = models.DescribeAIGWMAGListRequest;
+const AIGWTokenLengthRoute = models.AIGWTokenLengthRoute;
+const CreateAIGWLLMAutoRouteRecommendationResponse = models.CreateAIGWLLMAutoRouteRecommendationResponse;
+const DescribeCloudNativeAPIGatewayMCPToolVersionListRequest = models.DescribeCloudNativeAPIGatewayMCPToolVersionListRequest;
+const CNAPIGwAIServiceSource = models.CNAPIGwAIServiceSource;
+const DescribeCloudNativeAPIGatewayAIQuotaResponse = models.DescribeCloudNativeAPIGatewayAIQuotaResponse;
+const RollbackCloudNativeAPIGatewayMCPToolVersionRequest = models.RollbackCloudNativeAPIGatewayMCPToolVersionRequest;
+const CreateAIGWCustomGuardrailPolicyRequest = models.CreateAIGWCustomGuardrailPolicyRequest;
+const DeleteCloudNativeAPIGatewaySecretKeyResponse = models.DeleteCloudNativeAPIGatewaySecretKeyResponse;
+const AIGWLLMModelPriceCreationResult = models.AIGWLLMModelPriceCreationResult;
+const DescribeCloudNativeAPIGatewayMCPToolRequest = models.DescribeCloudNativeAPIGatewayMCPToolRequest;
+const AIGWQuotaDetail = models.AIGWQuotaDetail;
+const AIGWCacheAwareRouteConfig = models.AIGWCacheAwareRouteConfig;
+const AIGWModifyAIServiceSourceResult = models.AIGWModifyAIServiceSourceResult;
+const AIGWConsumerGroupAIQuotaAllocationResult = models.AIGWConsumerGroupAIQuotaAllocationResult;
+const ModifyCloudNativeAPIGatewayMCPServerStatusRequest = models.ModifyCloudNativeAPIGatewayMCPServerStatusRequest;
+const AIGWIntentRouteTarget = models.AIGWIntentRouteTarget;
+const AIGWUpstreamTLSConfig = models.AIGWUpstreamTLSConfig;
+const CustomGuardrailFilterConfigPatch = models.CustomGuardrailFilterConfigPatch;
+const CustomGuardrailHit = models.CustomGuardrailHit;
+const DescribeAIGWCustomGuardrailPolicyResult = models.DescribeAIGWCustomGuardrailPolicyResult;
+const AIGWSimpleSecretKey = models.AIGWSimpleSecretKey;
+const ModifyAIGWLLMModelAPIIPRestrictionRequest = models.ModifyAIGWLLMModelAPIIPRestrictionRequest;
+const AIGWOfficialModelPriceItem = models.AIGWOfficialModelPriceItem;
+const DescribeCloudNativeAPIGatewayLLMModelPriceListResponse = models.DescribeCloudNativeAPIGatewayLLMModelPriceListResponse;
+const DescribeAIGWCustomGuardrailCapabilitiesRequest = models.DescribeAIGWCustomGuardrailCapabilitiesRequest;
+const CNAPIGwMCPToolImportResult = models.CNAPIGwMCPToolImportResult;
+const DescribeAIGWCustomGuardrailHitsRequest = models.DescribeAIGWCustomGuardrailHitsRequest;
+const DescribeCNGWServicesWithRoutesRequest = models.DescribeCNGWServicesWithRoutesRequest;
+const DescribeCloudNativeAPIGatewayMCPRouteListRequest = models.DescribeCloudNativeAPIGatewayMCPRouteListRequest;
+const ModifyCloudNativeAPIGatewayMCPServerResponse = models.ModifyCloudNativeAPIGatewayMCPServerResponse;
+const CheckCloudNativeAPIGatewayMCPRouteMatchRequest = models.CheckCloudNativeAPIGatewayMCPRouteMatchRequest;
+const AIGWModelNameRoute = models.AIGWModelNameRoute;
+const DeleteCloudNativeAPIGatewayConsumerRequest = models.DeleteCloudNativeAPIGatewayConsumerRequest;
+const AIGWConsumerGroupAIQuotaListResult = models.AIGWConsumerGroupAIQuotaListResult;
+const KongServiceRoute = models.KongServiceRoute;
+const CNAPIGwMCPToolList = models.CNAPIGwMCPToolList;
+const AIGWOAuthCredentialConfig = models.AIGWOAuthCredentialConfig;
+const AIGWLLMModelBillingItemDefinition = models.AIGWLLMModelBillingItemDefinition;
+const DescribeAIGWConsumerGroupAIQuotaListResponse = models.DescribeAIGWConsumerGroupAIQuotaListResponse;
+const DescribeAIGWLLMModelBillingCatalogsRequest = models.DescribeAIGWLLMModelBillingCatalogsRequest;
+const AIGWExactCacheConfig = models.AIGWExactCacheConfig;
+const DescribeCloudNativeAPIGatewayMCPToolVersionListResponse = models.DescribeCloudNativeAPIGatewayMCPToolVersionListResponse;
+const DescribeCloudNativeAPIGatewayMCPServerListRequest = models.DescribeCloudNativeAPIGatewayMCPServerListRequest;
+const DescribeCloudNativeAPIGatewayConsumerGroupResponse = models.DescribeCloudNativeAPIGatewayConsumerGroupResponse;
+const DescribeCloudNativeAPIGatewayAIServiceSourceListRequest = models.DescribeCloudNativeAPIGatewayAIServiceSourceListRequest;
+const DescribeCloudNativeAPIGatewayLLMTokenUsageListRequest = models.DescribeCloudNativeAPIGatewayLLMTokenUsageListRequest;
+const BindCloudNativeAPIGatewaySecretKeyRequest = models.BindCloudNativeAPIGatewaySecretKeyRequest;
+const AIGWLLMModelServiceSubRoute = models.AIGWLLMModelServiceSubRoute;
+const AIGWForwardDesensitizeConfig = models.AIGWForwardDesensitizeConfig;
+const KongUserTagKV = models.KongUserTagKV;
+const AIGWQuotaRelationListItem = models.AIGWQuotaRelationListItem;
+const DescribeCloudNativeAPIGatewayMCPServerListResponse = models.DescribeCloudNativeAPIGatewayMCPServerListResponse;
+const ModifyAIGWLLMModelAPIIPRestrictionResponse = models.ModifyAIGWLLMModelAPIIPRestrictionResponse;
+const DeleteCloudNativeAPIGatewayLLMCacheResponse = models.DeleteCloudNativeAPIGatewayLLMCacheResponse;
+const DescribeAIGWCustomGuardrailPolicyListRequest = models.DescribeAIGWCustomGuardrailPolicyListRequest;
+const DescribeAIGWCustomGuardrailPolicyResponse = models.DescribeAIGWCustomGuardrailPolicyResponse;
+const AIGWGatewayVerifyConfig = models.AIGWGatewayVerifyConfig;
+const CreateCloudNativeAPIGatewayMCPToolRequest = models.CreateCloudNativeAPIGatewayMCPToolRequest;
+const DescribeCloudNativeAPIGatewayLLMModelServicesResponse = models.DescribeCloudNativeAPIGatewayLLMModelServicesResponse;
+const DescribeCloudNativeAPIGatewaySecretKeyListResponse = models.DescribeCloudNativeAPIGatewaySecretKeyListResponse;
+const AIGWLLMTokenUsageItem = models.AIGWLLMTokenUsageItem;
+const AIGWRouteSessionAffinityConfig = models.AIGWRouteSessionAffinityConfig;
+const AIGWFallbackServiceItem = models.AIGWFallbackServiceItem;
+const DescribeCloudNativeAPIGatewayIPRestrictionRequest = models.DescribeCloudNativeAPIGatewayIPRestrictionRequest;
+const DeleteCloudNativeAPIGatewayConsumerResponse = models.DeleteCloudNativeAPIGatewayConsumerResponse;
+const AIGWKVMatch = models.AIGWKVMatch;
+const DescribeCloudNativeAPIGatewayMCPServerAuthResponse = models.DescribeCloudNativeAPIGatewayMCPServerAuthResponse;
+const ModifyCloudNativeAPIGatewayLLMModelPriceRequest = models.ModifyCloudNativeAPIGatewayLLMModelPriceRequest;
+const RemoveCloudNativeAPIGatewayConsumerGroupAuthRequest = models.RemoveCloudNativeAPIGatewayConsumerGroupAuthRequest;
+const CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy = models.CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy;
+const AddCloudNativeAPIGatewayConsumerInGroupResponse = models.AddCloudNativeAPIGatewayConsumerInGroupResponse;
+const AIGWRouteModelServiceConfig = models.AIGWRouteModelServiceConfig;
+const AIGWTagFilter = models.AIGWTagFilter;
+const DescribeAIGWCustomGuardrailPolicyRequest = models.DescribeAIGWCustomGuardrailPolicyRequest;
+const AIGWMCPToolVersionList = models.AIGWMCPToolVersionList;
+const CNAPIGwSecretKey = models.CNAPIGwSecretKey;
+const ModifyCloudNativeAPIGatewayLLMModelAPIResponse = models.ModifyCloudNativeAPIGatewayLLMModelAPIResponse;
+const KongServicePreview = models.KongServicePreview;
+const AIGWMAGList = models.AIGWMAGList;
+const CreateCloudNativeAPIGatewayLLMModelServiceResponse = models.CreateCloudNativeAPIGatewayLLMModelServiceResponse;
+const UpdateCloudNativeAPIGatewayMCPToolsRequest = models.UpdateCloudNativeAPIGatewayMCPToolsRequest;
+const RemoveCloudNativeAPIGatewayConsumerInGroupRequest = models.RemoveCloudNativeAPIGatewayConsumerInGroupRequest;
+const AIGWHeaderRule = models.AIGWHeaderRule;
+const AIGWLLMModelPriceBillingItem = models.AIGWLLMModelPriceBillingItem;
+const DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse = models.DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse;
+const AIGWCustomHeaderCredentialConfig = models.AIGWCustomHeaderCredentialConfig;
+const KongUpstreamInfo = models.KongUpstreamInfo;
+const ModifyCloudNativeAPIGatewayMCPServerACLRequest = models.ModifyCloudNativeAPIGatewayMCPServerACLRequest;
+const CustomGuardrailPolicy = models.CustomGuardrailPolicy;
+const DeleteCloudNativeAPIGatewayMCPRouteResponse = models.DeleteCloudNativeAPIGatewayMCPRouteResponse;
+const DescribeAIGWCustomGuardrailPolicyListResponse = models.DescribeAIGWCustomGuardrailPolicyListResponse;
+const DescribeCloudNativeAPIGatewayConsumerResponse = models.DescribeCloudNativeAPIGatewayConsumerResponse;
+const DefaultKongRoute = models.DefaultKongRoute;
+const DeleteCloudNativeAPIGatewayMCPToolVersionResponse = models.DeleteCloudNativeAPIGatewayMCPToolVersionResponse;
+const ModifyCloudNativeAPIGatewayMCPToolACLResponse = models.ModifyCloudNativeAPIGatewayMCPToolACLResponse;
+const KongRoutePreview = models.KongRoutePreview;
+const AIGWLoadBalanceConfig = models.AIGWLoadBalanceConfig;
+const CustomGuardrailSyncFailure = models.CustomGuardrailSyncFailure;
+const AIGWMCPUpstreamInfoDetail = models.AIGWMCPUpstreamInfoDetail;
+const CustomGuardrailAuthConfigPatch = models.CustomGuardrailAuthConfigPatch;
+const CustomGuardrailFilterConfig = models.CustomGuardrailFilterConfig;
+const AIGWModelPriceDefaultPrice = models.AIGWModelPriceDefaultPrice;
+const DescribeAIGWConsumerGroupAIQuotaAllocationResponse = models.DescribeAIGWConsumerGroupAIQuotaAllocationResponse;
+const AIGWMCPToolVersion = models.AIGWMCPToolVersion;
+const CustomGuardrailResourceRef = models.CustomGuardrailResourceRef;
+const ModifyCloudNativeAPIGatewayAIServiceSourceResponse = models.ModifyCloudNativeAPIGatewayAIServiceSourceResponse;
+const AIGWLLMHealthCheckSetting = models.AIGWLLMHealthCheckSetting;
+const AIGWSensitiveWordRoute = models.AIGWSensitiveWordRoute;
+const DescribeCloudNativeAPIGatewayMCPServerACLRequest = models.DescribeCloudNativeAPIGatewayMCPServerACLRequest;
+const AIGWCrossServiceFallbackConfig = models.AIGWCrossServiceFallbackConfig;
+const AIGWLLMIPRestrictionResult = models.AIGWLLMIPRestrictionResult;
+const CreateCloudNativeAPIGatewaySecretKeyRequest = models.CreateCloudNativeAPIGatewaySecretKeyRequest;
+const ModifyAIGWCustomGuardrailPolicyRequest = models.ModifyAIGWCustomGuardrailPolicyRequest;
+const ModifyCloudNativeAPIGatewayMCPToolACLRequest = models.ModifyCloudNativeAPIGatewayMCPToolACLRequest;
+const AIGWHealthCheckSetting = models.AIGWHealthCheckSetting;
+const DeleteCloudNativeAPIGatewayMCPRouteRequest = models.DeleteCloudNativeAPIGatewayMCPRouteRequest;
+const DeleteCloudNativeAPIGatewayLLMModelPriceRequest = models.DeleteCloudNativeAPIGatewayLLMModelPriceRequest;
+const AIGWModifyAIQuotaResult = models.AIGWModifyAIQuotaResult;
+const DescribeCloudNativeAPIGatewayMCPToolVersionResponse = models.DescribeCloudNativeAPIGatewayMCPToolVersionResponse;
+const DeleteCloudNativeAPIGatewayAIQuotaRequest = models.DeleteCloudNativeAPIGatewayAIQuotaRequest;
+const ModifyCloudNativeAPIGatewayLLMModelServiceResponse = models.ModifyCloudNativeAPIGatewayLLMModelServiceResponse;
+const CNAPIGwMCPTool = models.CNAPIGwMCPTool;
+const ModifyCloudNativeAPIGatewayAIServiceSourceRequest = models.ModifyCloudNativeAPIGatewayAIServiceSourceRequest;
+const ModifyCloudNativeAPIGatewayMCPRouteRequest = models.ModifyCloudNativeAPIGatewayMCPRouteRequest;
+const DescribeCloudNativeAPIGatewayMCPToolsFromFileResponse = models.DescribeCloudNativeAPIGatewayMCPToolsFromFileResponse;
+const DescribeCloudNativeAPIGatewayAIServiceSourceListResponse = models.DescribeCloudNativeAPIGatewayAIServiceSourceListResponse;
+const AIGWMCPRoute = models.AIGWMCPRoute;
+const AIGWMCPToolACLListResult = models.AIGWMCPToolACLListResult;
+const ExportAIGWCustomGuardrailHitsResponse = models.ExportAIGWCustomGuardrailHitsResponse;
+const AIGWAuthModelScopeItem = models.AIGWAuthModelScopeItem;
+const CustomGuardrailDecisionConfigInput = models.CustomGuardrailDecisionConfigInput;
+const CreateCloudNativeAPIGatewayLLMModelPriceResponse = models.CreateCloudNativeAPIGatewayLLMModelPriceResponse;
+const CreateCloudNativeAPIGatewayAIQuotaRequest = models.CreateCloudNativeAPIGatewayAIQuotaRequest;
+const CustomGuardrailAuthConfigInput = models.CustomGuardrailAuthConfigInput;
+const AIGWTokenLengthRouteRule = models.AIGWTokenLengthRouteRule;
+const CloudNativeAPIGatewayLLMModelService = models.CloudNativeAPIGatewayLLMModelService;
+const RollbackCloudNativeAPIGatewayMCPToolVersionResponse = models.RollbackCloudNativeAPIGatewayMCPToolVersionResponse;
+const CheckCloudNativeAPIGatewayMCPToolVersionExistResponse = models.CheckCloudNativeAPIGatewayMCPToolVersionExistResponse;
+const CheckCloudNativeAPIGatewayMCPRouteMatchResponse = models.CheckCloudNativeAPIGatewayMCPRouteMatchResponse;
+const ModifyCloudNativeAPIGatewayMCPServerAuthRequest = models.ModifyCloudNativeAPIGatewayMCPServerAuthRequest;
+const DescribeAIGWConsumerGroupAIQuotaListRequest = models.DescribeAIGWConsumerGroupAIQuotaListRequest;
+const AddCloudNativeAPIGatewayConsumerGroupAuthRequest = models.AddCloudNativeAPIGatewayConsumerGroupAuthRequest;
+const AIGWLLMModelPriceProvider = models.AIGWLLMModelPriceProvider;
+const CreateCloudNativeAPIGatewayMCPToolResponse = models.CreateCloudNativeAPIGatewayMCPToolResponse;
+const DeleteCloudNativeAPIGatewayAIQuotaResponse = models.DeleteCloudNativeAPIGatewayAIQuotaResponse;
+const DeleteAIGWCustomGuardrailPolicyResponse = models.DeleteAIGWCustomGuardrailPolicyResponse;
+const DescribeAIGWLLMModelAPIIPRestrictionResponse = models.DescribeAIGWLLMModelAPIIPRestrictionResponse;
+const DeleteCloudNativeAPIGatewayIPRestrictionResponse = models.DeleteCloudNativeAPIGatewayIPRestrictionResponse;
+const DescribeCloudNativeAPIGatewayLLMTokenUsageListResponse = models.DescribeCloudNativeAPIGatewayLLMTokenUsageListResponse;
+const CustomGuardrailScopeInput = models.CustomGuardrailScopeInput;
+const CompareCloudNativeAPIGatewayMCPToolVersionResponse = models.CompareCloudNativeAPIGatewayMCPToolVersionResponse;
+const AIGWMCPUpstreamInfo = models.AIGWMCPUpstreamInfo;
+const DeleteCloudNativeAPIGatewayMCPToolRequest = models.DeleteCloudNativeAPIGatewayMCPToolRequest;
+const CreateAIGWMAGRequest = models.CreateAIGWMAGRequest;
+const DescribeAIGWCustomGuardrailCapabilitiesResult = models.DescribeAIGWCustomGuardrailCapabilitiesResult;
+const DescribeCloudNativeAPIGatewaySecretKeyValueRequest = models.DescribeCloudNativeAPIGatewaySecretKeyValueRequest;
+const AIGWLatencyPriorityRouteRule = models.AIGWLatencyPriorityRouteRule;
+const AIGWChangeSummary = models.AIGWChangeSummary;
+const DescribeAIGWLLMModelAPIIPRestrictionRequest = models.DescribeAIGWLLMModelAPIIPRestrictionRequest;
+const DescribeCloudNativeAPIGatewaySecretKeyResponse = models.DescribeCloudNativeAPIGatewaySecretKeyResponse;
+const AIGWLLMCacheConfigList = models.AIGWLLMCacheConfigList;
+const CreateCloudNativeAPIGatewayMCPServerRequest = models.CreateCloudNativeAPIGatewayMCPServerRequest;
+const ModifyCloudNativeAPIGatewaySecretKeyResponse = models.ModifyCloudNativeAPIGatewaySecretKeyResponse;
+const AIGWAllowedModel = models.AIGWAllowedModel;
+const CreateCloudNativeAPIGatewayConsumerGroupRequest = models.CreateCloudNativeAPIGatewayConsumerGroupRequest;
+const AIGWMCPToolDBParam = models.AIGWMCPToolDBParam;
+const DescribeAIGWCustomGuardrailBindableResourcesResponse = models.DescribeAIGWCustomGuardrailBindableResourcesResponse;
+const AIGWLogConfig = models.AIGWLogConfig;
+const CNAPIGwAIServiceSourceInfo = models.CNAPIGwAIServiceSourceInfo;
+const DescribeCloudNativeAPIGatewayLLMCacheListRequest = models.DescribeCloudNativeAPIGatewayLLMCacheListRequest;
+const ExportAIGWCustomGuardrailHitsResult = models.ExportAIGWCustomGuardrailHitsResult;
+const DescribeAIGWCustomGuardrailHitsResponse = models.DescribeAIGWCustomGuardrailHitsResponse;
+const ModifyCloudNativeAPIGatewayMCPRouteResponse = models.ModifyCloudNativeAPIGatewayMCPRouteResponse;
+const CheckCloudNativeAPIGatewayAIQuotaConflictResponse = models.CheckCloudNativeAPIGatewayAIQuotaConflictResponse;
+const DescribeCloudNativeAPIGatewayConsumerGroupRequest = models.DescribeCloudNativeAPIGatewayConsumerGroupRequest;
+const AIGWQuotaAlarmStatistics = models.AIGWQuotaAlarmStatistics;
+const DeleteCloudNativeAPIGatewayLLMModelAPIRequest = models.DeleteCloudNativeAPIGatewayLLMModelAPIRequest;
+const DescribeCNGWServicesWithRoutesResponse = models.DescribeCNGWServicesWithRoutesResponse;
+const CustomGuardrailScope = models.CustomGuardrailScope;
+const DescribeCloudNativeAPIGatewayLLMModelAPIsRequest = models.DescribeCloudNativeAPIGatewayLLMModelAPIsRequest;
+const CNAPIGwCreateCommonResult = models.CNAPIGwCreateCommonResult;
+const CloudNativeAPIGatewayLLMModelServiceRoute = models.CloudNativeAPIGatewayLLMModelServiceRoute;
+const DeleteAIGWLLMCustomModelResponse = models.DeleteAIGWLLMCustomModelResponse;
+const CNAPIGwConsumerGroup = models.CNAPIGwConsumerGroup;
+const AIGWMCPServerACLResult = models.AIGWMCPServerACLResult;
+const CustomGuardrailCapabilityLimits = models.CustomGuardrailCapabilityLimits;
+const CheckCloudNativeAPIGatewayAIQuotaConflictRequest = models.CheckCloudNativeAPIGatewayAIQuotaConflictRequest;
+const CreateCloudNativeAPIGatewayAIServiceSourceResponse = models.CreateCloudNativeAPIGatewayAIServiceSourceResponse;
+const AIGWLLMModelPriceTier = models.AIGWLLMModelPriceTier;
+const ModifyCloudNativeAPIGatewayMCPRouteStatusResponse = models.ModifyCloudNativeAPIGatewayMCPRouteStatusResponse;
+const AIGWSmartBalanceConfig = models.AIGWSmartBalanceConfig;
+const DescribeCloudNativeAPIGatewayMCPToolACLListRequest = models.DescribeCloudNativeAPIGatewayMCPToolACLListRequest;
+const CustomGuardrailAuthConfig = models.CustomGuardrailAuthConfig;
+const ApplyCloudNativeAPIGatewayLLMCacheResponse = models.ApplyCloudNativeAPIGatewayLLMCacheResponse;
+const CustomGuardrailHitFilter = models.CustomGuardrailHitFilter;
+const AIGWOIDCCredentialConfig = models.AIGWOIDCCredentialConfig;
+const CreateCloudNativeAPIGatewayConsumerGroupResponse = models.CreateCloudNativeAPIGatewayConsumerGroupResponse;
+const UpdateCloudNativeAPIGatewayMCPToolsResponse = models.UpdateCloudNativeAPIGatewayMCPToolsResponse;
+const DescribeCloudNativeAPIGatewayLLMModelAPIResponse = models.DescribeCloudNativeAPIGatewayLLMModelAPIResponse;
+const AIGWMCPRouteListResult = models.AIGWMCPRouteListResult;
+const ModifyAIGWCustomGuardrailPolicyResult = models.ModifyAIGWCustomGuardrailPolicyResult;
+const CustomGuardrailBehaviorConfig = models.CustomGuardrailBehaviorConfig;
+const DescribeCloudNativeAPIGatewayLLMCacheResponse = models.DescribeCloudNativeAPIGatewayLLMCacheResponse;
+const AIGWCacheAwareRouteCandidate = models.AIGWCacheAwareRouteCandidate;
+const CheckCloudNativeAPIGatewayMCPToolVersionExistRequest = models.CheckCloudNativeAPIGatewayMCPToolVersionExistRequest;
+const CustomGuardrailServiceConfig = models.CustomGuardrailServiceConfig;
+const DescribeCloudNativeAPIGatewayLLMCacheListResponse = models.DescribeCloudNativeAPIGatewayLLMCacheListResponse;
+const DescribeCloudNativeAPIGatewayIPRestrictionResponse = models.DescribeCloudNativeAPIGatewayIPRestrictionResponse;
+const DescribeCloudNativeAPIGatewayMCPToolVersionRequest = models.DescribeCloudNativeAPIGatewayMCPToolVersionRequest;
+const DescribeCloudNativeAPIGatewayMCPServerResponse = models.DescribeCloudNativeAPIGatewayMCPServerResponse;
+const DescribeCloudNativeAPIGatewayLLMModelServicesRequest = models.DescribeCloudNativeAPIGatewayLLMModelServicesRequest;
+const CreateCloudNativeAPIGatewayMCPServerResponse = models.CreateCloudNativeAPIGatewayMCPServerResponse;
+const ModifyCloudNativeAPIGatewayMCPToolResponse = models.ModifyCloudNativeAPIGatewayMCPToolResponse;
+const RemoveCloudNativeAPIGatewayConsumerInGroupResponse = models.RemoveCloudNativeAPIGatewayConsumerInGroupResponse;
+const AIGWConsumerModelScope = models.AIGWConsumerModelScope;
+const DescribeCloudNativeAPIGatewayLLMModelAPIsResponse = models.DescribeCloudNativeAPIGatewayLLMModelAPIsResponse;
+const AIGWSemanticCacheConfig = models.AIGWSemanticCacheConfig;
+const DescribeCloudNativeAPIGatewayMCPServerACLResponse = models.DescribeCloudNativeAPIGatewayMCPServerACLResponse;
+const ModifyCloudNativeAPIGatewayAIQuotaRequest = models.ModifyCloudNativeAPIGatewayAIQuotaRequest;
+const ModifyAIGWCustomGuardrailPolicyResponse = models.ModifyAIGWCustomGuardrailPolicyResponse;
+const ModifyCloudNativeAPIGatewaySecretKeyRequest = models.ModifyCloudNativeAPIGatewaySecretKeyRequest;
+const CreateAIGWLLMAutoRouteRecommendationRequest = models.CreateAIGWLLMAutoRouteRecommendationRequest;
+const DeleteAIGWMAGRequest = models.DeleteAIGWMAGRequest;
+const AIGWMCPToolACLItem = models.AIGWMCPToolACLItem;
+const DescribeCloudNativeAPIGatewayLLMTokenUsageStatisticsResponse = models.DescribeCloudNativeAPIGatewayLLMTokenUsageStatisticsResponse;
+const DescribeCloudNativeAPIGatewayAIQuotaListRequest = models.DescribeCloudNativeAPIGatewayAIQuotaListRequest;
+const ListCloudNativeAPIGatewayLLMModelService = models.ListCloudNativeAPIGatewayLLMModelService;
+const AIGWLLMQuotaFallbackTrigger = models.AIGWLLMQuotaFallbackTrigger;
+const CustomGuardrailFieldMappingPatch = models.CustomGuardrailFieldMappingPatch;
+const AddCloudNativeAPIGatewayConsumerGroupAuthResponse = models.AddCloudNativeAPIGatewayConsumerGroupAuthResponse;
+const AIGWMCPRouteCheckResult = models.AIGWMCPRouteCheckResult;
+const DeleteCloudNativeAPIGatewayMCPServerRequest = models.DeleteCloudNativeAPIGatewayMCPServerRequest;
+const CloudNativeAPIGatewayLLMModelFallbackRule = models.CloudNativeAPIGatewayLLMModelFallbackRule;
+const ExportAIGWCustomGuardrailHitsRequest = models.ExportAIGWCustomGuardrailHitsRequest;
+const CreateCloudNativeAPIGatewayMCPRouteResponse = models.CreateCloudNativeAPIGatewayMCPRouteResponse;
+const DescribeAIGWMAGRequest = models.DescribeAIGWMAGRequest;
+const DeleteCloudNativeAPIGatewayAIServiceSourceResponse = models.DeleteCloudNativeAPIGatewayAIServiceSourceResponse;
+const DescribeCloudNativeAPIGatewayLLMModelAPIRequest = models.DescribeCloudNativeAPIGatewayLLMModelAPIRequest;
+const DeleteCloudNativeAPIGatewayLLMCacheRequest = models.DeleteCloudNativeAPIGatewayLLMCacheRequest;
+const CreateAIGWCustomGuardrailPolicyResponse = models.CreateAIGWCustomGuardrailPolicyResponse;
+const ModifyCloudNativeAPIGatewayConsumerGroupRequest = models.ModifyCloudNativeAPIGatewayConsumerGroupRequest;
+const AIGWQueryParamCredentialConfig = models.AIGWQueryParamCredentialConfig;
+const AIGWPriorityScheduleConfig = models.AIGWPriorityScheduleConfig;
+const AIGWMCPServerParamRewriteConfig = models.AIGWMCPServerParamRewriteConfig;
+const AIGWLatencyPriorityConfig = models.AIGWLatencyPriorityConfig;
+const AIGWAISourceProbeInfo = models.AIGWAISourceProbeInfo;
+const DeleteAIGWLLMCustomModelRequest = models.DeleteAIGWLLMCustomModelRequest;
+const ModifyCloudNativeAPIGatewayMCPToolStatusRequest = models.ModifyCloudNativeAPIGatewayMCPToolStatusRequest;
+const ModifyCloudNativeAPIGatewayConsumerResponse = models.ModifyCloudNativeAPIGatewayConsumerResponse;
+const CloudNativeAPIGatewayLLMModelParamCheckInfo = models.CloudNativeAPIGatewayLLMModelParamCheckInfo;
+const AIGWAKSKCredentialConfig = models.AIGWAKSKCredentialConfig;
+const DeleteCloudNativeAPIGatewayAIServiceSourceRequest = models.DeleteCloudNativeAPIGatewayAIServiceSourceRequest;
+const ModifyAIGWMAGResponse = models.ModifyAIGWMAGResponse;
+const DescribeCloudNativeAPIGatewayMCPServerAuthRequest = models.DescribeCloudNativeAPIGatewayMCPServerAuthRequest;
+const DeleteCloudNativeAPIGatewayLLMModelServiceRequest = models.DeleteCloudNativeAPIGatewayLLMModelServiceRequest;
+const AIGWLLMModelBillingCatalog = models.AIGWLLMModelBillingCatalog;
+const DescribeCloudNativeAPIGatewayMCPToolImportTaskRequest = models.DescribeCloudNativeAPIGatewayMCPToolImportTaskRequest;
+const DeleteCloudNativeAPIGatewayConsumerGroupResponse = models.DeleteCloudNativeAPIGatewayConsumerGroupResponse;
+const AIGWMAGInfo = models.AIGWMAGInfo;
+const DeleteCloudNativeAPIGatewayMCPToolVersionRequest = models.DeleteCloudNativeAPIGatewayMCPToolVersionRequest;
+const BindCloudNativeAPIGatewaySecretKeyResponse = models.BindCloudNativeAPIGatewaySecretKeyResponse;
+const CNAPIGwSecretKeyList = models.CNAPIGwSecretKeyList;
+const DeleteCloudNativeAPIGatewayMCPToolResponse = models.DeleteCloudNativeAPIGatewayMCPToolResponse;
+const DescribeAIGWCustomGuardrailHitsResult = models.DescribeAIGWCustomGuardrailHitsResult;
+const AIGWLLMModelBillingCatalogsResult = models.AIGWLLMModelBillingCatalogsResult;
+const ModifyAIGWMAGRequest = models.ModifyAIGWMAGRequest;
+const AIGWOAuthAuthPluginConfig = models.AIGWOAuthAuthPluginConfig;
+const DescribeCloudNativeAPIGatewayMCPToolResponse = models.DescribeCloudNativeAPIGatewayMCPToolResponse;
+const CustomGuardrailBehaviorConfigInput = models.CustomGuardrailBehaviorConfigInput;
+const Filter = models.Filter;
+const DeleteCloudNativeAPIGatewayIPRestrictionRequest = models.DeleteCloudNativeAPIGatewayIPRestrictionRequest;
+const CustomGuardrailDecisionConfigPatch = models.CustomGuardrailDecisionConfigPatch;
+const AIGWLengthLimitConfig = models.AIGWLengthLimitConfig;
+const DeleteCloudNativeAPIGatewayConsumerGroupRequest = models.DeleteCloudNativeAPIGatewayConsumerGroupRequest;
+const DescribeCloudNativeAPIGatewayLLMModelServiceRequest = models.DescribeCloudNativeAPIGatewayLLMModelServiceRequest;
+const APIKeyValidity = models.APIKeyValidity;
+const AIGWMCPServerParamRewriteRule = models.AIGWMCPServerParamRewriteRule;
+const ModifyCloudNativeAPIGatewayMCPServerAuthResponse = models.ModifyCloudNativeAPIGatewayMCPServerAuthResponse;
+const DeleteCloudNativeAPIGatewaySecretKeyRequest = models.DeleteCloudNativeAPIGatewaySecretKeyRequest;
+const CreateAIGWMAGResponse = models.CreateAIGWMAGResponse;
+const CNAPIGwConsumer = models.CNAPIGwConsumer;
+const CreateCloudNativeAPIGatewayLLMModelPriceRequest = models.CreateCloudNativeAPIGatewayLLMModelPriceRequest;
+const AIGWModelPriceTimePeriodItem = models.AIGWModelPriceTimePeriodItem;
+const DescribeAIGWCustomGuardrailBindableResourcesRequest = models.DescribeAIGWCustomGuardrailBindableResourcesRequest;
+const CreateCloudNativeAPIGatewayLLMModelServiceRequest = models.CreateCloudNativeAPIGatewayLLMModelServiceRequest;
+const ModifyCloudNativeAPIGatewayAIQuotaResponse = models.ModifyCloudNativeAPIGatewayAIQuotaResponse;
+const ListFilter = models.ListFilter;
+const CNAPIGwMCPToolParam = models.CNAPIGwMCPToolParam;
+const ModifyCloudNativeAPIGatewayMCPServerACLResponse = models.ModifyCloudNativeAPIGatewayMCPServerACLResponse;
+const CreateOrModifyCloudNativeAPIGatewayIPRestrictionResponse = models.CreateOrModifyCloudNativeAPIGatewayIPRestrictionResponse;
+const AIGWJWTAuthPluginConfig = models.AIGWJWTAuthPluginConfig;
+const CNAPIGwMCPToolImportTaskResult = models.CNAPIGwMCPToolImportTaskResult;
+const AIGWModelRewriteRule = models.AIGWModelRewriteRule;
+const ModifyCloudNativeAPIGatewayLLMModelPriceResponse = models.ModifyCloudNativeAPIGatewayLLMModelPriceResponse;
+const CustomGuardrailServiceConfigInput = models.CustomGuardrailServiceConfigInput;
+const CreateCloudNativeAPIGatewayAIQuotaResponse = models.CreateCloudNativeAPIGatewayAIQuotaResponse;
+const ModifyCloudNativeAPIGatewayConsumerRequest = models.ModifyCloudNativeAPIGatewayConsumerRequest;
+const CustomGuardrailFilterConfigInput = models.CustomGuardrailFilterConfigInput;
+const AIGWMCPServerAuthResult = models.AIGWMCPServerAuthResult;
+const DescribeCloudNativeAPIGatewayMCPToolListRequest = models.DescribeCloudNativeAPIGatewayMCPToolListRequest;
+const DeleteCloudNativeAPIGatewayMCPServerResponse = models.DeleteCloudNativeAPIGatewayMCPServerResponse;
+const AIGWModelScope = models.AIGWModelScope;
+const CNAPIGwParseMCPToolsResult = models.CNAPIGwParseMCPToolsResult;
+const DescribeAIGWMAGListResponse = models.DescribeAIGWMAGListResponse;
+const ListCloudNativeAPIGatewayLLMModelAPI = models.ListCloudNativeAPIGatewayLLMModelAPI;
+const DescribeCloudNativeAPIGatewayMCPRouteListResponse = models.DescribeCloudNativeAPIGatewayMCPRouteListResponse;
+const AutoSecretKey = models.AutoSecretKey;
+const AIGWLLMCacheConfigStatistics = models.AIGWLLMCacheConfigStatistics;
+const ModifyCloudNativeAPIGatewayMCPServerStatusResponse = models.ModifyCloudNativeAPIGatewayMCPServerStatusResponse;
+const DescribeAIGWConsumerGroupAIQuotaAllocationRequest = models.DescribeAIGWConsumerGroupAIQuotaAllocationRequest;
+const AIGWLLMResourceDimension = models.AIGWLLMResourceDimension;
+const DescribeCloudNativeAPIGatewaySecretKeyListRequest = models.DescribeCloudNativeAPIGatewaySecretKeyListRequest;
+const AIGWBearerTokenCredentialConfig = models.AIGWBearerTokenCredentialConfig;
+const CNAPIGwAIServiceSourceAuth = models.CNAPIGwAIServiceSourceAuth;
+const DescribeKongIpRestrictionResult = models.DescribeKongIpRestrictionResult;
+const AIGWVDBConfig = models.AIGWVDBConfig;
+const AIGWCommonResult = models.AIGWCommonResult;
+const AIGWLLMModelPrice = models.AIGWLLMModelPrice;
+const DescribeCloudNativeAPIGatewayMCPToolACLListResponse = models.DescribeCloudNativeAPIGatewayMCPToolACLListResponse;
+const CustomGuardrailFieldMapping = models.CustomGuardrailFieldMapping;
+const AIGWLLMTokenUsageStatisticsResult = models.AIGWLLMTokenUsageStatisticsResult;
+const CustomGuardrailServiceConfigPatch = models.CustomGuardrailServiceConfigPatch;
+const DescribeAIGWMAGResponse = models.DescribeAIGWMAGResponse;
+const AIGWAutoRouteRule = models.AIGWAutoRouteRule;
+const AIGWModelTimeWindow = models.AIGWModelTimeWindow;
+const DeleteAIGWMAGResponse = models.DeleteAIGWMAGResponse;
+const DescribeCloudNativeAPIGatewayLLMCacheRequest = models.DescribeCloudNativeAPIGatewayLLMCacheRequest;
+const CompareCloudNativeAPIGatewayMCPToolVersionRequest = models.CompareCloudNativeAPIGatewayMCPToolVersionRequest;
+const AIGWESConfig = models.AIGWESConfig;
+const AddCloudNativeAPIGatewayConsumerInGroupRequest = models.AddCloudNativeAPIGatewayConsumerInGroupRequest;
+const CreateCloudNativeAPIGatewayConsumerResponse = models.CreateCloudNativeAPIGatewayConsumerResponse;
+const DescribeAIGWCustomGuardrailPolicyListResult = models.DescribeAIGWCustomGuardrailPolicyListResult;
+const CloudNativeAPIGatewayLLMModelServiceRouteModelNameStrategy = models.CloudNativeAPIGatewayLLMModelServiceRouteModelNameStrategy;
+const DeleteCloudNativeAPIGatewayLLMModelAPIResponse = models.DeleteCloudNativeAPIGatewayLLMModelAPIResponse;
+const UnbindCloudNativeAPIGatewaySecretKeyResponse = models.UnbindCloudNativeAPIGatewaySecretKeyResponse;
+const AIGWLLMTokenUsageListResult = models.AIGWLLMTokenUsageListResult;
+const CNAPIGwMCPToolPreview = models.CNAPIGwMCPToolPreview;
+const AIGWLLMModelPriceListResult = models.AIGWLLMModelPriceListResult;
+const ModifyCloudNativeAPIGatewayConsumerGroupResponse = models.ModifyCloudNativeAPIGatewayConsumerGroupResponse;
+const DescribeCloudNativeAPIGatewayLLMModelServiceResponse = models.DescribeCloudNativeAPIGatewayLLMModelServiceResponse;
+const DescribeCloudNativeAPIGatewayAIQuotaRequest = models.DescribeCloudNativeAPIGatewayAIQuotaRequest;
+const DescribeCloudNativeAPIGatewaySecretKeyRequest = models.DescribeCloudNativeAPIGatewaySecretKeyRequest;
+const AIGWMCPServerRequestRewriteConfig = models.AIGWMCPServerRequestRewriteConfig;
+const ModifyCloudNativeAPIGatewayMCPToolStatusResponse = models.ModifyCloudNativeAPIGatewayMCPToolStatusResponse;
+const CustomGuardrailBehaviorConfigPatch = models.CustomGuardrailBehaviorConfigPatch;
+const ModifyCloudNativeAPIGatewayMCPRouteStatusRequest = models.ModifyCloudNativeAPIGatewayMCPRouteStatusRequest;
+const AIGWLLMQuotaLimit = models.AIGWLLMQuotaLimit;
+const AIGWCustomDesensitizeRule = models.AIGWCustomDesensitizeRule;
+const CreateAIGWCustomGuardrailPolicyResult = models.CreateAIGWCustomGuardrailPolicyResult;
+const AIGWAutoRouteConfig = models.AIGWAutoRouteConfig;
+const CreateCloudNativeAPIGatewayAIServiceSourceRequest = models.CreateCloudNativeAPIGatewayAIServiceSourceRequest;
+const DeleteAIGWCustomGuardrailPolicyResult = models.DeleteAIGWCustomGuardrailPolicyResult;
+const DeleteCloudNativeAPIGatewayLLMModelPriceResponse = models.DeleteCloudNativeAPIGatewayLLMModelPriceResponse;
+const UnbindCloudNativeAPIGatewaySecretKeyRequest = models.UnbindCloudNativeAPIGatewaySecretKeyRequest;
+const AIGWTimeWindowRule = models.AIGWTimeWindowRule;
+const DescribeCloudNativeAPIGatewayMCPToolListResponse = models.DescribeCloudNativeAPIGatewayMCPToolListResponse;
+const AIGWMAGDetail = models.AIGWMAGDetail;
+const DescribeCloudNativeAPIGatewayConsumerRequest = models.DescribeCloudNativeAPIGatewayConsumerRequest;
+const AIGWTopConsumersItem = models.AIGWTopConsumersItem;
+const DescribeCloudNativeAPIGatewayMCPServerRequest = models.DescribeCloudNativeAPIGatewayMCPServerRequest;
+const DescribeAIGWCustomGuardrailBindableResourcesResult = models.DescribeAIGWCustomGuardrailBindableResourcesResult;
+const DescribeCloudNativeAPIGatewayAIQuotaListResponse = models.DescribeCloudNativeAPIGatewayAIQuotaListResponse;
+const DescribeCloudNativeAPIGatewaySecretKeyValueResponse = models.DescribeCloudNativeAPIGatewaySecretKeyValueResponse;
+const CustomGuardrailDecisionConfig = models.CustomGuardrailDecisionConfig;
+const CreateCloudNativeAPIGatewayLLMModelAPIResponse = models.CreateCloudNativeAPIGatewayLLMModelAPIResponse;
+const AIGWMCPServer = models.AIGWMCPServer;
+const DeleteAIGWCustomGuardrailPolicyRequest = models.DeleteAIGWCustomGuardrailPolicyRequest;
+const ModifyCloudNativeAPIGatewayLLMModelAPIRequest = models.ModifyCloudNativeAPIGatewayLLMModelAPIRequest;
+const AIGWCAMCredentialConfig = models.AIGWCAMCredentialConfig;
+const CreateCloudNativeAPIGatewaySecretKeyResponse = models.CreateCloudNativeAPIGatewaySecretKeyResponse;
+
+
+/**
+ * cngw client
+ * @class
+ */
+class CngwClient extends AbstractClient {
+
+    constructor(credential, region, profile) {
+        super("cngw.intl.tencentcloudapi.com", "2023-04-18", credential, region, profile);
+    }
+    
+    /**
+     * This API is used to delete an AI gateway consumer. If the consumer is bound to a consumer group/key, unbind it first.
+     * @param {DeleteCloudNativeAPIGatewayConsumerRequest} req
+     * @param {function(string, DeleteCloudNativeAPIGatewayConsumerResponse):void} cb
+     * @public
+     */
+    DeleteCloudNativeAPIGatewayConsumer(req, cb) {
+        let resp = new DeleteCloudNativeAPIGatewayConsumerResponse();
+        this.request("DeleteCloudNativeAPIGatewayConsumer", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query AI gateway quotas.
+     * @param {DescribeCloudNativeAPIGatewayAIQuotaRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayAIQuotaResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayAIQuota(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayAIQuotaResponse();
+        this.request("DescribeCloudNativeAPIGatewayAIQuota", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete a model API cache policy.
+     * @param {DeleteCloudNativeAPIGatewayLLMCacheRequest} req
+     * @param {function(string, DeleteCloudNativeAPIGatewayLLMCacheResponse):void} cb
+     * @public
+     */
+    DeleteCloudNativeAPIGatewayLLMCache(req, cb) {
+        let resp = new DeleteCloudNativeAPIGatewayLLMCacheResponse();
+        this.request("DeleteCloudNativeAPIGatewayLLMCache", req, resp, cb);
+    }
+
+    /**
+     * This API is used to paginate query binding candidates and Route occupancy by a business resource type. When editing a policy, pass PolicyId to exclude its own occupancy. When selecting, check both Supported and Occupied. Currently blocked Dify/Custom Agent and Legacy SSE MCP do not enter the bindable list. Use ResourceId instead of RouteIds when creating a policy.
+
+This product is cngw, and its version is 2023-04-18. Configure common parameters and signatures according to TencentCloud API specifications. In API Explorer, select the target environment. The sample request body contains only business parameters, and the Chinese diagnostic sample assumes the common parameter Language=zh-CN. All business fields in the response are located in Response.Result, and Response.RequestId is the TencentCloud API request ID. An HTTP success does not mean Result.Success=true. The sample IDs, domain names, and authentication values are placeholders and must be replaced with actual values.
+     * @param {DescribeAIGWCustomGuardrailBindableResourcesRequest} req
+     * @param {function(string, DescribeAIGWCustomGuardrailBindableResourcesResponse):void} cb
+     * @public
+     */
+    DescribeAIGWCustomGuardrailBindableResources(req, cb) {
+        let resp = new DescribeAIGWCustomGuardrailBindableResourcesResponse();
+        this.request("DescribeAIGWCustomGuardrailBindableResources", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the model API cache policy list by page.
+     * @param {DescribeCloudNativeAPIGatewayLLMCacheListRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayLLMCacheListResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayLLMCacheList(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayLLMCacheListResponse();
+        this.request("DescribeCloudNativeAPIGatewayLLMCacheList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify a cloud-native intelligent gateway MCP Tool.
+     * @param {RollbackCloudNativeAPIGatewayMCPToolVersionRequest} req
+     * @param {function(string, RollbackCloudNativeAPIGatewayMCPToolVersionResponse):void} cb
+     * @public
+     */
+    RollbackCloudNativeAPIGatewayMCPToolVersion(req, cb) {
+        let resp = new RollbackCloudNativeAPIGatewayMCPToolVersionResponse();
+        this.request("RollbackCloudNativeAPIGatewayMCPToolVersion", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify an LLM model API. AUTO intelligent routing can enable intelligent compression through ModelServiceRoute.AutoRouteConfig.CompressionEnabled, which requires the Chat scenario, gateway version 3.9.9 or later, and context compression capability. CompressionStatus and CompressionError are read-only query fields and are ignored when submitted. Sensitive information routing can reference enabled content security policies that cover this model API through SensitiveWordRoute.PolicyIds.
+     * @param {ModifyCloudNativeAPIGatewayLLMModelAPIRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewayLLMModelAPIResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewayLLMModelAPI(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewayLLMModelAPIResponse();
+        this.request("ModifyCloudNativeAPIGatewayLLMModelAPI", req, resp, cb);
+    }
+
+    /**
+     * This API is used to view the MCP Server ACL.
+     * @param {DescribeCloudNativeAPIGatewayMCPServerACLRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayMCPServerACLResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayMCPServerACL(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayMCPServerACLResponse();
+        this.request("DescribeCloudNativeAPIGatewayMCPServerACL", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify a cloud-native intelligent gateway MCP Tool.
+     * @param {CheckCloudNativeAPIGatewayMCPToolVersionExistRequest} req
+     * @param {function(string, CheckCloudNativeAPIGatewayMCPToolVersionExistResponse):void} cb
+     * @public
+     */
+    CheckCloudNativeAPIGatewayMCPToolVersionExist(req, cb) {
+        let resp = new CheckCloudNativeAPIGatewayMCPToolVersionExistResponse();
+        this.request("CheckCloudNativeAPIGatewayMCPToolVersionExist", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create an AI Gateway MCP Server.
+     * @param {ModifyCloudNativeAPIGatewayMCPServerStatusRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewayMCPServerStatusResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewayMCPServerStatus(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewayMCPServerStatusResponse();
+        this.request("ModifyCloudNativeAPIGatewayMCPServerStatus", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete a consumer key. If the key is bound, unbind it first.
+     * @param {DeleteCloudNativeAPIGatewaySecretKeyRequest} req
+     * @param {function(string, DeleteCloudNativeAPIGatewaySecretKeyResponse):void} cb
+     * @public
+     */
+    DeleteCloudNativeAPIGatewaySecretKey(req, cb) {
+        let resp = new DeleteCloudNativeAPIGatewaySecretKeyResponse();
+        this.request("DeleteCloudNativeAPIGatewaySecretKey", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the details of a single LLM ModelService.
+     * @param {DescribeCloudNativeAPIGatewayLLMModelServiceRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayLLMModelServiceResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayLLMModelService(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayLLMModelServiceResponse();
+        this.request("DescribeCloudNativeAPIGatewayLLMModelService", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query AI gateway Token consumption statistics, including consumer spending data.
+     * @param {DescribeCloudNativeAPIGatewayLLMTokenUsageStatisticsRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayLLMTokenUsageStatisticsResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayLLMTokenUsageStatistics(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayLLMTokenUsageStatisticsResponse();
+        this.request("DescribeCloudNativeAPIGatewayLLMTokenUsageStatistics", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the AI quota configuration list.
+     * @param {DescribeCloudNativeAPIGatewayAIQuotaListRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayAIQuotaListResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayAIQuotaList(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayAIQuotaListResponse();
+        this.request("DescribeCloudNativeAPIGatewayAIQuotaList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create a custom security service policy. It supports direction-based review, external authentication, review windows, and priorities. Starting from version 3.9.9, a maximum of 50 policies can be bound to each capability of each resource in total. PII is counted separately for logs and forwarding. Repeated binding of the same resource and policy does not occupy additional quota. If the limit is exceeded, LimitExceeded.LimitExceeded is returned.
+     * @param {CreateAIGWCustomGuardrailPolicyRequest} req
+     * @param {function(string, CreateAIGWCustomGuardrailPolicyResponse):void} cb
+     * @public
+     */
+    CreateAIGWCustomGuardrailPolicy(req, cb) {
+        let resp = new CreateAIGWCustomGuardrailPolicyResponse();
+        this.request("CreateAIGWCustomGuardrailPolicy", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the protocol categories, business resource types, review directions, and limits supported by the current control plane. It validates the gateway version and plugin availability. Limits describe capabilities and are neither fields configurable when creating/modifying policies, nor the real-time status of individual data plane instances.
+
+This product is cngw, and its version is 2023-04-18. Configure common parameters and signatures according to TencentCloud API specifications. In API Explorer, select the target environment. The sample request body contains only business parameters, and the Chinese diagnostic sample assumes the common parameter Language=zh-CN. All business fields in the response are located in Response.Result, and Response.RequestId is the TencentCloud API request ID. An HTTP success does not mean Result.Success=true. The sample IDs, domain names, and authentication values are placeholders and must be replaced with actual values.
+     * @param {DescribeAIGWCustomGuardrailCapabilitiesRequest} req
+     * @param {function(string, DescribeAIGWCustomGuardrailCapabilitiesResponse):void} cb
+     * @public
+     */
+    DescribeAIGWCustomGuardrailCapabilities(req, cb) {
+        let resp = new DescribeAIGWCustomGuardrailCapabilitiesResponse();
+        this.request("DescribeAIGWCustomGuardrailCapabilities", req, resp, cb);
+    }
+
+    /**
+     * This API is used to check whether AI gateway quotas conflict.
+     * @param {CheckCloudNativeAPIGatewayAIQuotaConflictRequest} req
+     * @param {function(string, CheckCloudNativeAPIGatewayAIQuotaConflictResponse):void} cb
+     * @public
+     */
+    CheckCloudNativeAPIGatewayAIQuotaConflict(req, cb) {
+        let resp = new CheckCloudNativeAPIGatewayAIQuotaConflictResponse();
+        this.request("CheckCloudNativeAPIGatewayAIQuotaConflict", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create AI gateway model unit price configurations.
+     * @param {CreateCloudNativeAPIGatewayLLMModelPriceRequest} req
+     * @param {function(string, CreateCloudNativeAPIGatewayLLMModelPriceResponse):void} cb
+     * @public
+     */
+    CreateCloudNativeAPIGatewayLLMModelPrice(req, cb) {
+        let resp = new CreateCloudNativeAPIGatewayLLMModelPriceResponse();
+        this.request("CreateCloudNativeAPIGatewayLLMModelPrice", req, resp, cb);
+    }
+
+    /**
+     * This API is used to import MCP Tools parsed from OpenAPI files in batches.
+     * @param {UpdateCloudNativeAPIGatewayMCPToolsRequest} req
+     * @param {function(string, UpdateCloudNativeAPIGatewayMCPToolsResponse):void} cb
+     * @public
+     */
+    UpdateCloudNativeAPIGatewayMCPTools(req, cb) {
+        let resp = new UpdateCloudNativeAPIGatewayMCPToolsResponse();
+        this.request("UpdateCloudNativeAPIGatewayMCPTools", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the billing catalog of enabled multimodal models compatible with the current engine, for selecting models, pricing units, and fixed billing items.
+     * @param {DescribeAIGWLLMModelBillingCatalogsRequest} req
+     * @param {function(string, DescribeAIGWLLMModelBillingCatalogsResponse):void} cb
+     * @public
+     */
+    DescribeAIGWLLMModelBillingCatalogs(req, cb) {
+        let resp = new DescribeAIGWLLMModelBillingCatalogsResponse();
+        this.request("DescribeAIGWLLMModelBillingCatalogs", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify AI gateway quotas.
+     * @param {ModifyCloudNativeAPIGatewayAIQuotaRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewayAIQuotaResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewayAIQuota(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewayAIQuotaResponse();
+        this.request("ModifyCloudNativeAPIGatewayAIQuota", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query existing policies, desensitized authentication configurations, resource bindings, and configuration synchronization status. Result itself is the policy object, not Result.Policy. The secret key is not returned in plaintext. Omit ApiKey when editing to keep it unchanged.
+
+This product is cngw, and its version is 2023-04-18. Configure common parameters and signatures according to TencentCloud API specifications. In API Explorer, select the target environment. The sample request body contains only business parameters, and the Chinese diagnostic sample assumes the common parameter Language=zh-CN. All business fields in the response are located in Response.Result, and Response.RequestId is the TencentCloud API request ID. An HTTP success does not mean Result.Success=true. The sample IDs, domain names, and authentication values are placeholders and must be replaced with actual values.
+     * @param {DescribeAIGWCustomGuardrailPolicyRequest} req
+     * @param {function(string, DescribeAIGWCustomGuardrailPolicyResponse):void} cb
+     * @public
+     */
+    DescribeAIGWCustomGuardrailPolicy(req, cb) {
+        let resp = new DescribeAIGWCustomGuardrailPolicyResponse();
+        this.request("DescribeAIGWCustomGuardrailPolicy", req, resp, cb);
+    }
+
+    /**
+     * This API is used to add reference relationships between keys and resources.
+     * @param {BindCloudNativeAPIGatewaySecretKeyRequest} req
+     * @param {function(string, BindCloudNativeAPIGatewaySecretKeyResponse):void} cb
+     * @public
+     */
+    BindCloudNativeAPIGatewaySecretKey(req, cb) {
+        let resp = new BindCloudNativeAPIGatewaySecretKeyResponse();
+        this.request("BindCloudNativeAPIGatewaySecretKey", req, resp, cb);
+    }
+
+    /**
+     * This API is used to obtain COS-related information before uploading a plugin.
+     * @param {DeleteCloudNativeAPIGatewayMCPRouteRequest} req
+     * @param {function(string, DeleteCloudNativeAPIGatewayMCPRouteResponse):void} cb
+     * @public
+     */
+    DeleteCloudNativeAPIGatewayMCPRoute(req, cb) {
+        let resp = new DeleteCloudNativeAPIGatewayMCPRouteResponse();
+        this.request("DeleteCloudNativeAPIGatewayMCPRoute", req, resp, cb);
+    }
+
+    /**
+     * This API is used to first clean up the Route plugin projection of the policy, and then delete the policy and its bindings. If the cleanup fails, Result.Success=false is returned, and the policy is retained for retry after troubleshooting. The bound model, MCP, Agent, or audit engine service is not deleted. The gateway must meet the minimum version 3.9.6, and cngw-ai-custom-guardrail must be installed, enabled, and loaded. Creation, modification, and deletion require the gateway to be in a stable Running state. Policies cannot be modified during upgrade, rollback, or upgrade cancellation.
+
+This product is cngw, and its version is 2023-04-18. Configure common parameters and signatures according to TencentCloud API specifications. In API Explorer, select the target environment. The sample request body contains only business parameters, and the Chinese diagnostic sample assumes the common parameter Language=zh-CN. All business fields in the response are located in Response.Result, and Response.RequestId is the TencentCloud API request ID. An HTTP success does not mean Result.Success=true. The sample IDs, domain names, and authentication values are placeholders and must be replaced with actual values.
+     * @param {DeleteAIGWCustomGuardrailPolicyRequest} req
+     * @param {function(string, DeleteAIGWCustomGuardrailPolicyResponse):void} cb
+     * @public
+     */
+    DeleteAIGWCustomGuardrailPolicy(req, cb) {
+        let resp = new DeleteAIGWCustomGuardrailPolicyResponse();
+        this.request("DeleteAIGWCustomGuardrailPolicy", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the details of a single LLM model API.
+     * @param {DescribeCloudNativeAPIGatewayLLMModelAPIRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayLLMModelAPIResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayLLMModelAPI(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayLLMModelAPIResponse();
+        this.request("DescribeCloudNativeAPIGatewayLLMModelAPI", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify the unit price configuration of an LLM model.
+     * @param {ModifyCloudNativeAPIGatewayLLMModelPriceRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewayLLMModelPriceResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewayLLMModelPrice(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewayLLMModelPriceResponse();
+        this.request("ModifyCloudNativeAPIGatewayLLMModelPrice", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify an AI gateway model access group.
+     * @param {ModifyAIGWMAGRequest} req
+     * @param {function(string, ModifyAIGWMAGResponse):void} cb
+     * @public
+     */
+    ModifyAIGWMAG(req, cb) {
+        let resp = new ModifyAIGWMAGResponse();
+        this.request("ModifyAIGWMAG", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the details of a consumer group.
+     * @param {DescribeCloudNativeAPIGatewayConsumerGroupRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayConsumerGroupResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayConsumerGroup(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayConsumerGroupResponse();
+        this.request("DescribeCloudNativeAPIGatewayConsumerGroup", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create an LLM model service in a specified gateway instance. The Name must be unique within the same gateway. You can choose whether to disable upstream compression negotiation for providers that explicitly request gzip.
+     * @param {CreateCloudNativeAPIGatewayLLMModelServiceRequest} req
+     * @param {function(string, CreateCloudNativeAPIGatewayLLMModelServiceResponse):void} cb
+     * @public
+     */
+    CreateCloudNativeAPIGatewayLLMModelService(req, cb) {
+        let resp = new CreateCloudNativeAPIGatewayLLMModelServiceResponse();
+        this.request("CreateCloudNativeAPIGatewayLLMModelService", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query AI Gateway MCP service information.
+     * @param {DescribeCloudNativeAPIGatewayMCPServerRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayMCPServerResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayMCPServer(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayMCPServerResponse();
+        this.request("DescribeCloudNativeAPIGatewayMCPServer", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the cache policy of a model API.
+     * @param {DescribeCloudNativeAPIGatewayLLMCacheRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayLLMCacheResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayLLMCache(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayLLMCacheResponse();
+        this.request("DescribeCloudNativeAPIGatewayLLMCache", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete a custom model under a specified gateway instance.
+     * @param {DeleteAIGWLLMCustomModelRequest} req
+     * @param {function(string, DeleteAIGWLLMCustomModelResponse):void} cb
+     * @public
+     */
+    DeleteAIGWLLMCustomModel(req, cb) {
+        let resp = new DeleteAIGWLLMCustomModelResponse();
+        this.request("DeleteAIGWLLMCustomModel", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the list of all LLM model APIs under a specified gateway instance. It supports fuzzy search by name keyword, filtering by filter, and paginated queries. For binding scenarios, you can filter the model APIs that can be bound by using the ConsumerGroupId and UseToBind parameters.
+     * @param {DescribeCloudNativeAPIGatewayLLMModelAPIsRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayLLMModelAPIsResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayLLMModelAPIs(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayLLMModelAPIsResponse();
+        this.request("DescribeCloudNativeAPIGatewayLLMModelAPIs", req, resp, cb);
+    }
+
+    /**
+     * This API is used to obtain COS-related information before uploading a plugin.
+     * @param {DescribeCloudNativeAPIGatewayMCPRouteListRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayMCPRouteListResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayMCPRouteList(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayMCPRouteListResponse();
+        this.request("DescribeCloudNativeAPIGatewayMCPRouteList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create an AUTO route recommendation for a specified gateway instance.
+     * @param {CreateAIGWLLMAutoRouteRecommendationRequest} req
+     * @param {function(string, CreateAIGWLLMAutoRouteRecommendationResponse):void} cb
+     * @public
+     */
+    CreateAIGWLLMAutoRouteRecommendation(req, cb) {
+        let resp = new CreateAIGWLLMAutoRouteRecommendationResponse();
+        this.request("CreateAIGWLLMAutoRouteRecommendation", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify the MCP service configuration.
+     * @param {ModifyCloudNativeAPIGatewayMCPServerRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewayMCPServerResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewayMCPServer(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewayMCPServerResponse();
+        this.request("ModifyCloudNativeAPIGatewayMCPServer", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the MCP service list in AI Gateway.
+     * @param {DescribeCloudNativeAPIGatewayMCPServerListRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayMCPServerListResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayMCPServerList(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayMCPServerListResponse();
+        this.request("DescribeCloudNativeAPIGatewayMCPServerList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete an LLM model API.
+     * @param {DeleteCloudNativeAPIGatewayLLMModelAPIRequest} req
+     * @param {function(string, DeleteCloudNativeAPIGatewayLLMModelAPIResponse):void} cb
+     * @public
+     */
+    DeleteCloudNativeAPIGatewayLLMModelAPI(req, cb) {
+        let resp = new DeleteCloudNativeAPIGatewayLLMModelAPIResponse();
+        this.request("DeleteCloudNativeAPIGatewayLLMModelAPI", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify the AI service source of a cloud-native gateway.
+     * @param {ModifyCloudNativeAPIGatewayAIServiceSourceRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewayAIServiceSourceResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewayAIServiceSource(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewayAIServiceSourceResponse();
+        this.request("ModifyCloudNativeAPIGatewayAIServiceSource", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create an AI Gateway MCP Tool.
+     * @param {CreateCloudNativeAPIGatewayMCPToolRequest} req
+     * @param {function(string, CreateCloudNativeAPIGatewayMCPToolResponse):void} cb
+     * @public
+     */
+    CreateCloudNativeAPIGatewayMCPTool(req, cb) {
+        let resp = new CreateCloudNativeAPIGatewayMCPToolResponse();
+        this.request("CreateCloudNativeAPIGatewayMCPTool", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the access control of a cloud-native gateway.
+     * @param {DescribeCloudNativeAPIGatewayIPRestrictionRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayIPRestrictionResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayIPRestriction(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayIPRestrictionResponse();
+        this.request("DescribeCloudNativeAPIGatewayIPRestriction", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify a cloud-native intelligent gateway MCP Tool.
+     * @param {DescribeCloudNativeAPIGatewayMCPToolVersionListRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayMCPToolVersionListResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayMCPToolVersionList(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayMCPToolVersionListResponse();
+        this.request("DescribeCloudNativeAPIGatewayMCPToolVersionList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to view an AI Gateway MCP Tool.
+     * @param {DescribeCloudNativeAPIGatewayMCPToolRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayMCPToolResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayMCPTool(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayMCPToolResponse();
+        this.request("DescribeCloudNativeAPIGatewayMCPTool", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the unit price list of AI Gateway LLM models.
+     * @param {DescribeCloudNativeAPIGatewayLLMModelPriceListRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayLLMModelPriceListResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayLLMModelPriceList(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayLLMModelPriceListResponse();
+        this.request("DescribeCloudNativeAPIGatewayLLMModelPriceList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the list of model access groups.
+     * @param {DescribeAIGWMAGListRequest} req
+     * @param {function(string, DescribeAIGWMAGListResponse):void} cb
+     * @public
+     */
+    DescribeAIGWMAGList(req, cb) {
+        let resp = new DescribeAIGWMAGListResponse();
+        this.request("DescribeAIGWMAGList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the list of AI Gateway MCP Tools.
+     * @param {DescribeCloudNativeAPIGatewayMCPToolListRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayMCPToolListResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayMCPToolList(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayMCPToolListResponse();
+        this.request("DescribeCloudNativeAPIGatewayMCPToolList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the list of LLM ModelServices.
+     * @param {DescribeCloudNativeAPIGatewayLLMModelServicesRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayLLMModelServicesResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayLLMModelServices(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayLLMModelServicesResponse();
+        this.request("DescribeCloudNativeAPIGatewayLLMModelServices", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify a consumer group.
+     * @param {ModifyCloudNativeAPIGatewayConsumerGroupRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewayConsumerGroupResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewayConsumerGroup(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewayConsumerGroupResponse();
+        this.request("ModifyCloudNativeAPIGatewayConsumerGroup", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the AI service source of a cloud-native gateway.
+     * @param {DescribeCloudNativeAPIGatewayAIServiceSourceListRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayAIServiceSourceListResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayAIServiceSourceList(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayAIServiceSourceListResponse();
+        this.request("DescribeCloudNativeAPIGatewayAIServiceSourceList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify a cloud-native intelligent gateway MCP Tool.
+     * @param {DeleteCloudNativeAPIGatewayMCPToolVersionRequest} req
+     * @param {function(string, DeleteCloudNativeAPIGatewayMCPToolVersionResponse):void} cb
+     * @public
+     */
+    DeleteCloudNativeAPIGatewayMCPToolVersion(req, cb) {
+        let resp = new DeleteCloudNativeAPIGatewayMCPToolVersionResponse();
+        this.request("DeleteCloudNativeAPIGatewayMCPToolVersion", req, resp, cb);
+    }
+
+    /**
+     * This API is used to obtain COS-related information before uploading a plugin.
+     * @param {ModifyCloudNativeAPIGatewayMCPRouteStatusRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewayMCPRouteStatusResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewayMCPRouteStatus(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewayMCPRouteStatusResponse();
+        this.request("ModifyCloudNativeAPIGatewayMCPRouteStatus", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete an AI Gateway MCP service.
+     * @param {DeleteCloudNativeAPIGatewayMCPServerRequest} req
+     * @param {function(string, DeleteCloudNativeAPIGatewayMCPServerResponse):void} cb
+     * @public
+     */
+    DeleteCloudNativeAPIGatewayMCPServer(req, cb) {
+        let resp = new DeleteCloudNativeAPIGatewayMCPServerResponse();
+        this.request("DeleteCloudNativeAPIGatewayMCPServer", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create a consumer key.
+     * @param {CreateCloudNativeAPIGatewaySecretKeyRequest} req
+     * @param {function(string, CreateCloudNativeAPIGatewaySecretKeyResponse):void} cb
+     * @public
+     */
+    CreateCloudNativeAPIGatewaySecretKey(req, cb) {
+        let resp = new CreateCloudNativeAPIGatewaySecretKeyResponse();
+        this.request("CreateCloudNativeAPIGatewaySecretKey", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create an AI service source for a cloud-native gateway.
+     * @param {CreateCloudNativeAPIGatewayAIServiceSourceRequest} req
+     * @param {function(string, CreateCloudNativeAPIGatewayAIServiceSourceResponse):void} cb
+     * @public
+     */
+    CreateCloudNativeAPIGatewayAIServiceSource(req, cb) {
+        let resp = new CreateCloudNativeAPIGatewayAIServiceSourceResponse();
+        this.request("CreateCloudNativeAPIGatewayAIServiceSource", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify a cloud-native intelligent gateway MCP Tool.
+     * @param {DescribeCloudNativeAPIGatewayMCPToolVersionRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayMCPToolVersionResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayMCPToolVersion(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayMCPToolVersionResponse();
+        this.request("DescribeCloudNativeAPIGatewayMCPToolVersion", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create an LLM model API. AUTO intelligent routing can enable intelligent compression through ModelServiceRoute.AutoRouteConfig.CompressionEnabled, which requires the Chat scenario, gateway version 3.9.9 or later, and context compression capability. CompressionStatus and CompressionError are read-only query fields and are ignored when submitted. Sensitive information routing can reference enabled content security policies that cover this model API through SensitiveWordRoute.PolicyIds.
+     * @param {CreateCloudNativeAPIGatewayLLMModelAPIRequest} req
+     * @param {function(string, CreateCloudNativeAPIGatewayLLMModelAPIResponse):void} cb
+     * @public
+     */
+    CreateCloudNativeAPIGatewayLLMModelAPI(req, cb) {
+        let resp = new CreateCloudNativeAPIGatewayLLMModelAPIResponse();
+        this.request("CreateCloudNativeAPIGatewayLLMModelAPI", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify the MCP Server Tool ACL.
+     * @param {ModifyCloudNativeAPIGatewayMCPToolACLRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewayMCPToolACLResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewayMCPToolACL(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewayMCPToolACLResponse();
+        this.request("ModifyCloudNativeAPIGatewayMCPToolACL", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete the unit price configuration of an AI Gateway LLM model.
+     * @param {DeleteCloudNativeAPIGatewayLLMModelPriceRequest} req
+     * @param {function(string, DeleteCloudNativeAPIGatewayLLMModelPriceResponse):void} cb
+     * @public
+     */
+    DeleteCloudNativeAPIGatewayLLMModelPrice(req, cb) {
+        let resp = new DeleteCloudNativeAPIGatewayLLMModelPriceResponse();
+        this.request("DeleteCloudNativeAPIGatewayLLMModelPrice", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create a cache policy for a model API.
+     * @param {ApplyCloudNativeAPIGatewayLLMCacheRequest} req
+     * @param {function(string, ApplyCloudNativeAPIGatewayLLMCacheResponse):void} cb
+     * @public
+     */
+    ApplyCloudNativeAPIGatewayLLMCache(req, cb) {
+        let resp = new ApplyCloudNativeAPIGatewayLLMCacheResponse();
+        this.request("ApplyCloudNativeAPIGatewayLLMCache", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete the AI service source of a cloud-native gateway.
+     * @param {DeleteCloudNativeAPIGatewayAIServiceSourceRequest} req
+     * @param {function(string, DeleteCloudNativeAPIGatewayAIServiceSourceResponse):void} cb
+     * @public
+     */
+    DeleteCloudNativeAPIGatewayAIServiceSource(req, cb) {
+        let resp = new DeleteCloudNativeAPIGatewayAIServiceSourceResponse();
+        this.request("DeleteCloudNativeAPIGatewayAIServiceSource", req, resp, cb);
+    }
+
+    /**
+     * This API is used to remove a consumer from a consumer group.
+     * @param {RemoveCloudNativeAPIGatewayConsumerInGroupRequest} req
+     * @param {function(string, RemoveCloudNativeAPIGatewayConsumerInGroupResponse):void} cb
+     * @public
+     */
+    RemoveCloudNativeAPIGatewayConsumerInGroup(req, cb) {
+        let resp = new RemoveCloudNativeAPIGatewayConsumerInGroupResponse();
+        this.request("RemoveCloudNativeAPIGatewayConsumerInGroup", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query policies by gateway with pagination. Limit is required and ranges from 1 to 100. Offset defaults to 0. Search by name/description and filter by configuration are supported. Multiple values within the same filter item are evaluated with OR, while different filter items are evaluated with AND. Result.DataList is the policy array.
+
+This product is cngw, and its version is 2023-04-18. Configure common parameters and signatures according to TencentCloud API specifications. In API Explorer, select the target environment. The sample request body contains only business parameters, and the Chinese diagnostic sample assumes the common parameter Language=zh-CN. All business fields in the response are located in Response.Result, and Response.RequestId is the TencentCloud API request ID. An HTTP success does not mean Result.Success=true. The sample IDs, domain names, and authentication values are placeholders and must be replaced with actual values.
+     * @param {DescribeAIGWCustomGuardrailPolicyListRequest} req
+     * @param {function(string, DescribeAIGWCustomGuardrailPolicyListResponse):void} cb
+     * @public
+     */
+    DescribeAIGWCustomGuardrailPolicyList(req, cb) {
+        let resp = new DescribeAIGWCustomGuardrailPolicyListResponse();
+        this.request("DescribeAIGWCustomGuardrailPolicyList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create an AI gateway model access group.
+     * @param {CreateAIGWMAGRequest} req
+     * @param {function(string, CreateAIGWMAGResponse):void} cb
+     * @public
+     */
+    CreateAIGWMAG(req, cb) {
+        let resp = new CreateAIGWMAGResponse();
+        this.request("CreateAIGWMAG", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the authentication configuration of the MCP Server.
+     * @param {DescribeCloudNativeAPIGatewayMCPServerAuthRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayMCPServerAuthResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayMCPServerAuth(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayMCPServerAuthResponse();
+        this.request("DescribeCloudNativeAPIGatewayMCPServerAuth", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create an AI gateway consumer group.
+     * @param {CreateCloudNativeAPIGatewayConsumerGroupRequest} req
+     * @param {function(string, CreateCloudNativeAPIGatewayConsumerGroupResponse):void} cb
+     * @public
+     */
+    CreateCloudNativeAPIGatewayConsumerGroup(req, cb) {
+        let resp = new CreateCloudNativeAPIGatewayConsumerGroupResponse();
+        this.request("CreateCloudNativeAPIGatewayConsumerGroup", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete the access control of a cloud-native gateway.
+     * @param {DeleteCloudNativeAPIGatewayIPRestrictionRequest} req
+     * @param {function(string, DeleteCloudNativeAPIGatewayIPRestrictionResponse):void} cb
+     * @public
+     */
+    DeleteCloudNativeAPIGatewayIPRestriction(req, cb) {
+        let resp = new DeleteCloudNativeAPIGatewayIPRestrictionResponse();
+        this.request("DeleteCloudNativeAPIGatewayIPRestriction", req, resp, cb);
+    }
+
+    /**
+     * This API is used to obtain COS-related information before uploading a plugin.
+     * @param {CreateCloudNativeAPIGatewayMCPRouteRequest} req
+     * @param {function(string, CreateCloudNativeAPIGatewayMCPRouteResponse):void} cb
+     * @public
+     */
+    CreateCloudNativeAPIGatewayMCPRoute(req, cb) {
+        let resp = new CreateCloudNativeAPIGatewayMCPRouteResponse();
+        this.request("CreateCloudNativeAPIGatewayMCPRoute", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the configuration reference when creating or modifying a consumer group quota. It returns AllocatedQuota and optional SuggestedQuotaLimit by the same quota type and period, without reading actual usage, reserving quota, or blocking saving. If there is no valid quota ancestor, SuggestedQuotaLimit is omitted, indicating no upper-level quota constraint. The gateway must be version 3.9.8 or later, and the target group must be active and not the system ungrouped node.
+     * @param {DescribeAIGWConsumerGroupAIQuotaAllocationRequest} req
+     * @param {function(string, DescribeAIGWConsumerGroupAIQuotaAllocationResponse):void} cb
+     * @public
+     */
+    DescribeAIGWConsumerGroupAIQuotaAllocation(req, cb) {
+        let resp = new DescribeAIGWConsumerGroupAIQuotaAllocationResponse();
+        this.request("DescribeAIGWConsumerGroupAIQuotaAllocation", req, resp, cb);
+    }
+
+    /**
+     * This API is used to add a consumer to a consumer group.
+     * @param {AddCloudNativeAPIGatewayConsumerInGroupRequest} req
+     * @param {function(string, AddCloudNativeAPIGatewayConsumerInGroupResponse):void} cb
+     * @public
+     */
+    AddCloudNativeAPIGatewayConsumerInGroup(req, cb) {
+        let resp = new AddCloudNativeAPIGatewayConsumerInGroupResponse();
+        this.request("AddCloudNativeAPIGatewayConsumerInGroup", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify an AI Gateway MCP Tool.
+     * @param {ModifyCloudNativeAPIGatewayMCPToolRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewayMCPToolResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewayMCPTool(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewayMCPToolResponse();
+        this.request("ModifyCloudNativeAPIGatewayMCPTool", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the plaintext value of a key. The plaintext value of a KMS key cannot be obtained.
+[Consumer API Key Validity v1.0.7] The plaintext of a consumer ApiKey can be read only once: in this release, a newly created private System/AutoWithConsumer (including batch System) can be atomically consumed once by an authorized user. Custom, KMS, pre-upgrade existing keys, Public/SourceDeleted replicas, or keys that have already been displayed are rejected. If decryption fails, the Key is not consumed. If the response is lost, the opportunity is not restored. The response is still Result:string. Persistence, logging, and automatic retries are prohibited. Other types follow the original contract.
+     * @param {DescribeCloudNativeAPIGatewaySecretKeyValueRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewaySecretKeyValueResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewaySecretKeyValue(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewaySecretKeyValueResponse();
+        this.request("DescribeCloudNativeAPIGatewaySecretKeyValue", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify an AI gateway key.
+     * @param {ModifyCloudNativeAPIGatewaySecretKeyRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewaySecretKeyResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewaySecretKey(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewaySecretKeyResponse();
+        this.request("ModifyCloudNativeAPIGatewaySecretKey", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete AI gateway quotas.
+     * @param {DeleteCloudNativeAPIGatewayAIQuotaRequest} req
+     * @param {function(string, DeleteCloudNativeAPIGatewayAIQuotaResponse):void} cb
+     * @public
+     */
+    DeleteCloudNativeAPIGatewayAIQuota(req, cb) {
+        let resp = new DeleteCloudNativeAPIGatewayAIQuotaResponse();
+        this.request("DeleteCloudNativeAPIGatewayAIQuota", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete an LLM model service. If the service is bound to a model API, you must unbind it first.
+     * @param {DeleteCloudNativeAPIGatewayLLMModelServiceRequest} req
+     * @param {function(string, DeleteCloudNativeAPIGatewayLLMModelServiceResponse):void} cb
+     * @public
+     */
+    DeleteCloudNativeAPIGatewayLLMModelService(req, cb) {
+        let resp = new DeleteCloudNativeAPIGatewayLLMModelServiceResponse();
+        this.request("DeleteCloudNativeAPIGatewayLLMModelService", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query key details. The SecretValue field is masked.
+     * @param {DescribeCloudNativeAPIGatewaySecretKeyRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewaySecretKeyResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewaySecretKey(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewaySecretKeyResponse();
+        this.request("DescribeCloudNativeAPIGatewaySecretKey", req, resp, cb);
+    }
+
+    /**
+     * This API is used to obtain COS-related information before uploading a plugin.
+     * @param {CheckCloudNativeAPIGatewayMCPRouteMatchRequest} req
+     * @param {function(string, CheckCloudNativeAPIGatewayMCPRouteMatchResponse):void} cb
+     * @public
+     */
+    CheckCloudNativeAPIGatewayMCPRouteMatch(req, cb) {
+        let resp = new CheckCloudNativeAPIGatewayMCPRouteMatchResponse();
+        this.request("CheckCloudNativeAPIGatewayMCPRouteMatch", req, resp, cb);
+    }
+
+    /**
+     * This API is used to enable, update, or disable an IP allowlist or blocklist for a specified model API. When enabling, you must provide the list type and IP address list. Each request overwrites the original configuration.
+     * @param {ModifyAIGWLLMModelAPIIPRestrictionRequest} req
+     * @param {function(string, ModifyAIGWLLMModelAPIIPRestrictionResponse):void} cb
+     * @public
+     */
+    ModifyAIGWLLMModelAPIIPRestriction(req, cb) {
+        let resp = new ModifyAIGWLLMModelAPIIPRestrictionResponse();
+        this.request("ModifyAIGWLLMModelAPIIPRestriction", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create an AI gateway consumer.
+[Consumer API Key Validity v1.0.7] When SecretBindType=AutoGenerate, AutoSecretKey supports an optional Validity, and the validity rules are the same as those for single creation. For Explicit Existing/None, AutoSecretKey is not allowed. If SecretBindType is omitted, the legacy binding inference is used, and AutoSecretKey is not processed. The returned ID is the consumer ID, not the key ID.
+     * @param {CreateCloudNativeAPIGatewayConsumerRequest} req
+     * @param {function(string, CreateCloudNativeAPIGatewayConsumerResponse):void} cb
+     * @public
+     */
+    CreateCloudNativeAPIGatewayConsumer(req, cb) {
+        let resp = new CreateCloudNativeAPIGatewayConsumerResponse();
+        this.request("CreateCloudNativeAPIGatewayConsumer", req, resp, cb);
+    }
+
+    /**
+     * This API is used to obtain COS-related information before uploading a plugin.
+     * @param {ModifyCloudNativeAPIGatewayMCPRouteRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewayMCPRouteResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewayMCPRoute(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewayMCPRouteResponse();
+        this.request("ModifyCloudNativeAPIGatewayMCPRoute", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify a cloud-native intelligent gateway MCP Tool.
+     * @param {CompareCloudNativeAPIGatewayMCPToolVersionRequest} req
+     * @param {function(string, CompareCloudNativeAPIGatewayMCPToolVersionResponse):void} cb
+     * @public
+     */
+    CompareCloudNativeAPIGatewayMCPToolVersion(req, cb) {
+        let resp = new CompareCloudNativeAPIGatewayMCPToolVersionResponse();
+        this.request("CompareCloudNativeAPIGatewayMCPToolVersion", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify the MCP Server ACL.
+     * @param {ModifyCloudNativeAPIGatewayMCPServerACLRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewayMCPServerACLResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewayMCPServerACL(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewayMCPServerACLResponse();
+        this.request("ModifyCloudNativeAPIGatewayMCPServerACL", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query audit records by pagination from the CLS topic corresponding to the gateway RuntimeEventLog. Log delivery must be enabled before calling this API. Records are returned in reverse chronological order. The query time input parameter is in Unix seconds, and the record Timestamp is in Unix milliseconds. Multiple audit records may exist for the same streaming service request. This query does not have the 1000-record truncation limit of the export API. Use Offset/Limit for pagination.
+
+This product is cngw, and its version is 2023-04-18. Configure common parameters and signatures according to TencentCloud API specifications. In API Explorer, select the target environment. The sample request body contains only business parameters, and the Chinese diagnostic sample assumes the common parameter Language=zh-CN. All business fields in the response are located in Response.Result, and Response.RequestId is the TencentCloud API request ID. An HTTP success does not mean Result.Success=true. The sample IDs, domain names, and authentication values are placeholders and must be replaced with actual values.
+     * @param {DescribeAIGWCustomGuardrailHitsRequest} req
+     * @param {function(string, DescribeAIGWCustomGuardrailHitsResponse):void} cb
+     * @public
+     */
+    DescribeAIGWCustomGuardrailHits(req, cb) {
+        let resp = new DescribeAIGWCustomGuardrailHitsResponse();
+        this.request("DescribeAIGWCustomGuardrailHits", req, resp, cb);
+    }
+
+    /**
+     * This API is used to remove a consumer group authorization from a resource (model API / MCP Server).
+     * @param {RemoveCloudNativeAPIGatewayConsumerGroupAuthRequest} req
+     * @param {function(string, RemoveCloudNativeAPIGatewayConsumerGroupAuthResponse):void} cb
+     * @public
+     */
+    RemoveCloudNativeAPIGatewayConsumerGroupAuth(req, cb) {
+        let resp = new RemoveCloudNativeAPIGatewayConsumerGroupAuthResponse();
+        this.request("RemoveCloudNativeAPIGatewayConsumerGroupAuth", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete an AI Gateway MCP Tool.
+     * @param {DeleteCloudNativeAPIGatewayMCPToolRequest} req
+     * @param {function(string, DeleteCloudNativeAPIGatewayMCPToolResponse):void} cb
+     * @public
+     */
+    DeleteCloudNativeAPIGatewayMCPTool(req, cb) {
+        let resp = new DeleteCloudNativeAPIGatewayMCPToolResponse();
+        this.request("DeleteCloudNativeAPIGatewayMCPTool", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query actual quota rules, usage, and alarms based on the relationship between the current group and its ancestors or descendant groups and direct members. It returns both enabled and disabled rules, does not fill zero for resources without rules, and does not return DefaultPolicy. Filtering is performed before pagination, and alarm statistics cover the full relationship scope. For both custom and synced organizations, the scope is determined by all parent edges and all member affiliations, without filtering by IsPrimary, and duplicate resources are deduplicated. The gateway version must be 3.9.8 or later, and rules can be read for invalid groups.
+     * @param {DescribeAIGWConsumerGroupAIQuotaListRequest} req
+     * @param {function(string, DescribeAIGWConsumerGroupAIQuotaListResponse):void} cb
+     * @public
+     */
+    DescribeAIGWConsumerGroupAIQuotaList(req, cb) {
+        let resp = new DescribeAIGWConsumerGroupAIQuotaListResponse();
+        this.request("DescribeAIGWConsumerGroupAIQuotaList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify the online/offline status of an AI Gateway MCP Tool.
+     * @param {ModifyCloudNativeAPIGatewayMCPToolStatusRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewayMCPToolStatusResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewayMCPToolStatus(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewayMCPToolStatusResponse();
+        this.request("ModifyCloudNativeAPIGatewayMCPToolStatus", req, resp, cb);
+    }
+
+    /**
+     * This API is used to unbind a key.
+     * @param {UnbindCloudNativeAPIGatewaySecretKeyRequest} req
+     * @param {function(string, UnbindCloudNativeAPIGatewaySecretKeyResponse):void} cb
+     * @public
+     */
+    UnbindCloudNativeAPIGatewaySecretKey(req, cb) {
+        let resp = new UnbindCloudNativeAPIGatewaySecretKeyResponse();
+        this.request("UnbindCloudNativeAPIGatewaySecretKey", req, resp, cb);
+    }
+
+    /**
+     * This API is used to synchronously export audit records from the CLS topic corresponding to RuntimeEventLog. Log delivery must be enabled first. A single export can return up to 1000 records. You can choose csv (default) or json. Result.Content is the Base64-encoded file content, not a download link. When Truncated=true, more records may exist. Narrow the time range and export them separately.
+
+This product is cngw, and its version is 2023-04-18. Configure common parameters and signatures according to TencentCloud API specifications. In API Explorer, select the target environment. The sample request body contains only business parameters, and the Chinese diagnostic sample assumes the common parameter Language=zh-CN. All business fields in the response are located in Response.Result, and Response.RequestId is the TencentCloud API request ID. An HTTP success does not mean Result.Success=true. The sample IDs, domain names, and authentication values are placeholders and must be replaced with actual values.
+     * @param {ExportAIGWCustomGuardrailHitsRequest} req
+     * @param {function(string, ExportAIGWCustomGuardrailHitsResponse):void} cb
+     * @public
+     */
+    ExportAIGWCustomGuardrailHits(req, cb) {
+        let resp = new ExportAIGWCustomGuardrailHitsResponse();
+        this.request("ExportAIGWCustomGuardrailHits", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the key list.
+     * @param {DescribeCloudNativeAPIGatewaySecretKeyListRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewaySecretKeyListResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewaySecretKeyList(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewaySecretKeyListResponse();
+        this.request("DescribeCloudNativeAPIGatewaySecretKeyList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create AI gateway quotas.
+     * @param {CreateCloudNativeAPIGatewayAIQuotaRequest} req
+     * @param {function(string, CreateCloudNativeAPIGatewayAIQuotaResponse):void} cb
+     * @public
+     */
+    CreateCloudNativeAPIGatewayAIQuota(req, cb) {
+        let resp = new CreateCloudNativeAPIGatewayAIQuotaResponse();
+        this.request("CreateCloudNativeAPIGatewayAIQuota", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the progress of a batch import task for MCP Tools.
+     * @param {DescribeCloudNativeAPIGatewayMCPToolImportTaskRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayMCPToolImportTaskResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayMCPToolImportTask(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayMCPToolImportTaskResponse();
+        this.request("DescribeCloudNativeAPIGatewayMCPToolImportTask", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify an AI gateway consumer.
+     * @param {ModifyCloudNativeAPIGatewayConsumerRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewayConsumerResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewayConsumer(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewayConsumerResponse();
+        this.request("ModifyCloudNativeAPIGatewayConsumer", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the service and route list of a cloud-native gateway.
+     * @param {DescribeCNGWServicesWithRoutesRequest} req
+     * @param {function(string, DescribeCNGWServicesWithRoutesResponse):void} cb
+     * @public
+     */
+    DescribeCNGWServicesWithRoutes(req, cb) {
+        let resp = new DescribeCNGWServicesWithRoutesResponse();
+        this.request("DescribeCNGWServicesWithRoutes", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete an AI gateway model access group.
+     * @param {DeleteAIGWMAGRequest} req
+     * @param {function(string, DeleteAIGWMAGResponse):void} cb
+     * @public
+     */
+    DeleteAIGWMAG(req, cb) {
+        let resp = new DeleteAIGWMAGResponse();
+        this.request("DeleteAIGWMAG", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create or modify the access control of a cloud-native gateway.
+     * @param {CreateOrModifyCloudNativeAPIGatewayIPRestrictionRequest} req
+     * @param {function(string, CreateOrModifyCloudNativeAPIGatewayIPRestrictionResponse):void} cb
+     * @public
+     */
+    CreateOrModifyCloudNativeAPIGatewayIPRestriction(req, cb) {
+        let resp = new CreateOrModifyCloudNativeAPIGatewayIPRestrictionResponse();
+        this.request("CreateOrModifyCloudNativeAPIGatewayIPRestriction", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the summary of cache policy configurations for model APIs.
+     * @param {DescribeCloudNativeAPIGatewayLLMCacheOverviewRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayLLMCacheOverview(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse();
+        this.request("DescribeCloudNativeAPIGatewayLLMCacheOverview", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify an LLM ModelService.
+     * @param {ModifyCloudNativeAPIGatewayLLMModelServiceRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewayLLMModelServiceResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewayLLMModelService(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewayLLMModelServiceResponse();
+        this.request("ModifyCloudNativeAPIGatewayLLMModelService", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify a custom security service policy. It supports direction-based review, external authentication, review windows, and priorities. Starting from version 3.9.9, a maximum of 50 policies can be bound to each capability of each resource in total. PII is counted separately for logs and forwarding. Repeated binding of the same resource and policy does not occupy additional quota. If the limit is exceeded, LimitExceeded.LimitExceeded is returned.
+     * @param {ModifyAIGWCustomGuardrailPolicyRequest} req
+     * @param {function(string, ModifyAIGWCustomGuardrailPolicyResponse):void} cb
+     * @public
+     */
+    ModifyAIGWCustomGuardrailPolicy(req, cb) {
+        let resp = new ModifyAIGWCustomGuardrailPolicyResponse();
+        this.request("ModifyAIGWCustomGuardrailPolicy", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the ACL status overview of all tools under a cloud-native gateway MCP Server (including the Server ACLType echo).
+     * @param {DescribeCloudNativeAPIGatewayMCPToolACLListRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayMCPToolACLListResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayMCPToolACLList(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayMCPToolACLListResponse();
+        this.request("DescribeCloudNativeAPIGatewayMCPToolACLList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify the authentication configuration of an MCP Server.
+     * @param {ModifyCloudNativeAPIGatewayMCPServerAuthRequest} req
+     * @param {function(string, ModifyCloudNativeAPIGatewayMCPServerAuthResponse):void} cb
+     * @public
+     */
+    ModifyCloudNativeAPIGatewayMCPServerAuth(req, cb) {
+        let resp = new ModifyCloudNativeAPIGatewayMCPServerAuthResponse();
+        this.request("ModifyCloudNativeAPIGatewayMCPServerAuth", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create an AI Gateway MCP Server.
+     * @param {CreateCloudNativeAPIGatewayMCPServerRequest} req
+     * @param {function(string, CreateCloudNativeAPIGatewayMCPServerResponse):void} cb
+     * @public
+     */
+    CreateCloudNativeAPIGatewayMCPServer(req, cb) {
+        let resp = new CreateCloudNativeAPIGatewayMCPServerResponse();
+        this.request("CreateCloudNativeAPIGatewayMCPServer", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query AI gateway Token consumption statistics (consumer spending data).
+     * @param {DescribeCloudNativeAPIGatewayLLMTokenUsageListRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayLLMTokenUsageListResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayLLMTokenUsageList(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayLLMTokenUsageListResponse();
+        this.request("DescribeCloudNativeAPIGatewayLLMTokenUsageList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the details of a model access group.
+     * @param {DescribeAIGWMAGRequest} req
+     * @param {function(string, DescribeAIGWMAGResponse):void} cb
+     * @public
+     */
+    DescribeAIGWMAG(req, cb) {
+        let resp = new DescribeAIGWMAGResponse();
+        this.request("DescribeAIGWMAG", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the details of a cloud-native consumer.
+     * @param {DescribeCloudNativeAPIGatewayConsumerRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayConsumerResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayConsumer(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayConsumerResponse();
+        this.request("DescribeCloudNativeAPIGatewayConsumer", req, resp, cb);
+    }
+
+    /**
+     * This API is used to add a consumer group authorization to a resource (model API / MCP Server).
+     * @param {AddCloudNativeAPIGatewayConsumerGroupAuthRequest} req
+     * @param {function(string, AddCloudNativeAPIGatewayConsumerGroupAuthResponse):void} cb
+     * @public
+     */
+    AddCloudNativeAPIGatewayConsumerGroupAuth(req, cb) {
+        let resp = new AddCloudNativeAPIGatewayConsumerGroupAuthResponse();
+        this.request("AddCloudNativeAPIGatewayConsumerGroupAuth", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the IP allowlist or blocklist configuration of a specified model API. If configured, it returns the enablement status, list type, and address list.
+
+In control plane versions that support empty list responses, if no IP allowlist or blocklist is configured or the gateway does not support this capability, Enable=false and AddressList=[] are returned, and RestrictionType is omitted.
+     * @param {DescribeAIGWLLMModelAPIIPRestrictionRequest} req
+     * @param {function(string, DescribeAIGWLLMModelAPIIPRestrictionResponse):void} cb
+     * @public
+     */
+    DescribeAIGWLLMModelAPIIPRestriction(req, cb) {
+        let resp = new DescribeAIGWLLMModelAPIIPRestrictionResponse();
+        this.request("DescribeAIGWLLMModelAPIIPRestriction", req, resp, cb);
+    }
+
+    /**
+     * This API is used to parse importable MCP tools from an OpenAPI file.
+     * @param {DescribeCloudNativeAPIGatewayMCPToolsFromFileRequest} req
+     * @param {function(string, DescribeCloudNativeAPIGatewayMCPToolsFromFileResponse):void} cb
+     * @public
+     */
+    DescribeCloudNativeAPIGatewayMCPToolsFromFile(req, cb) {
+        let resp = new DescribeCloudNativeAPIGatewayMCPToolsFromFileResponse();
+        this.request("DescribeCloudNativeAPIGatewayMCPToolsFromFile", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete an AI gateway consumer group.
+     * @param {DeleteCloudNativeAPIGatewayConsumerGroupRequest} req
+     * @param {function(string, DeleteCloudNativeAPIGatewayConsumerGroupResponse):void} cb
+     * @public
+     */
+    DeleteCloudNativeAPIGatewayConsumerGroup(req, cb) {
+        let resp = new DeleteCloudNativeAPIGatewayConsumerGroupResponse();
+        this.request("DeleteCloudNativeAPIGatewayConsumerGroup", req, resp, cb);
+    }
+
+
+}
+module.exports = CngwClient;

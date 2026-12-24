@@ -34,6 +34,7 @@ module.exports = {
     cloudaudit: require("./cloudaudit"),
     cls: require("./cls"),
     cmq: require("./cmq"),
+    cngw: require("./cngw"),
     common: require("./common"),
     config: require("./config"),
     controlcenter: require("./controlcenter"),

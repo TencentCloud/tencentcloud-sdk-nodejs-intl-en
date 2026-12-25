@@ -25,7 +25,9 @@ const ModifyEventSubscriptionsRequest = models.ModifyEventSubscriptionsRequest;
 const CloudFunctionProjectRequestCountItem = models.CloudFunctionProjectRequestCountItem;
 const DescribeProjectDatabasesRequest = models.DescribeProjectDatabasesRequest;
 const BindDatabaseResponse = models.BindDatabaseResponse;
+const ProjectDatabase = models.ProjectDatabase;
 const CustomDomainInput = models.CustomDomainInput;
+const DescribePlatformMiddlewareResponse = models.DescribePlatformMiddlewareResponse;
 const DescribeZoneL7AnalysisDataResponse = models.DescribeZoneL7AnalysisDataResponse;
 const BindKVNamespaceToProjectRequest = models.BindKVNamespaceToProjectRequest;
 const DescribeTimingFunctionAnalysisDataResponse = models.DescribeTimingFunctionAnalysisDataResponse;
@@ -51,6 +53,8 @@ const CreateZoneCustomDomainRequest = models.CreateZoneCustomDomainRequest;
 const DeleteKVNamespaceResponse = models.DeleteKVNamespaceResponse;
 const DescribeEnvironmentsRequest = models.DescribeEnvironmentsRequest;
 const AgentOverviewItem = models.AgentOverviewItem;
+const DeletePlatformMiddlewareRequest = models.DeletePlatformMiddlewareRequest;
+const DeletePlatformMiddlewareResponse = models.DeletePlatformMiddlewareResponse;
 const DescribeKVKeysRequest = models.DescribeKVKeysRequest;
 const DescribeCosTempTokenRequest = models.DescribeCosTempTokenRequest;
 const CreateProjectRequest = models.CreateProjectRequest;
@@ -66,6 +70,7 @@ const DescribeKVBindingsResponse = models.DescribeKVBindingsResponse;
 const L7AnalysisDataItem = models.L7AnalysisDataItem;
 const AgentMetricPoint = models.AgentMetricPoint;
 const DeleteEventSubscriptionsResponse = models.DeleteEventSubscriptionsResponse;
+const ModifyPlatformMiddlewareRequest = models.ModifyPlatformMiddlewareRequest;
 const CreateKVNamespaceResponse = models.CreateKVNamespaceResponse;
 const DescribeDatabaseQuotaRequest = models.DescribeDatabaseQuotaRequest;
 const CloudFunctionStatusCodePoint = models.CloudFunctionStatusCodePoint;
@@ -86,6 +91,7 @@ const BlockProjectResponse = models.BlockProjectResponse;
 const BlobTimeSeriesItem = models.BlobTimeSeriesItem;
 const CloudFunctionMetricsScope = models.CloudFunctionMetricsScope;
 const FileVerification = models.FileVerification;
+const DescribePlatformMiddlewareTokenRequest = models.DescribePlatformMiddlewareTokenRequest;
 const CreateProjectResponse = models.CreateProjectResponse;
 const TimingDetail = models.TimingDetail;
 const CreateKVNamespaceRequest = models.CreateKVNamespaceRequest;
@@ -94,13 +100,15 @@ const DescribeCloudFunctionMetricsRequest = models.DescribeCloudFunctionMetricsR
 const DatabaseTable = models.DatabaseTable;
 const CloudFunctionMemDurationPoint = models.CloudFunctionMemDurationPoint;
 const ModifyEventSubscriptionsResponse = models.ModifyEventSubscriptionsResponse;
+const DescribePlatformMiddlewareRequest = models.DescribePlatformMiddlewareRequest;
 const RevertDeploymentResponse = models.RevertDeploymentResponse;
 const CreateEnvironmentRequest = models.CreateEnvironmentRequest;
 const CreateTenantTokenResponse = models.CreateTenantTokenResponse;
 const DescribeDatabaseDetailRequest = models.DescribeDatabaseDetailRequest;
 const DescribeCloudFunctionMetricsResponse = models.DescribeCloudFunctionMetricsResponse;
-const ProjectDatabase = models.ProjectDatabase;
+const DescribePlatformMiddlewareTokenResponse = models.DescribePlatformMiddlewareTokenResponse;
 const CloudFunctionRequestCountPoint = models.CloudFunctionRequestCountPoint;
+const ModifyPlatformMiddlewareResponse = models.ModifyPlatformMiddlewareResponse;
 const DescribeDeploymentsRequest = models.DescribeDeploymentsRequest;
 const Environment = models.Environment;
 const AgentZoneProjectMetric = models.AgentZoneProjectMetric;
@@ -126,7 +134,7 @@ const DeleteDatabaseRequest = models.DeleteDatabaseRequest;
 const DeleteEnvironmentRequest = models.DeleteEnvironmentRequest;
 const EnvironmentEnvVar = models.EnvironmentEnvVar;
 const UnbindKVNamespaceFromProjectResponse = models.UnbindKVNamespaceFromProjectResponse;
-const CreateZoneCustomDomainResponse = models.CreateZoneCustomDomainResponse;
+const DescribeCloudFunctionProjectRequestCountResponse = models.DescribeCloudFunctionProjectRequestCountResponse;
 const ModifyZoneCustomDomainEnvRequest = models.ModifyZoneCustomDomainEnvRequest;
 const DescribeTimingL7StatusCategoryDataResponse = models.DescribeTimingL7StatusCategoryDataResponse;
 const ZoneDomain = models.ZoneDomain;
@@ -172,6 +180,7 @@ const ModifyZoneCustomDomainEnvResponse = models.ModifyZoneCustomDomainEnvRespon
 const DescribeKVKeysResponse = models.DescribeKVKeysResponse;
 const DatabaseFilter = models.DatabaseFilter;
 const DescribeBlobStatsRequest = models.DescribeBlobStatsRequest;
+const MiddlewareScript = models.MiddlewareScript;
 const CloudFunctionProjectRequestCountData = models.CloudFunctionProjectRequestCountData;
 const RevealDatabaseCredentialResponse = models.RevealDatabaseCredentialResponse;
 const DescribeTimingFunctionRequestCountDataRequest = models.DescribeTimingFunctionRequestCountDataRequest;
@@ -185,7 +194,7 @@ const DescribeEventSubscriptionsResponse = models.DescribeEventSubscriptionsResp
 const DescribeTimingL7StatusCategoryDataRequest = models.DescribeTimingL7StatusCategoryDataRequest;
 const ModifyEnvironmentResponse = models.ModifyEnvironmentResponse;
 const UnbindDatabaseResponse = models.UnbindDatabaseResponse;
-const DescribeCloudFunctionProjectRequestCountResponse = models.DescribeCloudFunctionProjectRequestCountResponse;
+const CreateZoneCustomDomainResponse = models.CreateZoneCustomDomainResponse;
 const EnvVar = models.EnvVar;
 const DeploymentFilter = models.DeploymentFilter;
 const CreateEventSubscriptionsRequest = models.CreateEventSubscriptionsRequest;
@@ -299,6 +308,17 @@ class MakersClient extends AbstractClient {
     DescribeKVKeys(req, cb) {
         let resp = new DescribeKVKeysResponse();
         this.request("DescribeKVKeys", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the upload Token of the platform middleware.
+     * @param {DescribePlatformMiddlewareTokenRequest} req
+     * @param {function(string, DescribePlatformMiddlewareTokenResponse):void} cb
+     * @public
+     */
+    DescribePlatformMiddlewareToken(req, cb) {
+        let resp = new DescribePlatformMiddlewareTokenResponse();
+        this.request("DescribePlatformMiddlewareToken", req, resp, cb);
     }
 
     /**
@@ -599,6 +619,17 @@ class MakersClient extends AbstractClient {
     }
 
     /**
+     * This API is used to query the platform request middleware.
+     * @param {DescribePlatformMiddlewareRequest} req
+     * @param {function(string, DescribePlatformMiddlewareResponse):void} cb
+     * @public
+     */
+    DescribePlatformMiddleware(req, cb) {
+        let resp = new DescribePlatformMiddlewareResponse();
+        this.request("DescribePlatformMiddleware", req, resp, cb);
+    }
+
+    /**
      * Query environments in a project, including built-in Production, Preview, and custom environments.
      * @param {DescribeEnvironmentsRequest} req
      * @param {function(string, DescribeEnvironmentsResponse):void} cb
@@ -618,6 +649,24 @@ class MakersClient extends AbstractClient {
     BindDatabase(req, cb) {
         let resp = new BindDatabaseResponse();
         this.request("BindDatabase", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify the platform request middleware.
+This API cannot be used to directly upload files or code content. The correct steps are as follows:
+
+1. First, use DescribePlatformMiddlewareToken to query the Tencent Cloud COS temporary secret key.
+2. Use the temporary secret key obtained in step 1 to upload the middleware content to the platform COS bucket.
+3. Call this API and pass in the SourceKey and FileName returned by DescribePlatformMiddlewareToken.
+
+Otherwise, this API reports an error.
+     * @param {ModifyPlatformMiddlewareRequest} req
+     * @param {function(string, ModifyPlatformMiddlewareResponse):void} cb
+     * @public
+     */
+    ModifyPlatformMiddleware(req, cb) {
+        let resp = new ModifyPlatformMiddlewareResponse();
+        this.request("ModifyPlatformMiddleware", req, resp, cb);
     }
 
     /**
@@ -695,6 +744,17 @@ class MakersClient extends AbstractClient {
     UnbindKVNamespaceFromProject(req, cb) {
         let resp = new UnbindKVNamespaceFromProjectResponse();
         this.request("UnbindKVNamespaceFromProject", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete the platform request middleware.
+     * @param {DeletePlatformMiddlewareRequest} req
+     * @param {function(string, DeletePlatformMiddlewareResponse):void} cb
+     * @public
+     */
+    DeletePlatformMiddleware(req, cb) {
+        let resp = new DeletePlatformMiddlewareResponse();
+        this.request("DeletePlatformMiddleware", req, resp, cb);
     }
 
     /**

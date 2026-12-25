@@ -173,8 +173,6 @@ A maximum of 5 requests can be initiated per second for this API.
 
     /**
      * This API is used to recognize a Malaysian identity card, including identity card number, name, gender, and address. It is also used to crop identity photos and give alarms for photographed or photocopied certificates.
-
-This API is not fully available for the time being. For more information, contact your [Tencent Cloud sales rep](https://intl.cloud.tencent.com/contact-sales).
      * @param {MLIDCardOCRRequest} req
      * @param {function(string, MLIDCardOCRResponse):void} cb
      * @public

@@ -686,6 +686,172 @@ class OCRResult extends  AbstractModel {
 
         /**
          * <p>Original document recognition information (when CheckMode value is 4, the current field will be returned)</p>
+1.HKIDCard: Hong Kong (China) ID Card
+- CnName: Chinese name
+- EnName: English name
+- Sex: Gender
+- Birthday: Date of birth
+- IdNum: ID card number
+- TelexCode: Telegraph code corresponding to the Chinese name
+- Permanent: Type of permanent resident ID card. 0: non-permanent; 1: permanent; -1: unknown.
+- Symbol: Document symbol printed below the date of birth, e.g. "***AZ"
+- FirstIssueDate: Date of first issue
+- CurrentIssueDate: Date of most recent issue
+- WindowEmbeddedText: Text embedded in the transparent window of the card
+- HKIDVersion: Hong Kong ID card version
+- HeadImage: Large portrait image on the left side of the card
+- SmallHeadImage: Small portrait image on the right side of the card
+- WarnCardInfos: Warning codes
+
+2.MLIDCard: Malaysian ID Card
+- Name: Name
+- ID: ID number
+- Sex: Gender
+- Address: Address
+- Type: Document type
+- Birthday: Date of birth
+- Image: Card image
+- MyKadNumber: Number on the back of the Malaysian ID card (MyKad)
+- WarnCardInfos: Warning codes
+
+3.IndonesiaIDCard: Indonesian ID Card
+- NIK: ID number
+- Nama: Name
+- TempatTglLahir: Place / date of birth
+- JenisKelamin: Gender
+- GolDarah: Blood type
+- Alamat: Address
+- RTRW: Street
+- KelDesa: Village
+- Kecamatan: District
+- Agama: Religion
+- StatusPerkawinan: Marital status
+- Perkerjaan: Occupation
+- KewargaNegaraan: Nationality
+- BerlakuHingga: ID validity period (valid until)
+- IssuedDate: Date of issue
+- Provinsi: Province
+- Kota: City
+- Photo: Cropped portrait image
+- WarnCardInfos: Warning codes
+
+4.PhilippinesVoteID: Philippines Voter's ID
+- VIN: Voter's Identification Number
+- LastName: Last name
+- FirstName: First name
+- MiddleName: Middle name
+- Birthday: Date of birth
+- CivilStatus: marital status
+- Citizenship: Citizenship
+- Address: Address
+- PrecinctNo: Precinct number
+- HeadPortrait: Portrait photo 
+
+5.PhilippinesDrivingLicense: Philippines Driving License
+- HeadPortrait: Portrait photo
+- Name: Name
+- Nationality: Nationality
+- Sex: Gender
+- Address: Address
+- LicenseNo: License number
+- ExpiresDate: Expiry date
+- AgencyCode: Agency code
+- Birthday: Date of birth
+- BloodType: Blood type
+- Height: Height
+- Weight: Body weight
+- EyeColor: Eye color
+- DLCodes: Driving license category codes
+- Restrictions: Numeric restriction codes
+- Conditions: Additional driving conditions
+
+6.PhilippinesTinID: Philippines TIN ID
+- LicenseNumber: Document number
+- FullName: Full name
+- GivenName: Given name
+- MiddleName: Middle name
+- LastName: Last name
+- Birthday: Date of birth
+- IssueDate: Date of issue
+- RDO: Revenue District Office code
+- Address: Address
+- HeadPortrait: Portrait photo
+
+7.PhilippinesSSSID: Philippines SSS ID
+- LicenseNumber: Document number
+- FullName: Full name
+- GivenName: Given name
+- MiddleName: Middle name
+- LastName: Last name
+- Birthday: Date of birth
+- HeadPortrait: Portrait photo
+
+8.PhilippinesUMID: Philippines UMID
+- CRN: Common Reference Number
+- Surname: Surname
+- GivenName: Given name
+- MiddleName: Middle name
+- Sex: Gender
+- Birthday: Date of birth
+- Address: Address
+- HeadPortrait: Portrait photo
+
+9.InternationalIDPassport: Passports of the Hong Kong, Macao and Taiwan regions and foreign passports
+-  ID: ID number
+-   Surname: Surname
+-   GivEnName: Given name
+-   Name: Full name
+-   Type: Type
+-   DateOfBirth: Date of birth
+-   Sex: Gender
+-   IssuingCountry: Issuing country
+-   Nationality: Nationality
+-   DateOfExpiration: Expiry date
+-   CodeSet: First MRZ code line at the bottom
+-   CodeCrc: Second MRZ code line at the bottom
+-   Image: Portrait image in the document
+-   WarnCardInfos: Warning codes
+
+10.ThailandIDCard: Thai ID Card
+- ID: ID number
+- ThaiName: Name in Thai
+- EnFirstName: English first name
+- EnLastName: English last name
+- Birthday: Date of birth in Thai
+- EnBirthday: Date of birth in English
+- IssueDate: Date of issue in Thai
+- EnIssueDate: Date of issue in English
+- ExpirationDate: Date of expiry in Thai
+- EnExpirationDate: Date of expiry in English
+- Address: Address
+- Religion: Religion
+- SerialNumber: Serial number
+- PortraitImage: Portrait photo on the card
+- LaserID: laser ID
+- WarnCardInfos: Warning codes
+
+11.SingaporeIDCard: Singapore ID Card
+- ChName: Chinese name
+- EnName: English name
+- Sex: Gender
+- CountryOfBirth: Country of birth
+- Birthday: Date of birth
+- ID: ID number
+- Race: Race
+- Photo: Photo
+- WarnCardInfos: Warning codes
+
+12.MainlandIDCard: Mainland China ID Card
+- Name: Name
+- Sex: Gender
+- Nation: Ethnicity
+- Birth: Date of birth
+- Address: Address
+- IdNum: ID card number
+- PortraitImage: Portrait on the ID card
+- Authority: Issuing authority
+- ValidDate: Validity period of the document
+- WarnCardInfos: Warning codes
          * @type {string || null}
          */
         this.OriginalCardInfo = null;
@@ -3848,37 +4014,37 @@ class CompareFaceLivenessRequest extends  AbstractModel {
         super();
 
         /**
-         * Base64 string of the image for face comparison.
-- The size of the Base64-encoded image data can be up to 3 MB. JPG and PNG formats are supported.
-- Please use the standard Base64 encoding method (with = padding). Refer to RFC4648 for the encoding specification.
+         * Base64 value of the photo used for face comparison.
+- The size of the Base64-encoded image data cannot exceed 3 MB. Only jpg and png formats are supported.
+- Use standard Base64 encoding (with = padding). For encoding specifications, see RFC4648.
          * @type {string || null}
          */
         this.ImageBase64 = null;
 
         /**
-         * Base64 string of the video for liveness detection.
-- The size of the Base64-encoded video data can be up to 8 MB. MP4, AVI, and FLV formats are supported.
--Use standard Base64 encoding (with = padding), following RFC4648.
+         * Base64 value of the video used for liveness detection.
+- The size of the Base64-encoded video cannot exceed 8 MB. Only mp4, avi, and flv formats are supported.
+- Use standard Base64 encoding (with = padding). For encoding specifications, see RFC4648.
          * @type {string || null}
          */
         this.VideoBase64 = null;
 
         /**
          * Liveness detection type.
--Values:
-ACTION is action mode.
-SILENT is silent mode.
--Choose one of the two modes to pass in.
+- Valid values:
+ACTION: action mode.
+SILENT: silent mode.
+- Pass in one of the two modes.
          * @type {string || null}
          */
         this.LivenessType = null;
 
         /**
-         * Control the action sequence. Action types include: 1 (open mouth), 2 (blink), 3 (nod), 4 (shake head). Supports one or two actions.
--Required when the LivenessType parameter is set to ACTION.
--Single action example: "1".
--Multiple actions parameter passing example: "4,2".
--When the LivenessType parameter is set to SILENT, leave it blank.
+         * Controls the action sequence. Action types: 1 (open mouth), 2 (blink), 3 (nod), and 4 (shake head). You can select one or two of the four actions.
+- Required when the value of `LivenessType` is `ACTION`.
+- Example of passing a single action: "1".
+- Example of passing multiple actions: "4,2".
+- Leave this parameter empty when the value of `LivenessType` is `SILENT`.
          * @type {string || null}
          */
         this.ValidateData = null;
@@ -5893,33 +6059,30 @@ class CompareFaceLivenessResponse extends  AbstractModel {
         super();
 
         /**
-         * Business Error Codes.
--When the return value is "Success", it indicates that liveness detection and face comparison passed. Determined to be the same person.
--When the return value is "FailedOperation.CompareLowSimilarity", it indicates that liveness detection passed, but face comparison similarity is below 70. Determined not to be the same person.
--For other error cases, please refer to [Selfie Verification (Pure API) Error Codes](https://www.tencentcloud.com/document/product/1061/55390?lang=en&pg=#97df7537-87fe-4266-87e9-02c816d41ee2)
+         * Business error code.
+- If the returned value is "Success", liveness detection and face comparison are passed, and the person is determined to be the same.
+- If the returned value is "FailedOperation.CompareLowSimilarity", liveness detection is passed, but the face comparison similarity is lower than 70, and the person is determined not to be the same.
+- For other errors, see [Liveness face comparison (pure API) error codes](https://www.tencentcloud.com/zh/document/product/1061/55390?lang=zh&pg=#97df7537-87fe-4266-87e9-02c816d41ee2)
          * @type {string || null}
          */
         this.Result = null;
 
         /**
-         * The service result description
+         * Business result description.
          * @type {string || null}
          */
         this.Description = null;
 
         /**
-         * This value indicates the similarity of face comparison. Value range: 0.00-100.00.
-- The false acceptance rate for a threshold of 70 is 0.1%, and for a threshold of 80, it is 0.01%.
-- This value is valid when the Result parameter is "Success" or "FailedOperation.CompareLowSimilarity".
+         * This value indicates the face comparison similarity, with a value range of [0.00, 100.00].
+- The false pass rate is one in a thousand at a threshold of 70 and one in ten thousand at a threshold of 80.
+- This value is valid only when the value of `Result` is "Success" or "FailedOperation.CompareLowSimilarity".
          * @type {number || null}
          */
         this.Sim = null;
 
         /**
-         * The best screenshot photo from the video after verification, encoded in BASE64, in jpg format.
-The optimal screenshot of the video after verification is the value encoded by BASE64, jpg format. 
-Note: This field may return "null", indicating that no valid value can be obtained. 
-Example values: "/9j/4AAQSk... (total length:142036)s97n//2Q=="
+         * Best screenshot of the video after verification passes. The image is a BASE64-encoded value in jpg format.
          * @type {string || null}
          */
         this.BestFrameBase64 = null;

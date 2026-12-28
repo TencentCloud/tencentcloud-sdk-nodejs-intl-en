@@ -21,6 +21,7 @@ const DescribeCosInvokeUaRequest = models.DescribeCosInvokeUaRequest;
 const DescribeSandboxACLAlertListRequest = models.DescribeSandboxACLAlertListRequest;
 const ExposeRiskItem = models.ExposeRiskItem;
 const DescribeUserCSPMInfoListRequest = models.DescribeUserCSPMInfoListRequest;
+const DeleteDspmIdentifyCategoryResponse = models.DeleteDspmIdentifyCategoryResponse;
 const DescribeLoginWhiteHostListRequest = models.DescribeLoginWhiteHostListRequest;
 const AbTestUserItem = models.AbTestUserItem;
 const DescribeRiskItemListResponse = models.DescribeRiskItemListResponse;
@@ -45,6 +46,7 @@ const DescribeCWPScanIpInfoResponse = models.DescribeCWPScanIpInfoResponse;
 const ModifyCosAuditMonitorAccountRequest = models.ModifyCosAuditMonitorAccountRequest;
 const CreateImageRegistryConnectivityTaskResponse = models.CreateImageRegistryConnectivityTaskResponse;
 const CreateDspmAssetsExportJobResponse = models.CreateDspmAssetsExportJobResponse;
+const CreateLocalImageSensitiveFileListExportJobRequest = models.CreateLocalImageSensitiveFileListExportJobRequest;
 const DescribeRiskCenterCFGViewCFGRiskListRequest = models.DescribeRiskCenterCFGViewCFGRiskListRequest;
 const DescribeCSIPRiskStatisticsResponse = models.DescribeCSIPRiskStatisticsResponse;
 const ModifyShareUserCSPMResponse = models.ModifyShareUserCSPMResponse;
@@ -60,6 +62,7 @@ const DescribeDspmRiskTendencyRequest = models.DescribeDspmRiskTendencyRequest;
 const AddNewBindRoleUserRequest = models.AddNewBindRoleUserRequest;
 const ModifyDspmAssetLogDeliverySwitchResponse = models.ModifyDspmAssetLogDeliverySwitchResponse;
 const ExportEDRRulesResponse = models.ExportEDRRulesResponse;
+const ModifyLocalImageSensitiveFileWhitelistRequest = models.ModifyLocalImageSensitiveFileWhitelistRequest;
 const ModifyAgentRunPolicyRequest = models.ModifyAgentRunPolicyRequest;
 const DescribeDspmAssetsRequest = models.DescribeDspmAssetsRequest;
 const BatchModifyImageSensitiveWhitelistRequest = models.BatchModifyImageSensitiveWhitelistRequest;
@@ -89,6 +92,7 @@ const ImageComponent = models.ImageComponent;
 const DescribeSkillScanPayInfoResponse = models.DescribeSkillScanPayInfoResponse;
 const DescribeBaselineOverviewRequest = models.DescribeBaselineOverviewRequest;
 const DescribeLogAnalysisStoreRegionRequest = models.DescribeLogAnalysisStoreRegionRequest;
+const CreateLocalImageComponentListExportJobResponse = models.CreateLocalImageComponentListExportJobResponse;
 const DescribeVulViewVulRiskListRequest = models.DescribeVulViewVulRiskListRequest;
 const DescribeAgentRunModePolicyRequest = models.DescribeAgentRunModePolicyRequest;
 const DescribeRiskRulesRequest = models.DescribeRiskRulesRequest;
@@ -97,6 +101,7 @@ const DescribeCWPExposuresResponse = models.DescribeCWPExposuresResponse;
 const ModifyOrganizationAccountStatusResponse = models.ModifyOrganizationAccountStatusResponse;
 const DescribeBucketInvokeIpListResponse = models.DescribeBucketInvokeIpListResponse;
 const CreateVulFixRetryTaskRequest = models.CreateVulFixRetryTaskRequest;
+const CreateLocalImageAssociatedContainerListExportJobResponse = models.CreateLocalImageAssociatedContainerListExportJobResponse;
 const DescribeDbAssetInfoRequest = models.DescribeDbAssetInfoRequest;
 const ImageVirusWhitelist = models.ImageVirusWhitelist;
 const DescribeCosIpInvokeLogRequest = models.DescribeCosIpInvokeLogRequest;
@@ -120,7 +125,9 @@ const SCFAliasInfo = models.SCFAliasInfo;
 const SuperNodeWithAppIdItem = models.SuperNodeWithAppIdItem;
 const DescribeExposeAssetCategoryResponse = models.DescribeExposeAssetCategoryResponse;
 const DescribeAssetRiskDetailRequest = models.DescribeAssetRiskDetailRequest;
+const CreateImageSensitiveFileWhitelistResponse = models.CreateImageSensitiveFileWhitelistResponse;
 const CreateImageRegistryListExportJobRequest = models.CreateImageRegistryListExportJobRequest;
+const BatchModifyLocalImageTimedScanTaskConfigResponse = models.BatchModifyLocalImageTimedScanTaskConfigResponse;
 const ModifyCSIPLicenseBindsResponse = models.ModifyCSIPLicenseBindsResponse;
 const BehaviorSummary = models.BehaviorSummary;
 const ModifyLogAnalysisStoreRegionResponse = models.ModifyLogAnalysisStoreRegionResponse;
@@ -134,6 +141,7 @@ const CreateImageSensitiveWhitelistResponse = models.CreateImageSensitiveWhiteli
 const CreateDspmPersonalIdentifyResponse = models.CreateDspmPersonalIdentifyResponse;
 const CreateImageSensitiveWhitelistRequest = models.CreateImageSensitiveWhitelistRequest;
 const DescribeCWPOrderListResponse = models.DescribeCWPOrderListResponse;
+const DeleteLocalImageVulWhitelistRequest = models.DeleteLocalImageVulWhitelistRequest;
 const DescribeLogAnalysisAccessSyncListResponse = models.DescribeLogAnalysisAccessSyncListResponse;
 const DescribeVulRiskRelateHostRequest = models.DescribeVulRiskRelateHostRequest;
 const LogAnalysisStorageLanguageEntry = models.LogAnalysisStorageLanguageEntry;
@@ -149,12 +157,12 @@ const DescribeAssetDetailRequest = models.DescribeAssetDetailRequest;
 const DescribeIpInvokeRecordResponse = models.DescribeIpInvokeRecordResponse;
 const ModifyNetAttackSettingRequest = models.ModifyNetAttackSettingRequest;
 const Place = models.Place;
+const CreateImageComponentListExportJobRequest = models.CreateImageComponentListExportJobRequest;
 const ModifyRiskScanCronConfigResponse = models.ModifyRiskScanCronConfigResponse;
 const DescribeImageAssetDetailResponse = models.DescribeImageAssetDetailResponse;
 const ModifyDspmAssetLogDeliverySwitchRequest = models.ModifyDspmAssetLogDeliverySwitchRequest;
 const DescribePortScanTaskCountResponse = models.DescribePortScanTaskCountResponse;
-const DeleteImageRegistryTimedScanTaskConfigRequest = models.DeleteImageRegistryTimedScanTaskConfigRequest;
-const CreateRiskCenterScanTaskRequest = models.CreateRiskCenterScanTaskRequest;
+const DescribeImageExportJobListResponse = models.DescribeImageExportJobListResponse;
 const BaselinePolicyBrief = models.BaselinePolicyBrief;
 const ContainerAutoScaleConfig = models.ContainerAutoScaleConfig;
 const ModifyEDRRuleStatusResponse = models.ModifyEDRRuleStatusResponse;
@@ -175,17 +183,21 @@ const CreatePublicAssetsExportJobRequest = models.CreatePublicAssetsExportJobReq
 const DescribeAssetInfoRequest = models.DescribeAssetInfoRequest;
 const AIAgentMachineInfo = models.AIAgentMachineInfo;
 const TaskCenterWeakPwdRiskInputParam = models.TaskCenterWeakPwdRiskInputParam;
+const DescribeRiskScanCronConfigRequest = models.DescribeRiskScanCronConfigRequest;
 const DescribeVulScanTaskListResponse = models.DescribeVulScanTaskListResponse;
 const DescribeSecurityScoreRuleResponse = models.DescribeSecurityScoreRuleResponse;
 const PortDetectInfo = models.PortDetectInfo;
 const ModifyImageRegistryTimedScanTaskConfigRequest = models.ModifyImageRegistryTimedScanTaskConfigRequest;
 const DescribeModifyMachinesLoginTypeTasksRequest = models.DescribeModifyMachinesLoginTypeTasksRequest;
 const ModifyDspmAssetAccountPrivilegesResponse = models.ModifyDspmAssetAccountPrivilegesResponse;
+const CreateLocalImageScanTaskRequest = models.CreateLocalImageScanTaskRequest;
 const AssetBaselineRisk = models.AssetBaselineRisk;
 const DeleteDspmIdentifyComplianceCategoryRelationRequest = models.DeleteDspmIdentifyComplianceCategoryRelationRequest;
 const CICDToken = models.CICDToken;
+const CreateLocalImageAssociatedClusterListExportJobRequest = models.CreateLocalImageAssociatedClusterListExportJobRequest;
 const DescribeAssetTreeResponse = models.DescribeAssetTreeResponse;
 const ModifyBaselineSyncConfRequest = models.ModifyBaselineSyncConfRequest;
+const CreateLocalImageVulSummaryListExportJobRequest = models.CreateLocalImageVulSummaryListExportJobRequest;
 const CreateSandboxLLMAuditRuleRequest = models.CreateSandboxLLMAuditRuleRequest;
 const EdrAlertCategoryCount = models.EdrAlertCategoryCount;
 const DescribeEdrAlertThreatTagsResponse = models.DescribeEdrAlertThreatTagsResponse;
@@ -207,8 +219,10 @@ const DescribeCFGRiskReportStatisticsResponse = models.DescribeCFGRiskReportStat
 const ModifyDspmRestoreLogTaskRequest = models.ModifyDspmRestoreLogTaskRequest;
 const DescribeAccessKeyRiskRequest = models.DescribeAccessKeyRiskRequest;
 const PublicIpDomainListKey = models.PublicIpDomainListKey;
+const CreateLocalImageAssociatedSuperNodeListExportJobRequest = models.CreateLocalImageAssociatedSuperNodeListExportJobRequest;
 const DspmAssetDatabaseInfo = models.DspmAssetDatabaseInfo;
 const DescribeEdrAlertCountForAssetRequest = models.DescribeEdrAlertCountForAssetRequest;
+const DspmAssetAccount = models.DspmAssetAccount;
 const CreateDspmAssetAccessTopologyExportJobResponse = models.CreateDspmAssetAccessTopologyExportJobResponse;
 const DescribeCosSourceIpResponse = models.DescribeCosSourceIpResponse;
 const RiskRuleParamOption = models.RiskRuleParamOption;
@@ -222,6 +236,7 @@ const BaselineOverviewStatistic = models.BaselineOverviewStatistic;
 const DescribeCosAlarmTrendDataRequest = models.DescribeCosAlarmTrendDataRequest;
 const ModifyDspmWhitelistStrategyRequest = models.ModifyDspmWhitelistStrategyRequest;
 const ContainerWebServiceItem = models.ContainerWebServiceItem;
+const CreateLocalImageSyncTaskRequest = models.CreateLocalImageSyncTaskRequest;
 const AssetInstanceTypeMap = models.AssetInstanceTypeMap;
 const HostVulOverview = models.HostVulOverview;
 const DescribeDspmIdentifyIdListRequest = models.DescribeDspmIdentifyIdListRequest;
@@ -239,11 +254,11 @@ const CreateDspmAuditFilterStrategyRequest = models.CreateDspmAuditFilterStrateg
 const UserCSPMInfo = models.UserCSPMInfo;
 const DescribeAssetTagsResponse = models.DescribeAssetTagsResponse;
 const UninstallKeySandboxSkillResponse = models.UninstallKeySandboxSkillResponse;
-const DescribeVulScanTaskDetailResponse = models.DescribeVulScanTaskDetailResponse;
+const DeleteImageBuildRiskWhitelistRequest = models.DeleteImageBuildRiskWhitelistRequest;
 const DeleteLoginWhiteCustomEDRResponse = models.DeleteLoginWhiteCustomEDRResponse;
 const HostInfo = models.HostInfo;
 const DescribeCosAuditPayInfoRequest = models.DescribeCosAuditPayInfoRequest;
-const ModifyNFSScanConfRequest = models.ModifyNFSScanConfRequest;
+const DeleteLocalImageVirusWhitelistRequest = models.DeleteLocalImageVirusWhitelistRequest;
 const DeleteImageVirusWhitelistRequest = models.DeleteImageVirusWhitelistRequest;
 const DeleteCosPolicyRequest = models.DeleteCosPolicyRequest;
 const DescribeCosAkAssetRequest = models.DescribeCosAkAssetRequest;
@@ -272,6 +287,7 @@ const ExportTasksRequest = models.ExportTasksRequest;
 const DescribeUebaRuleRequest = models.DescribeUebaRuleRequest;
 const DescribeDspmAssetFieldSamplesResponse = models.DescribeDspmAssetFieldSamplesResponse;
 const AssetItem = models.AssetItem;
+const CreateLocalImageVulWhitelistRequest = models.CreateLocalImageVulWhitelistRequest;
 const AssetComponent = models.AssetComponent;
 const CustomAgentRunModePolicy = models.CustomAgentRunModePolicy;
 const RiskDetailItem = models.RiskDetailItem;
@@ -279,13 +295,15 @@ const DescribeClbListenerListResponse = models.DescribeClbListenerListResponse;
 const DescribeSandboxDLPRuleListResponse = models.DescribeSandboxDLPRuleListResponse;
 const DescribeNatRulesRequest = models.DescribeNatRulesRequest;
 const DescribeLighthouseFirewallRulesRequest = models.DescribeLighthouseFirewallRulesRequest;
+const DescribeLocalImageAssociatedContainerListResponse = models.DescribeLocalImageAssociatedContainerListResponse;
+const MachineCoreModule = models.MachineCoreModule;
 const SCFNamespaceInfo = models.SCFNamespaceInfo;
 const ClusterServiceListItem = models.ClusterServiceListItem;
 const ModifyAIScheduleRequest = models.ModifyAIScheduleRequest;
 const UserConfSyncStatus = models.UserConfSyncStatus;
 const CreateClusterContainerListExportJobResponse = models.CreateClusterContainerListExportJobResponse;
 const DescribeComplianceRiskListRequest = models.DescribeComplianceRiskListRequest;
-const UpdateAccessKeyRemarkRequest = models.UpdateAccessKeyRemarkRequest;
+const ModifyImageCICDAccessTokenResponse = models.ModifyImageCICDAccessTokenResponse;
 const DescribeImageRegistryTimedScanTaskConfigRequest = models.DescribeImageRegistryTimedScanTaskConfigRequest;
 const DescribeVulRiskRelateHostResponse = models.DescribeVulRiskRelateHostResponse;
 const AddDspmAssetManagerRequest = models.AddDspmAssetManagerRequest;
@@ -329,6 +347,7 @@ const DescribeComplianceStandardTermTreeResponse = models.DescribeComplianceStan
 const ImageScanAssetTarget = models.ImageScanAssetTarget;
 const TaskIdListKey = models.TaskIdListKey;
 const DeleteIaCAccessTokenResponse = models.DeleteIaCAccessTokenResponse;
+const ImageCICDAccessToken = models.ImageCICDAccessToken;
 const CFGRiskClassifyTrendItem = models.CFGRiskClassifyTrendItem;
 const DescribeCheckConnectivityHostListResponse = models.DescribeCheckConnectivityHostListResponse;
 const VulFixItem = models.VulFixItem;
@@ -348,7 +367,9 @@ const CloudFunctionItem = models.CloudFunctionItem;
 const ModifyLogAnalysisCLSDeliveryDetailRequest = models.ModifyLogAnalysisCLSDeliveryDetailRequest;
 const DescribeRiskCenterAssetViewWeakPasswordRiskListRequest = models.DescribeRiskCenterAssetViewWeakPasswordRiskListRequest;
 const CancelEdrAlertIgnoreRequest = models.CancelEdrAlertIgnoreRequest;
+const CreateLocalImageVulListExportJobRequest = models.CreateLocalImageVulListExportJobRequest;
 const DescribeCWPMachinePlanTasksResponse = models.DescribeCWPMachinePlanTasksResponse;
+const ImageSensitiveFileWhitelist = models.ImageSensitiveFileWhitelist;
 const DescribeClusterPodListResponse = models.DescribeClusterPodListResponse;
 const ModifyLoginWhiteRecordResponse = models.ModifyLoginWhiteRecordResponse;
 const DescribeSecurityGroupPolicyResponse = models.DescribeSecurityGroupPolicyResponse;
@@ -382,7 +403,7 @@ const DescribeAIAgentHostListRequest = models.DescribeAIAgentHostListRequest;
 const DescribeAIAnalysisSMTPResponse = models.DescribeAIAnalysisSMTPResponse;
 const DeleteWebhookReceiversResponse = models.DeleteWebhookReceiversResponse;
 const CreateDspmIdentifyRuleRequest = models.CreateDspmIdentifyRuleRequest;
-const DeleteDspmIdentifyCategoryResponse = models.DeleteDspmIdentifyCategoryResponse;
+const DeleteLocalImageVulWhitelistResponse = models.DeleteLocalImageVulWhitelistResponse;
 const LoginWhiteCombinedInfo = models.LoginWhiteCombinedInfo;
 const DescribeDspmAssetAccountsResponse = models.DescribeDspmAssetAccountsResponse;
 const CreatePublicAssetsExportJobResponse = models.CreatePublicAssetsExportJobResponse;
@@ -413,6 +434,7 @@ const SandboxHostStat = models.SandboxHostStat;
 const ModifySecurityScoreRuleRequest = models.ModifySecurityScoreRuleRequest;
 const DescribeDspmRiskTendencyResponse = models.DescribeDspmRiskTendencyResponse;
 const DescribeRiskCenterRiskTrendAnalysisResponse = models.DescribeRiskCenterRiskTrendAnalysisResponse;
+const DescribeImageCICDAccessTokenListRequest = models.DescribeImageCICDAccessTokenListRequest;
 const ModifyBaselineUserOtherConfRequest = models.ModifyBaselineUserOtherConfRequest;
 const ModifyLogAnalysisSplunkDeliveryConfigRequest = models.ModifyLogAnalysisSplunkDeliveryConfigRequest;
 const DescribeAccessKeyAlarmDetailResponse = models.DescribeAccessKeyAlarmDetailResponse;
@@ -428,7 +450,7 @@ const ModifyDspmIdentifyInfoRequest = models.ModifyDspmIdentifyInfoRequest;
 const DescribeBanStatusRequest = models.DescribeBanStatusRequest;
 const ModifySandboxAutoHookSwitchRequest = models.ModifySandboxAutoHookSwitchRequest;
 const DescribeAIAgentAssetListRequest = models.DescribeAIAgentAssetListRequest;
-const NewAlertKey = models.NewAlertKey;
+const DescribeImageBuildRiskDetailResponse = models.DescribeImageBuildRiskDetailResponse;
 const DescribeAssetFilterViewsRequest = models.DescribeAssetFilterViewsRequest;
 const CreateScanStatisticExportJobResponse = models.CreateScanStatisticExportJobResponse;
 const AccessAIAnalysisSMTPResponse = models.AccessAIAnalysisSMTPResponse;
@@ -445,7 +467,7 @@ const DescribeBaselineSystemCategoryListRequest = models.DescribeBaselineSystemC
 const DescribeVulFixTaskDetailRequest = models.DescribeVulFixTaskDetailRequest;
 const ImageAssetInfo = models.ImageAssetInfo;
 const DescribeEdrAlertCountForContainerRequest = models.DescribeEdrAlertCountForContainerRequest;
-const CreateDynamicAssetsExportJobRequest = models.CreateDynamicAssetsExportJobRequest;
+const DescribeRiskItemListRequest = models.DescribeRiskItemListRequest;
 const ImageAssociatedContainer = models.ImageAssociatedContainer;
 const DescribeDspmSessionListRequest = models.DescribeDspmSessionListRequest;
 const DeleteSandboxLLMAuditRuleResponse = models.DeleteSandboxLLMAuditRuleResponse;
@@ -453,7 +475,7 @@ const StatisticalFilter = models.StatisticalFilter;
 const DspmIdentifyCategoryItem = models.DspmIdentifyCategoryItem;
 const DescribeSandboxDLPRuleListRequest = models.DescribeSandboxDLPRuleListRequest;
 const DescribeRiskCenterAssetViewVULRiskListResponse = models.DescribeRiskCenterAssetViewVULRiskListResponse;
-const OsName = models.OsName;
+const ModifyImageCICDAccessTokenRequest = models.ModifyImageCICDAccessTokenRequest;
 const ModifyRiskCenterRiskStatusRequest = models.ModifyRiskCenterRiskStatusRequest;
 const DescribeAccessKeyWhiteListResponse = models.DescribeAccessKeyWhiteListResponse;
 const DescribeLoginTypeGlobalConfResponse = models.DescribeLoginTypeGlobalConfResponse;
@@ -479,9 +501,10 @@ const DescribeBruteAttackRulesResponse = models.DescribeBruteAttackRulesResponse
 const DspmIdentifyAssetStatistic = models.DspmIdentifyAssetStatistic;
 const LogDeliveryCkafkaConfig = models.LogDeliveryCkafkaConfig;
 const DescribeClusterSuperNodeInfoResponse = models.DescribeClusterSuperNodeInfoResponse;
+const DescribeClusterDefendQuotaInfoResponse = models.DescribeClusterDefendQuotaInfoResponse;
 const DescribeComplianceOverviewResponse = models.DescribeComplianceOverviewResponse;
 const DescribeClusterServiceListRequest = models.DescribeClusterServiceListRequest;
-const DescribeBaselineSyncConfRequest = models.DescribeBaselineSyncConfRequest;
+const DescribePodContainerListRequest = models.DescribePodContainerListRequest;
 const DescribeSkillScanPayInfoRequest = models.DescribeSkillScanPayInfoRequest;
 const DescribeAgentRunPolicyResponse = models.DescribeAgentRunPolicyResponse;
 const ModifyAssetTagResponse = models.ModifyAssetTagResponse;
@@ -489,6 +512,7 @@ const AccessKeyAlarmCount = models.AccessKeyAlarmCount;
 const ContainerMountItem = models.ContainerMountItem;
 const RiskCenterStatusKey = models.RiskCenterStatusKey;
 const TaskAssetObject = models.TaskAssetObject;
+const BatchModifyLocalImageSensitiveFileWhitelistRequest = models.BatchModifyLocalImageSensitiveFileWhitelistRequest;
 const IaCFile = models.IaCFile;
 const DescribeVulFixSnapshotPreCheckRequest = models.DescribeVulFixSnapshotPreCheckRequest;
 const DescribeCosAccessPermissionsRequest = models.DescribeCosAccessPermissionsRequest;
@@ -508,6 +532,7 @@ const DescribeCWPMachinesResponse = models.DescribeCWPMachinesResponse;
 const ModifyAssetTagsByAssetInfoResponse = models.ModifyAssetTagsByAssetInfoResponse;
 const ModifyLogAnalysisCLSDeliveryConfigResponse = models.ModifyLogAnalysisCLSDeliveryConfigResponse;
 const CreateIaCFileExportJobRequest = models.CreateIaCFileExportJobRequest;
+const CreateClusterListExportJobResponse = models.CreateClusterListExportJobResponse;
 const LicenseBindFilter = models.LicenseBindFilter;
 const SensitiveDetail = models.SensitiveDetail;
 const CreateDspmIdentifyComplianceGroupCopyResponse = models.CreateDspmIdentifyComplianceGroupCopyResponse;
@@ -521,6 +546,7 @@ const DescribeAssetTagTreeRequest = models.DescribeAssetTagTreeRequest;
 const CreateVulReScanResponse = models.CreateVulReScanResponse;
 const ScanBaselineRiskListResponse = models.ScanBaselineRiskListResponse;
 const CreateDspmApplyOrderRequest = models.CreateDspmApplyOrderRequest;
+const DescribeScanStatisticRequest = models.DescribeScanStatisticRequest;
 const CreateAssetComponentListExportJobRequest = models.CreateAssetComponentListExportJobRequest;
 const DescribeDspmAssetDatabaseListResponse = models.DescribeDspmAssetDatabaseListResponse;
 const TrafficSandboxLLMAuditRuleRef = models.TrafficSandboxLLMAuditRuleRef;
@@ -534,13 +560,17 @@ const ModifyExposureTagResponse = models.ModifyExposureTagResponse;
 const DeleteDspmExportTaskRequest = models.DeleteDspmExportTaskRequest;
 const AIAgentAsset = models.AIAgentAsset;
 const DspmSecurityAnalyseStatusCount = models.DspmSecurityAnalyseStatusCount;
-const DescribeSCFAliasListResponse = models.DescribeSCFAliasListResponse;
+const CreateBaselineFixRecordExportJobResponse = models.CreateBaselineFixRecordExportJobResponse;
 const ProductAccessStatus = models.ProductAccessStatus;
+const DeleteImageCICDAccessTokenResponse = models.DeleteImageCICDAccessTokenResponse;
+const NewAlertKey = models.NewAlertKey;
 const OperateRiskRequest = models.OperateRiskRequest;
 const DescribeDspmRiskStrategyRequest = models.DescribeDspmRiskStrategyRequest;
+const ModifyCSIPRaspLicenseUnBindsResponse = models.ModifyCSIPRaspLicenseUnBindsResponse;
 const UninstallClusterAgentRequest = models.UninstallClusterAgentRequest;
 const ModifySandboxFileRuleResponse = models.ModifySandboxFileRuleResponse;
 const CreateAIScheduleResponse = models.CreateAIScheduleResponse;
+const DeleteLocalImageTimedScanTaskConfigRequest = models.DeleteLocalImageTimedScanTaskConfigRequest;
 const CreateVulScanManualResponse = models.CreateVulScanManualResponse;
 const ModifyNotifySettingAlertRequest = models.ModifyNotifySettingAlertRequest;
 const StandardModeConfig = models.StandardModeConfig;
@@ -561,7 +591,7 @@ const DescribePolicyHitDataResponse = models.DescribePolicyHitDataResponse;
 const DescribeRiskTrendDataRequest = models.DescribeRiskTrendDataRequest;
 const DeleteVulWhitelistResponse = models.DeleteVulWhitelistResponse;
 const CosRiskViewInfo = models.CosRiskViewInfo;
-const DescribeCWPExposePathRequest = models.DescribeCWPExposePathRequest;
+const CreateImageBuildRiskListExportJobResponse = models.CreateImageBuildRiskListExportJobResponse;
 const ModifyRiskCenterScanTaskRequest = models.ModifyRiskCenterScanTaskRequest;
 const DescribeCosAssetRequest = models.DescribeCosAssetRequest;
 const DescribeImageVulWhitelistRequest = models.DescribeImageVulWhitelistRequest;
@@ -578,6 +608,7 @@ const DescribeTaskLogListRequest = models.DescribeTaskLogListRequest;
 const DspmAssetAccessTopologyItem = models.DspmAssetAccessTopologyItem;
 const Filters = models.Filters;
 const DescribeDspmIdentifyCategoryListRequest = models.DescribeDspmIdentifyCategoryListRequest;
+const CreateLocalImageSyncTaskResponse = models.CreateLocalImageSyncTaskResponse;
 const HostVulScanStatus = models.HostVulScanStatus;
 const ExposeRuleItem = models.ExposeRuleItem;
 const ClusterWithAppIdItem = models.ClusterWithAppIdItem;
@@ -586,6 +617,7 @@ const ImageScanAutoMatchConfig = models.ImageScanAutoMatchConfig;
 const ModifyNotifyMemberRequest = models.ModifyNotifyMemberRequest;
 const ModifyPayConfigResponse = models.ModifyPayConfigResponse;
 const ModifyPolicyStatusRequest = models.ModifyPolicyStatusRequest;
+const DescribeLocalImageAssociatedAssetCountRequest = models.DescribeLocalImageAssociatedAssetCountRequest;
 const DescribeDspmSupportedAssetTypeRequest = models.DescribeDspmSupportedAssetTypeRequest;
 const DescribeBaselineFixRecordListResponse = models.DescribeBaselineFixRecordListResponse;
 const DescribeLoginWhiteCustomListEDRResponse = models.DescribeLoginWhiteCustomListEDRResponse;
@@ -605,6 +637,7 @@ const CheckCWPExposePathPermissionRequest = models.CheckCWPExposePathPermissionR
 const DescribeDspmIdentifyComplianceGroupDetailResponse = models.DescribeDspmIdentifyComplianceGroupDetailResponse;
 const CreateVulFixedExportJobRequest = models.CreateVulFixedExportJobRequest;
 const DeleteDspmPersonalIdentifyRequest = models.DeleteDspmPersonalIdentifyRequest;
+const CreateImageRegistryTimedScanTaskConfigRequest = models.CreateImageRegistryTimedScanTaskConfigRequest;
 const DescribeSkillScanAlertDetailRequest = models.DescribeSkillScanAlertDetailRequest;
 const DescribeDspmSyncAssetsStatusRequest = models.DescribeDspmSyncAssetsStatusRequest;
 const DspmApplyOrder = models.DspmApplyOrder;
@@ -648,8 +681,10 @@ const DescribeEdrAlertSummaryRequest = models.DescribeEdrAlertSummaryRequest;
 const ModifyDspmIdentifyComplianceGroupResponse = models.ModifyDspmIdentifyComplianceGroupResponse;
 const DescribeExposureAutoTagRulesRequest = models.DescribeExposureAutoTagRulesRequest;
 const DescribeClusterNamespaceListResponse = models.DescribeClusterNamespaceListResponse;
+const CreateLocalImageVulListExportJobResponse = models.CreateLocalImageVulListExportJobResponse;
 const DescribeAIAgentCredentialListRequest = models.DescribeAIAgentCredentialListRequest;
 const DescribeImageSensitiveInfoListRequest = models.DescribeImageSensitiveInfoListRequest;
+const DescribeRiskCenterAssetViewVULRiskListRequest = models.DescribeRiskCenterAssetViewVULRiskListRequest;
 const ImageAssociatedHostAsset = models.ImageAssociatedHostAsset;
 const DescribeImageLayerVulListResponse = models.DescribeImageLayerVulListResponse;
 const TrafficSandboxACLAlertInfo = models.TrafficSandboxACLAlertInfo;
@@ -672,7 +707,9 @@ const AssetTagModifyAssetItem = models.AssetTagModifyAssetItem;
 const DescribeGatewayAssetsResponse = models.DescribeGatewayAssetsResponse;
 const DescribeDspmApproveOrderListRequest = models.DescribeDspmApproveOrderListRequest;
 const StopCSIPManualMalwareScanResponse = models.StopCSIPManualMalwareScanResponse;
+const CreateLocalImageVulSummaryListExportJobResponse = models.CreateLocalImageVulSummaryListExportJobResponse;
 const CreateImageRegistryScanTaskRequest = models.CreateImageRegistryScanTaskRequest;
+const DescribeImageSensitiveFileWhitelistRequest = models.DescribeImageSensitiveFileWhitelistRequest;
 const SkillScanRuleHit = models.SkillScanRuleHit;
 const ModifyImageVirusWhitelistRequest = models.ModifyImageVirusWhitelistRequest;
 const CreateCloudFunctionExportJobResponse = models.CreateCloudFunctionExportJobResponse;
@@ -702,6 +739,7 @@ const DescribeCWPScanIpInfoRequest = models.DescribeCWPScanIpInfoRequest;
 const CreateExposureAutoTagRuleRequest = models.CreateExposureAutoTagRuleRequest;
 const StopCSIPManualMalwareScanRequest = models.StopCSIPManualMalwareScanRequest;
 const DescribeRiskCenterServerRiskListResponse = models.DescribeRiskCenterServerRiskListResponse;
+const BatchModifyLocalImageBuildRiskWhitelistResponse = models.BatchModifyLocalImageBuildRiskWhitelistResponse;
 const DescribeCSCPayInfoResponse = models.DescribeCSCPayInfoResponse;
 const TrafficSandboxDLPUserRuleInfo = models.TrafficSandboxDLPUserRuleInfo;
 const TrafficSandboxAssetScope = models.TrafficSandboxAssetScope;
@@ -720,11 +758,12 @@ const InstallClusterAgentResponse = models.InstallClusterAgentResponse;
 const ModifyCosMarkInfoResponse = models.ModifyCosMarkInfoResponse;
 const DescribeImageRegistryConnectivityTaskResultResponse = models.DescribeImageRegistryConnectivityTaskResultResponse;
 const DescribeCustomAssetTagCountResponse = models.DescribeCustomAssetTagCountResponse;
+const CreateIaCFileReScanTaskResponse = models.CreateIaCFileReScanTaskResponse;
 const DspmPersonUser = models.DspmPersonUser;
 const ModifyEDRRuleResponse = models.ModifyEDRRuleResponse;
 const ModifyAgentConfigSettingResponse = models.ModifyAgentConfigSettingResponse;
 const DescribeRiskBucketListRequest = models.DescribeRiskBucketListRequest;
-const IpAssetListVO = models.IpAssetListVO;
+const DeleteLocalImageSensitiveFileWhitelistResponse = models.DeleteLocalImageSensitiveFileWhitelistResponse;
 const HostAutoScaleConfig = models.HostAutoScaleConfig;
 const CreateBaselineFixRecordExportJobRequest = models.CreateBaselineFixRecordExportJobRequest;
 const ExportClientSettingHostListResponse = models.ExportClientSettingHostListResponse;
@@ -750,7 +789,7 @@ const DescribeDspmPayInfoRequest = models.DescribeDspmPayInfoRequest;
 const CreateHighBaseLineRisksExportJobResponse = models.CreateHighBaseLineRisksExportJobResponse;
 const ModifyAssetFilterViewRequest = models.ModifyAssetFilterViewRequest;
 const DescribeEDRScanTaskDetailRequest = models.DescribeEDRScanTaskDetailRequest;
-const ClbTargetItem = models.ClbTargetItem;
+const CreateScanStatisticExportJobRequest = models.CreateScanStatisticExportJobRequest;
 const DescribeBaselineItemRiskListRequest = models.DescribeBaselineItemRiskListRequest;
 const TagCount = models.TagCount;
 const DescribeSkillScanResultRequest = models.DescribeSkillScanResultRequest;
@@ -778,18 +817,21 @@ const DescribeRiskCenterScanPlansResponse = models.DescribeRiskCenterScanPlansRe
 const DescribeCosAccessPermissionResponse = models.DescribeCosAccessPermissionResponse;
 const CreateCFGRiskPDFReportExportJobRequest = models.CreateCFGRiskPDFReportExportJobRequest;
 const ModifyDspmIdentifyInfoResponse = models.ModifyDspmIdentifyInfoResponse;
+const CreateImageBuildRiskWhitelistRequest = models.CreateImageBuildRiskWhitelistRequest;
 const ModifyDspmIdentifyComplianceGroupRequest = models.ModifyDspmIdentifyComplianceGroupRequest;
 const DescribeBaselineSyncConfResponse = models.DescribeBaselineSyncConfResponse;
 const DescribeDspmIdentifyIdListResponse = models.DescribeDspmIdentifyIdListResponse;
 const AIRecommendAction = models.AIRecommendAction;
 const VulScanTask = models.VulScanTask;
+const CreateLocalImageBuildRiskWhitelistResponse = models.CreateLocalImageBuildRiskWhitelistResponse;
 const DescribeScanReportListRequest = models.DescribeScanReportListRequest;
 const DescribeAccessKeyAssetRequest = models.DescribeAccessKeyAssetRequest;
 const ModifySkillScanAlertStatusResponse = models.ModifySkillScanAlertStatusResponse;
+const CreateLocalImageAssociatedHostListExportJobResponse = models.CreateLocalImageAssociatedHostListExportJobResponse;
 const AddImageRegistryResponse = models.AddImageRegistryResponse;
 const ModifyEdrAlertStatusResponse = models.ModifyEdrAlertStatusResponse;
 const DescribeDspmIdentifyComplianceCategoryRuleListRequest = models.DescribeDspmIdentifyComplianceCategoryRuleListRequest;
-const DspmAssetAccount = models.DspmAssetAccount;
+const CreateAssetBaselineRiskExportJobRequest = models.CreateAssetBaselineRiskExportJobRequest;
 const DeleteAIScheduleRequest = models.DeleteAIScheduleRequest;
 const SendDspmCkafkaTestResponse = models.SendDspmCkafkaTestResponse;
 const ConnectivityDetectConfig = models.ConnectivityDetectConfig;
@@ -805,7 +847,7 @@ const DescribeCallRecordRequest = models.DescribeCallRecordRequest;
 const DescribeClusterPodAssetsResponse = models.DescribeClusterPodAssetsResponse;
 const HostVulComponent = models.HostVulComponent;
 const DescribeSecurityScoreRuleRequest = models.DescribeSecurityScoreRuleRequest;
-const DescribeRiskScanCronConfigRequest = models.DescribeRiskScanCronConfigRequest;
+const DescribeLocalImageAssetComponentListResponse = models.DescribeLocalImageAssetComponentListResponse;
 const CreateExposureAutoTagRuleResponse = models.CreateExposureAutoTagRuleResponse;
 const EDRScanRecordItem = models.EDRScanRecordItem;
 const ModifyBaselineIgnorePolicyResponse = models.ModifyBaselineIgnorePolicyResponse;
@@ -836,12 +878,13 @@ const AssetDetailItem = models.AssetDetailItem;
 const DescribeVulFixSnapshotPreCheckResponse = models.DescribeVulFixSnapshotPreCheckResponse;
 const DescribeVulFixTaskDetailResponse = models.DescribeVulFixTaskDetailResponse;
 const DeleteImageRegistryTimedScanTaskConfigResponse = models.DeleteImageRegistryTimedScanTaskConfigResponse;
-const CreateClusterListExportJobResponse = models.CreateClusterListExportJobResponse;
+const CreateLocalImageSensitiveFileWhitelistRequest = models.CreateLocalImageSensitiveFileWhitelistRequest;
 const CFGRiskStatisticsItem = models.CFGRiskStatisticsItem;
 const UpdateAccessKeyAlarmStatusRequest = models.UpdateAccessKeyAlarmStatusRequest;
 const DescribeUserCSPMInfoListResponse = models.DescribeUserCSPMInfoListResponse;
 const DescribeClusterSummaryRequest = models.DescribeClusterSummaryRequest;
 const RiskCallRecord = models.RiskCallRecord;
+const DescribeProcessDaemonHostRequest = models.DescribeProcessDaemonHostRequest;
 const ModifyAgentConfigSettingRequest = models.ModifyAgentConfigSettingRequest;
 const ModifyBruteAttackRulesRequest = models.ModifyBruteAttackRulesRequest;
 const MachinePort = models.MachinePort;
@@ -849,7 +892,7 @@ const DeleteLoginWhiteCustomEDRRequest = models.DeleteLoginWhiteCustomEDRRequest
 const ModifyDspmAuditFilterStrategyRequest = models.ModifyDspmAuditFilterStrategyRequest;
 const Filter = models.Filter;
 const ModifyVulWhitelistSwitchRequest = models.ModifyVulWhitelistSwitchRequest;
-const ModifyCSIPRaspLicenseUnBindsResponse = models.ModifyCSIPRaspLicenseUnBindsResponse;
+const DeleteLocalImageScanTaskResponse = models.DeleteLocalImageScanTaskResponse;
 const DescribeDspmUserCkafkaInstanceListResponse = models.DescribeDspmUserCkafkaInstanceListResponse;
 const AssetCluster = models.AssetCluster;
 const ExportTask = models.ExportTask;
@@ -867,7 +910,7 @@ const UpdateAccessKeyAlarmStatusResponse = models.UpdateAccessKeyAlarmStatusResp
 const CategoryItem = models.CategoryItem;
 const ScanTaskRecordItem = models.ScanTaskRecordItem;
 const DspmAddIdentifyLevelItem = models.DspmAddIdentifyLevelItem;
-const CreateBaselineFixRecordExportJobResponse = models.CreateBaselineFixRecordExportJobResponse;
+const DescribeSubnetAssetsRequest = models.DescribeSubnetAssetsRequest;
 const DspmIdentifyComplianceCategoryRelation = models.DspmIdentifyComplianceCategoryRelation;
 const KeyValueInt = models.KeyValueInt;
 const DescribeRegistryRegionListResponse = models.DescribeRegistryRegionListResponse;
@@ -885,6 +928,7 @@ const DescribeCSIPLicenseBindScheduleRequest = models.DescribeCSIPLicenseBindSch
 const DescribeProcessDaemonHostResponse = models.DescribeProcessDaemonHostResponse;
 const ModifySandboxDLPRuleStatusRequest = models.ModifySandboxDLPRuleStatusRequest;
 const ModifyDspmIdentifyComplianceGroupStatusResponse = models.ModifyDspmIdentifyComplianceGroupStatusResponse;
+const ModifyLocalImageSensitiveFileWhitelistResponse = models.ModifyLocalImageSensitiveFileWhitelistResponse;
 const DescribeCWPMachineWebServicesResponse = models.DescribeCWPMachineWebServicesResponse;
 const TrafficSandboxACLRuleInfo = models.TrafficSandboxACLRuleInfo;
 const DescribeAssetProcessListRequest = models.DescribeAssetProcessListRequest;
@@ -893,7 +937,9 @@ const CosRiskAlarmInfo = models.CosRiskAlarmInfo;
 const VulFixSnapshotPreCheckItem = models.VulFixSnapshotPreCheckItem;
 const DescribeDspmAssetAccountPresetPrivilegesRequest = models.DescribeDspmAssetAccountPresetPrivilegesRequest;
 const ModifyDspmIdentifyCategoryRequest = models.ModifyDspmIdentifyCategoryRequest;
+const BatchModifyLocalImageBuildRiskWhitelistRequest = models.BatchModifyLocalImageBuildRiskWhitelistRequest;
 const DescribeCWPMachineUsersResponse = models.DescribeCWPMachineUsersResponse;
+const ModifyOrganizationAutoShareConfigResponse = models.ModifyOrganizationAutoShareConfigResponse;
 const DescribeVdbAndPocInfoRequest = models.DescribeVdbAndPocInfoRequest;
 const CosRoleAccessInfo = models.CosRoleAccessInfo;
 const DescribeAbTestUserResponse = models.DescribeAbTestUserResponse;
@@ -919,6 +965,7 @@ const ScanEDRTaskAgainRequest = models.ScanEDRTaskAgainRequest;
 const DescribeBaselineIgnorePolicyListRequest = models.DescribeBaselineIgnorePolicyListRequest;
 const CosRiskBucketInfo = models.CosRiskBucketInfo;
 const LogValueInfo = models.LogValueInfo;
+const DescribeLogAnalysisSearchRequest = models.DescribeLogAnalysisSearchRequest;
 const DescribeDspmAccessTopologyIpsRequest = models.DescribeDspmAccessTopologyIpsRequest;
 const DescribeDspmAssetLoginCredentialRequest = models.DescribeDspmAssetLoginCredentialRequest;
 const DescribeCLSLogListV3Request = models.DescribeCLSLogListV3Request;
@@ -931,7 +978,7 @@ const DescribeCosSourceIpRequest = models.DescribeCosSourceIpRequest;
 const ModifyLogAnalysisStorageLanguageRequest = models.ModifyLogAnalysisStorageLanguageRequest;
 const DescribeUserAKInfoListResponse = models.DescribeUserAKInfoListResponse;
 const DescribeEdrExcludeNetworkSegmentsResponse = models.DescribeEdrExcludeNetworkSegmentsResponse;
-const DescribeCVMAssetInfoRequest = models.DescribeCVMAssetInfoRequest;
+const DescribeLogAnalysisSearchResponse = models.DescribeLogAnalysisSearchResponse;
 const CreateImageLayerVulListExportJobRequest = models.CreateImageLayerVulListExportJobRequest;
 const WebsiteRisk = models.WebsiteRisk;
 const SyncLogAnalysisAccessConfigRequest = models.SyncLogAnalysisAccessConfigRequest;
@@ -940,6 +987,8 @@ const DescribeClusterContainerProcessListRequest = models.DescribeClusterContain
 const DescribeDspmAssetAccountRecycledPrivilegesResponse = models.DescribeDspmAssetAccountRecycledPrivilegesResponse;
 const DescribeAIAgentCredentialListResponse = models.DescribeAIAgentCredentialListResponse;
 const Location = models.Location;
+const CreateLocalImageVirusWhitelistResponse = models.CreateLocalImageVirusWhitelistResponse;
+const DescribeRiskCenterScanPlansRequest = models.DescribeRiskCenterScanPlansRequest;
 const DescribeSecurityGroupBindCVMsResponse = models.DescribeSecurityGroupBindCVMsResponse;
 const ModifyBaselinePolicyResponse = models.ModifyBaselinePolicyResponse;
 const DescribeDspmCkafkaTopicListResponse = models.DescribeDspmCkafkaTopicListResponse;
@@ -997,17 +1046,20 @@ const DescribeClusterContainerComponentListResponse = models.DescribeClusterCont
 const DescribeCustomRiskRulesRequest = models.DescribeCustomRiskRulesRequest;
 const DescribeNotifySettingAlertResponse = models.DescribeNotifySettingAlertResponse;
 const CosPermissionInfo = models.CosPermissionInfo;
+const DeleteLocalImageSensitiveFileWhitelistRequest = models.DeleteLocalImageSensitiveFileWhitelistRequest;
 const DomainInfo = models.DomainInfo;
 const DescribeMalwareTimingScanSettingResponse = models.DescribeMalwareTimingScanSettingResponse;
 const VulFixRecommendItem = models.VulFixRecommendItem;
 const Tag = models.Tag;
+const CreateImageSensitiveFileListExportJobResponse = models.CreateImageSensitiveFileListExportJobResponse;
 const DescribeCSIPMalwareScanTaskDetailResponse = models.DescribeCSIPMalwareScanTaskDetailResponse;
 const DescribeCWPMachineCoreModulesResponse = models.DescribeCWPMachineCoreModulesResponse;
 const DescribeDspmAuditFilterStrategy = models.DescribeDspmAuditFilterStrategy;
 const DescribeCFGRiskStatisticsRequest = models.DescribeCFGRiskStatisticsRequest;
-const DescribeDspmAssetSecurityAnalyseStatusResponse = models.DescribeDspmAssetSecurityAnalyseStatusResponse;
+const DescribeCVMAssetInfoRequest = models.DescribeCVMAssetInfoRequest;
 const DeleteBaselineIgnorePolicyRequest = models.DeleteBaselineIgnorePolicyRequest;
 const LogAnalysisSplunkConfig = models.LogAnalysisSplunkConfig;
+const CreateLocalImageVirusListExportJobResponse = models.CreateLocalImageVirusListExportJobResponse;
 const ModifySandboxFileRuleRequest = models.ModifySandboxFileRuleRequest;
 const ImageIDWithAppIdItem = models.ImageIDWithAppIdItem;
 const ModifyDisableShareSecurityLakeRequest = models.ModifyDisableShareSecurityLakeRequest;
@@ -1041,6 +1093,8 @@ const DescribeHostVulRiskEventListRequest = models.DescribeHostVulRiskEventListR
 const DescribeNotifyAgentOfflineDurationRequest = models.DescribeNotifyAgentOfflineDurationRequest;
 const CreateVulRisksExportJobRequest = models.CreateVulRisksExportJobRequest;
 const CreateAssetProcessExportJobResponse = models.CreateAssetProcessExportJobResponse;
+const CreateLocalImageSensitiveFileWhitelistResponse = models.CreateLocalImageSensitiveFileWhitelistResponse;
+const ModifyCosAuditObjectSampleRateRequest = models.ModifyCosAuditObjectSampleRateRequest;
 const ProjectInfo = models.ProjectInfo;
 const RiskCenterScanPlanItem = models.RiskCenterScanPlanItem;
 const DescribeClusterContainerDetailRequest = models.DescribeClusterContainerDetailRequest;
@@ -1059,6 +1113,7 @@ const DspmAssetIdentifyInfo = models.DspmAssetIdentifyInfo;
 const ModifyBanModeResponse = models.ModifyBanModeResponse;
 const DescribeSandboxLLMAuditRuleListRequest = models.DescribeSandboxLLMAuditRuleListRequest;
 const ModifyLoginWhiteLearnEDRRequest = models.ModifyLoginWhiteLearnEDRRequest;
+const DeleteLocalImageVirusWhitelistResponse = models.DeleteLocalImageVirusWhitelistResponse;
 const DescribeDspmAssetAccountIdentifyRequest = models.DescribeDspmAssetAccountIdentifyRequest;
 const CreateDspmAuditFilterStrategyResponse = models.CreateDspmAuditFilterStrategyResponse;
 const RiskRuleInfo = models.RiskRuleInfo;
@@ -1105,7 +1160,7 @@ const DescribeDspmPersonApplyHistoryRequest = models.DescribeDspmPersonApplyHist
 const AssetTypeStatisticsInfo = models.AssetTypeStatisticsInfo;
 const CreateScanTaskResponse = models.CreateScanTaskResponse;
 const DescribeRiskCenterVULViewVULRiskListRequest = models.DescribeRiskCenterVULViewVULRiskListRequest;
-const ModifyOrganizationAutoShareConfigResponse = models.ModifyOrganizationAutoShareConfigResponse;
+const CreateLocalImageScanTaskResponse = models.CreateLocalImageScanTaskResponse;
 const DisableAIScheduleResponse = models.DisableAIScheduleResponse;
 const DescribeExposeRisksResponse = models.DescribeExposeRisksResponse;
 const DimensionTrendData = models.DimensionTrendData;
@@ -1137,9 +1192,11 @@ const ImageRegistryScanSubTaskInfo = models.ImageRegistryScanSubTaskInfo;
 const DeleteSandboxFileRuleResponse = models.DeleteSandboxFileRuleResponse;
 const CheckCWPExposePathPermissionResponse = models.CheckCWPExposePathPermissionResponse;
 const CreateRiskDetailExportJobRequest = models.CreateRiskDetailExportJobRequest;
+const DeleteLocalImageScanTaskRequest = models.DeleteLocalImageScanTaskRequest;
 const DescribeClusterPodDetailRequest = models.DescribeClusterPodDetailRequest;
 const UninstallKeySandboxSkillRequest = models.UninstallKeySandboxSkillRequest;
 const DescribeDspmPersonalIdentifyListRequest = models.DescribeDspmPersonalIdentifyListRequest;
+const CreateLocalImageVulWhitelistResponse = models.CreateLocalImageVulWhitelistResponse;
 const EDRScanTaskHostItem = models.EDRScanTaskHostItem;
 const VulScanTaskDetail = models.VulScanTaskDetail;
 const DescribeDspmIdentifyDistributionStatisticsRequest = models.DescribeDspmIdentifyDistributionStatisticsRequest;
@@ -1158,6 +1215,7 @@ const DescribeImageRegistryTimedScanTaskPreviewResponse = models.DescribeImageRe
 const NetworkCardInfo = models.NetworkCardInfo;
 const CloudFromCnt = models.CloudFromCnt;
 const BatchModifyImageRegistryTimedScanTaskConfigResponse = models.BatchModifyImageRegistryTimedScanTaskConfigResponse;
+const DescribeEdrAlertMultiAttackStagesResponse = models.DescribeEdrAlertMultiAttackStagesResponse;
 const DescribeCWPMachineWebAppsRequest = models.DescribeCWPMachineWebAppsRequest;
 const DspmDbAccountPrivilege = models.DspmDbAccountPrivilege;
 const NetScanVulRiskItem = models.NetScanVulRiskItem;
@@ -1170,11 +1228,13 @@ const ModifyLogAnalysisKafkaDeliveryConfigResponse = models.ModifyLogAnalysisKaf
 const DescribeSCFFunctionListResponse = models.DescribeSCFFunctionListResponse;
 const WebhookCustomField = models.WebhookCustomField;
 const DescribeDspmAccessTopologySummaryRequest = models.DescribeDspmAccessTopologySummaryRequest;
+const CreateLocalImageAssociatedContainerListExportJobRequest = models.CreateLocalImageAssociatedContainerListExportJobRequest;
 const DescribeAIAgentOverviewResponse = models.DescribeAIAgentOverviewResponse;
 const CreateCosPolicyResponse = models.CreateCosPolicyResponse;
 const ExposeAssetTypeItem = models.ExposeAssetTypeItem;
 const DescribeNotifySettingAkResponse = models.DescribeNotifySettingAkResponse;
 const DescribeDbAssetsResponse = models.DescribeDbAssetsResponse;
+const LocalAssetComponent = models.LocalAssetComponent;
 const ScanBaselineAssetItemListRequest = models.ScanBaselineAssetItemListRequest;
 const LogSearchResult = models.LogSearchResult;
 const CsipRiskCenterStatistics = models.CsipRiskCenterStatistics;
@@ -1191,6 +1251,7 @@ const HostLoginWhiteObj = models.HostLoginWhiteObj;
 const ImageVirusWhitelistDetail = models.ImageVirusWhitelistDetail;
 const DescribePortDetectListResponse = models.DescribePortDetectListResponse;
 const TrafficSandboxDLPRuleInfo = models.TrafficSandboxDLPRuleInfo;
+const CreateLocalImageAssetListExportJobResponse = models.CreateLocalImageAssetListExportJobResponse;
 const KeyValue = models.KeyValue;
 const ModifyAssetCoreAttributeRequest = models.ModifyAssetCoreAttributeRequest;
 const OperateRiskRulePolicyRequest = models.OperateRiskRulePolicyRequest;
@@ -1226,14 +1287,16 @@ const ModifyDspmWhitelistStrategyResponse = models.ModifyDspmWhitelistStrategyRe
 const DescribeKeySandboxCredentialRequest = models.DescribeKeySandboxCredentialRequest;
 const ModifyLogAnalysisDeliverySwitchResponse = models.ModifyLogAnalysisDeliverySwitchResponse;
 const DspmApproverStep = models.DspmApproverStep;
+const CreateLocalImageTimedScanTaskConfigRequest = models.CreateLocalImageTimedScanTaskConfigRequest;
 const DeleteSandboxFileRuleRequest = models.DeleteSandboxFileRuleRequest;
 const CreateImageRegistryConnectivityTaskRequest = models.CreateImageRegistryConnectivityTaskRequest;
-const MachineCoreModule = models.MachineCoreModule;
+const DescribeLocalImageSensitiveFileWhitelistResponse = models.DescribeLocalImageSensitiveFileWhitelistResponse;
 const CreateAssetTagResponse = models.CreateAssetTagResponse;
 const TrafficSandboxLLMAuditRuleInfo = models.TrafficSandboxLLMAuditRuleInfo;
 const ModifyRuleItem = models.ModifyRuleItem;
 const ModifyExposureAutoTagRuleResponse = models.ModifyExposureAutoTagRuleResponse;
 const DescribeLogAnalysisKafkaRoutersResponse = models.DescribeLogAnalysisKafkaRoutersResponse;
+const DescribeSCFAliasListResponse = models.DescribeSCFAliasListResponse;
 const DescribeCloudFunctionListRequest = models.DescribeCloudFunctionListRequest;
 const DescribeKeySandboxCredentialListResponse = models.DescribeKeySandboxCredentialListResponse;
 const DescribeNFSScanHostResponse = models.DescribeNFSScanHostResponse;
@@ -1268,13 +1331,16 @@ const AssetTypeNode = models.AssetTypeNode;
 const DescribeBanModeRequest = models.DescribeBanModeRequest;
 const DescribeDspmIdentifyInfoRequest = models.DescribeDspmIdentifyInfoRequest;
 const DescribeUserCallRecordResponse = models.DescribeUserCallRecordResponse;
+const DescribeLocalImageSensitiveFileWhitelistRequest = models.DescribeLocalImageSensitiveFileWhitelistRequest;
 const DescribeDspmIdentifyInfoListRequest = models.DescribeDspmIdentifyInfoListRequest;
 const ClbListenerRuleItem = models.ClbListenerRuleItem;
 const ModifyCosAuditBucketMonitorStatusResponse = models.ModifyCosAuditBucketMonitorStatusResponse;
 const DescribeVulRiskRelateComponentRequest = models.DescribeVulRiskRelateComponentRequest;
 const DspmDictionary = models.DspmDictionary;
 const CosDictionary = models.CosDictionary;
+const CommandSandboxFileRule = models.CommandSandboxFileRule;
 const DescribeWebhookPolicyListResponse = models.DescribeWebhookPolicyListResponse;
+const CreateLocalImageAssociatedHostListExportJobRequest = models.CreateLocalImageAssociatedHostListExportJobRequest;
 const LoginWhitePlaceInput = models.LoginWhitePlaceInput;
 const ModifyRiskRuleParamsResponse = models.ModifyRiskRuleParamsResponse;
 const DescribeMandatoryVulSetResponse = models.DescribeMandatoryVulSetResponse;
@@ -1284,6 +1350,7 @@ const DescribeCosAlarmListResponse = models.DescribeCosAlarmListResponse;
 const ModifyCosAuditObjectSampleRateResponse = models.ModifyCosAuditObjectSampleRateResponse;
 const DescribeDspmAssetTableListRequest = models.DescribeDspmAssetTableListRequest;
 const ModifyAssetTagsRequest = models.ModifyAssetTagsRequest;
+const ModifyDspmApplyingIdentifyComplianceGroupResponse = models.ModifyDspmApplyingIdentifyComplianceGroupResponse;
 const CreateDspmIdentifyComplianceRuleRelationRequest = models.CreateDspmIdentifyComplianceRuleRelationRequest;
 const LogDeliveryType = models.LogDeliveryType;
 const MachineJar = models.MachineJar;
@@ -1304,7 +1371,7 @@ const UserAKInfo = models.UserAKInfo;
 const MachineWebApp = models.MachineWebApp;
 const MachineDetail = models.MachineDetail;
 const DescribeCWPMachineInitServicesResponse = models.DescribeCWPMachineInitServicesResponse;
-const DescribeProcessDaemonHostRequest = models.DescribeProcessDaemonHostRequest;
+const DescribeCWPExposePathRequest = models.DescribeCWPExposePathRequest;
 const DescribeLogAnalysisPayInfoRequest = models.DescribeLogAnalysisPayInfoRequest;
 const ModifyNetAttackSettingResponse = models.ModifyNetAttackSettingResponse;
 const AttackStageCount = models.AttackStageCount;
@@ -1315,6 +1382,7 @@ const DescribeBaselinePolicyCategoryListResponse = models.DescribeBaselinePolicy
 const HighBaseLineRiskItem = models.HighBaseLineRiskItem;
 const StartOrModifyPreventUninstallResponse = models.StartOrModifyPreventUninstallResponse;
 const DescribeProcessDaemonGlobalConfResponse = models.DescribeProcessDaemonGlobalConfResponse;
+const DescribeClusterDefendQuotaInfoRequest = models.DescribeClusterDefendQuotaInfoRequest;
 const CreateEdrAlertExportJobRequest = models.CreateEdrAlertExportJobRequest;
 const RaspLicenseList = models.RaspLicenseList;
 const BaselineCategory = models.BaselineCategory;
@@ -1322,7 +1390,6 @@ const DescribeEdrAlertCountForContainerResponse = models.DescribeEdrAlertCountFo
 const DescribeDspmIdentifyLevelGroupListRequest = models.DescribeDspmIdentifyLevelGroupListRequest;
 const CreateHostVulExportJobRequest = models.CreateHostVulExportJobRequest;
 const DescribeAssetTagsRequest = models.DescribeAssetTagsRequest;
-const DescribeSubnetAssetsRequest = models.DescribeSubnetAssetsRequest;
 const DescribeBaselinePolicyListResponse = models.DescribeBaselinePolicyListResponse;
 const ModifyRaspLicenseBindsResponse = models.ModifyRaspLicenseBindsResponse;
 const DescribeEDRScanRecordListResponse = models.DescribeEDRScanRecordListResponse;
@@ -1340,6 +1407,7 @@ const ModifySandboxLLMAuditRuleStatusRequest = models.ModifySandboxLLMAuditRuleS
 const DescribeDspmDictionaryListResponse = models.DescribeDspmDictionaryListResponse;
 const DescribeAgentRunPolicyRequest = models.DescribeAgentRunPolicyRequest;
 const DescribeIaCFileListResponse = models.DescribeIaCFileListResponse;
+const CreateLocalImageBuildRiskListExportJobResponse = models.CreateLocalImageBuildRiskListExportJobResponse;
 const DescribeBaselineAggregatedPolicyListResponse = models.DescribeBaselineAggregatedPolicyListResponse;
 const DescribeAccessKeyWhiteListRequest = models.DescribeAccessKeyWhiteListRequest;
 const DescribeLoginTypeGlobalConfRequest = models.DescribeLoginTypeGlobalConfRequest;
@@ -1378,6 +1446,7 @@ const DescribeAIAnalysisFileDownloadURLRequest = models.DescribeAIAnalysisFileDo
 const DspmIdentifyComplianceItem = models.DspmIdentifyComplianceItem;
 const DescribeOrganizationInfoResponse = models.DescribeOrganizationInfoResponse;
 const DescribeMultiCloudAssetCountResponse = models.DescribeMultiCloudAssetCountResponse;
+const CreateLocalImageComponentListExportJobRequest = models.CreateLocalImageComponentListExportJobRequest;
 const DescribeAISchedulePlanListResponse = models.DescribeAISchedulePlanListResponse;
 const BruteAttackRule = models.BruteAttackRule;
 const DescribeCWPMachineDatabasesRequest = models.DescribeCWPMachineDatabasesRequest;
@@ -1417,9 +1486,11 @@ const LogSearchInfos = models.LogSearchInfos;
 const DescribeCWPMachineWebFramesRequest = models.DescribeCWPMachineWebFramesRequest;
 const CreateAssetViewRisksExportJobRequest = models.CreateAssetViewRisksExportJobRequest;
 const DescribeSandboxFileRuleListRequest = models.DescribeSandboxFileRuleListRequest;
+const CreateImageSensitiveFileWhitelistRequest = models.CreateImageSensitiveFileWhitelistRequest;
 const DescribeWebhookReceiverListResponse = models.DescribeWebhookReceiverListResponse;
 const DescribeDspmUserCkafkaInstanceListRequest = models.DescribeDspmUserCkafkaInstanceListRequest;
 const DescribeDspmAssetAccessTopologyRequest = models.DescribeDspmAssetAccessTopologyRequest;
+const ClusterDefendQuotaGroup = models.ClusterDefendQuotaGroup;
 const DescribeLogAnalysisSplunkDeliveryRequest = models.DescribeLogAnalysisSplunkDeliveryRequest;
 const ModifyBaselinePolicyEnableResponse = models.ModifyBaselinePolicyEnableResponse;
 const ContainerProcessItem = models.ContainerProcessItem;
@@ -1451,6 +1522,7 @@ const CreatePodServiceListExportJobRequest = models.CreatePodServiceListExportJo
 const DescribeImageRegistryListRequest = models.DescribeImageRegistryListRequest;
 const CreatePodServiceListExportJobResponse = models.CreatePodServiceListExportJobResponse;
 const BaselinePolicySystemCategoryConf = models.BaselinePolicySystemCategoryConf;
+const DescribeShareQuotaInfoResponse = models.DescribeShareQuotaInfoResponse;
 const ModifyDspmIdentifyRuleStatusRequest = models.ModifyDspmIdentifyRuleStatusRequest;
 const CkafkaInstance = models.CkafkaInstance;
 const CreateComplianceRiskExportJobRequest = models.CreateComplianceRiskExportJobRequest;
@@ -1479,6 +1551,7 @@ const DescribeImageRegistryTimedScanTaskConfigResponse = models.DescribeImageReg
 const CreateDspmAssetAccessTopologyExportJobRequest = models.CreateDspmAssetAccessTopologyExportJobRequest;
 const EDRFilter = models.EDRFilter;
 const DescribeCosObjectScanTaskResponse = models.DescribeCosObjectScanTaskResponse;
+const DescribeVulScanTaskDetailResponse = models.DescribeVulScanTaskDetailResponse;
 const DescribeCSIPMalwareScanTaskProgressResponse = models.DescribeCSIPMalwareScanTaskProgressResponse;
 const PublicAssetInfo = models.PublicAssetInfo;
 const DescribeDspmIdentifyComplianceGroupListResponse = models.DescribeDspmIdentifyComplianceGroupListResponse;
@@ -1489,6 +1562,7 @@ const LoginWhiteItem = models.LoginWhiteItem;
 const CreateScanTaskRequest = models.CreateScanTaskRequest;
 const DescribeAIAgentHostListResponse = models.DescribeAIAgentHostListResponse;
 const AutoShareModule = models.AutoShareModule;
+const DescribeLocalImageAssociatedAssetCountResponse = models.DescribeLocalImageAssociatedAssetCountResponse;
 const RuleStatisticsItem = models.RuleStatisticsItem;
 const BehaviorInfo = models.BehaviorInfo;
 const DspmAssetSecurityAnalyseStatus = models.DspmAssetSecurityAnalyseStatus;
@@ -1506,6 +1580,7 @@ const DescribeLogAnalysisKafkaTopicsResponse = models.DescribeLogAnalysisKafkaTo
 const DescribeDomainAssetsRequest = models.DescribeDomainAssetsRequest;
 const BatchModifyImageSensitiveWhitelistResponse = models.BatchModifyImageSensitiveWhitelistResponse;
 const DescribeNICAssetsRequest = models.DescribeNICAssetsRequest;
+const DescribeSandboxLLMAuditSystemRuleListRequest = models.DescribeSandboxLLMAuditSystemRuleListRequest;
 const DescribeDspmAssetFieldListResponse = models.DescribeDspmAssetFieldListResponse;
 const ModifyWebhookPolicyRequest = models.ModifyWebhookPolicyRequest;
 const DescribeImageAssociatedContainerListResponse = models.DescribeImageAssociatedContainerListResponse;
@@ -1514,7 +1589,7 @@ const MachineEnv = models.MachineEnv;
 const ModifyImageRegistryTimedScanTaskConfigResponse = models.ModifyImageRegistryTimedScanTaskConfigResponse;
 const DescribeAccessKeyUserListRequest = models.DescribeAccessKeyUserListRequest;
 const UpdateAlertStatusListResponse = models.UpdateAlertStatusListResponse;
-const TrendDataPoint = models.TrendDataPoint;
+const ModifyNFSScanConfRequest = models.ModifyNFSScanConfRequest;
 const DescribeIpInvokeRecordDetailResponse = models.DescribeIpInvokeRecordDetailResponse;
 const CosAccessInfo = models.CosAccessInfo;
 const DescribeRiskRuleDetailRequest = models.DescribeRiskRuleDetailRequest;
@@ -1557,6 +1632,7 @@ const DuplicateHosts = models.DuplicateHosts;
 const DescribeImageVirusListRequest = models.DescribeImageVirusListRequest;
 const AIAnalysisSession = models.AIAnalysisSession;
 const DeleteDspmRestoreLogListResponse = models.DeleteDspmRestoreLogListResponse;
+const DeleteImageSensitiveFileWhitelistRequest = models.DeleteImageSensitiveFileWhitelistRequest;
 const CreateHostImageListExportJobResponse = models.CreateHostImageListExportJobResponse;
 const DescribeLogAnalysisCLSDeliveryRequest = models.DescribeLogAnalysisCLSDeliveryRequest;
 const DspmAssetInstance = models.DspmAssetInstance;
@@ -1568,10 +1644,12 @@ const ModifyExposureAutoTagRuleStatusRequest = models.ModifyExposureAutoTagRuleS
 const SkillHostStat = models.SkillHostStat;
 const DescribeUserInfoResponse = models.DescribeUserInfoResponse;
 const Tags = models.Tags;
-const DescribeAssetComponentListRequest = models.DescribeAssetComponentListRequest;
+const DeleteLocalImageTimedScanTaskConfigResponse = models.DeleteLocalImageTimedScanTaskConfigResponse;
+const CreateLocalImageAssociatedClusterListExportJobResponse = models.CreateLocalImageAssociatedClusterListExportJobResponse;
 const ModifyShareUserAKRequest = models.ModifyShareUserAKRequest;
 const DescribeLogAnalysisAccessConfigRequest = models.DescribeLogAnalysisAccessConfigRequest;
 const DescribeAbTestUserRequest = models.DescribeAbTestUserRequest;
+const CreateImageBuildRiskListExportJobRequest = models.CreateImageBuildRiskListExportJobRequest;
 const ProtectionConfigItem = models.ProtectionConfigItem;
 const DescribeCosRiskActionListResponse = models.DescribeCosRiskActionListResponse;
 const DescribeAccessKeyRiskResponse = models.DescribeAccessKeyRiskResponse;
@@ -1604,7 +1682,7 @@ const DescribeImageVulListResponse = models.DescribeImageVulListResponse;
 const DescribeExposureAutoTagAttributeResponse = models.DescribeExposureAutoTagAttributeResponse;
 const DspmIdentifyRuleStructuredTestItem = models.DspmIdentifyRuleStructuredTestItem;
 const MachineDatabase = models.MachineDatabase;
-const CreateImageComponentListExportJobRequest = models.CreateImageComponentListExportJobRequest;
+const DeleteLocalImageBuildRiskWhitelistResponse = models.DeleteLocalImageBuildRiskWhitelistResponse;
 const DeleteAssetFilterViewRequest = models.DeleteAssetFilterViewRequest;
 const DescribeScanTaskRecordListRequest = models.DescribeScanTaskRecordListRequest;
 const DescribePreventUninstallGlobalConfResponse = models.DescribePreventUninstallGlobalConfResponse;
@@ -1662,9 +1740,9 @@ const DescribeCWPMachineCoreModulesRequest = models.DescribeCWPMachineCoreModule
 const DescribeCosObjectScanTaskRequest = models.DescribeCosObjectScanTaskRequest;
 const ModifyPayConfigRequest = models.ModifyPayConfigRequest;
 const DescribeCWPMachinePlanTasksRequest = models.DescribeCWPMachinePlanTasksRequest;
+const CreateLocalImageVirusListExportJobRequest = models.CreateLocalImageVirusListExportJobRequest;
 const ModifySandboxACLRuleResponse = models.ModifySandboxACLRuleResponse;
 const TableField = models.TableField;
-const DeleteAssetTagResponse = models.DeleteAssetTagResponse;
 const AgentRunModePolicy = models.AgentRunModePolicy;
 const RoleInfo = models.RoleInfo;
 const DescribeBaselineCategoryItemListRequest = models.DescribeBaselineCategoryItemListRequest;
@@ -1691,6 +1769,7 @@ const ModifyLogAnalysisAccessAutoSyncConfigResponse = models.ModifyLogAnalysisAc
 const ModifyEdrAlertIsolationResponse = models.ModifyEdrAlertIsolationResponse;
 const DspmIdentifyCategoryDetail = models.DspmIdentifyCategoryDetail;
 const AccessKeyAlarm = models.AccessKeyAlarm;
+const CreateLocalImageVirusWhitelistRequest = models.CreateLocalImageVirusWhitelistRequest;
 const CreateVulScanManualRequest = models.CreateVulScanManualRequest;
 const DescribeAIAnalysisFileDownloadURLResponse = models.DescribeAIAnalysisFileDownloadURLResponse;
 const DescribeVulFixedListRequest = models.DescribeVulFixedListRequest;
@@ -1699,26 +1778,31 @@ const ModifyClusterDefendStatusResponse = models.ModifyClusterDefendStatusRespon
 const DescribeMachineLoginTypeResponse = models.DescribeMachineLoginTypeResponse;
 const AssetRiskItem = models.AssetRiskItem;
 const DeleteDspmAssetAccountRequest = models.DeleteDspmAssetAccountRequest;
+const CreateLocalImageAssetComponentListExportJobRequest = models.CreateLocalImageAssetComponentListExportJobRequest;
+const DescribeShareQuotaInfoRequest = models.DescribeShareQuotaInfoRequest;
 const UninstallClusterAgentResponse = models.UninstallClusterAgentResponse;
 const ModifyVulScanPeriodicResponse = models.ModifyVulScanPeriodicResponse;
+const DeleteLocalImageBuildRiskWhitelistRequest = models.DeleteLocalImageBuildRiskWhitelistRequest;
 const SecurityGroupPolicyItem = models.SecurityGroupPolicyItem;
 const DescribeDspmAccessTopologyAssetsRequest = models.DescribeDspmAccessTopologyAssetsRequest;
 const DescribeExposeRiskStatisticsRequest = models.DescribeExposeRiskStatisticsRequest;
 const LogAnalysisDeliveryConfig = models.LogAnalysisDeliveryConfig;
-const CreateAssetBaselineRiskExportJobRequest = models.CreateAssetBaselineRiskExportJobRequest;
+const DescribeLocalImageAssociatedContainerListRequest = models.DescribeLocalImageAssociatedContainerListRequest;
 const DescribePublicIpAssetsResponse = models.DescribePublicIpAssetsResponse;
 const EnableAIScheduleRequest = models.EnableAIScheduleRequest;
 const DescribeEDRRuleListResponse = models.DescribeEDRRuleListResponse;
 const ModifyDspmAccessRecordResponse = models.ModifyDspmAccessRecordResponse;
 const DescribeDspmIdentifyRuleDetailRequest = models.DescribeDspmIdentifyRuleDetailRequest;
+const DescribeNotifySettingRequest = models.DescribeNotifySettingRequest;
 const DescribeAssetViewVulRiskListRequest = models.DescribeAssetViewVulRiskListRequest;
 const DescribeDynamicAssetsRequest = models.DescribeDynamicAssetsRequest;
 const DescribeVulFixTaskListRequest = models.DescribeVulFixTaskListRequest;
 const DescribeNotifyAssetConfigRequest = models.DescribeNotifyAssetConfigRequest;
+const ModifyImageRegistryResponse = models.ModifyImageRegistryResponse;
 const StopPreventUninstallResponse = models.StopPreventUninstallResponse;
 const CredStat = models.CredStat;
 const ModifyDspmIdentifyLevelGroupRequest = models.ModifyDspmIdentifyLevelGroupRequest;
-const ModifyDspmApplyingIdentifyComplianceGroupResponse = models.ModifyDspmApplyingIdentifyComplianceGroupResponse;
+const CreateLocalImageSensitiveFileListExportJobResponse = models.CreateLocalImageSensitiveFileListExportJobResponse;
 const DescribeDspmExportTaskRequest = models.DescribeDspmExportTaskRequest;
 const DescribeVulScanTaskListRequest = models.DescribeVulScanTaskListRequest;
 const DescribeCosBucketRiskRequest = models.DescribeCosBucketRiskRequest;
@@ -1727,8 +1811,9 @@ const DescribeDspmAssetsResponse = models.DescribeDspmAssetsResponse;
 const DescribeDspmAccessTopologyAccountsRequest = models.DescribeDspmAccessTopologyAccountsRequest;
 const DescribeClusterSuperNodeInfoRequest = models.DescribeClusterSuperNodeInfoRequest;
 const BruteAttackConfigRuleEDR = models.BruteAttackConfigRuleEDR;
+const BatchModifyLocalImageVirusWhitelistRequest = models.BatchModifyLocalImageVirusWhitelistRequest;
 const DescribeDspmIdentifyComplianceGroupListRequest = models.DescribeDspmIdentifyComplianceGroupListRequest;
-const DescribeRiskCenterScanPlansRequest = models.DescribeRiskCenterScanPlansRequest;
+const CreateImageBuildRiskWhitelistResponse = models.CreateImageBuildRiskWhitelistResponse;
 const CloudAssetInfo = models.CloudAssetInfo;
 const DescribeAIAgentSkillListResponse = models.DescribeAIAgentSkillListResponse;
 const TaskCenterCFGRiskInputParam = models.TaskCenterCFGRiskInputParam;
@@ -1756,6 +1841,8 @@ const DeleteIaCAccessTokenRequest = models.DeleteIaCAccessTokenRequest;
 const DeleteRiskScanTaskResponse = models.DeleteRiskScanTaskResponse;
 const DescribeClusterAssetListRequest = models.DescribeClusterAssetListRequest;
 const TagItem = models.TagItem;
+const ClbTargetItem = models.ClbTargetItem;
+const UpdateAccessKeyRemarkRequest = models.UpdateAccessKeyRemarkRequest;
 const DescribeCSIPLicenseBindScheduleResponse = models.DescribeCSIPLicenseBindScheduleResponse;
 const BaselineRiskLevelStatistic = models.BaselineRiskLevelStatistic;
 const DescribeRiskBucketListResponse = models.DescribeRiskBucketListResponse;
@@ -1775,10 +1862,11 @@ const BaselineClusterAsset = models.BaselineClusterAsset;
 const ModifyBaselineUserWeakPasswordConfResponse = models.ModifyBaselineUserWeakPasswordConfResponse;
 const ModifyLogAnalysisStoreRegionRequest = models.ModifyLogAnalysisStoreRegionRequest;
 const AssetStatisticsInfo = models.AssetStatisticsInfo;
+const BatchModifyLocalImageTimedScanTaskConfigRequest = models.BatchModifyLocalImageTimedScanTaskConfigRequest;
 const CreateImageComponentListExportJobResponse = models.CreateImageComponentListExportJobResponse;
 const ModifyWebhookPolicyStatusResponse = models.ModifyWebhookPolicyStatusResponse;
 const CWPOrderList = models.CWPOrderList;
-const CommandSandboxFileRule = models.CommandSandboxFileRule;
+const BatchModifyLocalImageVulWhitelistResponse = models.BatchModifyLocalImageVulWhitelistResponse;
 const DescribeVulFixRecommendListRequest = models.DescribeVulFixRecommendListRequest;
 const DspmSupportedAssetType = models.DspmSupportedAssetType;
 const DescribeLogAnalysisKafkaDeliveryResponse = models.DescribeLogAnalysisKafkaDeliveryResponse;
@@ -1802,6 +1890,7 @@ const ClusterListItem = models.ClusterListItem;
 const DescribeNFSScanConfResponse = models.DescribeNFSScanConfResponse;
 const ModifyNotifySettingAkResponse = models.ModifyNotifySettingAkResponse;
 const MachineTag = models.MachineTag;
+const ShareQuotaModuleInfo = models.ShareQuotaModuleInfo;
 const DescribeDspmDictionaryListRequest = models.DescribeDspmDictionaryListRequest;
 const CheckViewRiskItem = models.CheckViewRiskItem;
 const DescribeNetAttackSettingResponse = models.DescribeNetAttackSettingResponse;
@@ -1850,9 +1939,10 @@ const RepositoryImageVO = models.RepositoryImageVO;
 const UpdateClusterOwnerResponse = models.UpdateClusterOwnerResponse;
 const DeleteDomainAndIpResponse = models.DeleteDomainAndIpResponse;
 const DescribeSandboxDLPAlertListResponse = models.DescribeSandboxDLPAlertListResponse;
-const ModifyCosAuditObjectSampleRateRequest = models.ModifyCosAuditObjectSampleRateRequest;
+const DescribeEDRRuleListRequest = models.DescribeEDRRuleListRequest;
 const DataSearchBug = models.DataSearchBug;
 const TrafficSandboxDLPFileSizeRange = models.TrafficSandboxDLPFileSizeRange;
+const ShareQuotaAppInfo = models.ShareQuotaAppInfo;
 const DescribeScanStatisticResponse = models.DescribeScanStatisticResponse;
 const DescribeExposuresRequest = models.DescribeExposuresRequest;
 const DeleteCosAkAssetResponse = models.DeleteCosAkAssetResponse;
@@ -1868,7 +1958,7 @@ const DescribeLogAnalysisKafkaDeliveryRequest = models.DescribeLogAnalysisKafkaD
 const ModifyLoginWhiteLearnEDRResponse = models.ModifyLoginWhiteLearnEDRResponse;
 const TrafficSandboxDLPURLRuleItem = models.TrafficSandboxDLPURLRuleItem;
 const DescribeEdrAlertCountForAssetResponse = models.DescribeEdrAlertCountForAssetResponse;
-const ModifyImageRegistryResponse = models.ModifyImageRegistryResponse;
+const CreateImageSensitiveFileListExportJobRequest = models.CreateImageSensitiveFileListExportJobRequest;
 const DescribeAIAnalysisHistoryRequest = models.DescribeAIAnalysisHistoryRequest;
 const ModifyAssetCoreAttributeResponse = models.ModifyAssetCoreAttributeResponse;
 const CreateDspmAssetsExportJobRequest = models.CreateDspmAssetsExportJobRequest;
@@ -1891,6 +1981,7 @@ const AssetProviderDistributeInfo = models.AssetProviderDistributeInfo;
 const ImageRegistryTypeCountItem = models.ImageRegistryTypeCountItem;
 const DescribeCosRoleAccessPermissionsResponse = models.DescribeCosRoleAccessPermissionsResponse;
 const DescribeEDRScanRecordListRequest = models.DescribeEDRScanRecordListRequest;
+const BatchModifyLocalImageSensitiveFileWhitelistResponse = models.BatchModifyLocalImageSensitiveFileWhitelistResponse;
 const DescribeOrganizationUserInfoRequest = models.DescribeOrganizationUserInfoRequest;
 const ModifyDspmAssetAccountPrivilegesRequest = models.ModifyDspmAssetAccountPrivilegesRequest;
 const DescribeLoginTypeHostResponse = models.DescribeLoginTypeHostResponse;
@@ -1924,15 +2015,17 @@ const DeleteWebhookReceiversRequest = models.DeleteWebhookReceiversRequest;
 const ModifySandboxAlertStatusResponse = models.ModifySandboxAlertStatusResponse;
 const DescribeLoginTypeHostRequest = models.DescribeLoginTypeHostRequest;
 const DescribeDspmApproveHistoryRequest = models.DescribeDspmApproveHistoryRequest;
-const DescribeClusterAssetListResponse = models.DescribeClusterAssetListResponse;
+const DescribeImageBuildRiskDetailRequest = models.DescribeImageBuildRiskDetailRequest;
 const DescribeDspmAssetFieldSamplesRequest = models.DescribeDspmAssetFieldSamplesRequest;
 const DescribeAIScheduleTaskListRequest = models.DescribeAIScheduleTaskListRequest;
+const DeleteImageBuildRiskWhitelistResponse = models.DeleteImageBuildRiskWhitelistResponse;
 const DspmPersonApplyHistoryItem = models.DspmPersonApplyHistoryItem;
 const CreateDspmRiskStrategyRequest = models.CreateDspmRiskStrategyRequest;
 const DescribeIaCFileReportRequest = models.DescribeIaCFileReportRequest;
-const DescribeRiskRuleParamsResponse = models.DescribeRiskRuleParamsResponse;
+const DeleteAssetTagResponse = models.DeleteAssetTagResponse;
 const DescribeAIScheduleTaskListResponse = models.DescribeAIScheduleTaskListResponse;
 const ModifyLogAnalysisCLSDeliveryDetailResponse = models.ModifyLogAnalysisCLSDeliveryDetailResponse;
+const DescribeDspmAssetSecurityAnalyseStatusResponse = models.DescribeDspmAssetSecurityAnalyseStatusResponse;
 const ModifyVulWhitelistConfigRequest = models.ModifyVulWhitelistConfigRequest;
 const LicenseStatusItem = models.LicenseStatusItem;
 const RuleContentMemShellScan = models.RuleContentMemShellScan;
@@ -1944,9 +2037,11 @@ const DescribeClusterSummaryResponse = models.DescribeClusterSummaryResponse;
 const WebhookNotifyItem = models.WebhookNotifyItem;
 const DescribeVdbAndPocInfoResponse = models.DescribeVdbAndPocInfoResponse;
 const MachineProcess = models.MachineProcess;
+const IpAssetListVO = models.IpAssetListVO;
 const TrafficSandboxEffectScope = models.TrafficSandboxEffectScope;
 const DescribeBaselineMainTaskItemListRequest = models.DescribeBaselineMainTaskItemListRequest;
 const DescribeSandboxLLMAuditAlertListResponse = models.DescribeSandboxLLMAuditAlertListResponse;
+const CreateLocalImageBuildRiskWhitelistRequest = models.CreateLocalImageBuildRiskWhitelistRequest;
 const ModifyLoginWhiteCustomEDRRequest = models.ModifyLoginWhiteCustomEDRRequest;
 const DescribeNotifySettingAlertRequest = models.DescribeNotifySettingAlertRequest;
 const DescribeDspmLogListRequest = models.DescribeDspmLogListRequest;
@@ -1958,10 +2053,12 @@ const DescribeCWPMachineVersionStatisticsRequest = models.DescribeCWPMachineVers
 const DeleteDspmCkafkaConfigResponse = models.DeleteDspmCkafkaConfigResponse;
 const DescribeCosAuditAppIdListRequest = models.DescribeCosAuditAppIdListRequest;
 const ModifyDspmIdentifyLevelItemResponse = models.ModifyDspmIdentifyLevelItemResponse;
-const DescribeImageExportJobListResponse = models.DescribeImageExportJobListResponse;
+const CreateRiskCenterScanTaskRequest = models.CreateRiskCenterScanTaskRequest;
 const OrderDetail = models.OrderDetail;
+const ImageBuildRiskDetail = models.ImageBuildRiskDetail;
 const CreateImageVirusWhitelistResponse = models.CreateImageVirusWhitelistResponse;
 const DeleteLoginWhiteLearnEDRResponse = models.DeleteLoginWhiteLearnEDRResponse;
+const TrendDataPoint = models.TrendDataPoint;
 const MachineSystem = models.MachineSystem;
 const CreateCosObjectScanTaskRequest = models.CreateCosObjectScanTaskRequest;
 const ScanBaselinePolicyListResponse = models.ScanBaselinePolicyListResponse;
@@ -1971,6 +2068,7 @@ const LicenseUnbindFailedItem = models.LicenseUnbindFailedItem;
 const DeleteDspmApplyOrderResponse = models.DeleteDspmApplyOrderResponse;
 const DescribeRiskLoginDetectConfigEDRRequest = models.DescribeRiskLoginDetectConfigEDRRequest;
 const RevertDspmAssetAccountRequest = models.RevertDspmAssetAccountRequest;
+const CreateLocalImageTimedScanTaskConfigResponse = models.CreateLocalImageTimedScanTaskConfigResponse;
 const DescribeDspmAssetIdentifyInfoListRequest = models.DescribeDspmAssetIdentifyInfoListRequest;
 const CreateImageRegistryScanTaskResponse = models.CreateImageRegistryScanTaskResponse;
 const DescribeAILinkSettingRequest = models.DescribeAILinkSettingRequest;
@@ -2014,19 +2112,20 @@ const DescribeSCFNamespaceListRequest = models.DescribeSCFNamespaceListRequest;
 const NotPassItemStatistic = models.NotPassItemStatistic;
 const DescribeNFSScanConfRequest = models.DescribeNFSScanConfRequest;
 const DspmDbAsset = models.DspmDbAsset;
-const DescribeRiskItemListRequest = models.DescribeRiskItemListRequest;
+const CreateDynamicAssetsExportJobRequest = models.CreateDynamicAssetsExportJobRequest;
 const DescribeAssetOverviewRequest = models.DescribeAssetOverviewRequest;
 const DescribeAssetInfoResponse = models.DescribeAssetInfoResponse;
 const ModifyBruteAttackConfigEDRResponse = models.ModifyBruteAttackConfigEDRResponse;
 const CreateImageVulListExportJobResponse = models.CreateImageVulListExportJobResponse;
 const DescribeTagRuleAssetsRequest = models.DescribeTagRuleAssetsRequest;
-const DescribePodContainerListRequest = models.DescribePodContainerListRequest;
+const DescribeBaselineSyncConfRequest = models.DescribeBaselineSyncConfRequest;
 const DescribeCWPMachineInitServicesRequest = models.DescribeCWPMachineInitServicesRequest;
+const ClusterDefendQuotaPool = models.ClusterDefendQuotaPool;
 const ModifyUebaRuleSwitchRequest = models.ModifyUebaRuleSwitchRequest;
 const DescribeLogAnalysisStorageLanguageRequest = models.DescribeLogAnalysisStorageLanguageRequest;
 const DescribeAssetBaselineRiskListResponse = models.DescribeAssetBaselineRiskListResponse;
 const DescribeCspmShardConfigRequest = models.DescribeCspmShardConfigRequest;
-const DescribeScanStatisticRequest = models.DescribeScanStatisticRequest;
+const BatchModifyLocalImageVulWhitelistRequest = models.BatchModifyLocalImageVulWhitelistRequest;
 const DescribeCFGRiskReportStatisticsRequest = models.DescribeCFGRiskReportStatisticsRequest;
 const ModifyNotifySettingAlertResponse = models.ModifyNotifySettingAlertResponse;
 const SyncImageRegistryRequest = models.SyncImageRegistryRequest;
@@ -2051,6 +2150,7 @@ const VulImpactComponentInfo = models.VulImpactComponentInfo;
 const CVMAssetVO = models.CVMAssetVO;
 const VULBaseInfo = models.VULBaseInfo;
 const DescribeCSPMPayInfoRequest = models.DescribeCSPMPayInfoRequest;
+const CreateLocalImageAssetComponentRelatedImageListExportJobRequest = models.CreateLocalImageAssetComponentRelatedImageListExportJobRequest;
 const ModifyEDRRulesActionRequest = models.ModifyEDRRulesActionRequest;
 const CreateImageAssetListExportJobResponse = models.CreateImageAssetListExportJobResponse;
 const NatSnatRuleItem = models.NatSnatRuleItem;
@@ -2064,8 +2164,9 @@ const ModifyLogAnalysisSplunkDeliveryConfigResponse = models.ModifyLogAnalysisSp
 const DescribeBaselineSystemCategoryListResponse = models.DescribeBaselineSystemCategoryListResponse;
 const ProtectionDetail = models.ProtectionDetail;
 const DescribeImageLayerListResponse = models.DescribeImageLayerListResponse;
-const CreateIaCFileReScanTaskResponse = models.CreateIaCFileReScanTaskResponse;
+const DescribeLocalImageAssetComponentListRequest = models.DescribeLocalImageAssetComponentListRequest;
 const ModifyDspmAssetSecurityAnalysisSwitchRequest = models.ModifyDspmAssetSecurityAnalysisSwitchRequest;
+const ImageRegistryTimedScanTaskInfo = models.ImageRegistryTimedScanTaskInfo;
 const ModifyClusterAuditLogStatusRequest = models.ModifyClusterAuditLogStatusRequest;
 const DeleteCosAkAssetRequest = models.DeleteCosAkAssetRequest;
 const DescribeNotifyAssetConfigResponse = models.DescribeNotifyAssetConfigResponse;
@@ -2082,6 +2183,7 @@ const DescribeVulHostRelateComponentRequest = models.DescribeVulHostRelateCompon
 const DimensionItem = models.DimensionItem;
 const ComplianceStandardOverview = models.ComplianceStandardOverview;
 const StopVulScanTaskResponse = models.StopVulScanTaskResponse;
+const OsName = models.OsName;
 const MiniTagItem = models.MiniTagItem;
 const DescribeScanTaskRecordListResponse = models.DescribeScanTaskRecordListResponse;
 const DescribeLogAnalysisKafkaInstancesRequest = models.DescribeLogAnalysisKafkaInstancesRequest;
@@ -2091,7 +2193,9 @@ const DescribeCosRiskScanTaskRequest = models.DescribeCosRiskScanTaskRequest;
 const DescribeEdrAlertMultiAttackStagesRequest = models.DescribeEdrAlertMultiAttackStagesRequest;
 const MachinePlanTask = models.MachinePlanTask;
 const ModifyProtectionSettingRequest = models.ModifyProtectionSettingRequest;
+const BatchModifyLocalImageVirusWhitelistResponse = models.BatchModifyLocalImageVirusWhitelistResponse;
 const ModifySandboxFileRuleStatusResponse = models.ModifySandboxFileRuleStatusResponse;
+const DeleteImageCICDAccessTokenRequest = models.DeleteImageCICDAccessTokenRequest;
 const DeleteCosPolicyResponse = models.DeleteCosPolicyResponse;
 const SkillScanEngineResult = models.SkillScanEngineResult;
 const SyncAccessConfig = models.SyncAccessConfig;
@@ -2115,6 +2219,7 @@ const RetryDspmExportLogRequest = models.RetryDspmExportLogRequest;
 const ModifyAILinkSettingRequest = models.ModifyAILinkSettingRequest;
 const ModifyShareUserDspmResponse = models.ModifyShareUserDspmResponse;
 const CosBucketId = models.CosBucketId;
+const LocalImageAssociatedAssetCount = models.LocalImageAssociatedAssetCount;
 const DescribeNotifySettingResponse = models.DescribeNotifySettingResponse;
 const CreateDspmExportTaskResponse = models.CreateDspmExportTaskResponse;
 const DescribeDspmAssetIdsRequest = models.DescribeDspmAssetIdsRequest;
@@ -2129,7 +2234,7 @@ const CreateDspmIdentifyLevelGroupRequest = models.CreateDspmIdentifyLevelGroupR
 const CreateVulRisksExportJobResponse = models.CreateVulRisksExportJobResponse;
 const TrafficRuleState = models.TrafficRuleState;
 const DescribePortDetectListRequest = models.DescribePortDetectListRequest;
-const DescribeEdrAlertMultiAttackStagesResponse = models.DescribeEdrAlertMultiAttackStagesResponse;
+const CreateLocalImageAssetComponentRelatedImageListExportJobResponse = models.CreateLocalImageAssetComponentRelatedImageListExportJobResponse;
 const CopyBaselinePolicyResponse = models.CopyBaselinePolicyResponse;
 const ModifyBruteAttackBanStatusRequest = models.ModifyBruteAttackBanStatusRequest;
 const DescribeClusterAssetSyncTaskStatusRequest = models.DescribeClusterAssetSyncTaskStatusRequest;
@@ -2151,13 +2256,13 @@ const DescribeNetScanVulRiskDetailResponse = models.DescribeNetScanVulRiskDetail
 const ScanTaskInfoList = models.ScanTaskInfoList;
 const ModifyDspmAssetDataScanTaskStatusResponse = models.ModifyDspmAssetDataScanTaskStatusResponse;
 const ScanBaselineRiskListRequest = models.ScanBaselineRiskListRequest;
-const DescribeRiskCenterAssetViewVULRiskListRequest = models.DescribeRiskCenterAssetViewVULRiskListRequest;
+const DeleteImageRegistryTimedScanTaskConfigRequest = models.DeleteImageRegistryTimedScanTaskConfigRequest;
 const DescribeSourceIPDetailRequest = models.DescribeSourceIPDetailRequest;
 const DescribeImageAssociatedHostListResponse = models.DescribeImageAssociatedHostListResponse;
 const DspmScheduleConfig = models.DspmScheduleConfig;
 const BaselineMainTask = models.BaselineMainTask;
 const DeleteDspmBackupLogListRequest = models.DeleteDspmBackupLogListRequest;
-const CreateImageRegistryTimedScanTaskConfigRequest = models.CreateImageRegistryTimedScanTaskConfigRequest;
+const CreateLocalImageAssetListExportJobRequest = models.CreateLocalImageAssetListExportJobRequest;
 const DescribeImageRegistryAssetOverviewResponse = models.DescribeImageRegistryAssetOverviewResponse;
 const DescribeCVMAssetsRequest = models.DescribeCVMAssetsRequest;
 const VulAffectedComponent = models.VulAffectedComponent;
@@ -2179,6 +2284,7 @@ const LogAnalysisDeliveryCategory = models.LogAnalysisDeliveryCategory;
 const DescribeClusterNodeListResponse = models.DescribeClusterNodeListResponse;
 const DescribeBaselineUserWeakPasswordConfRequest = models.DescribeBaselineUserWeakPasswordConfRequest;
 const DescribeCosRiskEvidenceResponse = models.DescribeCosRiskEvidenceResponse;
+const DeleteImageSensitiveFileWhitelistResponse = models.DeleteImageSensitiveFileWhitelistResponse;
 const DescribeNotifyAgentOfflineDurationResponse = models.DescribeNotifyAgentOfflineDurationResponse;
 const CreateImageVirusListExportJobRequest = models.CreateImageVirusListExportJobRequest;
 const DescribeExposeRisksRequest = models.DescribeExposeRisksRequest;
@@ -2190,7 +2296,7 @@ const DescribeAIScheduleTaskDetailRequest = models.DescribeAIScheduleTaskDetailR
 const CosInvokeIpVpcInfo = models.CosInvokeIpVpcInfo;
 const CreateCFGRisksExportJobRequest = models.CreateCFGRisksExportJobRequest;
 const ClbListenerItem = models.ClbListenerItem;
-const DescribeSandboxLLMAuditSystemRuleListRequest = models.DescribeSandboxLLMAuditSystemRuleListRequest;
+const CreateLocalImageBuildRiskListExportJobRequest = models.CreateLocalImageBuildRiskListExportJobRequest;
 const VipConfigItem = models.VipConfigItem;
 const ModifyLogAnalysisAccessConfigRequest = models.ModifyLogAnalysisAccessConfigRequest;
 const VulFixTaskDetailItem = models.VulFixTaskDetailItem;
@@ -2227,7 +2333,7 @@ const ModifyShareUserDspmRequest = models.ModifyShareUserDspmRequest;
 const DescribeDspmIdentifyComplianceCategoryRuleListResponse = models.DescribeDspmIdentifyComplianceCategoryRuleListResponse;
 const DescribeRiskDetailListRequest = models.DescribeRiskDetailListRequest;
 const DescribeUebaUserSummaryRequest = models.DescribeUebaUserSummaryRequest;
-const DescribeNotifySettingRequest = models.DescribeNotifySettingRequest;
+const CreateLocalImageAssociatedSuperNodeListExportJobResponse = models.CreateLocalImageAssociatedSuperNodeListExportJobResponse;
 const DescribeClusterContainerListRequest = models.DescribeClusterContainerListRequest;
 const ModifyEdrLogCollectPathRequest = models.ModifyEdrLogCollectPathRequest;
 const AiScheduleTriggerInfo = models.AiScheduleTriggerInfo;
@@ -2242,6 +2348,7 @@ const DescribeDspmAssetAccessTopologyResponse = models.DescribeDspmAssetAccessTo
 const DescribeLoginWhiteCombinedListResponse = models.DescribeLoginWhiteCombinedListResponse;
 const DescribeCosInvokeUaResponse = models.DescribeCosInvokeUaResponse;
 const StartOrModifyPreventUninstallRequest = models.StartOrModifyPreventUninstallRequest;
+const DescribeClusterAssetListResponse = models.DescribeClusterAssetListResponse;
 const DescribeListenerListResponse = models.DescribeListenerListResponse;
 const HostBriefInfo = models.HostBriefInfo;
 const VulFixedItem = models.VulFixedItem;
@@ -2252,6 +2359,7 @@ const CreateAssetSyncTaskRequest = models.CreateAssetSyncTaskRequest;
 const DescribeCWPExposePathResponse = models.DescribeCWPExposePathResponse;
 const LogSearchTopics = models.LogSearchTopics;
 const ModifyVulWhitelistSwitchResponse = models.ModifyVulWhitelistSwitchResponse;
+const CreateLocalImageAssetComponentListExportJobResponse = models.CreateLocalImageAssetComponentListExportJobResponse;
 const CreateCosRiskScanTaskRequest = models.CreateCosRiskScanTaskRequest;
 const Element = models.Element;
 const DescribeAIAnalysisRobotInfoRequest = models.DescribeAIAnalysisRobotInfoRequest;
@@ -2259,7 +2367,7 @@ const StartOrModifyProcessDaemonRequest = models.StartOrModifyProcessDaemonReque
 const ModifyImageVirusWhitelistResponse = models.ModifyImageVirusWhitelistResponse;
 const DescribeSandboxDLPSystemRuleListResponse = models.DescribeSandboxDLPSystemRuleListResponse;
 const DescribeDspmAssetTableListResponse = models.DescribeDspmAssetTableListResponse;
-const DescribeEDRRuleListRequest = models.DescribeEDRRuleListRequest;
+const DescribeImageSensitiveFileWhitelistResponse = models.DescribeImageSensitiveFileWhitelistResponse;
 const DescribeCWPLicenseBindScheduleResponse = models.DescribeCWPLicenseBindScheduleResponse;
 const DspmIdentifyIdItem = models.DspmIdentifyIdItem;
 const CreateDspmIdentifyCategoryRequest = models.CreateDspmIdentifyCategoryRequest;
@@ -2273,6 +2381,7 @@ const DspmAccessRecord = models.DspmAccessRecord;
 const CheckIsUltimateVersionRequest = models.CheckIsUltimateVersionRequest;
 const AddVulWhitelistRequest = models.AddVulWhitelistRequest;
 const ModifyRiskScanCronConfigRequest = models.ModifyRiskScanCronConfigRequest;
+const DescribeAssetComponentListRequest = models.DescribeAssetComponentListRequest;
 const DescribeCosAssetSyncTaskRequest = models.DescribeCosAssetSyncTaskRequest;
 const AIScheduleUserIdentity = models.AIScheduleUserIdentity;
 const DescribeCosAlarmTrendDataResponse = models.DescribeCosAlarmTrendDataResponse;
@@ -2288,7 +2397,7 @@ const DeleteCSIPMalwareScanTaskResponse = models.DeleteCSIPMalwareScanTaskRespon
 const DescribeCWPMachineAppsResponse = models.DescribeCWPMachineAppsResponse;
 const ServerRiskSuggestion = models.ServerRiskSuggestion;
 const DescribeAssetSyncTaskStatusRequest = models.DescribeAssetSyncTaskStatusRequest;
-const ImageRegistryTimedScanTaskInfo = models.ImageRegistryTimedScanTaskInfo;
+const DescribeImageCICDAccessTokenListResponse = models.DescribeImageCICDAccessTokenListResponse;
 const DescribeImageRegistryListResponse = models.DescribeImageRegistryListResponse;
 const DescribeDspmApplyOrderListRequest = models.DescribeDspmApplyOrderListRequest;
 const CallRecord = models.CallRecord;
@@ -2296,8 +2405,9 @@ const UebaUserSummary = models.UebaUserSummary;
 const CreateAssetTagRequest = models.CreateAssetTagRequest;
 const MachineUser = models.MachineUser;
 const DescribeClusterContainerAppListRequest = models.DescribeClusterContainerAppListRequest;
+const DescribeRiskRuleParamsResponse = models.DescribeRiskRuleParamsResponse;
 const ModifyCspmShardConfigRequest = models.ModifyCspmShardConfigRequest;
-const CreateScanStatisticExportJobRequest = models.CreateScanStatisticExportJobRequest;
+const ClusterDefendQuotaShareApp = models.ClusterDefendQuotaShareApp;
 const BaselineUserOtherConf = models.BaselineUserOtherConf;
 const LogAnalysisProductCategory = models.LogAnalysisProductCategory;
 const DescribeVulFixedHostDetailResponse = models.DescribeVulFixedHostDetailResponse;
@@ -2429,6 +2539,17 @@ class CsipClient extends AbstractClient {
     }
 
     /**
+     * View alarm list
+     * @param {DescribeCosAlarmListRequest} req
+     * @param {function(string, DescribeCosAlarmListResponse):void} cb
+     * @public
+     */
+    DescribeCosAlarmList(req, cb) {
+        let resp = new DescribeCosAlarmListResponse();
+        this.request("DescribeCosAlarmList", req, resp, cb);
+    }
+
+    /**
      * This API is used to obtain the brute-force blocking mode.
      * @param {DescribeBanModeRequest} req
      * @param {function(string, DescribeBanModeResponse):void} cb
@@ -2470,6 +2591,17 @@ class CsipClient extends AbstractClient {
     ModifyLogAnalysisStorageLanguage(req, cb) {
         let resp = new ModifyLogAnalysisStorageLanguageResponse();
         this.request("ModifyLogAnalysisStorageLanguage", req, resp, cb);
+    }
+
+    /**
+     * This API is used to batch set the sandbox hook auto-injection switch for host AI Agents, controlling whether the policy delivers the configuration for enabling hooks.
+     * @param {ModifySandboxAutoHookSwitchRequest} req
+     * @param {function(string, ModifySandboxAutoHookSwitchResponse):void} cb
+     * @public
+     */
+    ModifySandboxAutoHookSwitch(req, cb) {
+        let resp = new ModifySandboxAutoHookSwitchResponse();
+        this.request("ModifySandboxAutoHookSwitch", req, resp, cb);
     }
 
     /**
@@ -2649,6 +2781,17 @@ class CsipClient extends AbstractClient {
     }
 
     /**
+     * Edit sdl shared account
+     * @param {ModifyEnableShareSecurityLakeRequest} req
+     * @param {function(string, ModifyEnableShareSecurityLakeResponse):void} cb
+     * @public
+     */
+    ModifyEnableShareSecurityLake(req, cb) {
+        let resp = new ModifyEnableShareSecurityLakeResponse();
+        this.request("ModifyEnableShareSecurityLake", req, resp, cb);
+    }
+
+    /**
      * This API is used to query the CSC abnormal login custom allowlist. In multi-account scenarios, parse out all member AppIds by MemberId and perform an aggregate query only once. Return in pages by ModifyTime DESC. The output slice field is always [] and never null.
      * @param {DescribeLoginWhiteCustomListEDRRequest} req
      * @param {function(string, DescribeLoginWhiteCustomListEDRResponse):void} cb
@@ -2759,6 +2902,17 @@ class CsipClient extends AbstractClient {
     }
 
     /**
+     * This API is used to delete sensitive files from the local image allowlist.
+     * @param {DeleteLocalImageSensitiveFileWhitelistRequest} req
+     * @param {function(string, DeleteLocalImageSensitiveFileWhitelistResponse):void} cb
+     * @public
+     */
+    DeleteLocalImageSensitiveFileWhitelist(req, cb) {
+        let resp = new DeleteLocalImageSensitiveFileWhitelistResponse();
+        this.request("DeleteLocalImageSensitiveFileWhitelist", req, resp, cb);
+    }
+
+    /**
      * Obtain Scan Task List
      * @param {DescribeScanTaskListRequest} req
      * @param {function(string, DescribeScanTaskListResponse):void} cb
@@ -2825,6 +2979,17 @@ class CsipClient extends AbstractClient {
     }
 
     /**
+     * This API is used to create a local image scan task.
+     * @param {CreateLocalImageScanTaskRequest} req
+     * @param {function(string, CreateLocalImageScanTaskResponse):void} cb
+     * @public
+     */
+    CreateLocalImageScanTask(req, cb) {
+        let resp = new CreateLocalImageScanTaskResponse();
+        this.request("CreateLocalImageScanTask", req, resp, cb);
+    }
+
+    /**
      * Last Synchronization Time of Assets
      * @param {DescribeAssetLastSyncTimeRequest} req
      * @param {function(string, DescribeAssetLastSyncTimeResponse):void} cb
@@ -2844,6 +3009,17 @@ class CsipClient extends AbstractClient {
     CreateClusterNodeListExportJob(req, cb) {
         let resp = new CreateClusterNodeListExportJobResponse();
         this.request("CreateClusterNodeListExportJob", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create a scan task configuration for local images.
+     * @param {CreateLocalImageTimedScanTaskConfigRequest} req
+     * @param {function(string, CreateLocalImageTimedScanTaskConfigResponse):void} cb
+     * @public
+     */
+    CreateLocalImageTimedScanTaskConfig(req, cb) {
+        let resp = new CreateLocalImageTimedScanTaskConfigResponse();
+        this.request("CreateLocalImageTimedScanTaskConfig", req, resp, cb);
     }
 
     /**
@@ -2899,6 +3075,17 @@ class CsipClient extends AbstractClient {
     DescribeDspmAssetDatabaseList(req, cb) {
         let resp = new DescribeDspmAssetDatabaseListResponse();
         this.request("DescribeDspmAssetDatabaseList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to stop a specified baseline scan main task. It only takes effect for tasks in the INIT, SUBTASK_CREATING, or SCANNING status.
+     * @param {StopBaselineScanTaskRequest} req
+     * @param {function(string, StopBaselineScanTaskResponse):void} cb
+     * @public
+     */
+    StopBaselineScanTask(req, cb) {
+        let resp = new StopBaselineScanTaskResponse();
+        this.request("StopBaselineScanTask", req, resp, cb);
     }
 
     /**
@@ -3031,6 +3218,17 @@ class CsipClient extends AbstractClient {
     DescribeVulFixedHostDetail(req, cb) {
         let resp = new DescribeVulFixedHostDetailResponse();
         this.request("DescribeVulFixedHostDetail", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify the allowlist of sensitive files in local images in batches.
+     * @param {BatchModifyLocalImageSensitiveFileWhitelistRequest} req
+     * @param {function(string, BatchModifyLocalImageSensitiveFileWhitelistResponse):void} cb
+     * @public
+     */
+    BatchModifyLocalImageSensitiveFileWhitelist(req, cb) {
+        let resp = new BatchModifyLocalImageSensitiveFileWhitelistResponse();
+        this.request("BatchModifyLocalImageSensitiveFileWhitelist", req, resp, cb);
     }
 
     /**
@@ -3210,14 +3408,14 @@ class CsipClient extends AbstractClient {
     }
 
     /**
-     * Public network asset
-     * @param {DescribePublicCloudAssetsRequest} req
-     * @param {function(string, DescribePublicCloudAssetsResponse):void} cb
+     * This API is used to create a local image vulnerability overview list export task.
+     * @param {CreateLocalImageVulSummaryListExportJobRequest} req
+     * @param {function(string, CreateLocalImageVulSummaryListExportJobResponse):void} cb
      * @public
      */
-    DescribePublicCloudAssets(req, cb) {
-        let resp = new DescribePublicCloudAssetsResponse();
-        this.request("DescribePublicCloudAssets", req, resp, cb);
+    CreateLocalImageVulSummaryListExportJob(req, cb) {
+        let resp = new CreateLocalImageVulSummaryListExportJobResponse();
+        this.request("CreateLocalImageVulSummaryListExportJob", req, resp, cb);
     }
 
     /**
@@ -3498,14 +3696,14 @@ This API supports paginated queries and status filtering, and returns the list o
     }
 
     /**
-     * Modify the status of a Dspm Asset Data scan task
-     * @param {ModifyDspmAssetDataScanTaskStatusRequest} req
-     * @param {function(string, ModifyDspmAssetDataScanTaskStatusResponse):void} cb
+     * Query the list of user behavior analysis policies
+     * @param {DescribeUebaRuleRequest} req
+     * @param {function(string, DescribeUebaRuleResponse):void} cb
      * @public
      */
-    ModifyDspmAssetDataScanTaskStatus(req, cb) {
-        let resp = new ModifyDspmAssetDataScanTaskStatusResponse();
-        this.request("ModifyDspmAssetDataScanTaskStatus", req, resp, cb);
+    DescribeUebaRule(req, cb) {
+        let resp = new DescribeUebaRuleResponse();
+        this.request("DescribeUebaRule", req, resp, cb);
     }
 
     /**
@@ -3531,14 +3729,14 @@ This API supports paginated queries and status filtering, and returns the list o
     }
 
     /**
-     * Queries Dspm visitor application records.
-     * @param {DescribeDspmPersonApplyHistoryRequest} req
-     * @param {function(string, DescribeDspmPersonApplyHistoryResponse):void} cb
+     * This API is used to delete the CICD access token for image scanning.
+     * @param {DeleteImageCICDAccessTokenRequest} req
+     * @param {function(string, DeleteImageCICDAccessTokenResponse):void} cb
      * @public
      */
-    DescribeDspmPersonApplyHistory(req, cb) {
-        let resp = new DescribeDspmPersonApplyHistoryResponse();
-        this.request("DescribeDspmPersonApplyHistory", req, resp, cb);
+    DeleteImageCICDAccessToken(req, cb) {
+        let resp = new DeleteImageCICDAccessTokenResponse();
+        this.request("DeleteImageCICDAccessToken", req, resp, cb);
     }
 
     /**
@@ -3550,6 +3748,17 @@ This API supports paginated queries and status filtering, and returns the list o
     BatchModifyImageVulWhitelist(req, cb) {
         let resp = new BatchModifyImageVulWhitelistResponse();
         this.request("BatchModifyImageVulWhitelist", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete a trojan allowlist entry for local images.
+     * @param {DeleteLocalImageVirusWhitelistRequest} req
+     * @param {function(string, DeleteLocalImageVirusWhitelistResponse):void} cb
+     * @public
+     */
+    DeleteLocalImageVirusWhitelist(req, cb) {
+        let resp = new DeleteLocalImageVirusWhitelistResponse();
+        this.request("DeleteLocalImageVirusWhitelist", req, resp, cb);
     }
 
     /**
@@ -3605,6 +3814,17 @@ This API supports paginated queries and status filtering, and returns the list o
     DescribePortScanTaskCount(req, cb) {
         let resp = new DescribePortScanTaskCountResponse();
         this.request("DescribePortScanTaskCount", req, resp, cb);
+    }
+
+    /**
+     * Query the nat policy corresponding to a Tencent Cloud nat gateway instance
+     * @param {DescribeNatRulesRequest} req
+     * @param {function(string, DescribeNatRulesResponse):void} cb
+     * @public
+     */
+    DescribeNatRules(req, cb) {
+        let resp = new DescribeNatRulesResponse();
+        this.request("DescribeNatRules", req, resp, cb);
     }
 
     /**
@@ -3762,6 +3982,17 @@ This API supports paginated queries and status filtering, and returns the list o
     }
 
     /**
+     * This API is used to delete a local image scan task.
+     * @param {DeleteLocalImageScanTaskRequest} req
+     * @param {function(string, DeleteLocalImageScanTaskResponse):void} cb
+     * @public
+     */
+    DeleteLocalImageScanTask(req, cb) {
+        let resp = new DeleteLocalImageScanTaskResponse();
+        this.request("DeleteLocalImageScanTask", req, resp, cb);
+    }
+
+    /**
      * Add mirror repository information.
      * @param {AddImageRegistryRequest} req
      * @param {function(string, AddImageRegistryResponse):void} cb
@@ -3770,6 +4001,17 @@ This API supports paginated queries and status filtering, and returns the list o
     AddImageRegistry(req, cb) {
         let resp = new AddImageRegistryResponse();
         this.request("AddImageRegistry", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify the local image vulnerability allowlist in batches.
+     * @param {BatchModifyLocalImageVulWhitelistRequest} req
+     * @param {function(string, BatchModifyLocalImageVulWhitelistResponse):void} cb
+     * @public
+     */
+    BatchModifyLocalImageVulWhitelist(req, cb) {
+        let resp = new BatchModifyLocalImageVulWhitelistResponse();
+        this.request("BatchModifyLocalImageVulWhitelist", req, resp, cb);
     }
 
     /**
@@ -3850,6 +4092,17 @@ This API supports paginated queries and status filtering, and returns the list o
     }
 
     /**
+     * Modify exception login detection settings and save the configuration with full coverage by AppId.
+     * @param {ModifyRiskLoginDetectConfigEDRRequest} req
+     * @param {function(string, ModifyRiskLoginDetectConfigEDRResponse):void} cb
+     * @public
+     */
+    ModifyRiskLoginDetectConfigEDR(req, cb) {
+        let resp = new ModifyRiskLoginDetectConfigEDRResponse();
+        this.request("ModifyRiskLoginDetectConfigEDR", req, resp, cb);
+    }
+
+    /**
      * This API is used to create an asset baseline risk export task.
      * @param {CreateAssetBaselineRiskExportJobRequest} req
      * @param {function(string, CreateAssetBaselineRiskExportJobResponse):void} cb
@@ -3918,14 +4171,14 @@ Set the status of the specified AI scheduled task to enabled. After it is enable
     }
 
     /**
-     * Get purchased Dspm order information
-     * @param {DescribeDspmPayInfoRequest} req
-     * @param {function(string, DescribeDspmPayInfoResponse):void} cb
+     * View the access privilege list of object storage
+     * @param {DescribeCosAccessPermissionsRequest} req
+     * @param {function(string, DescribeCosAccessPermissionsResponse):void} cb
      * @public
      */
-    DescribeDspmPayInfo(req, cb) {
-        let resp = new DescribeDspmPayInfoResponse();
-        this.request("DescribeDspmPayInfo", req, resp, cb);
+    DescribeCosAccessPermissions(req, cb) {
+        let resp = new DescribeCosAccessPermissionsResponse();
+        this.request("DescribeCosAccessPermissions", req, resp, cb);
     }
 
     /**
@@ -3937,6 +4190,17 @@ Set the status of the specified AI scheduled task to enabled. After it is enable
     DescribeTCRInstanceList(req, cb) {
         let resp = new DescribeTCRInstanceListResponse();
         this.request("DescribeTCRInstanceList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the component list in local image assets.
+     * @param {DescribeLocalImageAssetComponentListRequest} req
+     * @param {function(string, DescribeLocalImageAssetComponentListResponse):void} cb
+     * @public
+     */
+    DescribeLocalImageAssetComponentList(req, cb) {
+        let resp = new DescribeLocalImageAssetComponentListResponse();
+        this.request("DescribeLocalImageAssetComponentList", req, resp, cb);
     }
 
     /**
@@ -3959,6 +4223,37 @@ Set the status of the specified AI scheduled task to enabled. After it is enable
     ModifyDspmAssetLogDeliverySwitch(req, cb) {
         let resp = new ModifyDspmAssetLogDeliverySwitchResponse();
         this.request("ModifyDspmAssetLogDeliverySwitch", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the sensitive file allowlist for local images.
+     * @param {DescribeLocalImageSensitiveFileWhitelistRequest} req
+     * @param {function(string, DescribeLocalImageSensitiveFileWhitelistResponse):void} cb
+     * @public
+     */
+    DescribeLocalImageSensitiveFileWhitelist(req, cb) {
+        let resp = new DescribeLocalImageSensitiveFileWhitelistResponse();
+        this.request("DescribeLocalImageSensitiveFileWhitelist", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the shared quota information of each billing module under the current account, which is used to display the "Edit Shared Quota" dialog.
+
+This API is used to return the list of accounts with which each module is currently shared, the set of accounts that can be shared with the selected account, the account information of the selected account, and the reason why the account cannot be shared in a single-account scenario. To query quota values (total and used), call DescribeCSCPayInfo.
+
+Additional notes:
+1. Only administrators or delegated administrators can call this API. If a regular member calls this API, a parameter error is returned;
+2. The target account set is the group member accounts converted from the common parameter MemberId (if MemberId is not passed, it degrades to the current logged-in account), which is used to calculate the set of accounts that can be shared with each module and must be within the organization member scope;
+3. The accounts that can be shared with have excluded the operator, accounts that have already purchased the module quota, and accounts that have already been shared the module quota by other accounts;
+4. For modules for which the operator has no valid orders, HasOrder returns false, the module cannot be shared (grayed out on the frontend), and the set of accounts that can be shared with is not calculated;
+5. When the target account is a single member, NonShareableReason returns the reason why the account cannot be shared with the corresponding module (NO_ORDER/SELF/SELF_BOUGHT/SHARED_BY_OTHER), and an empty string when sharing is allowed. When the target account consists of multiple members, per-account reasons are not returned, and this field is an empty string.
+     * @param {DescribeShareQuotaInfoRequest} req
+     * @param {function(string, DescribeShareQuotaInfoResponse):void} cb
+     * @public
+     */
+    DescribeShareQuotaInfo(req, cb) {
+        let resp = new DescribeShareQuotaInfoResponse();
+        this.request("DescribeShareQuotaInfo", req, resp, cb);
     }
 
     /**
@@ -4028,6 +4323,17 @@ Set the status of the specified AI scheduled task to enabled. After it is enable
     }
 
     /**
+     * This API is used to create an export task for the list of sensitive files in images.
+     * @param {CreateImageSensitiveFileListExportJobRequest} req
+     * @param {function(string, CreateImageSensitiveFileListExportJobResponse):void} cb
+     * @public
+     */
+    CreateImageSensitiveFileListExportJob(req, cb) {
+        let resp = new CreateImageSensitiveFileListExportJobResponse();
+        this.request("CreateImageSensitiveFileListExportJob", req, resp, cb);
+    }
+
+    /**
      * This API is used to obtain the global configuration for anti-uninstallation.
      * @param {DescribePreventUninstallGlobalConfRequest} req
      * @param {function(string, DescribePreventUninstallGlobalConfResponse):void} cb
@@ -4083,25 +4389,25 @@ Set the status of the specified AI scheduled task to enabled. After it is enable
     }
 
     /**
-     * Edit sdl shared account
-     * @param {ModifyEnableShareSecurityLakeRequest} req
-     * @param {function(string, ModifyEnableShareSecurityLakeResponse):void} cb
+     * Public network asset
+     * @param {DescribePublicCloudAssetsRequest} req
+     * @param {function(string, DescribePublicCloudAssetsResponse):void} cb
      * @public
      */
-    ModifyEnableShareSecurityLake(req, cb) {
-        let resp = new ModifyEnableShareSecurityLakeResponse();
-        this.request("ModifyEnableShareSecurityLake", req, resp, cb);
+    DescribePublicCloudAssets(req, cb) {
+        let resp = new DescribePublicCloudAssetsResponse();
+        this.request("DescribePublicCloudAssets", req, resp, cb);
     }
 
     /**
-     * Queries the listener list corresponding to a specified Tencent Cloud CLB instance.
-     * @param {DescribeClbListenerListRequest} req
-     * @param {function(string, DescribeClbListenerListResponse):void} cb
+     * Host asset fingerprint - kernel module list.
+     * @param {DescribeCWPMachineCoreModulesRequest} req
+     * @param {function(string, DescribeCWPMachineCoreModulesResponse):void} cb
      * @public
      */
-    DescribeClbListenerList(req, cb) {
-        let resp = new DescribeClbListenerListResponse();
-        this.request("DescribeClbListenerList", req, resp, cb);
+    DescribeCWPMachineCoreModules(req, cb) {
+        let resp = new DescribeCWPMachineCoreModulesResponse();
+        this.request("DescribeCWPMachineCoreModules", req, resp, cb);
     }
 
     /**
@@ -4149,14 +4455,25 @@ Set the status of the specified AI scheduled task to enabled. After it is enable
     }
 
     /**
-     * Host asset fingerprint - kernel module list.
-     * @param {DescribeCWPMachineCoreModulesRequest} req
-     * @param {function(string, DescribeCWPMachineCoreModulesResponse):void} cb
+     * Queries the listener list corresponding to a specified Tencent Cloud CLB instance.
+     * @param {DescribeClbListenerListRequest} req
+     * @param {function(string, DescribeClbListenerListResponse):void} cb
      * @public
      */
-    DescribeCWPMachineCoreModules(req, cb) {
-        let resp = new DescribeCWPMachineCoreModulesResponse();
-        this.request("DescribeCWPMachineCoreModules", req, resp, cb);
+    DescribeClbListenerList(req, cb) {
+        let resp = new DescribeClbListenerListResponse();
+        this.request("DescribeClbListenerList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create a task to export the list of trojans and viruses in local images.
+     * @param {CreateLocalImageVirusListExportJobRequest} req
+     * @param {function(string, CreateLocalImageVirusListExportJobResponse):void} cb
+     * @public
+     */
+    CreateLocalImageVirusListExportJob(req, cb) {
+        let resp = new CreateLocalImageVirusListExportJobResponse();
+        this.request("CreateLocalImageVirusListExportJob", req, resp, cb);
     }
 
     /**
@@ -4168,6 +4485,17 @@ Set the status of the specified AI scheduled task to enabled. After it is enable
     CreateDspmWhitelistStrategy(req, cb) {
         let resp = new CreateDspmWhitelistStrategyResponse();
         this.request("CreateDspmWhitelistStrategy", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create a task to export the list of host assets associated with local images.
+     * @param {CreateLocalImageAssociatedHostListExportJobRequest} req
+     * @param {function(string, CreateLocalImageAssociatedHostListExportJobResponse):void} cb
+     * @public
+     */
+    CreateLocalImageAssociatedHostListExportJob(req, cb) {
+        let resp = new CreateLocalImageAssociatedHostListExportJobResponse();
+        this.request("CreateLocalImageAssociatedHostListExportJob", req, resp, cb);
     }
 
     /**
@@ -4215,6 +4543,17 @@ Set the status of the specified AI scheduled task to enabled. After it is enable
     }
 
     /**
+     * This API is used to query the container assets associated with local images.
+     * @param {DescribeLocalImageAssociatedContainerListRequest} req
+     * @param {function(string, DescribeLocalImageAssociatedContainerListResponse):void} cb
+     * @public
+     */
+    DescribeLocalImageAssociatedContainerList(req, cb) {
+        let resp = new DescribeLocalImageAssociatedContainerListResponse();
+        this.request("DescribeLocalImageAssociatedContainerList", req, resp, cb);
+    }
+
+    /**
      * Cloud resource configuration risk list from the asset perspective
      * @param {DescribeAssetRiskListRequest} req
      * @param {function(string, DescribeAssetRiskListResponse):void} cb
@@ -4223,6 +4562,17 @@ Set the status of the specified AI scheduled task to enabled. After it is enable
     DescribeAssetRiskList(req, cb) {
         let resp = new DescribeAssetRiskListResponse();
         this.request("DescribeAssetRiskList", req, resp, cb);
+    }
+
+    /**
+     * Queries the list of associated images of image repository components.
+     * @param {DescribeAssetComponentRelatedImageListRequest} req
+     * @param {function(string, DescribeAssetComponentRelatedImageListResponse):void} cb
+     * @public
+     */
+    DescribeAssetComponentRelatedImageList(req, cb) {
+        let resp = new DescribeAssetComponentRelatedImageListResponse();
+        this.request("DescribeAssetComponentRelatedImageList", req, resp, cb);
     }
 
     /**
@@ -4336,6 +4686,17 @@ Set the status of the specified AI scheduled task to enabled. After it is enable
     }
 
     /**
+     * Get purchased Dspm order information
+     * @param {DescribeDspmPayInfoRequest} req
+     * @param {function(string, DescribeDspmPayInfoResponse):void} cb
+     * @public
+     */
+    DescribeDspmPayInfo(req, cb) {
+        let resp = new DescribeDspmPayInfoResponse();
+        this.request("DescribeDspmPayInfo", req, resp, cb);
+    }
+
+    /**
      * Updates the CSPM automated quota manager shared switch.
      * @param {ModifyCspmShardConfigRequest} req
      * @param {function(string, ModifyCspmShardConfigResponse):void} cb
@@ -4435,14 +4796,14 @@ Set the status of the specified AI scheduled task to enabled. After it is enable
     }
 
     /**
-     * This API is used to stop a specified baseline scan main task. It only takes effect for tasks in the INIT, SUBTASK_CREATING, or SCANNING status.
-     * @param {StopBaselineScanTaskRequest} req
-     * @param {function(string, StopBaselineScanTaskResponse):void} cb
+     * This API is used to delete a scheduled scan task configuration for local images.
+     * @param {DeleteLocalImageTimedScanTaskConfigRequest} req
+     * @param {function(string, DeleteLocalImageTimedScanTaskConfigResponse):void} cb
      * @public
      */
-    StopBaselineScanTask(req, cb) {
-        let resp = new StopBaselineScanTaskResponse();
-        this.request("StopBaselineScanTask", req, resp, cb);
+    DeleteLocalImageTimedScanTaskConfig(req, cb) {
+        let resp = new DeleteLocalImageTimedScanTaskConfigResponse();
+        this.request("DeleteLocalImageTimedScanTaskConfig", req, resp, cb);
     }
 
     /**
@@ -4511,6 +4872,17 @@ Partial update is supported. Only the passed-in optional fields are updated. Whe
     DescribeSecurityScoreRule(req, cb) {
         let resp = new DescribeSecurityScoreRuleResponse();
         this.request("DescribeSecurityScoreRule", req, resp, cb);
+    }
+
+    /**
+     * Views the cos asset list
+     * @param {DescribeCosAssetRequest} req
+     * @param {function(string, DescribeCosAssetResponse):void} cb
+     * @public
+     */
+    DescribeCosAsset(req, cb) {
+        let resp = new DescribeCosAssetResponse();
+        this.request("DescribeCosAsset", req, resp, cb);
     }
 
     /**
@@ -4747,14 +5119,14 @@ This API is used to delete a scheduled task based on the specified AI scheduled 
     }
 
     /**
-     * Obtain Vulnerability Risk List from Asset's Perspective
-     * @param {DescribeAssetViewVulRiskListRequest} req
-     * @param {function(string, DescribeAssetViewVulRiskListResponse):void} cb
+     * This API is used to create a task for exporting the local image component list.
+     * @param {CreateLocalImageComponentListExportJobRequest} req
+     * @param {function(string, CreateLocalImageComponentListExportJobResponse):void} cb
      * @public
      */
-    DescribeAssetViewVulRiskList(req, cb) {
-        let resp = new DescribeAssetViewVulRiskListResponse();
-        this.request("DescribeAssetViewVulRiskList", req, resp, cb);
+    CreateLocalImageComponentListExportJob(req, cb) {
+        let resp = new CreateLocalImageComponentListExportJobResponse();
+        this.request("CreateLocalImageComponentListExportJob", req, resp, cb);
     }
 
     /**
@@ -5022,14 +5394,14 @@ This API is used to delete a scheduled task based on the specified AI scheduled 
     }
 
     /**
-     * Query the cluster installation command
-     * @param {DescribeClusterInstallCommandRequest} req
-     * @param {function(string, DescribeClusterInstallCommandResponse):void} cb
+     * Access key alarm record details
+     * @param {DescribeAccessKeyAlarmDetailRequest} req
+     * @param {function(string, DescribeAccessKeyAlarmDetailResponse):void} cb
      * @public
      */
-    DescribeClusterInstallCommand(req, cb) {
-        let resp = new DescribeClusterInstallCommandResponse();
-        this.request("DescribeClusterInstallCommand", req, resp, cb);
+    DescribeAccessKeyAlarmDetail(req, cb) {
+        let resp = new DescribeAccessKeyAlarmDetailResponse();
+        this.request("DescribeAccessKeyAlarmDetail", req, resp, cb);
     }
 
     /**
@@ -5264,14 +5636,14 @@ This API is used to delete a scheduled task based on the specified AI scheduled 
     }
 
     /**
-     * This API is used to batch set the sandbox hook auto-injection switch for host AI Agents, controlling whether the policy delivers the configuration for enabling hooks.
-     * @param {ModifySandboxAutoHookSwitchRequest} req
-     * @param {function(string, ModifySandboxAutoHookSwitchResponse):void} cb
+     * Modify the status of a Dspm Asset Data scan task
+     * @param {ModifyDspmAssetDataScanTaskStatusRequest} req
+     * @param {function(string, ModifyDspmAssetDataScanTaskStatusResponse):void} cb
      * @public
      */
-    ModifySandboxAutoHookSwitch(req, cb) {
-        let resp = new ModifySandboxAutoHookSwitchResponse();
-        this.request("ModifySandboxAutoHookSwitch", req, resp, cb);
+    ModifyDspmAssetDataScanTaskStatus(req, cb) {
+        let resp = new ModifyDspmAssetDataScanTaskStatusResponse();
+        this.request("ModifyDspmAssetDataScanTaskStatus", req, resp, cb);
     }
 
     /**
@@ -5470,6 +5842,17 @@ This API is used to delete a scheduled task based on the specified AI scheduled 
     RetryDspmExportLog(req, cb) {
         let resp = new RetryDspmExportLogResponse();
         this.request("RetryDspmExportLog", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create a local image vulnerability list export task.
+     * @param {CreateLocalImageVulListExportJobRequest} req
+     * @param {function(string, CreateLocalImageVulListExportJobResponse):void} cb
+     * @public
+     */
+    CreateLocalImageVulListExportJob(req, cb) {
+        let resp = new CreateLocalImageVulListExportJobResponse();
+        this.request("CreateLocalImageVulListExportJob", req, resp, cb);
     }
 
     /**
@@ -5682,6 +6065,17 @@ This API is used to delete a scheduled task based on the specified AI scheduled 
     }
 
     /**
+     * This API is used to query the number of assets associated with a local image.
+     * @param {DescribeLocalImageAssociatedAssetCountRequest} req
+     * @param {function(string, DescribeLocalImageAssociatedAssetCountResponse):void} cb
+     * @public
+     */
+    DescribeLocalImageAssociatedAssetCount(req, cb) {
+        let resp = new DescribeLocalImageAssociatedAssetCountResponse();
+        this.request("DescribeLocalImageAssociatedAssetCount", req, resp, cb);
+    }
+
+    /**
      * Trigger installation of the traffic sandbox plugin to AI Agent assets in a specified range. Use BelongAssetType to distinguish host or container dimensions, and use EffectScope to specify the installation target (INCLUDE = install only to specified assets, EXCLUDE = all assets minus specified assets). This API only triggers the action and does not wait for completion.
      * @param {InstallSandboxPluginRequest} req
      * @param {function(string, InstallSandboxPluginResponse):void} cb
@@ -5693,14 +6087,14 @@ This API is used to delete a scheduled task based on the specified AI scheduled 
     }
 
     /**
-     * Views the cos asset list
-     * @param {DescribeCosAssetRequest} req
-     * @param {function(string, DescribeCosAssetResponse):void} cb
+     * This API is used to delete the sensitive file allowlist for container images.
+     * @param {DeleteImageSensitiveFileWhitelistRequest} req
+     * @param {function(string, DeleteImageSensitiveFileWhitelistResponse):void} cb
      * @public
      */
-    DescribeCosAsset(req, cb) {
-        let resp = new DescribeCosAssetResponse();
-        this.request("DescribeCosAsset", req, resp, cb);
+    DeleteImageSensitiveFileWhitelist(req, cb) {
+        let resp = new DeleteImageSensitiveFileWhitelistResponse();
+        this.request("DeleteImageSensitiveFileWhitelist", req, resp, cb);
     }
 
     /**
@@ -6053,6 +6447,17 @@ The original address of the input file. Returns a signed temporary download link
     }
 
     /**
+     * This API is used to create a local image build instruction risk list export task.
+     * @param {CreateLocalImageBuildRiskListExportJobRequest} req
+     * @param {function(string, CreateLocalImageBuildRiskListExportJobResponse):void} cb
+     * @public
+     */
+    CreateLocalImageBuildRiskListExportJob(req, cb) {
+        let resp = new CreateLocalImageBuildRiskListExportJobResponse();
+        this.request("CreateLocalImageBuildRiskListExportJob", req, resp, cb);
+    }
+
+    /**
      * Search the host kb risk list.
      * @param {DescribeHostKBRiskListRequest} req
      * @param {function(string, DescribeHostKBRiskListResponse):void} cb
@@ -6270,14 +6675,14 @@ Additional notes:
     }
 
     /**
-     * Modify Group Account Status
-     * @param {ModifyOrganizationAccountStatusRequest} req
-     * @param {function(string, ModifyOrganizationAccountStatusResponse):void} cb
+     * This API is used to create a task to export the list of images associated with local image components.
+     * @param {CreateLocalImageAssetComponentRelatedImageListExportJobRequest} req
+     * @param {function(string, CreateLocalImageAssetComponentRelatedImageListExportJobResponse):void} cb
      * @public
      */
-    ModifyOrganizationAccountStatus(req, cb) {
-        let resp = new ModifyOrganizationAccountStatusResponse();
-        this.request("ModifyOrganizationAccountStatus", req, resp, cb);
+    CreateLocalImageAssetComponentRelatedImageListExportJob(req, cb) {
+        let resp = new CreateLocalImageAssetComponentRelatedImageListExportJobResponse();
+        this.request("CreateLocalImageAssetComponentRelatedImageListExportJob", req, resp, cb);
     }
 
     /**
@@ -6300,6 +6705,17 @@ Additional notes:
     ModifyDspmLogDeliveryType(req, cb) {
         let resp = new ModifyDspmLogDeliveryTypeResponse();
         this.request("ModifyDspmLogDeliveryType", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create an export task for container assets associated with local images.
+     * @param {CreateLocalImageAssociatedContainerListExportJobRequest} req
+     * @param {function(string, CreateLocalImageAssociatedContainerListExportJobResponse):void} cb
+     * @public
+     */
+    CreateLocalImageAssociatedContainerListExportJob(req, cb) {
+        let resp = new CreateLocalImageAssociatedContainerListExportJobResponse();
+        this.request("CreateLocalImageAssociatedContainerListExportJob", req, resp, cb);
     }
 
     /**
@@ -6413,14 +6829,14 @@ Additional notes:
     }
 
     /**
-     * View the ak asset information list
-     * @param {DescribeCosAkAssetRequest} req
-     * @param {function(string, DescribeCosAkAssetResponse):void} cb
+     * Access key alarm record AI analysis result details
+     * @param {DescribeAKAnalysisDetailRequest} req
+     * @param {function(string, DescribeAKAnalysisDetailResponse):void} cb
      * @public
      */
-    DescribeCosAkAsset(req, cb) {
-        let resp = new DescribeCosAkAssetResponse();
-        this.request("DescribeCosAkAsset", req, resp, cb);
+    DescribeAKAnalysisDetail(req, cb) {
+        let resp = new DescribeAKAnalysisDetailResponse();
+        this.request("DescribeAKAnalysisDetail", req, resp, cb);
     }
 
     /**
@@ -6435,14 +6851,14 @@ Additional notes:
     }
 
     /**
-     * Modify exception login detection settings and save the configuration with full coverage by AppId.
-     * @param {ModifyRiskLoginDetectConfigEDRRequest} req
-     * @param {function(string, ModifyRiskLoginDetectConfigEDRResponse):void} cb
+     * This API is used to modify the risk allowlist for local image build instructions in batches.
+     * @param {BatchModifyLocalImageBuildRiskWhitelistRequest} req
+     * @param {function(string, BatchModifyLocalImageBuildRiskWhitelistResponse):void} cb
      * @public
      */
-    ModifyRiskLoginDetectConfigEDR(req, cb) {
-        let resp = new ModifyRiskLoginDetectConfigEDRResponse();
-        this.request("ModifyRiskLoginDetectConfigEDR", req, resp, cb);
+    BatchModifyLocalImageBuildRiskWhitelist(req, cb) {
+        let resp = new BatchModifyLocalImageBuildRiskWhitelistResponse();
+        this.request("BatchModifyLocalImageBuildRiskWhitelist", req, resp, cb);
     }
 
     /**
@@ -6655,6 +7071,17 @@ Additional notes:
     }
 
     /**
+     * Modify Group Account Status
+     * @param {ModifyOrganizationAccountStatusRequest} req
+     * @param {function(string, ModifyOrganizationAccountStatusResponse):void} cb
+     * @public
+     */
+    ModifyOrganizationAccountStatus(req, cb) {
+        let resp = new ModifyOrganizationAccountStatusResponse();
+        this.request("ModifyOrganizationAccountStatus", req, resp, cb);
+    }
+
+    /**
      * This API is used to modify the cleanup configuration of the machine.
      * @param {ModifyMachineAutoClearConfigRequest} req
      * @param {function(string, ModifyMachineAutoClearConfigResponse):void} cb
@@ -6795,6 +7222,17 @@ Additional notes:
     ModifyEDRRule(req, cb) {
         let resp = new ModifyEDRRuleResponse();
         this.request("ModifyEDRRule", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify the sensitive file allowlist for local images.
+     * @param {ModifyLocalImageSensitiveFileWhitelistRequest} req
+     * @param {function(string, ModifyLocalImageSensitiveFileWhitelistResponse):void} cb
+     * @public
+     */
+    ModifyLocalImageSensitiveFileWhitelist(req, cb) {
+        let resp = new ModifyLocalImageSensitiveFileWhitelistResponse();
+        this.request("ModifyLocalImageSensitiveFileWhitelist", req, resp, cb);
     }
 
     /**
@@ -7370,14 +7808,14 @@ Additional notes:
     }
 
     /**
-     * View alarm list
-     * @param {DescribeCosAlarmListRequest} req
-     * @param {function(string, DescribeCosAlarmListResponse):void} cb
+     * Create command sandbox file access policy
+     * @param {DeleteSandboxFileRuleRequest} req
+     * @param {function(string, DeleteSandboxFileRuleResponse):void} cb
      * @public
      */
-    DescribeCosAlarmList(req, cb) {
-        let resp = new DescribeCosAlarmListResponse();
-        this.request("DescribeCosAlarmList", req, resp, cb);
+    DeleteSandboxFileRule(req, cb) {
+        let resp = new DeleteSandboxFileRuleResponse();
+        this.request("DeleteSandboxFileRule", req, resp, cb);
     }
 
     /**
@@ -7457,6 +7895,17 @@ Returns the total number of scheduled tasks and the number of running tasks for 
     DescribeLogAnalysisCLSDelivery(req, cb) {
         let resp = new DescribeLogAnalysisCLSDeliveryResponse();
         this.request("DescribeLogAnalysisCLSDelivery", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create an export task for local images associated with super nodes.
+     * @param {CreateLocalImageAssociatedSuperNodeListExportJobRequest} req
+     * @param {function(string, CreateLocalImageAssociatedSuperNodeListExportJobResponse):void} cb
+     * @public
+     */
+    CreateLocalImageAssociatedSuperNodeListExportJob(req, cb) {
+        let resp = new CreateLocalImageAssociatedSuperNodeListExportJobResponse();
+        this.request("CreateLocalImageAssociatedSuperNodeListExportJob", req, resp, cb);
     }
 
     /**
@@ -7545,6 +7994,17 @@ Returns the total number of scheduled tasks and the number of running tasks for 
     DescribeNetAttackSetting(req, cb) {
         let resp = new DescribeNetAttackSettingResponse();
         this.request("DescribeNetAttackSetting", req, resp, cb);
+    }
+
+    /**
+     * Query the details of a single Windows KB patch based on the user's input KB internal ID, and return the basic KB info, release time, whether restart is required, as well as the list of vulnerabilities associated with the KB.
+     * @param {DescribeKBDetailRequest} req
+     * @param {function(string, DescribeKBDetailResponse):void} cb
+     * @public
+     */
+    DescribeKBDetail(req, cb) {
+        let resp = new DescribeKBDetailResponse();
+        this.request("DescribeKBDetail", req, resp, cb);
     }
 
     /**
@@ -7658,6 +8118,17 @@ Returns the total number of scheduled tasks and the number of running tasks for 
     }
 
     /**
+     * This API is used to search and analyze logs. v3
+     * @param {DescribeLogAnalysisSearchRequest} req
+     * @param {function(string, DescribeLogAnalysisSearchResponse):void} cb
+     * @public
+     */
+    DescribeLogAnalysisSearch(req, cb) {
+        let resp = new DescribeLogAnalysisSearchResponse();
+        this.request("DescribeLogAnalysisSearch", req, resp, cb);
+    }
+
+    /**
      * Determine whether the user is a grayscale user
      * @param {DescribeAbTestUserRequest} req
      * @param {function(string, DescribeAbTestUserResponse):void} cb
@@ -7677,6 +8148,17 @@ Returns the total number of scheduled tasks and the number of running tasks for 
     DescribeUserCallRecord(req, cb) {
         let resp = new DescribeUserCallRecordResponse();
         this.request("DescribeUserCallRecord", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create a sensitive file allowlist for container images.
+     * @param {CreateImageSensitiveFileWhitelistRequest} req
+     * @param {function(string, CreateImageSensitiveFileWhitelistResponse):void} cb
+     * @public
+     */
+    CreateImageSensitiveFileWhitelist(req, cb) {
+        let resp = new CreateImageSensitiveFileWhitelistResponse();
+        this.request("CreateImageSensitiveFileWhitelist", req, resp, cb);
     }
 
     /**
@@ -7777,6 +8259,26 @@ The data is pre-aggregated in the backend, so there is no aggregation overhead o
     CreateSandboxDLPRule(req, cb) {
         let resp = new CreateSandboxDLPRuleResponse();
         this.request("CreateSandboxDLPRule", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query cluster protection quota information, which displays the available host flagship edition licenses and container protection cores for each account before enabling container protection.
+
+Returns results grouped by quota source: accounts that share the same host flagship edition license pool and the same container protection core pool are grouped together. For each group, the order account, purchased quantity, usage, remaining quantity, and shared account list of the two types of quotas are returned.
+
+Additional notes:
+1. If an account has a valid order, its own order quota is used. Otherwise, the order quota shared with the account is used. Host flagship edition licenses and container protection cores are shared separately, and the two types of quotas for the same account may come from different order accounts;
+2. The usage is the total usage of the order account and all shared accounts, which is consistent with the quota verification scope when cluster protection is enabled;
+3. Accounts without valid orders for either type of quota are grouped separately, and `HasOrder` returns `false`;
+4. If `AppIDList` contains an account that the current account does not have permission to access, an `InvalidParameter` error is returned;
+5. For the two types of quotas, whether elastic scaling of orders is enabled (`ElasticEnabled`) is returned separately, regardless of the billing mode. For hosts, the value is taken from the general auto-scaling switch; for containers, it is taken from the container elastic scaling switch. A value of `true` only indicates that the switch is enabled for the order. Whether the excess quota can continue to be used and whether it is billed on a pay-as-you-go basis also depend on the order status, expiration time, and activation of postpaid resources, which are determined by the quota verification and billing process when protection is enabled.
+     * @param {DescribeClusterDefendQuotaInfoRequest} req
+     * @param {function(string, DescribeClusterDefendQuotaInfoResponse):void} cb
+     * @public
+     */
+    DescribeClusterDefendQuotaInfo(req, cb) {
+        let resp = new DescribeClusterDefendQuotaInfoResponse();
+        this.request("DescribeClusterDefendQuotaInfo", req, resp, cb);
     }
 
     /**
@@ -8088,6 +8590,17 @@ The data is pre-aggregated in the backend, so there is no aggregation overhead o
     }
 
     /**
+     * This API is used to create a local image associated cluster information export task.
+     * @param {CreateLocalImageAssociatedClusterListExportJobRequest} req
+     * @param {function(string, CreateLocalImageAssociatedClusterListExportJobResponse):void} cb
+     * @public
+     */
+    CreateLocalImageAssociatedClusterListExportJob(req, cb) {
+        let resp = new CreateLocalImageAssociatedClusterListExportJobResponse();
+        this.request("CreateLocalImageAssociatedClusterListExportJob", req, resp, cb);
+    }
+
+    /**
      * Query the statistical information of scanning results.
      * @param {DescribeCFGRiskStatisticsRequest} req
      * @param {function(string, DescribeCFGRiskStatisticsResponse):void} cb
@@ -8132,14 +8645,14 @@ The data is pre-aggregated in the backend, so there is no aggregation overhead o
     }
 
     /**
-     * Asset list
-     * @param {DescribeOtherCloudAssetsRequest} req
-     * @param {function(string, DescribeOtherCloudAssetsResponse):void} cb
+     * Obtain Vulnerability Risk List from Asset's Perspective
+     * @param {DescribeAssetViewVulRiskListRequest} req
+     * @param {function(string, DescribeAssetViewVulRiskListResponse):void} cb
      * @public
      */
-    DescribeOtherCloudAssets(req, cb) {
-        let resp = new DescribeOtherCloudAssetsResponse();
-        this.request("DescribeOtherCloudAssets", req, resp, cb);
+    DescribeAssetViewVulRiskList(req, cb) {
+        let resp = new DescribeAssetViewVulRiskListResponse();
+        this.request("DescribeAssetViewVulRiskList", req, resp, cb);
     }
 
     /**
@@ -8217,6 +8730,17 @@ The data is pre-aggregated in the backend, so there is no aggregation overhead o
     DescribeDspmAssetFieldList(req, cb) {
         let resp = new DescribeDspmAssetFieldListResponse();
         this.request("DescribeDspmAssetFieldList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the risk details of image build instructions.
+     * @param {DescribeImageBuildRiskDetailRequest} req
+     * @param {function(string, DescribeImageBuildRiskDetailResponse):void} cb
+     * @public
+     */
+    DescribeImageBuildRiskDetail(req, cb) {
+        let resp = new DescribeImageBuildRiskDetailResponse();
+        this.request("DescribeImageBuildRiskDetail", req, resp, cb);
     }
 
     /**
@@ -8308,14 +8832,14 @@ The data is pre-aggregated in the backend, so there is no aggregation overhead o
     }
 
     /**
-     * Obtain Gateway List
-     * @param {DescribeGatewayAssetsRequest} req
-     * @param {function(string, DescribeGatewayAssetsResponse):void} cb
+     * This API is used to create an export task for image build instruction risks.
+     * @param {CreateImageBuildRiskListExportJobRequest} req
+     * @param {function(string, CreateImageBuildRiskListExportJobResponse):void} cb
      * @public
      */
-    DescribeGatewayAssets(req, cb) {
-        let resp = new DescribeGatewayAssetsResponse();
-        this.request("DescribeGatewayAssets", req, resp, cb);
+    CreateImageBuildRiskListExportJob(req, cb) {
+        let resp = new CreateImageBuildRiskListExportJobResponse();
+        this.request("CreateImageBuildRiskListExportJob", req, resp, cb);
     }
 
     /**
@@ -8472,6 +8996,17 @@ Set the status of the specified AI scheduled task to disabled. After it is disab
     CheckCWPExposePathPermission(req, cb) {
         let resp = new CheckCWPExposePathPermissionResponse();
         this.request("CheckCWPExposePathPermission", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the list of CICD access tokens for image scanning.
+     * @param {DescribeImageCICDAccessTokenListRequest} req
+     * @param {function(string, DescribeImageCICDAccessTokenListResponse):void} cb
+     * @public
+     */
+    DescribeImageCICDAccessTokenList(req, cb) {
+        let resp = new DescribeImageCICDAccessTokenListResponse();
+        this.request("DescribeImageCICDAccessTokenList", req, resp, cb);
     }
 
     /**
@@ -8719,14 +9254,14 @@ This API is used to query the historical execution records of AI scheduled tasks
     }
 
     /**
-     * Query the list of user behavior analysis policies
-     * @param {DescribeUebaRuleRequest} req
-     * @param {function(string, DescribeUebaRuleResponse):void} cb
+     * Gets policy list information
+     * @param {DescribeCosPolicyRequest} req
+     * @param {function(string, DescribeCosPolicyResponse):void} cb
      * @public
      */
-    DescribeUebaRule(req, cb) {
-        let resp = new DescribeUebaRuleResponse();
-        this.request("DescribeUebaRule", req, resp, cb);
+    DescribeCosPolicy(req, cb) {
+        let resp = new DescribeCosPolicyResponse();
+        this.request("DescribeCosPolicy", req, resp, cb);
     }
 
     /**
@@ -8741,14 +9276,14 @@ This API is used to query the historical execution records of AI scheduled tasks
     }
 
     /**
-     * Query the nat policy corresponding to a Tencent Cloud nat gateway instance
-     * @param {DescribeNatRulesRequest} req
-     * @param {function(string, DescribeNatRulesResponse):void} cb
+     * This API is used to create an export task for the local image asset list.
+     * @param {CreateLocalImageAssetListExportJobRequest} req
+     * @param {function(string, CreateLocalImageAssetListExportJobResponse):void} cb
      * @public
      */
-    DescribeNatRules(req, cb) {
-        let resp = new DescribeNatRulesResponse();
-        this.request("DescribeNatRules", req, resp, cb);
+    CreateLocalImageAssetListExportJob(req, cb) {
+        let resp = new CreateLocalImageAssetListExportJobResponse();
+        this.request("CreateLocalImageAssetListExportJob", req, resp, cb);
     }
 
     /**
@@ -8893,14 +9428,14 @@ Supplemental description:
     }
 
     /**
-     * Access key alarm record AI analysis result details
-     * @param {DescribeAKAnalysisDetailRequest} req
-     * @param {function(string, DescribeAKAnalysisDetailResponse):void} cb
+     * View the ak asset information list
+     * @param {DescribeCosAkAssetRequest} req
+     * @param {function(string, DescribeCosAkAssetResponse):void} cb
      * @public
      */
-    DescribeAKAnalysisDetail(req, cb) {
-        let resp = new DescribeAKAnalysisDetailResponse();
-        this.request("DescribeAKAnalysisDetail", req, resp, cb);
+    DescribeCosAkAsset(req, cb) {
+        let resp = new DescribeCosAkAssetResponse();
+        this.request("DescribeCosAkAsset", req, resp, cb);
     }
 
     /**
@@ -9047,14 +9582,14 @@ Supplemental description:
     }
 
     /**
-     * Modify the asset scope configuration for notifications
-     * @param {ModifyNotifyAssetConfigRequest} req
-     * @param {function(string, ModifyNotifyAssetConfigResponse):void} cb
+     * This API is used to create a risk allowlist for local image build instructions.
+     * @param {CreateLocalImageBuildRiskWhitelistRequest} req
+     * @param {function(string, CreateLocalImageBuildRiskWhitelistResponse):void} cb
      * @public
      */
-    ModifyNotifyAssetConfig(req, cb) {
-        let resp = new ModifyNotifyAssetConfigResponse();
-        this.request("ModifyNotifyAssetConfig", req, resp, cb);
+    CreateLocalImageBuildRiskWhitelist(req, cb) {
+        let resp = new CreateLocalImageBuildRiskWhitelistResponse();
+        this.request("CreateLocalImageBuildRiskWhitelist", req, resp, cb);
     }
 
     /**
@@ -9154,6 +9689,28 @@ Supplemental description:
     CreateVulScanManual(req, cb) {
         let resp = new CreateVulScanManualResponse();
         this.request("CreateVulScanManual", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify the local image scheduled scan task configuration in batches.
+     * @param {BatchModifyLocalImageTimedScanTaskConfigRequest} req
+     * @param {function(string, BatchModifyLocalImageTimedScanTaskConfigResponse):void} cb
+     * @public
+     */
+    BatchModifyLocalImageTimedScanTaskConfig(req, cb) {
+        let resp = new BatchModifyLocalImageTimedScanTaskConfigResponse();
+        this.request("BatchModifyLocalImageTimedScanTaskConfig", req, resp, cb);
+    }
+
+    /**
+     * This API is used to add sensitive files to the local image allowlist.
+     * @param {CreateLocalImageSensitiveFileWhitelistRequest} req
+     * @param {function(string, CreateLocalImageSensitiveFileWhitelistResponse):void} cb
+     * @public
+     */
+    CreateLocalImageSensitiveFileWhitelist(req, cb) {
+        let resp = new CreateLocalImageSensitiveFileWhitelistResponse();
+        this.request("CreateLocalImageSensitiveFileWhitelist", req, resp, cb);
     }
 
     /**
@@ -9278,6 +9835,17 @@ Supplemental description:
     }
 
     /**
+     * This API is used to create a vulnerability allowlist for local images.
+     * @param {CreateLocalImageVulWhitelistRequest} req
+     * @param {function(string, CreateLocalImageVulWhitelistResponse):void} cb
+     * @public
+     */
+    CreateLocalImageVulWhitelist(req, cb) {
+        let resp = new CreateLocalImageVulWhitelistResponse();
+        this.request("CreateLocalImageVulWhitelist", req, resp, cb);
+    }
+
+    /**
      * Modify a Dspm audit filter policy
      * @param {ModifyDspmAuditFilterStrategyRequest} req
      * @param {function(string, ModifyDspmAuditFilterStrategyResponse):void} cb
@@ -9399,6 +9967,17 @@ Supplemental description:
     }
 
     /**
+     * This API is used to modify the CICD access Token for image scanning.
+     * @param {ModifyImageCICDAccessTokenRequest} req
+     * @param {function(string, ModifyImageCICDAccessTokenResponse):void} cb
+     * @public
+     */
+    ModifyImageCICDAccessToken(req, cb) {
+        let resp = new ModifyImageCICDAccessTokenResponse();
+        this.request("ModifyImageCICDAccessToken", req, resp, cb);
+    }
+
+    /**
      * Query the CLB backend service list
      * @param {DescribeClbTargetsRequest} req
      * @param {function(string, DescribeClbTargetsResponse):void} cb
@@ -9487,6 +10066,17 @@ Supplemental description:
     }
 
     /**
+     * This API is used to modify the trojan allowlist for local images in batches.
+     * @param {BatchModifyLocalImageVirusWhitelistRequest} req
+     * @param {function(string, BatchModifyLocalImageVirusWhitelistResponse):void} cb
+     * @public
+     */
+    BatchModifyLocalImageVirusWhitelist(req, cb) {
+        let resp = new BatchModifyLocalImageVirusWhitelistResponse();
+        this.request("BatchModifyLocalImageVirusWhitelist", req, resp, cb);
+    }
+
+    /**
      * CSIP manual scan task delete API
      * @param {DeleteCSIPMalwareScanTaskRequest} req
      * @param {function(string, DeleteCSIPMalwareScanTaskResponse):void} cb
@@ -9531,6 +10121,17 @@ Supplemental description:
     }
 
     /**
+     * This API is used to create a risk allowlist for container image build instructions.
+     * @param {CreateImageBuildRiskWhitelistRequest} req
+     * @param {function(string, CreateImageBuildRiskWhitelistResponse):void} cb
+     * @public
+     */
+    CreateImageBuildRiskWhitelist(req, cb) {
+        let resp = new CreateImageBuildRiskWhitelistResponse();
+        this.request("CreateImageBuildRiskWhitelist", req, resp, cb);
+    }
+
+    /**
      * Queries the list of Dspm asset IDs
      * @param {DescribeDspmAssetIdsRequest} req
      * @param {function(string, DescribeDspmAssetIdsResponse):void} cb
@@ -9572,6 +10173,17 @@ Supplemental description:
     DescribeRiskBucketList(req, cb) {
         let resp = new DescribeRiskBucketListResponse();
         this.request("DescribeRiskBucketList", req, resp, cb);
+    }
+
+    /**
+     * Object Storage Anomaly Detection call record information
+     * @param {DescribeIpInvokeRecordRequest} req
+     * @param {function(string, DescribeIpInvokeRecordResponse):void} cb
+     * @public
+     */
+    DescribeIpInvokeRecord(req, cb) {
+        let resp = new DescribeIpInvokeRecordResponse();
+        this.request("DescribeIpInvokeRecord", req, resp, cb);
     }
 
     /**
@@ -9751,6 +10363,17 @@ Supplemental description:
     }
 
     /**
+     * Queries Dspm visitor application records.
+     * @param {DescribeDspmPersonApplyHistoryRequest} req
+     * @param {function(string, DescribeDspmPersonApplyHistoryResponse):void} cb
+     * @public
+     */
+    DescribeDspmPersonApplyHistory(req, cb) {
+        let resp = new DescribeDspmPersonApplyHistoryResponse();
+        this.request("DescribeDspmPersonApplyHistory", req, resp, cb);
+    }
+
+    /**
      * Lists the configuration of custom risk rules
      * @param {DescribeCustomRiskRulesRequest} req
      * @param {function(string, DescribeCustomRiskRulesResponse):void} cb
@@ -9872,6 +10495,17 @@ Supplemental description:
     }
 
     /**
+     * Modify the asset scope configuration for notifications
+     * @param {ModifyNotifyAssetConfigRequest} req
+     * @param {function(string, ModifyNotifyAssetConfigResponse):void} cb
+     * @public
+     */
+    ModifyNotifyAssetConfig(req, cb) {
+        let resp = new ModifyNotifyAssetConfigResponse();
+        this.request("ModifyNotifyAssetConfig", req, resp, cb);
+    }
+
+    /**
      * This API is used to query the scan task record list.
      * @param {DescribeScanTaskRecordListRequest} req
      * @param {function(string, DescribeScanTaskRecordListResponse):void} cb
@@ -9927,14 +10561,14 @@ Supplemental description:
     }
 
     /**
-     * Access key alarm record details
-     * @param {DescribeAccessKeyAlarmDetailRequest} req
-     * @param {function(string, DescribeAccessKeyAlarmDetailResponse):void} cb
+     * Query the cluster installation command
+     * @param {DescribeClusterInstallCommandRequest} req
+     * @param {function(string, DescribeClusterInstallCommandResponse):void} cb
      * @public
      */
-    DescribeAccessKeyAlarmDetail(req, cb) {
-        let resp = new DescribeAccessKeyAlarmDetailResponse();
-        this.request("DescribeAccessKeyAlarmDetail", req, resp, cb);
+    DescribeClusterInstallCommand(req, cb) {
+        let resp = new DescribeClusterInstallCommandResponse();
+        this.request("DescribeClusterInstallCommand", req, resp, cb);
     }
 
     /**
@@ -9946,6 +10580,17 @@ Supplemental description:
     DescribeCWPMachineInitServices(req, cb) {
         let resp = new DescribeCWPMachineInitServicesResponse();
         this.request("DescribeCWPMachineInitServices", req, resp, cb);
+    }
+
+    /**
+     * Asset list
+     * @param {DescribeOtherCloudAssetsRequest} req
+     * @param {function(string, DescribeOtherCloudAssetsResponse):void} cb
+     * @public
+     */
+    DescribeOtherCloudAssets(req, cb) {
+        let resp = new DescribeOtherCloudAssetsResponse();
+        this.request("DescribeOtherCloudAssets", req, resp, cb);
     }
 
     /**
@@ -10028,14 +10673,14 @@ Create an AI scheduled task by entering the task name, prompt content, and trigg
     }
 
     /**
-     * Create command sandbox file access policy
-     * @param {DeleteSandboxFileRuleRequest} req
-     * @param {function(string, DeleteSandboxFileRuleResponse):void} cb
+     * Obtain the system built-in baseline classification tree (parent category → subcategory → built-in detection item ID list), used for selecting baseline detection items on the policy editing page.
+     * @param {DescribeBaselineSystemCategoryListRequest} req
+     * @param {function(string, DescribeBaselineSystemCategoryListResponse):void} cb
      * @public
      */
-    DeleteSandboxFileRule(req, cb) {
-        let resp = new DeleteSandboxFileRuleResponse();
-        this.request("DeleteSandboxFileRule", req, resp, cb);
+    DescribeBaselineSystemCategoryList(req, cb) {
+        let resp = new DescribeBaselineSystemCategoryListResponse();
+        this.request("DescribeBaselineSystemCategoryList", req, resp, cb);
     }
 
     /**
@@ -10117,14 +10762,14 @@ Additional notes:
     }
 
     /**
-     * This API is used to delete the backup logs.
-     * @param {DeleteDspmBackupLogListRequest} req
-     * @param {function(string, DeleteDspmBackupLogListResponse):void} cb
+     * This API is used to create a task to export the component list from local image assets.
+     * @param {CreateLocalImageAssetComponentListExportJobRequest} req
+     * @param {function(string, CreateLocalImageAssetComponentListExportJobResponse):void} cb
      * @public
      */
-    DeleteDspmBackupLogList(req, cb) {
-        let resp = new DeleteDspmBackupLogListResponse();
-        this.request("DeleteDspmBackupLogList", req, resp, cb);
+    CreateLocalImageAssetComponentListExportJob(req, cb) {
+        let resp = new CreateLocalImageAssetComponentListExportJobResponse();
+        this.request("CreateLocalImageAssetComponentListExportJob", req, resp, cb);
     }
 
     /**
@@ -10246,6 +10891,17 @@ Additional notes:
     ModifyDspmBackupSetting(req, cb) {
         let resp = new ModifyDspmBackupSettingResponse();
         this.request("ModifyDspmBackupSetting", req, resp, cb);
+    }
+
+    /**
+     * This API is used to create a local image sync task.
+     * @param {CreateLocalImageSyncTaskRequest} req
+     * @param {function(string, CreateLocalImageSyncTaskResponse):void} cb
+     * @public
+     */
+    CreateLocalImageSyncTask(req, cb) {
+        let resp = new CreateLocalImageSyncTaskResponse();
+        this.request("CreateLocalImageSyncTask", req, resp, cb);
     }
 
     /**
@@ -10392,14 +11048,14 @@ Additional notes:
     }
 
     /**
-     * View the access privilege list of object storage
-     * @param {DescribeCosAccessPermissionsRequest} req
-     * @param {function(string, DescribeCosAccessPermissionsResponse):void} cb
+     * Get the scan main task list for the Task Record page to show the history and results of one-click scan, period scanning, and disperse scan.
+     * @param {DescribeBaselineMainTaskListRequest} req
+     * @param {function(string, DescribeBaselineMainTaskListResponse):void} cb
      * @public
      */
-    DescribeCosAccessPermissions(req, cb) {
-        let resp = new DescribeCosAccessPermissionsResponse();
-        this.request("DescribeCosAccessPermissions", req, resp, cb);
+    DescribeBaselineMainTaskList(req, cb) {
+        let resp = new DescribeBaselineMainTaskListResponse();
+        this.request("DescribeBaselineMainTaskList", req, resp, cb);
     }
 
     /**
@@ -10414,14 +11070,14 @@ Additional notes:
     }
 
     /**
-     * Get the scan main task list for the Task Record page to show the history and results of one-click scan, period scanning, and disperse scan.
-     * @param {DescribeBaselineMainTaskListRequest} req
-     * @param {function(string, DescribeBaselineMainTaskListResponse):void} cb
+     * This API is used to delete the backup logs.
+     * @param {DeleteDspmBackupLogListRequest} req
+     * @param {function(string, DeleteDspmBackupLogListResponse):void} cb
      * @public
      */
-    DescribeBaselineMainTaskList(req, cb) {
-        let resp = new DescribeBaselineMainTaskListResponse();
-        this.request("DescribeBaselineMainTaskList", req, resp, cb);
+    DeleteDspmBackupLogList(req, cb) {
+        let resp = new DeleteDspmBackupLogListResponse();
+        this.request("DeleteDspmBackupLogList", req, resp, cb);
     }
 
     /**
@@ -10480,14 +11136,14 @@ Additional notes:
     }
 
     /**
-     * Queries the list of associated images of image repository components.
-     * @param {DescribeAssetComponentRelatedImageListRequest} req
-     * @param {function(string, DescribeAssetComponentRelatedImageListResponse):void} cb
+     * This API is used to create a trojan allowlist for local images.
+     * @param {CreateLocalImageVirusWhitelistRequest} req
+     * @param {function(string, CreateLocalImageVirusWhitelistResponse):void} cb
      * @public
      */
-    DescribeAssetComponentRelatedImageList(req, cb) {
-        let resp = new DescribeAssetComponentRelatedImageListResponse();
-        this.request("DescribeAssetComponentRelatedImageList", req, resp, cb);
+    CreateLocalImageVirusWhitelist(req, cb) {
+        let resp = new CreateLocalImageVirusWhitelistResponse();
+        this.request("CreateLocalImageVirusWhitelist", req, resp, cb);
     }
 
     /**
@@ -10590,14 +11246,14 @@ Additional notes:
     }
 
     /**
-     * Gets policy list information
-     * @param {DescribeCosPolicyRequest} req
-     * @param {function(string, DescribeCosPolicyResponse):void} cb
+     * This API is used to create a task for exporting a list of sensitive files from a local image.
+     * @param {CreateLocalImageSensitiveFileListExportJobRequest} req
+     * @param {function(string, CreateLocalImageSensitiveFileListExportJobResponse):void} cb
      * @public
      */
-    DescribeCosPolicy(req, cb) {
-        let resp = new DescribeCosPolicyResponse();
-        this.request("DescribeCosPolicy", req, resp, cb);
+    CreateLocalImageSensitiveFileListExportJob(req, cb) {
+        let resp = new CreateLocalImageSensitiveFileListExportJobResponse();
+        this.request("CreateLocalImageSensitiveFileListExportJob", req, resp, cb);
     }
 
     /**
@@ -10741,6 +11397,17 @@ Additional notes:
     DeleteEDRRules(req, cb) {
         let resp = new DeleteEDRRulesResponse();
         this.request("DeleteEDRRules", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the sensitive file allowlist for container images.
+     * @param {DescribeImageSensitiveFileWhitelistRequest} req
+     * @param {function(string, DescribeImageSensitiveFileWhitelistResponse):void} cb
+     * @public
+     */
+    DescribeImageSensitiveFileWhitelist(req, cb) {
+        let resp = new DescribeImageSensitiveFileWhitelistResponse();
+        this.request("DescribeImageSensitiveFileWhitelist", req, resp, cb);
     }
 
     /**
@@ -11021,25 +11688,14 @@ This API is used to query the future trigger plan list of a specified AI schedul
     }
 
     /**
-     * Query the details of a single Windows KB patch based on the user's input KB internal ID, and return the basic KB info, release time, whether restart is required, as well as the list of vulnerabilities associated with the KB.
-     * @param {DescribeKBDetailRequest} req
-     * @param {function(string, DescribeKBDetailResponse):void} cb
+     * Obtain Gateway List
+     * @param {DescribeGatewayAssetsRequest} req
+     * @param {function(string, DescribeGatewayAssetsResponse):void} cb
      * @public
      */
-    DescribeKBDetail(req, cb) {
-        let resp = new DescribeKBDetailResponse();
-        this.request("DescribeKBDetail", req, resp, cb);
-    }
-
-    /**
-     * Obtain the system built-in baseline classification tree (parent category → subcategory → built-in detection item ID list), used for selecting baseline detection items on the policy editing page.
-     * @param {DescribeBaselineSystemCategoryListRequest} req
-     * @param {function(string, DescribeBaselineSystemCategoryListResponse):void} cb
-     * @public
-     */
-    DescribeBaselineSystemCategoryList(req, cb) {
-        let resp = new DescribeBaselineSystemCategoryListResponse();
-        this.request("DescribeBaselineSystemCategoryList", req, resp, cb);
+    DescribeGatewayAssets(req, cb) {
+        let resp = new DescribeGatewayAssetsResponse();
+        this.request("DescribeGatewayAssets", req, resp, cb);
     }
 
     /**
@@ -11329,14 +11985,14 @@ This API is used to query the future trigger plan list of a specified AI schedul
     }
 
     /**
-     * Object Storage Anomaly Detection call record information
-     * @param {DescribeIpInvokeRecordRequest} req
-     * @param {function(string, DescribeIpInvokeRecordResponse):void} cb
+     * This API is used to delete risk allowlist entries for container image build instructions.
+     * @param {DeleteImageBuildRiskWhitelistRequest} req
+     * @param {function(string, DeleteImageBuildRiskWhitelistResponse):void} cb
      * @public
      */
-    DescribeIpInvokeRecord(req, cb) {
-        let resp = new DescribeIpInvokeRecordResponse();
-        this.request("DescribeIpInvokeRecord", req, resp, cb);
+    DeleteImageBuildRiskWhitelist(req, cb) {
+        let resp = new DeleteImageBuildRiskWhitelistResponse();
+        this.request("DeleteImageBuildRiskWhitelist", req, resp, cb);
     }
 
     /**
@@ -11392,6 +12048,17 @@ This API is used to query the future trigger plan list of a specified AI schedul
     DescribeCloudFunctionList(req, cb) {
         let resp = new DescribeCloudFunctionListResponse();
         this.request("DescribeCloudFunctionList", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete the local image build instruction risk allowlist.
+     * @param {DeleteLocalImageBuildRiskWhitelistRequest} req
+     * @param {function(string, DeleteLocalImageBuildRiskWhitelistResponse):void} cb
+     * @public
+     */
+    DeleteLocalImageBuildRiskWhitelist(req, cb) {
+        let resp = new DeleteLocalImageBuildRiskWhitelistResponse();
+        this.request("DeleteLocalImageBuildRiskWhitelist", req, resp, cb);
     }
 
     /**
@@ -11526,6 +12193,17 @@ This API is used to query the detailed information of a specified task execution
     DescribeDspmAssetAccountRecycledPrivileges(req, cb) {
         let resp = new DescribeDspmAssetAccountRecycledPrivilegesResponse();
         this.request("DescribeDspmAssetAccountRecycledPrivileges", req, resp, cb);
+    }
+
+    /**
+     * This API is used to delete vulnerabilities from the allowlist for local images.
+     * @param {DeleteLocalImageVulWhitelistRequest} req
+     * @param {function(string, DeleteLocalImageVulWhitelistResponse):void} cb
+     * @public
+     */
+    DeleteLocalImageVulWhitelist(req, cb) {
+        let resp = new DeleteLocalImageVulWhitelistResponse();
+        this.request("DeleteLocalImageVulWhitelist", req, resp, cb);
     }
 
     /**

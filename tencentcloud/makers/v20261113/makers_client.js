@@ -60,6 +60,7 @@ const DescribeCosTempTokenRequest = models.DescribeCosTempTokenRequest;
 const CreateProjectRequest = models.CreateProjectRequest;
 const TenantTokenData = models.TenantTokenData;
 const DescribeDeploymentLogResponse = models.DescribeDeploymentLogResponse;
+const ModifyDomainHttpConfigRequest = models.ModifyDomainHttpConfigRequest;
 const ProjectDeployment = models.ProjectDeployment;
 const CosCredentials = models.CosCredentials;
 const CloudFunctionMetricsSeries = models.CloudFunctionMetricsSeries;
@@ -138,6 +139,7 @@ const DescribeCloudFunctionProjectRequestCountResponse = models.DescribeCloudFun
 const ModifyZoneCustomDomainEnvRequest = models.ModifyZoneCustomDomainEnvRequest;
 const DescribeTimingL7StatusCategoryDataResponse = models.DescribeTimingL7StatusCategoryDataResponse;
 const ZoneDomain = models.ZoneDomain;
+const ModifyDomainHttpConfigResponse = models.ModifyDomainHttpConfigResponse;
 const ExecuteDatabaseStatementResponse = models.ExecuteDatabaseStatementResponse;
 const CloudFunctionErrorRatePoint = models.CloudFunctionErrorRatePoint;
 const CancelDeploymentResponse = models.CancelDeploymentResponse;
@@ -212,7 +214,7 @@ class MakersClient extends AbstractClient {
     }
     
     /**
-     * Bind a custom domain name to a specified environment of a project.
+     * This API is used to bind a custom domain to a specified environment of a project.
      * @param {CreateZoneCustomDomainRequest} req
      * @param {function(string, CreateZoneCustomDomainResponse):void} cb
      * @public
@@ -223,7 +225,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to delete a new KV namespace that is not bound to any project in the specified site. If the namespace is still bound to any project, `ResourceInUse.KVNamespaceBound` is returned, and all bindings must be removed first. The `Force` parameter is not supported, and cascading unbinding is not performed. If the namespace does not exist, an error is returned instead of treating the deletion as successful. No business fields are returned upon success.
+     * This API is used to delete a new KV namespace that is no longer bound to any project in a specified site. If the namespace is still bound to any project, `ResourceInUse.KVNamespaceBound` is returned, and all bindings must be removed first. The `Force` parameter is not supported, and cascading unbinding is not performed. If the namespace does not exist, an error is returned instead of treating the deletion as successful. No business fields are returned upon success.
      * @param {DeleteKVNamespaceRequest} req
      * @param {function(string, DeleteKVNamespaceResponse):void} cb
      * @public
@@ -234,7 +236,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to list tables and views under the public schema. The database must be in the READY state.
+     * This API is used to list tables and views under `public`. The database must be `READY`.
      * @param {DescribeDatabaseObjectsRequest} req
      * @param {function(string, DescribeDatabaseObjectsResponse):void} cb
      * @public
@@ -267,7 +269,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * Query deployment records of a project.
+     * This API is used to query the deployment records of a project.
      * @param {DescribeDeploymentsRequest} req
      * @param {function(string, DescribeDeploymentsResponse):void} cb
      * @public
@@ -278,7 +280,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to query event subscriptions under a site with pagination. It supports filtering by project, event type, notification method, and enablement status, and returns results in ascending order by subscription ID.
+     * This API is used to paginate event subscriptions under a site. It supports filtering by project, event type, notification method, and enablement status, and returns results in ascending order by subscription ID.
      * @param {DescribeEventSubscriptionsRequest} req
      * @param {function(string, DescribeEventSubscriptionsResponse):void} cb
      * @public
@@ -289,7 +291,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to query the new KV project bindings of the current account in the specified site. If all filter conditions are omitted, all new KV bindings in the site are listed. If both `NamespaceId` and `ProjectId` are specified, the intersection is returned. When querying by `ProjectId`, project validation may return `ResourceNotFound`.
+     * This API is used to query the new KV project bindings of the current account in a specified site. If all filter conditions are omitted, all new KV bindings of the site are listed. If both NamespaceId and ProjectId are passed in, the intersection is returned. When querying by ProjectId, project validation may return ResourceNotFound.
      * @param {DescribeKVBindingsRequest} req
      * @param {function(string, DescribeKVBindingsResponse):void} cb
      * @public
@@ -300,7 +302,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to list key names by page in a specified namespace, with optional prefix filtering. Values are not returned. Stop paging when `NextCursor` is an empty string.
+     * This API is used to list key names by page in a specified namespace, with optional prefix filtering. It does not return values. Stop paging when NextCursor is an empty string.
      * @param {DescribeKVKeysRequest} req
      * @param {function(string, DescribeKVKeysResponse):void} cb
      * @public
@@ -311,7 +313,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to query the upload Token of the platform middleware.
+     * This API is used to query the upload Token for platform middleware.
      * @param {DescribePlatformMiddlewareTokenRequest} req
      * @param {function(string, DescribePlatformMiddlewareTokenResponse):void} cb
      * @public
@@ -322,7 +324,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to query site-level Agent invocations, model invocations, error rate, average latency, Token consumption KPI overview, time series charts, and paginated details by project.
+     * This API is used to query site-level KPI overviews, time series charts, and project-based paginated details for Agent calls, model calls, error rates, average latency, and Token consumption.
      * @param {DescribeAgentMetricsByZoneRequest} req
      * @param {function(string, DescribeAgentMetricsByZoneResponse):void} cb
      * @public
@@ -333,7 +335,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to create a deployment. When uploading an artifact, pass Upload for ViaMeta and Provider, and pass the path of the uploaded object for TempBucketPath.
+     * This API is used to create a deployment. When uploading artifacts, pass `Upload` for `ViaMeta` and `Provider`, and pass the path of the uploaded object for `TempBucketPath`.
      * @param {CreateDeploymentRequest} req
      * @param {function(string, CreateDeploymentResponse):void} cb
      * @public
@@ -344,7 +346,18 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * Unbind a custom domain name from a project by domain name.
+     * This API is used to modify the HTTP configuration of a domain name, including IPv6, HTTP/2, OCSP stapling, forced HTTPS redirect, and HSTS. Configuration items that are not passed in remain unchanged.
+     * @param {ModifyDomainHttpConfigRequest} req
+     * @param {function(string, ModifyDomainHttpConfigResponse):void} cb
+     * @public
+     */
+    ModifyDomainHttpConfig(req, cb) {
+        let resp = new ModifyDomainHttpConfigResponse();
+        this.request("ModifyDomainHttpConfig", req, resp, cb);
+    }
+
+    /**
+     * This API is used to unbind a custom domain from a project by domain.
      * @param {DeleteProjectCustomDomainsRequest} req
      * @param {function(string, DeleteProjectCustomDomainsResponse):void} cb
      * @public
@@ -355,7 +368,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to update the key information PUBLISHABLE_KEY and SECRET_KEY. The old keys become invalid immediately after the update. The project needs to be redeployed to use the new keys, and access will be interrupted during the process.
+     * This API is used to update the key information `PUBLISHABLE_KEY` and `SECRET_KEY`. The old keys become invalid immediately after the update. The project needs to be redeployed to use the new keys, and access will be interrupted during the process.
      * @param {RotateDatabaseCredentialRequest} req
      * @param {function(string, RotateDatabaseCredentialResponse):void} cb
      * @public
@@ -366,7 +379,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * Write environment variables based on the passed-in EnvVars.
+     * This API is used to write environment variables based on the passed-in `EnvVars`.
      * @param {ModifyProjectEnvsRequest} req
      * @param {function(string, ModifyProjectEnvsResponse):void} cb
      * @public
@@ -377,7 +390,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to modify the alias of an existing binding. If the alias remains unchanged, the operation succeeds directly. If the binding does not exist, ResourceNotFound is returned.
+     * This API is used to modify the alias of an existing binding. If the alias remains unchanged, the operation succeeds directly. If the binding does not exist, `ResourceNotFound` is returned.
      * @param {ModifyDatabaseBindingRequest} req
      * @param {function(string, ModifyDatabaseBindingResponse):void} cb
      * @public
@@ -388,7 +401,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to delete a single record by its full key name. No business fields are returned upon success. If the key is confirmed to not exist, the deletion is also considered successful. If the namespace does not exist, you do not have the required permissions, or a service error occurs, the deletion is not considered successful.
+     * This API is used to delete a single record by its full key name. No business fields are returned upon success. If the key is confirmed not to exist, the operation is also considered successful. However, if the namespace does not exist, you do not have the required permissions, or a service error occurs, the operation is not considered successful.
      * @param {DeleteKVRecordRequest} req
      * @param {function(string, DeleteKVRecordResponse):void} cb
      * @public
@@ -399,7 +412,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * Query project environment variables. If Env is not specified, return all application scopes.
+     * This API is used to query project environment variables. If `Env` is not passed in, variables in all scopes are returned.
      * @param {DescribeProjectEnvsRequest} req
      * @param {function(string, DescribeProjectEnvsResponse):void} cb
      * @public
@@ -410,7 +423,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to query the read/write request count, upstream/downstream traffic time series, and storage capacity snapshot curves of Blobs under a site or a specified project.
+     * This API is used to query the read/write request counts, upstream/downstream traffic time series, and storage capacity snapshot curves of blobs under a site or a specified project.
      * @param {DescribeBlobStatsRequest} req
      * @param {function(string, DescribeBlobStatsResponse):void} cb
      * @public
@@ -421,7 +434,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to modify the name, associated branch, auto-deployment switch, or environment-specific environment variables of a project environment. The environment is located by `ProjectId` + `Slug`, and `Slug` cannot be modified. The name of built-in environments (`Production` and `Preview`) cannot be modified. `Production` is always auto-deployed, and `AutoDeploy` does not take effect for it. When `EnvVars` is passed in, all environment variables visible under the environment are replaced.
+     * This API is used to modify the name, associated branch, auto-deployment switch, or environment-specific environment variables of a project environment. The environment is located by `ProjectId` + `Slug`, and `Slug` cannot be modified. The names of built-in environments (`Production` and `Preview`) cannot be modified. `Production` is always automatically deployed, and `AutoDeploy` does not take effect for it. When `EnvVars` is passed in, all environment variables visible in this environment are replaced.
      * @param {ModifyEnvironmentRequest} req
      * @param {function(string, ModifyEnvironmentResponse):void} cb
      * @public
@@ -432,7 +445,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to cancel a deployment in the Pending or Process state.
+     * This API is used to cancel a deployment in the `Pending` or `Process` state.
      * @param {CancelDeploymentRequest} req
      * @param {function(string, CancelDeploymentResponse):void} cb
      * @public
@@ -443,7 +456,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to create a new KV namespace in an explicitly specified site and return its NamespaceId. NamespaceId cannot be passed in during creation.
+     * This API is used to create a new KV namespace in an explicitly specified site and return its `NamespaceId`. `NamespaceId` cannot be passed in during creation.
      * @param {CreateKVNamespaceRequest} req
      * @param {function(string, CreateKVNamespaceResponse):void} cb
      * @public
@@ -465,7 +478,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to query the invocation count, execution duration, memory usage, resource usage, status code distribution, error rate, and Top path time series data of cloud functions or agents.
+     * This API is used to query the time series data of cloud function or Agent invocations, execution duration, memory usage, resource usage, status code distribution, error rate, and Top paths.
      * @param {DescribeCloudFunctionMetricsRequest} req
      * @param {function(string, DescribeCloudFunctionMetricsResponse):void} cb
      * @public
@@ -498,7 +511,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to write a single text record. If the key already exists, its value is overwritten. Setting an expiration time is not supported. Storage capacity limits only prevent writes. If the write operation quota is also reached, LimitExceeded.CreateKvStorageQuotaExceeded is returned first. No business fields are returned upon success.
+     * This API is used to write a single text record. If the key already exists, its value is overwritten. Setting an expiration time is not supported. Storage capacity limits only block writes. If the write operation quota is also reached, LimitExceeded.CreateKvStorageQuotaExceeded is returned first. No business fields are returned on success.
      * @param {PutKVRecordRequest} req
      * @param {function(string, PutKVRecordResponse):void} cb
      * @public
@@ -509,7 +522,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to issue a sub-API token for a tenant (Type is tenant). A sub-token can only access projects with the same TenantId. A tenant can have only one sub-token. Issuing it again renews the same token with the new Expired value and returns the same token. You can delete it by TenantId using the DeleteTokens API.
+     * This API is used to issue a sub API Token for a tenant (Type is tenant). A sub Token can only access projects with the same TenantId. A tenant can have only one sub Token. Issuing it again renews it based on the new Expired value and returns the same Token. You can delete it by TenantId using the DeleteTokens API.
      * @param {CreateTenantTokenRequest} req
      * @param {function(string, CreateTenantTokenResponse):void} cb
      * @public
@@ -520,7 +533,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to bind the new KV namespaces under the current account and site to live projects in the same site by variable name. Old KV namespaces are not accepted. No business fields are returned upon success.
+     * This API is used to bind a new KV namespace under the current account and site to a live project at the same site by variable name. Old KV namespaces are not accepted. No business fields are returned on success.
      * @param {BindKVNamespaceToProjectRequest} req
      * @param {function(string, BindKVNamespaceToProjectResponse):void} cb
      * @public
@@ -531,7 +544,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to create a platform-managed PostgreSQL database. It is synchronous, and Status is READY when successful. Use DatabaseRegion for the database region instead of the common Region parameter. You can optionally bind it to a project after it is ready.
+     * This API is used to create a platform-managed PostgreSQL instance. It is completed synchronously, and Status is READY on success. Use DatabaseRegion instead of the common parameter Region for the database region. You can optionally bind it to a project after it is ready.
      * @param {CreateDatabaseRequest} req
      * @param {function(string, CreateDatabaseResponse):void} cb
      * @public
@@ -542,7 +555,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to create an event subscription under a site. Notifications are pushed through the specified notification method when events such as project deployment, project changes, and domain changes occur. Only one subscription can be created for each notification method per site. For the Webhook method, a push URL is required. During push, the WebhookToken is used by the receiver to verify the source, and it is automatically generated if not specified.
+     * This API is used to create an event subscription at a site. When events such as project deployment, project changes, and domain changes occur, notifications are pushed according to the notification method. Only one subscription can be created for each notification method at each site. For the Webhook method, you need to provide a push URL. When pushing, the WebhookToken is used by the receiver to verify the source. If it is not specified, it is automatically generated.
      * @param {CreateEventSubscriptionsRequest} req
      * @param {function(string, CreateEventSubscriptionsResponse):void} cb
      * @public
@@ -553,7 +566,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * Get the COS bucket, region, target path, and temporary key for uploading artifacts.
+     * This API is used to obtain the COS bucket, region, target path, and temporary credentials for uploading artifacts.
      * @param {DescribeCosTempTokenRequest} req
      * @param {function(string, DescribeCosTempTokenResponse):void} cb
      * @public
@@ -564,7 +577,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to query the account database quota. Used counts the undeleted databases by AppId. Limit is determined by the input parameter Plan, and defaults to plan-free.
+     * This API is used to query the account database quota. Used counts undeleted databases by AppId. Limit is determined by the input parameter Plan, and defaults to plan-free.
      * @param {DescribeDatabaseQuotaRequest} req
      * @param {function(string, DescribeDatabaseQuotaResponse):void} cb
      * @public
@@ -575,7 +588,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * Return the access address of the build log.
+     * This API is used to return the access URL of build logs.
      * @param {DescribeDeploymentLogRequest} req
      * @param {function(string, DescribeDeploymentLogResponse):void} cb
      * @public
@@ -586,7 +599,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to deliver the pk_, sk_, and address of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
+     * This API is used to deliver the pk_, sk_, and URL of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
      * @param {RevealDatabaseCredentialRequest} req
      * @param {function(string, RevealDatabaseCredentialResponse):void} cb
      * @public
@@ -597,7 +610,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * Delete environment variables by EnvVars. Match by Id or Key. Value is required but not used for matching. You can pass any value.
+     * This API is used to delete environment variables by EnvVars. Matching is performed by Id or Key. Value is required but not used for matching, and any value can be passed.
      * @param {DeleteProjectEnvsRequest} req
      * @param {function(string, DeleteProjectEnvsResponse):void} cb
      * @public
@@ -608,7 +621,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to query site-level L7 access time series data (traffic, number of requests, and bandwidth) for Makers. Usage of wildcard domains and non-wildcard domains is automatically merged in the backend.
+     * This API is used to query Makers site-level L7 access time series data (traffic, requests, and bandwidth). The usage of wildcard domains and non-wildcard domains is automatically merged in the backend.
      * @param {DescribeZoneL7AnalysisDataRequest} req
      * @param {function(string, DescribeZoneL7AnalysisDataResponse):void} cb
      * @public
@@ -619,7 +632,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to query the platform request middleware.
+     * This API is used to query platform request middleware.
      * @param {DescribePlatformMiddlewareRequest} req
      * @param {function(string, DescribePlatformMiddlewareResponse):void} cb
      * @public
@@ -630,7 +643,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * Query environments in a project, including built-in Production, Preview, and custom environments.
+     * This API is used to query environments in a project, including the built-in Production and Preview environments and custom environments.
      * @param {DescribeEnvironmentsRequest} req
      * @param {function(string, DescribeEnvironmentsResponse):void} cb
      * @public
@@ -641,7 +654,7 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to bind a READY database to a project in the same site. In the next deployment, {Alias}_URL, {Alias}_PUBLISHABLE_KEY, and {Alias}_SECRET_KEY are injected by alias. The default alias is MY_PG.
+     * This API is used to bind a READY database to a project in the same site. On the next deployment, {Alias}_URL, {Alias}_PUBLISHABLE_KEY, and {Alias}_SECRET_KEY are injected by alias. The default alias is MY_PG.
      * @param {BindDatabaseRequest} req
      * @param {function(string, BindDatabaseResponse):void} cb
      * @public
@@ -652,11 +665,11 @@ class MakersClient extends AbstractClient {
     }
 
     /**
-     * This API is used to modify the platform request middleware.
+     * This API is used to modify platform request middleware.
 This API cannot be used to directly upload files or code content. The correct steps are as follows:
 
-1. First, use DescribePlatformMiddlewareToken to query the Tencent Cloud COS temporary secret key.
-2. Use the temporary secret key obtained in step 1 to upload the middleware content to the platform COS bucket.
+1. Use DescribePlatformMiddlewareToken to query the Tencent Cloud COS temporary key.
+2. Use the temporary key obtained in step 1 to upload the middleware content to the platform COS bucket.
 3. Call this API and pass in the SourceKey and FileName returned by DescribePlatformMiddlewareToken.
 
 Otherwise, this API reports an error.
@@ -681,7 +694,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * Queries the custom and preset domain names of a project under a site.
+     * This API is used to query the custom domain names and preset domain names of a project under a site.
      * @param {DescribeZoneCustomDomainsRequest} req
      * @param {function(string, DescribeZoneCustomDomainsResponse):void} cb
      * @public
@@ -692,7 +705,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * This API is used to create a custom environment (`Custom` type) for a project. You can specify the environment identifier `Slug`, the associated Git branch, the auto-deployment switch, and environment-specific environment variables. The number of custom environments is limited by the site plan, and the free plan does not support them. Branch rules cannot overlap with those of other environments in the project.
+     * This API is used to create a custom environment (Custom type) for a project. You can specify the environment Slug, associated Git branch, auto-deployment switch, and environment-specific environment variables. The number of custom environments is limited by the site plan, and the free plan does not support them. Branch rules cannot overlap with those of other environments in the project.
      * @param {CreateEnvironmentRequest} req
      * @param {function(string, CreateEnvironmentResponse):void} cb
      * @public
@@ -703,7 +716,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * This API is used to read a single record by its full key name. Found=false and Value=null are returned only when the key is confirmed to not exist. Lack of permissions, a nonexistent namespace, or a service error are not considered as a missing key.
+     * This API is used to read a single record by its full key name. Found=false and Value=null are returned only when the key is confirmed not to exist. A lack of permissions, a nonexistent namespace, or a service error is not considered a missing key.
      * @param {DescribeKVRecordRequest} req
      * @param {function(string, DescribeKVRecordResponse):void} cb
      * @public
@@ -714,7 +727,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * This API is used to query the new KV namespaces of the current account in the specified site. If all filter conditions are omitted, all new KV namespaces in the site are listed. If both NamespaceId and Name are specified, the intersection is returned. Name is matched exactly, and fuzzy matching with LIKE is not supported.
+     * This API is used to query the new KV namespaces of the current account under a specified site. If all filters are omitted, all new KV namespaces under the site are listed. If both NamespaceId and Name are specified, the intersection is returned. Name must be an exact match, and LIKE fuzzy matching is not supported.
      * @param {DescribeKVNamespacesRequest} req
      * @param {function(string, DescribeKVNamespacesResponse):void} cb
      * @public
@@ -725,7 +738,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * This API is used to modify the project scope, event types, push URL, authentication Token, or enablement status of an existing event subscription under a site. The subscription is located by `SubscriptionId`, and the notification method cannot be modified. Fields that are not passed in remain unchanged. If `ProjectIds` or `EventTypes` is passed in, it is replaced as a whole. At least one modifiable field must be passed in.
+     * This API is used to modify the project scope, event types, push URL, authentication Token, or enablement status of an existing event subscription under a site. The subscription is located by SubscriptionId, and the notification method cannot be modified. Fields that are not passed in remain unchanged. If ProjectIds or EventTypes are passed in, they are replaced as a whole. At least one modifiable field must be passed in.
      * @param {ModifyEventSubscriptionsRequest} req
      * @param {function(string, ModifyEventSubscriptionsResponse):void} cb
      * @public
@@ -736,7 +749,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * This API is used to unbind a new KV namespace from a project in the specified site. If both the namespace and the project are still valid, repeated unbinding succeeds even if the binding no longer exists. Project validation may return `ResourceNotFound`. Unbinding only modifies the management plane configuration and does not revoke access rights of deployed versions in real time. The change takes effect only after the original deployment is redeployed or the related configuration is refreshed. No business fields are returned upon success.
+     * This API is used to unbind a new KV namespace from a project under a specified site. If both are still valid, repeated unbinding succeeds even if the binding no longer exists. Project validation may return ResourceNotFound. Unbinding only modifies the management plane configuration and does not revoke access rights of deployed versions in real time. The change takes effect only after the original deployment is redeployed or the related configuration is refreshed. No business fields are returned on success.
      * @param {UnbindKVNamespaceFromProjectRequest} req
      * @param {function(string, UnbindKVNamespaceFromProjectResponse):void} cb
      * @public
@@ -747,7 +760,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * This API is used to delete the platform request middleware.
+     * This API is used to delete platform request middleware.
      * @param {DeletePlatformMiddlewareRequest} req
      * @param {function(string, DeletePlatformMiddlewareResponse):void} cb
      * @public
@@ -758,7 +771,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * This API is used to delete a custom environment of a project. Built-in environments (`Production` and `Preview`) cannot be deleted. After deletion, the deployment records under the environment are moved to the `Preview` environment. Environment variables that apply only to the environment are deleted, and for variables shared by multiple environments, only the scope of the environment is removed.
+     * This API is used to delete a custom environment of a project. Built-in environments (Production and Preview) cannot be deleted. After deletion, the deployment records under this environment are moved to the Preview environment. Environment variables that apply only to this environment are deleted, and for variables shared by multiple environments, only the scope of this environment is removed.
      * @param {DeleteEnvironmentRequest} req
      * @param {function(string, DeleteEnvironmentResponse):void} cb
      * @public
@@ -791,7 +804,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * This API is used to delete event subscriptions under a site in batches, with a maximum of 100 per request. Duplicate IDs are automatically deduplicated. If any subscription does not exist or does not belong to the site, the entire batch is not deleted and an error is returned.
+     * This API is used to delete event subscriptions under a site in batches. A maximum of 100 subscriptions can be deleted at a time, and duplicate IDs are automatically deduplicated. If any subscription does not exist or does not belong to the site, the entire batch is not deleted and an error is returned.
      * @param {DeleteEventSubscriptionsRequest} req
      * @param {function(string, DeleteEventSubscriptionsResponse):void} cb
      * @public
@@ -802,7 +815,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * This API is used to delete a platform-managed PostgreSQL database. If the database is already in the DELETED state, the API returns success directly. If the database is in the MIGRATING state, the API rejects the request.
+     * This API is used to delete a platform-managed PostgreSQL database. If the database is already in the DELETED state, the deletion succeeds directly. If it is in the MIGRATING state, the deletion is rejected.
      * @param {DeleteDatabaseRequest} req
      * @param {function(string, DeleteDatabaseResponse):void} cb
      * @public
@@ -813,7 +826,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * This API is used to list the undeleted databases under the specified AppId in descending order by creation time. If PageSize is not specified, all databases are returned.
+     * This API is used to list the databases that are not deleted under the specified AppId, in descending order by creation time. If PageSize is not specified, all databases are returned.
      * @param {DescribeDatabasesRequest} req
      * @param {function(string, DescribeDatabasesResponse):void} cb
      * @public
@@ -824,7 +837,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * This API is used to query projects under a site by page. Offset is the page number offset, and the backend skips Offset * Limit items.
+     * This API is used to query projects under a site by page. Offset is the page offset, and the backend skips Offset * Limit items.
      * @param {DescribeProjectsRequest} req
      * @param {function(string, DescribeProjectsResponse):void} cb
      * @public
@@ -835,7 +848,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * This API is used to switch the production environment to a specified historical deployment. The default domain and the Production custom domain point to it, and it is set as the current production version. You can only switch to a deployment whose Env is Production and Status is Success. Otherwise, ResourceNotFound is returned.
+     * This API is used to switch the production environment to a specified historical deployment. The preset domain and the Production custom domain point to it, and it is set as the current production version. You can only switch to a deployment whose Env is Production and Status is Success. Otherwise, ResourceNotFound is returned.
      * @param {RevertDeploymentRequest} req
      * @param {function(string, RevertDeploymentResponse):void} cb
      * @public
@@ -857,7 +870,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * Switch a bound custom domain name to another environment.
+     * This API is used to switch a bound custom domain to another environment.
      * @param {ModifyZoneCustomDomainEnvRequest} req
      * @param {function(string, ModifyZoneCustomDomainEnvResponse):void} cb
      * @public
@@ -868,7 +881,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * This API is used to list the databases bound to a project in descending order by binding time. Deleted databases are not displayed.
+     * This API is used to list the libraries bound to a project in descending order by binding time. Deleted libraries are not displayed.
      * @param {DescribeProjectDatabasesRequest} req
      * @param {function(string, DescribeProjectDatabasesResponse):void} cb
      * @public
@@ -879,7 +892,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * Delete a project. In-progress builds prevent deletion.
+     * This API is used to delete a project. In-progress builds prevent the deletion.
      * @param {DeleteProjectRequest} req
      * @param {function(string, DeleteProjectResponse):void} cb
      * @public
@@ -890,7 +903,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * This API is used to list the projects bound to a database in descending order by binding time.
+     * This API is used to list the projects bound to a library in descending order by binding time.
      * @param {DescribeDatabaseBindingsRequest} req
      * @param {function(string, DescribeDatabaseBindingsResponse):void} cb
      * @public
@@ -901,7 +914,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * This API is used to delete an API token by TokenId, or invalidate all sub-tokens under a tenant by TenantId. At least one of TokenIds and TenantId must be passed. If no matching token is found, FailedOperation is returned.
+     * This API is used to delete an API token by TokenId, or revoke all sub-tokens under a tenant by TenantId. At least one of TokenIds and TenantId must be passed. If no matching token is found, FailedOperation is returned.
      * @param {DeleteTokensRequest} req
      * @param {function(string, DeleteTokensResponse):void} cb
      * @public
@@ -912,7 +925,7 @@ Otherwise, this API reports an error.
     }
 
     /**
-     * This API is used to query the execution count, CPU time, wall-clock time, and quantile time series data of edge functions under a site or project.
+     * This API is used to query the execution count, CPU time, wall-clock time, and percentile time series data of edge functions under a site or project.
      * @param {DescribeTimingFunctionAnalysisDataRequest} req
      * @param {function(string, DescribeTimingFunctionAnalysisDataResponse):void} cb
      * @public

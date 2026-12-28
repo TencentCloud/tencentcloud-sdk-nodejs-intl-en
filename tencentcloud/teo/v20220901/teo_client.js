@@ -208,6 +208,7 @@ const DescribeIPGroupReferencesResponse = models.DescribeIPGroupReferencesRespon
 const CreateEdgeKVNamespaceRequest = models.CreateEdgeKVNamespaceRequest;
 const SecurityConfig = models.SecurityConfig;
 const CreateSecurityIPGroupRequest = models.CreateSecurityIPGroupRequest;
+const CheckResourceRequest = models.CheckResourceRequest;
 const ModifyPlanRequest = models.ModifyPlanRequest;
 const DescribeOriginACLResponse = models.DescribeOriginACLResponse;
 const SharedCNAMEInfo = models.SharedCNAMEInfo;
@@ -313,7 +314,7 @@ const CreatePurgeTaskResponse = models.CreatePurgeTaskResponse;
 const DeleteApplicationProxyRuleResponse = models.DeleteApplicationProxyRuleResponse;
 const DescribeTopFunctionAnalysisDataRequest = models.DescribeTopFunctionAnalysisDataRequest;
 const URLPath = models.URLPath;
-const DeleteAccelerationDomainsResponse = models.DeleteAccelerationDomainsResponse;
+const DeleteFunctionRulesResponse = models.DeleteFunctionRulesResponse;
 const ExceptionRules = models.ExceptionRules;
 const ExceptConfig = models.ExceptConfig;
 const RedirectActionParameters = models.RedirectActionParameters;
@@ -611,7 +612,7 @@ const Waf = models.Waf;
 const CreateApplicationProxyRuleRequest = models.CreateApplicationProxyRuleRequest;
 const JustInTimeTranscodeTemplate = models.JustInTimeTranscodeTemplate;
 const ModifyInferenceServiceResponse = models.ModifyInferenceServiceResponse;
-const DescribeDnsRecordsResponse = models.DescribeDnsRecordsResponse;
+const DDosProtectionConfig = models.DDosProtectionConfig;
 const CreateWebSecurityTemplateRequest = models.CreateWebSecurityTemplateRequest;
 const CreateL4ProxyRequest = models.CreateL4ProxyRequest;
 const InferenceEnvironmentVariable = models.InferenceEnvironmentVariable;
@@ -687,7 +688,7 @@ const DescribeAvailableCustomActionsForRuleEngineResponse = models.DescribeAvail
 const OfflineCacheParameters = models.OfflineCacheParameters;
 const CustomActionParameters = models.CustomActionParameters;
 const DeleteAliasDomainRequest = models.DeleteAliasDomainRequest;
-const DeleteFunctionRulesResponse = models.DeleteFunctionRulesResponse;
+const DeleteAccelerationDomainsResponse = models.DeleteAccelerationDomainsResponse;
 const DescribeTopL7AnalysisDataResponse = models.DescribeTopL7AnalysisDataResponse;
 const DescribeInferenceDomainsRequest = models.DescribeInferenceDomainsRequest;
 const DeleteMultiPathGatewayLineRequest = models.DeleteMultiPathGatewayLineRequest;
@@ -774,7 +775,7 @@ const ModifySecurityJSInjectionRuleResponse = models.ModifySecurityJSInjectionRu
 const AliasDomain = models.AliasDomain;
 const ImportZoneConfigRequest = models.ImportZoneConfigRequest;
 const IpTableRule = models.IpTableRule;
-const DDosProtectionConfig = models.DDosProtectionConfig;
+const DescribeDnsRecordsResponse = models.DescribeDnsRecordsResponse;
 const UserRiskProfile = models.UserRiskProfile;
 const ModifyFunctionRuleRequest = models.ModifyFunctionRuleRequest;
 const DescribeSecurityIPGroupResponse = models.DescribeSecurityIPGroupResponse;
@@ -916,6 +917,7 @@ const Quota = models.Quota;
 const CheckCnameStatusRequest = models.CheckCnameStatusRequest;
 const CheckFreeCertificateVerificationRequest = models.CheckFreeCertificateVerificationRequest;
 const DetectLengthLimitCondition = models.DetectLengthLimitCondition;
+const CheckResourceResponse = models.CheckResourceResponse;
 const InferenceService = models.InferenceService;
 const DeleteInferenceAPITokenResponse = models.DeleteInferenceAPITokenResponse;
 const ModifySecurityAPIResourceResponse = models.ModifySecurityAPIResourceResponse;
@@ -2519,14 +2521,14 @@ Only one log store can be created under the same `ZoneId` and the same `LogType`
     }
 
     /**
-     * You can use this API to batch modify the status of DNS records and enable or disable records in batches.
-     * @param {ModifyDnsRecordsStatusRequest} req
-     * @param {function(string, ModifyDnsRecordsStatusResponse):void} cb
+     * This API is used to check whether a resource exists.
+     * @param {CheckResourceRequest} req
+     * @param {function(string, CheckResourceResponse):void} cb
      * @public
      */
-    ModifyDnsRecordsStatus(req, cb) {
-        let resp = new ModifyDnsRecordsStatusResponse();
-        this.request("ModifyDnsRecordsStatus", req, resp, cb);
+    CheckResource(req, cb) {
+        let resp = new CheckResourceResponse();
+        this.request("CheckResource", req, resp, cb);
     }
 
     /**
@@ -3696,6 +3698,17 @@ Note:
     ModifyFunctionComponentBindings(req, cb) {
         let resp = new ModifyFunctionComponentBindingsResponse();
         this.request("ModifyFunctionComponentBindings", req, resp, cb);
+    }
+
+    /**
+     * You can use this API to batch modify the status of DNS records and enable or disable records in batches.
+     * @param {ModifyDnsRecordsStatusRequest} req
+     * @param {function(string, ModifyDnsRecordsStatusResponse):void} cb
+     * @public
+     */
+    ModifyDnsRecordsStatus(req, cb) {
+        let resp = new ModifyDnsRecordsStatusResponse();
+        this.request("ModifyDnsRecordsStatus", req, resp, cb);
     }
 
     /**

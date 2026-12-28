@@ -25,19 +25,19 @@ class RevealDatabaseCredentialRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+         * <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. The database must be READY.</p>
+         * <p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p><p>Database ID. The database must be READY.</p>
          * @type {string || null}
          */
         this.DatabaseId = null;
 
         /**
-         * <p>Credential scope. Only `authenticator` is accepted. Default value: `authenticator`.</p><p>Only `authenticator` is accepted. If not specified, `authenticator` is used by default.</p>
+         * <p>Credential scope. Only `authenticator` is accepted. Default value: `authenticator`.</p><p>Only `authenticator` is accepted. If not passed, the default value `authenticator` is used.</p>
          * @type {string || null}
          */
         this.Scope = null;
@@ -67,19 +67,19 @@ class DeleteProjectCustomDomainsRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * <p>Makers site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project ID</p>
+         * <p>Project ID.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
 
         /**
-         * <p>Domain to unbind</p>
+         * <p>Domain name to unbind.</p>
          * @type {Array.<string> || null}
          */
         this.CustomDomains = null;
@@ -109,13 +109,13 @@ class DeleteProjectRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * <p>Makers site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project ID</p>
+         * <p>Project ID.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
@@ -150,7 +150,7 @@ class RotateDatabaseCredentialResponse extends  AbstractModel {
         this.DatabaseId = null;
 
         /**
-         * <p>Scope of this rotation, which is the same as the requested value.</p>
+         * <p>Scope of this rotation, consistent with the requested value.</p>
          * @type {string || null}
          */
         this.CredentialType = null;
@@ -186,7 +186,7 @@ class DescribeDatabasesRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+         * <p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
@@ -240,43 +240,43 @@ class ModifyEventSubscriptionsRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * <p>Makers site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>ID of the subscription to modify, that is, the SubscriptionId returned by CreateEventSubscriptions / DescribeEventSubscriptions</p>
+         * <p>ID of the subscription to modify, that is, the SubscriptionId returned by CreateEventSubscriptions / DescribeEventSubscriptions.</p>
          * @type {string || null}
          */
         this.SubscriptionId = null;
 
         /**
-         * <p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If specified, the entire list is replaced. If not specified, the existing list remains unchanged</p>
+         * <p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If specified, the existing list is replaced as a whole. If not specified, the list remains unchanged.</p>
          * @type {Array.<string> || null}
          */
         this.ProjectIds = null;
 
         /**
-         * <p>List of subscribed event types. If specified, at least 1 event type is required and the entire list is replaced. If not specified, the existing list remains unchanged. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain certificate issued)</p>
+         * <p>List of subscribed event types. If specified, at least one event type is required and the existing list is replaced as a whole. If not specified, the list remains unchanged. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain certificate issued).</p>
          * @type {Array.<string> || null}
          */
         this.EventTypes = null;
 
         /**
-         * <p>Webhook push URL, up to 500 characters in length. If not specified, the existing URL remains unchanged</p>
+         * <p>Webhook push URL, up to 500 characters. If not specified, it remains unchanged.</p>
          * @type {string || null}
          */
         this.TargetUrl = null;
 
         /**
-         * <p>Webhook authentication token, 8 to 128 characters in length. If not specified, the existing token remains unchanged</p>
+         * <p>Webhook authentication Token, 8 to 128 characters in length. If not specified, it remains unchanged.</p>
          * @type {string || null}
          */
         this.WebhookToken = null;
 
         /**
-         * <p>Whether to enable the subscription. If not specified, the existing setting remains unchanged</p>
+         * <p>Whether to enable the subscription. If not specified, it remains unchanged.</p>
          * @type {boolean || null}
          */
         this.IsActive = null;
@@ -302,7 +302,7 @@ class ModifyEventSubscriptionsRequest extends  AbstractModel {
 }
 
 /**
- * Summary of cloud function and Agent request counts for a single project
+ * Aggregated number of cloud function and Agent requests for a single project.
  * @class
  */
 class CloudFunctionProjectRequestCountItem extends  AbstractModel {
@@ -310,13 +310,13 @@ class CloudFunctionProjectRequestCountItem extends  AbstractModel {
         super();
 
         /**
-         * <p>Project ID</p>
+         * <p>Project ID.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
 
         /**
-         * <p>Total number of requests within the time range</p>
+         * <p>Total number of requests within the time range.</p>
          * @type {number || null}
          */
         this.RequestCount = null;
@@ -345,13 +345,13 @@ class DescribeProjectDatabasesRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+         * <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project ID.</p><p>Project ID.</p>
+         * <p>Project ID.</p><p>Project ID</p>
          * @type {string || null}
          */
         this.ProjectId = null;
@@ -380,31 +380,31 @@ class BindDatabaseResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID, starting with pgbind-.</p>
+         * <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID, starting with pgbind-</p>
          * @type {string || null}
          */
         this.BindingId = null;
 
         /**
-         * <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+         * <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
          * @type {string || null}
          */
         this.DatabaseId = null;
 
         /**
-         * <p>Project ID.</p><p>Project ID.</p>
+         * <p>Project ID.</p><p>Project ID</p>
          * @type {string || null}
          */
         this.ProjectId = null;
 
         /**
-         * <p>Prefix of the bound environment variable.</p><p>Alias.</p>
+         * <p>Prefix of the bound environment variable.</p><p>Alias</p>
          * @type {string || null}
          */
         this.Alias = null;
 
         /**
-         * <p>Creation time.</p><p>Creation time in ISO 8601 format.</p>
+         * <p>Creation time.</p><p>Creation time, in ISO 8601 format</p>
          * @type {string || null}
          */
         this.CreatedOn = null;
@@ -443,7 +443,7 @@ class ProjectDatabase extends  AbstractModel {
         super();
 
         /**
-         * <p>Binding record ID, starting with pgbind-.</p>
+         * <p>Binding record ID, starting with pgbind-</p>
          * @type {string || null}
          */
         this.BindingId = null;
@@ -473,7 +473,7 @@ class ProjectDatabase extends  AbstractModel {
         this.Status = null;
 
         /**
-         * <p>Indicates whether the database is set to read-only because the storage limit is exceeded.</p>
+         * <p>Whether the storage is set to read-only due to exceeding the limit</p>
          * @type {boolean || null}
          */
         this.StorageOverLimit = null;
@@ -485,7 +485,7 @@ class ProjectDatabase extends  AbstractModel {
         this.Alias = null;
 
         /**
-         * <p>Data API address. This parameter is not returned if it does not exist.</p>
+         * <p>Data API address. It is not returned if it does not exist.</p>
          * @type {string || null}
          */
         this.DataApiUrl = null;
@@ -512,7 +512,7 @@ class ProjectDatabase extends  AbstractModel {
 }
 
 /**
- * Domain item for binding a custom domain
+ * Domain item for binding a custom domain name
  * @class
  */
 class CustomDomainInput extends  AbstractModel {
@@ -520,7 +520,7 @@ class CustomDomainInput extends  AbstractModel {
         super();
 
         /**
-         * <p>Domain name.</p>
+         * <p>Domain name</p>
          * @type {string || null}
          */
         this.Domain = null;
@@ -532,13 +532,13 @@ class CustomDomainInput extends  AbstractModel {
         this.CertificateId = null;
 
         /**
-         * <p>Verification status. Verify, Pass, Fail</p>
+         * <p>Verification status. Valid values: Verify, Pass, and Fail.</p>
          * @type {string || null}
          */
         this.Status = null;
 
         /**
-         * <p>Whether not to apply for a certificate.</p>
+         * <p>Whether to not apply for a certificate</p>
          * @type {boolean || null}
          */
         this.NoCertificate = null;
@@ -569,7 +569,7 @@ class DescribePlatformMiddlewareResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>List of middleware.</p>
+         * <p>Middleware list.</p>
          * @type {Array.<MiddlewareScript> || null}
          */
         this.Scripts = null;
@@ -673,7 +673,7 @@ class BindKVNamespaceToProjectRequest extends  AbstractModel {
         this.ProjectId = null;
 
         /**
-         * <p>Binding variable name, 1–63 letters, digits, or underscores. It cannot start with a digit. The exact name MAKERS_KV_CACHE is reserved for cache (case-sensitive).</p>
+         * <p>Binding variable name. It contains 1 to 63 letters, digits, or underscores, and cannot start with a digit. The exact name MAKERS_KV_CACHE is reserved for cache (case-sensitive).</p>
          * @type {string || null}
          */
         this.VarName = null;
@@ -753,7 +753,7 @@ class DescribeAgentMetricsByZoneRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>Start time in Unix seconds (used together with EndTime; if not specified, TimeRange takes effect)</p>
+         * <p>Start time in Unix seconds. It is used together with EndTime. If not specified, TimeRange takes effect.</p>
          * @type {number || null}
          */
         this.StartTime = null;
@@ -765,25 +765,25 @@ class DescribeAgentMetricsByZoneRequest extends  AbstractModel {
         this.EndTime = null;
 
         /**
-         * <p>Quick time range: 15min, 30min, 1hour, 6hour, 24hour, 3day, 7day, 14day, 30day. Default: 24hour</p>
+         * <p>Quick time range: 15min, 30min, 1hour, 6hour, 24hour, 3day, 7day, 14day, 30day. Default value: 24hour.</p>
          * @type {string || null}
          */
         this.TimeRange = null;
 
         /**
-         * <p>Environment filter: all, production, preview. Default: all</p>
+         * <p>Environment filter: all, production, preview. Default value: all.</p>
          * @type {string || null}
          */
         this.Environment = null;
 
         /**
-         * <p>Page number (starting from 0; Skipped records = Offset × Limit). Applies only to Projects details</p>
+         * <p>Page number, starting from 0. Skipped entries = Offset × Limit. This parameter applies only to Projects details.</p>
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * <p>Maximum number of projects per page (1–100, default: 10). Applies only to Projects details</p>
+         * <p>Maximum number of items per page (1–100, default: 10). This parameter applies only to Projects details.</p>
          * @type {number || null}
          */
         this.Limit = null;
@@ -823,7 +823,7 @@ class DescribeProjectDatabasesResponse extends  AbstractModel {
         this.Databases = null;
 
         /**
-         * <p>Total number of matched entries.</p><p>Total number of entries</p>
+         * <p>Total number of matched entries.</p><p>Total count</p>
          * @type {number || null}
          */
         this.TotalCount = null;
@@ -873,25 +873,25 @@ class DescribeTimingFunctionAnalysisDataRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>Start time in ISO 8601 with a time zone</p>
+         * <p>Start time in ISO 8601 format with a time zone.</p>
          * @type {string || null}
          */
         this.StartTime = null;
 
         /**
-         * <p>End time in ISO 8601 with a time zone</p>
+         * <p>End time in ISO 8601 format with a time zone.</p>
          * @type {string || null}
          */
         this.EndTime = null;
 
         /**
-         * <p>Time granularity: min, 5min, hour, day</p>
+         * <p>Time granularity: min, 5min, hour, and day.</p>
          * @type {string || null}
          */
         this.Interval = null;
 
         /**
-         * <p>List of metric names: function_requestCount, function_cpuCostTime, function_wallClockTime, and p50/p90/p99 percentile metrics</p>
+         * <p>List of metric names: function_requestCount, function_cpuCostTime, function_wallClockTime, and p50/p90/p99 percentile metrics.</p>
          * @type {Array.<string> || null}
          */
         this.MetricNames = null;
@@ -903,7 +903,7 @@ class DescribeTimingFunctionAnalysisDataRequest extends  AbstractModel {
         this.Filters = null;
 
         /**
-         * <p>Statistical region: global, mainland, overseas</p>
+         * <p>Statistical region: global, mainland, and overseas.</p>
          * @type {string || null}
          */
         this.Area = null;
@@ -966,19 +966,19 @@ class RevertDeploymentRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Makers site ID.</p>
+         * <p>Makers site ID</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project ID.</p>
+         * <p>Project ID</p>
          * @type {string || null}
          */
         this.ProjectId = null;
 
         /**
-         * <p>Target deployment ID. It must be a deployment whose Env is Production and Status is Success.</p>
+         * <p>Target deployment ID. The deployment must have the Env set to Production and the Status set to Success.</p>
          * @type {string || null}
          */
         this.DeploymentId = null;
@@ -1072,13 +1072,13 @@ class UnbindDatabaseRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+         * <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID</p>
+         * <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
          * @type {string || null}
          */
         this.DatabaseId = null;
@@ -1126,19 +1126,19 @@ class DescribeCosTempTokenResponse extends  AbstractModel {
         this.Region = null;
 
         /**
-         * <p>Upload path, format: appId/projectName/timestamp</p>
+         * <p>Upload path in the format of appId/projectName/timestamp</p>
          * @type {string || null}
          */
         this.TargetPath = null;
 
         /**
-         * <p>Temporary key expiration time in Unix seconds</p>
+         * <p>Expiration time of the temporary key, in Unix seconds</p>
          * @type {number || null}
          */
         this.ExpiredTime = null;
 
         /**
-         * <p>Time when the temporary key expires in ISO 8601</p>
+         * <p>Expiration time of the temporary key, in ISO 8601 format</p>
          * @type {string || null}
          */
         this.Expiration = null;
@@ -1189,13 +1189,13 @@ class DescribeKVRecordResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>true if the key exists; false only when the key is confirmed to not exist</p>
+         * <p>true if the key exists; false only if the key is confirmed not to exist</p>
          * @type {boolean || null}
          */
         this.Found = null;
 
         /**
-         * <p>Text if the key exists. Empty text is also considered a hit. null only when the key is confirmed to be missing</p>
+         * <p>Text if the key exists, and empty text is also considered a hit; null only if the key is confirmed missing</p>
          * @type {string || null}
          */
         this.Value = null;
@@ -1231,13 +1231,13 @@ class CreateEventSubscriptionsResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Subscription ID</p>
+         * <p>Subscription ID.</p>
          * @type {string || null}
          */
         this.SubscriptionId = null;
 
         /**
-         * <p>Webhook authentication Token. Keep it safe, as it will not be returned by query APIs</p>
+         * <p>Webhook authentication Token. Keep it safe, as it will not be returned by query APIs.</p>
          * @type {string || null}
          */
         this.WebhookToken = null;
@@ -1265,7 +1265,7 @@ class CreateEventSubscriptionsResponse extends  AbstractModel {
 }
 
 /**
- * Project. The fields are consistent with the actual return of DescribeProjects.
+ * Project. The fields are consistent with the actual response of DescribeProjects.
  * @class
  */
 class Project extends  AbstractModel {
@@ -1273,7 +1273,7 @@ class Project extends  AbstractModel {
         super();
 
         /**
-         * <p>Project ID</p>
+         * <p>Project ID.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
@@ -1285,31 +1285,31 @@ class Project extends  AbstractModel {
         this.Name = null;
 
         /**
-         * <p>Project status. Normal, Ban, Unlink, Process, Pending, Offline</p>
+         * <p>Project status. Valid values: Normal, Ban, Unlink, Process, Pending, and Offline.</p>
          * @type {string || null}
          */
         this.Status = null;
 
         /**
-         * <p>Site ID</p>
+         * <p>Site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Acceleration region. mainland, overseas, global</p>
+         * <p>Acceleration region. Valid values: mainland, overseas, and global.</p>
          * @type {string || null}
          */
         this.Area = null;
 
         /**
-         * <p>Code source. Github, Gitee, Coding, Upload, Gitlab, Bitbucket, Cnb</p>
+         * <p>Code source. Valid values: Github, Gitee, Coding, Upload, Gitlab, Bitbucket, and Cnb.</p>
          * @type {string || null}
          */
         this.Provider = null;
 
         /**
-         * <p>Create Source. Template, Custom, CLI, Guest</p>
+         * <p>Creation source. Valid values: Template, Custom, CLI, and Guest.</p>
          * @type {string || null}
          */
         this.Channel = null;
@@ -1321,79 +1321,79 @@ class Project extends  AbstractModel {
         this.PresetDomain = null;
 
         /**
-         * <p>Preset domain name status</p>
+         * <p>Preset domain name status.</p>
          * @type {string || null}
          */
         this.PresetDomainStatus = null;
 
         /**
-         * <p>Project root directory</p>
+         * <p>Project root directory.</p>
          * @type {string || null}
          */
         this.RootDir = null;
 
         /**
-         * <p>Build artifact directory</p>
+         * <p>Build artifact directory.</p>
          * @type {string || null}
          */
         this.OutputDir = null;
 
         /**
-         * <p>Build command</p>
+         * <p>Build command.</p>
          * @type {string || null}
          */
         this.BuildCmd = null;
 
         /**
-         * <p>Installation command</p>
+         * <p>Install command.</p>
          * @type {string || null}
          */
         this.InstallCmd = null;
 
         /**
-         * <p>Framework</p>
+         * <p>Framework.</p>
          * @type {string || null}
          */
         this.Framework = null;
 
         /**
-         * <p>Node.js version</p>
+         * <p>Node.js version.</p>
          * @type {string || null}
          */
         this.NodejsVersion = null;
 
         /**
-         * <p>Repository address</p>
+         * <p>Repository URL.</p>
          * @type {string || null}
          */
         this.RepoUrl = null;
 
         /**
-         * <p>Repository owner</p>
+         * <p>Repository owner.</p>
          * @type {string || null}
          */
         this.RepoOwner = null;
 
         /**
-         * <p>Repository name</p>
+         * <p>Repository name.</p>
          * @type {string || null}
          */
         this.RepoName = null;
 
         /**
-         * <p>Production branch</p>
+         * <p>Production branch.</p>
          * @type {string || null}
          */
         this.RepoBranch = null;
 
         /**
-         * <p>Preview Branch</p>
+         * <p>Preview branch.</p>
          * @type {Array.<string> || null}
          */
         this.RepoPreBranches = null;
 
         /**
-         * <p>Deployment region</p>
+         * <p>Deployment region.</p>
          * @type {Regions || null}
          */
         this.Regions = null;
@@ -1405,31 +1405,31 @@ class Project extends  AbstractModel {
         this.EnvVars = null;
 
         /**
-         * <p>Custom domain name</p>
+         * <p>Custom domain.</p>
          * @type {Array.<CustomDomainItem> || null}
          */
         this.CustomDomains = null;
 
         /**
-         * <p>Last deployment</p>
+         * <p>Latest deployment.</p>
          * @type {ProjectDeployment || null}
          */
         this.Deployment = null;
 
         /**
-         * <p>Whether it is an Agent project. 1: yes, 0: no</p>
+         * <p>Whether it is an Agent project. 1: Yes; 0: No.</p>
          * @type {number || null}
          */
         this.IsAgent = null;
 
         /**
-         * <p>Agent framework. Non-Agent project is empty</p>
+         * <p>Agent framework. This field is empty for non-Agent projects.</p>
          * @type {string || null}
          */
         this.AgentFramework = null;
 
         /**
-         * <p>Whether it hits a user-level wildcard domain name. 1: yes, 0: no</p>
+         * <p>Whether a user-level wildcard domain is matched. 1: Yes; 0: No.</p>
          * @type {number || null}
          */
         this.IsTld = null;
@@ -1445,6 +1445,12 @@ class Project extends  AbstractModel {
          * @type {string || null}
          */
         this.ModifiedOn = null;
+
+        /**
+         * <p>Build specification customer contract.</p><p>Enumeration values:</p><ul><li>standard: 4C6G, default tier, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower-tier plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul><p>Default value: standard.</p>
+         * @type {string || null}
+         */
+        this.BuildMachine = null;
 
     }
 
@@ -1510,6 +1516,7 @@ class Project extends  AbstractModel {
         this.IsTld = 'IsTld' in params ? params.IsTld : null;
         this.CreatedOn = 'CreatedOn' in params ? params.CreatedOn : null;
         this.ModifiedOn = 'ModifiedOn' in params ? params.ModifiedOn : null;
+        this.BuildMachine = 'BuildMachine' in params ? params.BuildMachine : null;
 
     }
 }
@@ -1523,43 +1530,43 @@ class DescribeEventSubscriptionsRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * <p>Makers site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Page number, starting from 1</p>
+         * <p>Page number, starting from 1.</p>
          * @type {number || null}
          */
         this.PageNumber = null;
 
         /**
-         * <p>Number of entries per page. Valid values: 1 to 100</p>
+         * <p>Number of entries per page. Valid range: 1–100.</p>
          * @type {number || null}
          */
         this.PageSize = null;
 
         /**
-         * <p>Filter by project ID. Returns records that subscribe to the specified project or to all projects</p>
+         * <p>Filters by project ID and returns records that subscribe to this project or to all projects.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
 
         /**
-         * <p>Filter by event type. Returns subscriptions that include the specified event type. Valid values are the same as EventTypes in CreateEventSubscriptions</p>
+         * <p>Filters by event type and returns subscriptions that include this event type. Valid values are the same as EventTypes in CreateEventSubscriptions.</p>
          * @type {string || null}
          */
         this.EventType = null;
 
         /**
-         * <p>Filter by notification method. Valid values: webhook (Webhook push) and internal (internal message)</p>
+         * <p>Filters by notification method. Valid values: webhook (Webhook push) and internal (in-site message).</p>
          * @type {string || null}
          */
         this.NotificationType = null;
 
         /**
-         * <p>Filter by enabled status</p>
+         * <p>Filters by enablement status.</p>
          * @type {boolean || null}
          */
         this.IsActive = null;
@@ -1593,13 +1600,13 @@ class DescribeKVNamespacesResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Total number of rows that meet all filter criteria, unaffected by Offset and Limit.</p>
+         * <p>Total number of rows that meet all filter conditions, unaffected by Offset and Limit.</p>
          * @type {number || null}
          */
         this.TotalCount = null;
 
         /**
-         * <p>List of namespaces on this page. If there are no results on this page, it is an empty array.</p>
+         * <p>List of namespaces on this page. If there are no results on this page, an empty array is returned.</p>
          * @type {Array.<KVNamespaceItem> || null}
          */
         this.Namespaces = null;
@@ -1643,7 +1650,7 @@ class DescribeTimingFunctionRequestCountDataResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Three curves: Total requests/successful executions/failed executions</p>
+         * <p>Three curves: total requests, successful executions, and abnormal executions.</p>
          * @type {Array.<GroupedTypeValueItem> || null}
          */
         this.Data = null;
@@ -1678,7 +1685,7 @@ class DescribeTimingFunctionRequestCountDataResponse extends  AbstractModel {
 }
 
 /**
- * DNS ownership verification record
+ * DNS ownership verification record.
  * @class
  */
 class DnsVerification extends  AbstractModel {
@@ -1686,19 +1693,19 @@ class DnsVerification extends  AbstractModel {
         super();
 
         /**
-         * <p>Record type, TXT</p>
+         * <p>Record type. Valid value: TXT.</p>
          * @type {string || null}
          */
         this.RecordType = null;
 
         /**
-         * <p>Host record</p>
+         * <p>Host record.</p>
          * @type {string || null}
          */
         this.Subdomain = null;
 
         /**
-         * <p>Record value</p>
+         * <p>Record value.</p>
          * @type {string || null}
          */
         this.RecordValue = null;
@@ -1740,7 +1747,7 @@ class PutKVRecordRequest extends  AbstractModel {
         this.NamespaceId = null;
 
         /**
-         * <p>UTF-8 text, 1–512 bytes. Spaces are preserved. C0/C1 control characters (including DEL) or unpaired UTF-16 surrogates are not allowed.</p>
+         * <p>UTF-8 text, 1–512 bytes. Spaces are retained. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
          * @type {string || null}
          */
         this.Key = null;
@@ -1769,7 +1776,7 @@ class PutKVRecordRequest extends  AbstractModel {
 }
 
 /**
- * Event subscription details
+ * Event subscription details.
  * @class
  */
 class EventSubscription extends  AbstractModel {
@@ -1777,37 +1784,37 @@ class EventSubscription extends  AbstractModel {
         super();
 
         /**
-         * <p>Subscription ID</p>
+         * <p>Subscription ID.</p>
          * @type {string || null}
          */
         this.SubscriptionId = null;
 
         /**
-         * <p>Site ID</p>
+         * <p>Site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>List of subscribed project IDs. null indicates all projects under the site are subscribed</p>
+         * <p>List of project IDs subscribed. A null value indicates all projects under the site are subscribed.</p>
          * @type {Array.<string> || null}
          */
         this.ProjectIds = null;
 
         /**
-         * <p>List of subscribed event types</p>
+         * <p>List of subscribed event types.</p>
          * @type {Array.<string> || null}
          */
         this.EventTypes = null;
 
         /**
-         * <p>Notification method: webhook (Webhook push) or internal (inbox message)</p>
+         * <p>Notification method: webhook (Webhook push) or internal (in-site message).</p>
          * @type {string || null}
          */
         this.NotificationType = null;
 
         /**
-         * <p>Webhook push URL. null for non-webhook methods</p>
+         * <p>Webhook push URL. It is null for non-webhook methods.</p>
          * @type {string || null}
          */
         this.TargetUrl = null;
@@ -1819,13 +1826,13 @@ class EventSubscription extends  AbstractModel {
         this.IsActive = null;
 
         /**
-         * <p>Creation time in ISO 8601 format (UTC)</p>
+         * <p>Creation time in ISO 8601 format (UTC).</p>
          * @type {string || null}
          */
         this.CreatedAt = null;
 
         /**
-         * <p>Update time in ISO 8601 format (UTC)</p>
+         * <p>Update time in ISO 8601 format (UTC).</p>
          * @type {string || null}
          */
         this.UpdatedAt = null;
@@ -1873,7 +1880,7 @@ class DeleteTokensRequest extends  AbstractModel {
         this.TokenIds = null;
 
         /**
-         * <p>Tenant ID. If this parameter is passed, all sub-tokens under this tenant will be invalidated.</p>
+         * <p>Tenant ID. If specified, all sub-tokens under this tenant will be invalidated.</p>
          * @type {string || null}
          */
         this.TenantId = null;
@@ -1903,7 +1910,7 @@ class CreateEnvironmentResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Identifier of the created environment</p>
+         * <p>ID of the created environment.</p>
          * @type {string || null}
          */
         this.Slug = null;
@@ -1938,25 +1945,25 @@ class CreateZoneCustomDomainRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Site ID</p>
+         * <p>Zone ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project ID</p>
+         * <p>Project ID.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
 
         /**
-         * <p>Custom domain name</p>
+         * <p>Custom domain name.</p>
          * @type {string || null}
          */
         this.Domain = null;
 
         /**
-         * <p>Environment slug. If not passed, it is determined by the backend.</p>
+         * <p>Environment slug. If not specified, it is determined by the backend.</p>
          * @type {string || null}
          */
         this.Env = null;
@@ -2015,13 +2022,13 @@ class DescribeEnvironmentsRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * <p>Makers zone ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project ID</p>
+         * <p>Project ID.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
@@ -2042,7 +2049,7 @@ class DescribeEnvironmentsRequest extends  AbstractModel {
 }
 
 /**
- * Agent overview metric card
+ * Agent overview metric card.
  * @class
  */
 class AgentOverviewItem extends  AbstractModel {
@@ -2050,37 +2057,37 @@ class AgentOverviewItem extends  AbstractModel {
         super();
 
         /**
-         * <p>Metric identifier, such as agent_call, model_call, model_error_rate, model_avg_latency, token_total, and avg_token_per_model</p>
+         * <p>Metric identifier, such as agent_call, model_call, model_error_rate, model_avg_latency, token_total, and avg_token_per_model.</p>
          * @type {string || null}
          */
         this.Key = null;
 
         /**
-         * <p>Metric display name</p>
+         * <p>Metric display name.</p>
          * @type {string || null}
          */
         this.Label = null;
 
         /**
-         * <p>Metric value</p>
+         * <p>Metric value.</p>
          * @type {number || null}
          */
         this.Value = null;
 
         /**
-         * <p>Unit, such as % and s</p>
+         * <p>Unit, such as % and s.</p>
          * @type {string || null}
          */
         this.Unit = null;
 
         /**
-         * <p>Percentage change compared to the previous period or the same period last year</p>
+         * <p>Percentage change compared to the previous period or the same period last year.</p>
          * @type {number || null}
          */
         this.Yoy = null;
 
         /**
-         * <p>Change semantics: higherIsBetter or lowerIsBetter</p>
+         * <p>Change semantics: higherIsBetter or lowerIsBetter.</p>
          * @type {string || null}
          */
         this.DeltaSemantic = null;
@@ -2189,25 +2196,25 @@ class DescribeKVKeysRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+         * <p>KV namespace ID under the site. It must contain at least one non-whitespace character.</p>
          * @type {string || null}
          */
         this.NamespaceId = null;
 
         /**
-         * <p>Filter by key prefix. Omit this parameter to disable filtering. If provided, it must be 1–512 bytes of UTF-8 text, with spaces preserved. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
+         * <p>Key prefix filter. Omit this parameter if no filtering is needed. If provided, it must be 1–512 bytes of UTF-8 text, with spaces preserved. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
          * @type {string || null}
          */
         this.Prefix = null;
 
         /**
-         * <p>Opaque pagination cursor. It must be 1–4096 bytes of UTF-8 text, and unpaired UTF-16 surrogates are not allowed. Omit this parameter for the first page. For subsequent pages, pass the non-empty NextCursor from the previous page as-is. Do not pass an empty string.</p>
+         * <p>Opaque pagination cursor. It must be 1–4096 bytes of UTF-8 text, and unpaired UTF-16 surrogates are not allowed. Omit it on the first page. For subsequent pages, pass the non-empty NextCursor from the previous page as is. Do not pass an empty string.</p>
          * @type {string || null}
          */
         this.Cursor = null;
 
         /**
-         * <p>Maximum number of keys to return per page. If omitted, the default value is 20. Valid range: 1–1000.</p>
+         * <p>Maximum number of keys to return per page. If omitted, the default value is 20. The value range is 1–1000.</p>
          * @type {number || null}
          */
         this.Limit = null;
@@ -2239,19 +2246,19 @@ class DescribeCosTempTokenRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * <p>Makers site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project name. The temporary path is concatenated based on it.</p>
+         * <p>Project name. Temporary paths are concatenated based on it.</p>
          * @type {string || null}
          */
         this.ProjectName = null;
 
         /**
-         * <p>Project ID. Used to reverse-check the project name when ProjectName is not passed in.</p>
+         * <p>Project ID. If ProjectName is not passed, it is used to look up the project name.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
@@ -2383,7 +2390,7 @@ class CreateProjectRequest extends  AbstractModel {
         this.RepoBranch = null;
 
         /**
-         * <p>Initial environment variable.</p>
+         * <p>Initial environment variables.</p>
          * @type {Array.<EnvVar> || null}
          */
         this.EnvVars = null;
@@ -2401,7 +2408,7 @@ class CreateProjectRequest extends  AbstractModel {
         this.CodingProjectId = null;
 
         /**
-         * <p>Build specification.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul>
+         * <p>Build specifications.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro plan and above. If declared in a lower-tier plan, it will be processed as standard and a prompt to upgrade will be issued.</li></ul>
          * @type {string || null}
          */
         this.BuildMachine = null;
@@ -2449,7 +2456,7 @@ class CreateProjectRequest extends  AbstractModel {
 }
 
 /**
- * Sub-API Token
+ * Sub API Token.
  * @class
  */
 class TenantTokenData extends  AbstractModel {
@@ -2481,7 +2488,7 @@ class TenantTokenData extends  AbstractModel {
         this.Type = null;
 
         /**
-         * <p>Last active time, in Unix seconds. It is empty if never used.</p>
+         * <p>Last active time, in Unix seconds. Empty if never used.</p>
          * @type {number || null}
          */
         this.Active = null;
@@ -2527,7 +2534,7 @@ class DescribeDeploymentLogResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Build log address</p>
+         * <p>Build log URL.</p>
          * @type {string || null}
          */
         this.LogUrl = null;
@@ -2554,7 +2561,102 @@ class DescribeDeploymentLogResponse extends  AbstractModel {
 }
 
 /**
- * Last deployment of the project
+ * ModifyDomainHttpConfig request structure.
+ * @class
+ */
+class ModifyDomainHttpConfigRequest extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * <p>Makers site ID</p>
+         * @type {string || null}
+         */
+        this.ZoneId = null;
+
+        /**
+         * <p>Domain name whose HTTP configuration is to be modified</p>
+         * @type {string || null}
+         */
+        this.Domain = null;
+
+        /**
+         * <p>IPv6 switch</p>
+         * @type {SwitchConfig || null}
+         */
+        this.Ipv6 = null;
+
+        /**
+         * <p>HTTP/2 switch</p>
+         * @type {SwitchConfig || null}
+         */
+        this.Http2 = null;
+
+        /**
+         * <p>OCSP stapling switch</p>
+         * @type {SwitchConfig || null}
+         */
+        this.OcspStapling = null;
+
+        /**
+         * <p>Forced HTTPS redirect</p>
+         * @type {ForceRedirectConfig || null}
+         */
+        this.ForceRedirect = null;
+
+        /**
+         * <p>HSTS configuration</p>
+         * @type {HstsConfig || null}
+         */
+        this.Hsts = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.ZoneId = 'ZoneId' in params ? params.ZoneId : null;
+        this.Domain = 'Domain' in params ? params.Domain : null;
+
+        if (params.Ipv6) {
+            let obj = new SwitchConfig();
+            obj.deserialize(params.Ipv6)
+            this.Ipv6 = obj;
+        }
+
+        if (params.Http2) {
+            let obj = new SwitchConfig();
+            obj.deserialize(params.Http2)
+            this.Http2 = obj;
+        }
+
+        if (params.OcspStapling) {
+            let obj = new SwitchConfig();
+            obj.deserialize(params.OcspStapling)
+            this.OcspStapling = obj;
+        }
+
+        if (params.ForceRedirect) {
+            let obj = new ForceRedirectConfig();
+            obj.deserialize(params.ForceRedirect)
+            this.ForceRedirect = obj;
+        }
+
+        if (params.Hsts) {
+            let obj = new HstsConfig();
+            obj.deserialize(params.Hsts)
+            this.Hsts = obj;
+        }
+
+    }
+}
+
+/**
+ * Latest deployment of the project.
  * @class
  */
 class ProjectDeployment extends  AbstractModel {
@@ -2562,19 +2664,19 @@ class ProjectDeployment extends  AbstractModel {
         super();
 
         /**
-         * <p>Deployment ID</p>
+         * <p>Deployment ID.</p>
          * @type {string || null}
          */
         this.DeploymentId = null;
 
         /**
-         * <p>Project ID</p>
+         * <p>Project ID.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
 
         /**
-         * <p>Deployment state</p>
+         * <p>Deployment status.</p>
          * @type {string || null}
          */
         this.Status = null;
@@ -2592,37 +2694,37 @@ class ProjectDeployment extends  AbstractModel {
         this.ViaMeta = null;
 
         /**
-         * <p>Environment slug</p>
+         * <p>Environment slug.</p>
          * @type {string || null}
          */
         this.Env = null;
 
         /**
-         * <p>Branch</p>
+         * <p>Branch.</p>
          * @type {string || null}
          */
         this.RepoBranch = null;
 
         /**
-         * <p>Submit hash</p>
+         * <p>Commit hash.</p>
          * @type {string || null}
          */
         this.RepoCommitHash = null;
 
         /**
-         * <p>Commit description</p>
+         * <p>Commit message.</p>
          * @type {string || null}
          */
         this.RepoCommitMsg = null;
 
         /**
-         * <p>Preview address</p>
+         * <p>Preview URL.</p>
          * @type {string || null}
          */
         this.PreviewUrl = null;
 
         /**
-         * <p>Address of a cover</p>
+         * <p>Cover URL.</p>
          * @type {string || null}
          */
         this.CoverUrl = null;
@@ -2640,7 +2742,7 @@ class ProjectDeployment extends  AbstractModel {
         this.ModifiedOn = null;
 
         /**
-         * <p>Repository address used for this deployment</p>
+         * <p>Repository URL used for this deployment.</p>
          * @type {string || null}
          */
         this.DplRepoUrl = null;
@@ -2673,7 +2775,7 @@ class ProjectDeployment extends  AbstractModel {
 }
 
 /**
- * COS Temporary Key
+ * COS temporary key
  * @class
  */
 class CosCredentials extends  AbstractModel {
@@ -2715,7 +2817,7 @@ class CosCredentials extends  AbstractModel {
 }
 
 /**
- * Time series collection of cloud function and Agent metrics (returned as needed based on the Metrics parameter)
+ * Time series collection of metrics for cloud functions and agents (returned as needed based on the Metrics parameter)
  * @class
  */
 class CloudFunctionMetricsSeries extends  AbstractModel {
@@ -2753,7 +2855,7 @@ class CloudFunctionMetricsSeries extends  AbstractModel {
         this.StatusCode = null;
 
         /**
-         * <p>Top list of request paths</p>
+         * <p>Top request paths</p>
          * @type {Array.<CloudFunctionPathTopItem> || null}
          */
         this.PathTop = null;
@@ -2849,7 +2951,7 @@ class CustomDomainItem extends  AbstractModel {
         super();
 
         /**
-         * <p>Domain name.</p>
+         * <p>Domain name</p>
          * @type {string || null}
          */
         this.Domain = null;
@@ -2877,13 +2979,13 @@ class DescribeDatabaseBindingsRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+         * <p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Database ID.</p>
+         * <p>Database ID</p>
          * @type {string || null}
          */
         this.DatabaseId = null;
@@ -2904,7 +3006,7 @@ class DescribeDatabaseBindingsRequest extends  AbstractModel {
 }
 
 /**
- * Query scope for the number of cloud function and Agent requests aggregated by project
+ * Scope for querying the number of cloud function and Agent requests aggregated by project
  * @class
  */
 class CloudFunctionProjectRequestCountScope extends  AbstractModel {
@@ -2954,13 +3056,13 @@ class DescribeKVBindingsResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Total number of rows that meet all filter criteria, unaffected by Offset and Limit.</p>
+         * <p>Total number of rows that meet all filter criteria, unaffected by Offset and Limit</p>
          * @type {number || null}
          */
         this.TotalCount = null;
 
         /**
-         * <p>List of bindings on this page. If there are no results on this page, an empty array is returned.</p>
+         * <p>List of bindings on this page. If there are no results on this page, it is an empty array.</p>
          * @type {Array.<KVBindingItem> || null}
          */
         this.Bindings = null;
@@ -3122,7 +3224,7 @@ class ModifyPlatformMiddlewareRequest extends  AbstractModel {
         this.FileName = null;
 
         /**
-         * <p>SourceKey returned by DescribePlatformMiddlewareToken.<br>Before calling this API, make sure to use the above API to query the COS temporary secret key and then upload the middleware content to the platform COS bucket.</p>
+         * <p>SourceKey returned by DescribePlatformMiddlewareToken.<br>Before calling this API, make sure to query the COS temporary key using the above API and then upload the middleware content to the platform COS bucket.</p>
          * @type {string || null}
          */
         this.SourceKey = null;
@@ -3207,7 +3309,7 @@ class DescribeDatabaseQuotaRequest extends  AbstractModel {
 }
 
 /**
- * Time series point of cloud function and Agent application-layer status code distribution
+ * Time series points of status code distribution at the cloud function and Agent application layer
  * @class
  */
 class CloudFunctionStatusCodePoint extends  AbstractModel {
@@ -3283,7 +3385,7 @@ class DeleteProjectEnvsRequest extends  AbstractModel {
         this.ProjectId = null;
 
         /**
-         * <p>Environment variables to delete. Pass Key (or Id). Value is required but not used for matching.</p>
+         * <p>Environment variables to delete. Pass the Key (or Id). Value is required but is not used for matching.</p>
          * @type {Array.<EnvVar> || null}
          */
         this.EnvVars = null;
@@ -3349,7 +3451,7 @@ class DescribeDatabaseQuotaResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Echoes the input plan. Default value: plan-free.</p>
+         * <p>Echoes the input plan. Defaults to plan-free.</p>
          * @type {string || null}
          */
         this.Plan = null;
@@ -3361,13 +3463,13 @@ class DescribeDatabaseQuotaResponse extends  AbstractModel {
         this.Limit = null;
 
         /**
-         * <p>Number of undeleted databases under this AppId.</p>
+         * <p>Number of undeleted databases under this AppId</p>
          * @type {number || null}
          */
         this.Used = null;
 
         /**
-         * <p>Maximum storage per database for the plan (MB).</p><p>Default value: 100.</p><p>Free: 100, Pro: 8192, Business: 153600.</p>
+         * <p>Maximum storage per database for the plan (MB)</p><p>Default value: 100</p><p>Free: 100, Pro: 8192, Business: 153600.</p>
          * @type {number || null}
          */
         this.StorageQuotaMb = null;
@@ -3411,7 +3513,7 @@ class UnbindKVNamespaceFromProjectRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+         * <p>ID of the KV namespace under this site. It must contain at least one non-whitespace character.</p>
          * @type {string || null}
          */
         this.NamespaceId = null;
@@ -3459,13 +3561,13 @@ class CreateTenantTokenRequest extends  AbstractModel {
         this.Name = null;
 
         /**
-         * <p>Tenant ID, up to 64 characters. Sub-tokens can only access projects created with the same TenantId.</p>
+         * <p>Tenant ID, up to 64 characters. A sub-token can only access projects created with the same TenantId.</p>
          * @type {string || null}
          */
         this.TenantId = null;
 
         /**
-         * <p>Validity period, starting from the time of issuance.</p><p>Value range: [10, 315360000].</p><p>Unit: second</p>
+         * <p>Validity period, starting from the time of issuance.</p><p>Value range: [10, 315360000]</p><p>Unit: second</p>
          * @type {number || null}
          */
         this.Expired = null;
@@ -3545,7 +3647,7 @@ class DeleteDatabaseResponse extends  AbstractModel {
         this.DatabaseId = null;
 
         /**
-         * <p>DELETED on success.</p><p>DELETED on success</p>
+         * <p>DELETED if the operation is successful.</p><p>DELETED if the operation is successful.</p>
          * @type {string || null}
          */
         this.Status = null;
@@ -3573,7 +3675,7 @@ class DeleteDatabaseResponse extends  AbstractModel {
 }
 
 /**
- * Binding relationship between a KV namespace and a project
+ * Binding relationship between a KV namespace and a project.
  * @class
  */
 class KVBindingItem extends  AbstractModel {
@@ -3593,7 +3695,7 @@ class KVBindingItem extends  AbstractModel {
         this.ProjectId = null;
 
         /**
-         * <p>Name of the variable bound to this namespace in the project</p>
+         * <p>Name of the variable bound to this namespace in the project.</p>
          * @type {string || null}
          */
         this.VarName = null;
@@ -3629,19 +3731,19 @@ class DescribeCloudFunctionProjectRequestCountRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>Start time in strict ISO 8601 with an explicit time zone; Maximum span: 32 days</p>
+         * <p>Start time in strict ISO 8601 format with an explicit time zone. The maximum span is 32 days.</p>
          * @type {string || null}
          */
         this.StartTime = null;
 
         /**
-         * <p>End time in the same format as StartTime</p>
+         * <p>End time in the same format as StartTime.</p>
          * @type {string || null}
          */
         this.EndTime = null;
 
         /**
-         * <p>Project type: cloud_function, agent</p>
+         * <p>Project type: cloud_function or agent.</p>
          * @type {string || null}
          */
         this.ProjectType = null;
@@ -3672,7 +3774,7 @@ class SwitchConfig extends  AbstractModel {
         super();
 
         /**
-         * <p>on or off</p>
+         * on or off
          * @type {string || null}
          */
         this.Switch = null;
@@ -3706,19 +3808,19 @@ class ModifyDatabaseBindingRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
+         * <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID.</p>
          * @type {string || null}
          */
         this.DatabaseId = null;
 
         /**
-         * <p>Project ID.</p><p>Project ID</p>
+         * <p>Project ID.</p><p>Project ID.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
 
         /**
-         * <p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project.</p><p>New environment variable prefix. ^[A-Za-z][A-Za-z0-9_]{0,62}$, unique within a project</p>
+         * <p>Environment variable prefix, which must start with a letter and can contain only letters, digits, and underscores. It can contain up to 63 characters and must be unique within a project.</p><p>New environment variable prefix. ^[A-Za-z][A-Za-z0-9_]{0,62}$, unique within a project.</p>
          * @type {string || null}
          */
         this.Alias = null;
@@ -3755,7 +3857,7 @@ class DescribeDatabaseObjectsRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>Database ID. The database must be READY.</p>
+         * <p>Database ID. The database must be in the READY state.</p>
          * @type {string || null}
          */
         this.DatabaseId = null;
@@ -3790,25 +3892,25 @@ class MetricTypeValue extends  AbstractModel {
         this.MetricName = null;
 
         /**
-         * <p>Cumulative value over the interval</p>
+         * <p>Cumulative value over the interval.</p>
          * @type {number || null}
          */
         this.Sum = null;
 
         /**
-         * <p>Maximum value over the interval</p>
+         * <p>Maximum value over the interval.</p>
          * @type {number || null}
          */
         this.Max = null;
 
         /**
-         * <p>Average value over the interval</p>
+         * <p>Average value over the interval.</p>
          * @type {number || null}
          */
         this.Avg = null;
 
         /**
-         * <p>Time series detail points</p>
+         * <p>Time series data points.</p>
          * @type {Array.<TimingDetail> || null}
          */
         this.Detail = null;
@@ -3868,7 +3970,7 @@ class BlockProjectResponse extends  AbstractModel {
 }
 
 /**
- * Blob request and traffic time series points
+ * Blob request and traffic time series data points
  * @class
  */
 class BlobTimeSeriesItem extends  AbstractModel {
@@ -3876,31 +3978,31 @@ class BlobTimeSeriesItem extends  AbstractModel {
         super();
 
         /**
-         * <p>Time bucket ID</p>
+         * <p>Time bucket identifier.</p>
          * @type {string || null}
          */
         this.TimeBucket = null;
 
         /**
-         * <p>Number of simple operations (reads)</p>
+         * <p>Number of simple (read) operations.</p>
          * @type {number || null}
          */
         this.SimpleOps = null;
 
         /**
-         * <p>Number of complex operations (writes)</p>
+         * <p>Number of complex (write) operations.</p>
          * @type {number || null}
          */
         this.ComplexOps = null;
 
         /**
-         * <p>Outbound public traffic (bytes)</p>
+         * <p>Public network outbound traffic (bytes).</p>
          * @type {number || null}
          */
         this.EgressBytes = null;
 
         /**
-         * <p>Inbound traffic (bytes)</p>
+         * <p>Inbound traffic (bytes).</p>
          * @type {number || null}
          */
         this.IngressBytes = null;
@@ -3924,7 +4026,7 @@ class BlobTimeSeriesItem extends  AbstractModel {
 }
 
 /**
- * Scope of time series metric query for cloud functions and agents
+ * Scope of time series metric query for cloud functions and agents.
  * @class
  */
 class CloudFunctionMetricsScope extends  AbstractModel {
@@ -3932,19 +4034,19 @@ class CloudFunctionMetricsScope extends  AbstractModel {
         super();
 
         /**
-         * <p>Account AppId</p>
+         * <p>Account AppId.</p>
          * @type {string || null}
          */
         this.AppId = null;
 
         /**
-         * <p>Site ID</p>
+         * <p>Site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project ID</p>
+         * <p>Project ID.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
@@ -3966,7 +4068,7 @@ class CloudFunctionMetricsScope extends  AbstractModel {
 }
 
 /**
- * File ownership verification info
+ * File ownership verification information.
  * @class
  */
 class FileVerification extends  AbstractModel {
@@ -3974,13 +4076,13 @@ class FileVerification extends  AbstractModel {
         super();
 
         /**
-         * <p>Verification file path</p>
+         * <p>Verification file path.</p>
          * @type {string || null}
          */
         this.Path = null;
 
         /**
-         * <p>Verify file content</p>
+         * <p>Verification file content.</p>
          * @type {string || null}
          */
         this.Content = null;
@@ -4071,7 +4173,7 @@ class CreateProjectResponse extends  AbstractModel {
 }
 
 /**
- * Time series data point
+ * Time series data point.
  * @class
  */
 class TimingDetail extends  AbstractModel {
@@ -4079,13 +4181,13 @@ class TimingDetail extends  AbstractModel {
         super();
 
         /**
-         * <p>Unix timestamp in seconds</p>
+         * <p>Unix timestamp in seconds.</p>
          * @type {number || null}
          */
         this.Timestamp = null;
 
         /**
-         * <p>Metric value at this time point</p>
+         * <p>Metric value at the time point.</p>
          * @type {number || null}
          */
         this.Value = null;
@@ -4120,7 +4222,7 @@ class CreateKVNamespaceRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>Namespace name, 1–50 ASCII letters, digits, underscores, or hyphens. Hyphens cannot be at the beginning or end, and cannot be consecutive.</p>
+         * <p>Namespace name. It must contain 1 to 50 ASCII letters, digits, underscores, or hyphens. Hyphens cannot be at the beginning or end, or appear consecutively.</p>
          * @type {string || null}
          */
         this.Name = null;
@@ -4177,49 +4279,49 @@ class DescribeCloudFunctionMetricsRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * <p>Makers site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Start time in strict ISO 8601 format with explicit timezone (Z or ±HH:mm)</p>
+         * <p>Start time in strict ISO 8601 format with an explicit time zone (Z or ±HH:mm).</p>
          * @type {string || null}
          */
         this.StartTime = null;
 
         /**
-         * <p>End time in the same format as StartTime</p>
+         * <p>End time in the same format as StartTime.</p>
          * @type {string || null}
          */
         this.EndTime = null;
 
         /**
-         * <p>Aggregation granularity: 5min (span ≤ 3 days), hour (≤ 8 days), day (≤ 32 days)</p>
+         * <p>Aggregation granularity: 5min (span ≤ 3 days), hour (≤ 8 days), day (≤ 32 days).</p>
          * @type {string || null}
          */
         this.Interval = null;
 
         /**
-         * <p>Non-empty metric list: request_count, duration, mem_usage, mem_duration, status_code, path_top, error_rate</p>
+         * <p>Non-empty metric list: request_count, duration, mem_usage, mem_duration, status_code, path_top, error_rate.</p>
          * @type {Array.<string> || null}
          */
         this.Metrics = null;
 
         /**
-         * <p>Project ID, filter by single project</p>
+         * <p>Project ID. Filters by a single project.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
 
         /**
-         * <p>Project type: cloud_function, agent</p>
+         * <p>Project type: cloud_function, agent.</p>
          * @type {string || null}
          */
         this.ProjectType = null;
 
         /**
-         * <p>Deployment environment slug (case-sensitive): Production, Preview</p>
+         * <p>Deployment environment slug (case-sensitive): Production, Preview.</p>
          * @type {string || null}
          */
         this.Env = null;
@@ -4246,7 +4348,7 @@ class DescribeCloudFunctionMetricsRequest extends  AbstractModel {
 }
 
 /**
- * Tables or views under public.
+ * Table or view under public.
  * @class
  */
 class DatabaseTable extends  AbstractModel {
@@ -4281,7 +4383,7 @@ class DatabaseTable extends  AbstractModel {
 }
 
 /**
- * Time series data point of cloud function and Agent resource usage
+ * Time series data points of resource usage for cloud functions and agents.
  * @class
  */
 class CloudFunctionMemDurationPoint extends  AbstractModel {
@@ -4289,19 +4391,19 @@ class CloudFunctionMemDurationPoint extends  AbstractModel {
         super();
 
         /**
-         * <p>Bucket start UTC millisecond timestamp</p>
+         * <p>Bucket start time in UTC milliseconds timestamp.</p>
          * @type {number || null}
          */
         this.Ts = null;
 
         /**
-         * <p>Resource usage (MB·ms)</p>
+         * <p>Resource usage (MB·ms).</p>
          * @type {number || null}
          */
         this.Sum = null;
 
         /**
-         * <p>Billing metric GB·s</p>
+         * <p>Billing unit: GB·s.</p>
          * @type {number || null}
          */
         this.GbSeconds = null;
@@ -4331,7 +4433,7 @@ class ModifyEventSubscriptionsResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>ID of the modified subscription</p>
+         * <p>ID of the modified subscription.</p>
          * @type {string || null}
          */
         this.SubscriptionId = null;
@@ -4394,7 +4496,7 @@ class RevertDeploymentResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>ID of the production deployment after the switch</p>
+         * <p>ID of the production deployment after the switch.</p>
          * @type {string || null}
          */
         this.DeploymentId = null;
@@ -4441,31 +4543,31 @@ class CreateEnvironmentRequest extends  AbstractModel {
         this.ProjectId = null;
 
         /**
-         * <p>Environment name, 2 to 32 characters</p>
+         * <p>Environment name, 2–32 characters</p>
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * <p>Environment identifier, 2 to 32 characters. Only letters, digits, and hyphens are supported, and it must start and end with a letter or digit. It must be unique within the project (case-insensitive). If not passed, it is automatically generated from Name</p>
+         * <p>Environment identifier, 2–32 characters. Only letters, digits, and hyphens are supported, and it must start and end with a letter or digit. It is unique within a project (case-insensitive). If not passed, it is automatically generated from Name.</p>
          * @type {string || null}
          */
         this.Slug = null;
 
         /**
-         * <p>List of associated Git branch rules. glob wildcards are supported, and each rule can be up to 255 characters. The rules cannot overlap with branch rules of other environments in the project. If not passed, the default is empty</p>
+         * <p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Branch rules cannot overlap with those of other environments in the project. If not passed, it is empty by default.</p>
          * @type {Array.<string> || null}
          */
         this.Branches = null;
 
         /**
-         * <p>Whether to automatically deploy when associated branches are pushed. Default value: false</p>
+         * <p>Whether to automatically deploy when a push is made to the associated branch. Default value: false.</p>
          * @type {boolean || null}
          */
         this.AutoDeploy = null;
 
         /**
-         * <p>Environment-specific environment variables. After creation, the scope is fixed to the current environment</p>
+         * <p>Environment-specific environment variables. After creation, the scope is fixed to the current environment.</p>
          * @type {Array.<EnvironmentVariableInput> || null}
          */
         this.EnvVars = null;
@@ -4513,19 +4615,19 @@ class CreateTenantTokenResponse extends  AbstractModel {
         this.TokenData = null;
 
         /**
-         * <p>AppId of the account</p>
+         * <p>Account AppId</p>
          * @type {number || null}
          */
         this.AppId = null;
 
         /**
-         * <p>Uin of the root account</p>
+         * <p>Root account Uin</p>
          * @type {string || null}
          */
         this.Uin = null;
 
         /**
-         * <p>Uin of the caller sub-account</p>
+         * <p>Caller sub-account Uin</p>
          * @type {string || null}
          */
         this.SubAccountUin = null;
@@ -4574,7 +4676,7 @@ class DescribeDatabaseDetailRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID, consisting of "makers-" plus 8 lowercase letters or digits.</p>
+         * <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID, which consists of "makers-" plus 8 lowercase letters or digits.</p>
          * @type {string || null}
          */
         this.DatabaseId = null;
@@ -4661,13 +4763,13 @@ class DescribePlatformMiddlewareTokenResponse extends  AbstractModel {
         this.SourceKey = null;
 
         /**
-         * <p>Tencent Cloud COS bucket temporary secret ID.</p>
+         * <p>Temporary secret ID of the Tencent Cloud COS bucket.</p>
          * @type {string || null}
          */
         this.TmpSecretId = null;
 
         /**
-         * <p>Tencent Cloud COS bucket temporary secret Key.</p>
+         * <p>Temporary secret Key of the Tencent Cloud COS bucket.</p>
          * @type {string || null}
          */
         this.TmpSecretKey = null;
@@ -4719,7 +4821,7 @@ class DescribePlatformMiddlewareTokenResponse extends  AbstractModel {
 }
 
 /**
- * Time series point of cloud function and Agent request count
+ * Time series point of cloud function and Agent requests
  * @class
  */
 class CloudFunctionRequestCountPoint extends  AbstractModel {
@@ -4727,7 +4829,7 @@ class CloudFunctionRequestCountPoint extends  AbstractModel {
         super();
 
         /**
-         * <p>Bucket start UTC millisecond timestamp</p>
+         * <p>Bucket start UTC timestamp in milliseconds</p>
          * @type {number || null}
          */
         this.Ts = null;
@@ -4837,7 +4939,7 @@ class DescribeDeploymentsRequest extends  AbstractModel {
         this.ProjectId = null;
 
         /**
-         * <p>Query by deployment ID</p>
+         * <p>Query by deployment ID.</p>
          * @type {Array.<string> || null}
          */
         this.DeploymentIds = null;
@@ -4942,19 +5044,19 @@ class Environment extends  AbstractModel {
         this.Type = null;
 
         /**
-         * <p>Associate a branch. Wildcards are supported.</p>
+         * <p>Associated branch. Wildcards are supported.</p>
          * @type {Array.<string> || null}
          */
         this.Branches = null;
 
         /**
-         * <p>Whether to deploy automatically. Production is always true</p>
+         * <p>Indicates whether to deploy automatically. The value is always true for Production.</p>
          * @type {boolean || null}
          */
         this.AutoDeploy = null;
 
         /**
-         * <p>Bound custom domain name</p>
+         * <p>Bound custom domain name.</p>
          * @type {Array.<string> || null}
          */
         this.CustomDomains = null;
@@ -5008,7 +5110,7 @@ class Environment extends  AbstractModel {
 }
 
 /**
- * Call details of a single Agent project under the site
+ * Call details of a single Agent project under the site.
  * @class
  */
 class AgentZoneProjectMetric extends  AbstractModel {
@@ -5028,13 +5130,13 @@ class AgentZoneProjectMetric extends  AbstractModel {
         this.ProjectName = null;
 
         /**
-         * <p>Number of Agent invocations</p>
+         * <p>Number of Agent calls.</p>
          * @type {number || null}
          */
         this.AgentCall = null;
 
         /**
-         * <p>Number of model invocations</p>
+         * <p>Number of model calls.</p>
          * @type {number || null}
          */
         this.ModelCall = null;
@@ -5065,43 +5167,43 @@ class ModifyEnvironmentRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * <p>Makers site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project ID</p>
+         * <p>Project ID.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
 
         /**
-         * <p>Identifier of the environment to modify (case-insensitive). Built-in environments: Production and Preview</p>
+         * <p>ID of the environment to modify (case-insensitive). Valid values for built-in environments: Production and Preview.</p>
          * @type {string || null}
          */
         this.Slug = null;
 
         /**
-         * <p>Environment name, 2 to 32 characters. Built-in environments cannot be modified</p>
+         * <p>Environment name, 2–32 characters. Built-in environments cannot be modified.</p>
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * <p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Passing this parameter replaces the entire list, and the rules cannot overlap with those of other environments in the project</p>
+         * <p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Passing this parameter replaces the entire list, and the rules cannot overlap with those of other environments in the project.</p>
          * @type {Array.<string> || null}
          */
         this.Branches = null;
 
         /**
-         * <p>Indicates whether to deploy automatically when associated branches are pushed. This parameter does not take effect for the Production environment</p>
+         * <p>Indicates whether to automatically deploy when associated branches are pushed. This parameter does not take effect for the Production environment.</p>
          * @type {boolean || null}
          */
         this.AutoDeploy = null;
 
         /**
-         * <p>Environment-specific environment variables. If this parameter is not passed, the variables remain unchanged. If it is passed (including an empty array), all variables are replaced: Variables not in the list are deleted, and new keys are added</p>
+         * <p>Environment-specific environment variables. If not passed, the existing variables remain unchanged. If passed (including an empty array), all variables are replaced: Variables not in the list are deleted, and new keys are added.</p>
          * @type {Array.<EnvironmentVariableInput> || null}
          */
         this.EnvVars = null;
@@ -5177,7 +5279,7 @@ class DescribeDatabaseObjectsResponse extends  AbstractModel {
         this.DatabaseId = null;
 
         /**
-         * <p>Tables and views under public.</p>
+         * <p>Tables and views in the public schema.</p>
          * @type {Array.<DatabaseTable> || null}
          */
         this.Tables = null;
@@ -5213,7 +5315,7 @@ class DescribeDatabaseObjectsResponse extends  AbstractModel {
 }
 
 /**
- * Time series point of maximum and average values for cloud functions and Agent
+ * Time series points of maximum and average values for cloud functions and agents.
  * @class
  */
 class CloudFunctionMaxAvgPoint extends  AbstractModel {
@@ -5221,19 +5323,19 @@ class CloudFunctionMaxAvgPoint extends  AbstractModel {
         super();
 
         /**
-         * <p>Bucket start UTC timestamp in milliseconds</p>
+         * <p>Bucket start time in UTC milliseconds.</p>
          * @type {number || null}
          */
         this.Ts = null;
 
         /**
-         * <p>Peak value in the interval</p>
+         * <p>Peak value in the interval.</p>
          * @type {number || null}
          */
         this.Max = null;
 
         /**
-         * <p>Average value in the interval. If there is no invocation, the value is null.</p>
+         * <p>Average value in the interval. If there are no invocations, the value is null.</p>
          * @type {number || null}
          */
         this.Avg = null;
@@ -5263,19 +5365,19 @@ class BlockProjectRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * <p>Makers site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project ID</p>
+         * <p>Project ID.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
 
         /**
-         * <p>Operation type. Currently, Ban indicates banning a project, and Normal indicates unbanning a project.</p><p>Valid values:</p><ul><li>Ban: Ban a project</li><li>Normal: Unban a project</li></ul>
+         * <p>Operation type. Currently, Ban indicates blocking a project, and Normal indicates unblocking a project.</p><p>Valid values:</p><ul><li>Ban: Block a project.</li><li>Normal: Unblock a project.</li></ul>
          * @type {string || null}
          */
         this.Status = null;
@@ -5311,13 +5413,13 @@ class DescribeKVBindingsRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>Filters by exact namespace ID. It must contain at least one non-whitespace character.</p>
+         * <p>Filters by the exact namespace ID. It must contain at least one non-whitespace character.</p>
          * @type {string || null}
          */
         this.NamespaceId = null;
 
         /**
-         * <p>Filters by exact project ID of the current site. It must contain at least one non-whitespace character.</p>
+         * <p>Filters by the exact project ID of the current site. It must contain at least one non-whitespace character.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
@@ -5329,7 +5431,7 @@ class DescribeKVBindingsRequest extends  AbstractModel {
         this.Offset = null;
 
         /**
-         * <p>Maximum number of rows to return per page. The value is an integer ranging from 1 to 100. Default value: 20.</p>
+         * <p>Maximum number of rows to return per page. The value is an integer from 1 to 100. Default value: 20.</p>
          * @type {number || null}
          */
         this.Limit = null;
@@ -5444,7 +5546,7 @@ class CancelDeploymentRequest extends  AbstractModel {
 }
 
 /**
- * Top items of cloud function and Agent request paths
+ * Top request paths of cloud functions and agents.
  * @class
  */
 class CloudFunctionPathTopItem extends  AbstractModel {
@@ -5452,13 +5554,13 @@ class CloudFunctionPathTopItem extends  AbstractModel {
         super();
 
         /**
-         * <p>Request path</p>
+         * <p>Request path.</p>
          * @type {string || null}
          */
         this.Path = null;
 
         /**
-         * <p>Number of invocations</p>
+         * <p>Number of calls.</p>
          * @type {number || null}
          */
         this.Calls = null;
@@ -5487,19 +5589,19 @@ class ModifyProjectEnvsRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * <p>Makers site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project ID</p>
+         * <p>Project ID.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
 
         /**
-         * <p>Environment variable to write to</p>
+         * <p>Environment variables to write.</p>
          * @type {Array.<EnvVar> || null}
          */
         this.EnvVars = null;
@@ -5543,13 +5645,13 @@ class DeleteKVRecordRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+         * <p>KV namespace ID under the site. It must contain at least one non-whitespace character.</p>
          * @type {string || null}
          */
         this.NamespaceId = null;
 
         /**
-         * <p>UTF-8 text, 1–512 bytes. Spaces are retained. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
+         * <p>UTF-8 text, 1–512 bytes. Spaces are retained. C0/C1 control characters (including DEL) or unpaired UTF-16 surrogates are not allowed.</p>
          * @type {string || null}
          */
         this.Key = null;
@@ -5585,7 +5687,7 @@ class DescribeEnvironmentsResponse extends  AbstractModel {
         this.TotalCount = null;
 
         /**
-         * <p>Environment list</p>
+         * <p>List of environments.</p>
          * @type {Array.<Environment> || null}
          */
         this.Environments = null;
@@ -5621,7 +5723,7 @@ class DescribeEnvironmentsResponse extends  AbstractModel {
 }
 
 /**
- * NS ownership verification info. Makers is currently always null.
+ * NS ownership verification information. Makers is currently always null.
  * @class
  */
 class NsVerification extends  AbstractModel {
@@ -5629,7 +5731,7 @@ class NsVerification extends  AbstractModel {
         super();
 
         /**
-         * <p>NS server</p>
+         * <p>NS server.</p>
          * @type {Array.<string> || null}
          */
         this.NameServers = null;
@@ -5657,13 +5759,13 @@ class DescribeBlobStatsResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Request and traffic time series list</p>
+         * <p>List of request and traffic time series.</p>
          * @type {Array.<BlobTimeSeriesItem> || null}
          */
         this.TimeSeries = null;
 
         /**
-         * <p>Storage capacity snapshot curve</p>
+         * <p>Storage capacity snapshot curve.</p>
          * @type {Array.<BlobStoragePoint> || null}
          */
         this.Storage = null;
@@ -5733,7 +5835,7 @@ class ModifyDatabaseBindingResponse extends  AbstractModel {
         this.ProjectId = null;
 
         /**
-         * <p>Bound environment variable prefix.</p><p>Alias.</p>
+         * <p>Prefix of the bound environment variable.</p><p>Alias.</p>
          * @type {string || null}
          */
         this.Alias = null;
@@ -5799,7 +5901,7 @@ class CreateDeploymentResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Deployment ID</p>
+         * <p>Deployment ID.</p>
          * @type {string || null}
          */
         this.DeploymentId = null;
@@ -5834,79 +5936,79 @@ class CreateDeploymentRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * <p>Makers site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project ID</p>
+         * <p>Project ID.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
 
         /**
-         * <p>Trigger source. Github, ReDeploy, Api, Webhook, Upload, Coding, Gitee, Gitlab</p>
+         * <p>Trigger source. Valid values: Github, ReDeploy, Api, Webhook, Upload, Coding, Gitee, and Gitlab.</p>
          * @type {string || null}
          */
         this.ViaMeta = null;
 
         /**
-         * <p>Environment slug. Production, Preview, or custom environment</p>
+         * <p>Environment slug. Valid values: Production, Preview, or a custom environment.</p>
          * @type {string || null}
          */
         this.Env = null;
 
         /**
-         * <p>Code source. For upload artifact, pass Upload.</p>
+         * <p>Code source. Pass in Upload for uploaded artifacts.</p>
          * @type {string || null}
          */
         this.Provider = null;
 
         /**
-         * <p>Artifact type. Zip or Folder</p>
+         * <p>Artifact type. Valid values: Zip and Folder.</p>
          * @type {string || null}
          */
         this.DistType = null;
 
         /**
-         * <p>Object path of the uploaded artifact in the temporary bucket</p>
+         * <p>Object path of the uploaded artifact in the temporary bucket.</p>
          * @type {string || null}
          */
         this.TempBucketPath = null;
 
         /**
-         * <p>Build branch</p>
+         * <p>Build branch.</p>
          * @type {string || null}
          */
         this.RepoBranch = null;
 
         /**
-         * <p>Submit hash</p>
+         * <p>Commit hash.</p>
          * @type {string || null}
          */
         this.RepoCommitHash = null;
 
         /**
-         * <p>Commit description</p>
+         * <p>Commit message.</p>
          * @type {string || null}
          */
         this.RepoCommitMsg = null;
 
         /**
-         * <p>Build source</p>
+         * <p>Build source.</p>
          * @type {string || null}
          */
         this.BuildFrom = null;
 
         /**
-         * <p>Template ID</p>
+         * <p>Template ID.</p>
          * @type {string || null}
          */
         this.TemplateId = null;
 
         /**
-         * <p>Build specification. The current server still reads from edgeone.json. This field is reserved for now.</p>
+         * <p>Build specifications. Currently, the server still reads from edgeone.json. This field is reserved for now.</p>
          * @type {string || null}
          */
         this.CiSpec = null;
@@ -5946,13 +6048,13 @@ class DeleteDatabaseRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+         * <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
+         * <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID.</p>
          * @type {string || null}
          */
         this.DatabaseId = null;
@@ -5981,19 +6083,19 @@ class DeleteEnvironmentRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * <p>Makers site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project ID</p>
+         * <p>Project ID.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
 
         /**
-         * <p>Identifier of the environment to delete (case-insensitive)</p>
+         * <p>Identifier of the environment to delete (case-insensitive).</p>
          * @type {string || null}
          */
         this.Slug = null;
@@ -6015,7 +6117,7 @@ class DeleteEnvironmentRequest extends  AbstractModel {
 }
 
 /**
- * Variable in the environment.
+ * Variables on the environment.
  * @class
  */
 class EnvironmentEnvVar extends  AbstractModel {
@@ -6023,19 +6125,19 @@ class EnvironmentEnvVar extends  AbstractModel {
         super();
 
         /**
-         * <p>Variable ID</p>
+         * <p>Variable ID.</p>
          * @type {number || null}
          */
         this.Id = null;
 
         /**
-         * <p>Variable name</p>
+         * <p>Variable name.</p>
          * @type {string || null}
          */
         this.Key = null;
 
         /**
-         * <p>Variable value</p>
+         * <p>Variable value.</p>
          * @type {string || null}
          */
         this.Value = null;
@@ -6047,7 +6149,7 @@ class EnvironmentEnvVar extends  AbstractModel {
         this.Comment = null;
 
         /**
-         * <p>Effective environment slug</p>
+         * <p>slug of the environment where the variable takes effect.</p>
          * @type {Array.<string> || null}
          */
         this.Env = null;
@@ -6107,7 +6209,7 @@ class DescribeCloudFunctionProjectRequestCountResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Aggregated request count result by project</p>
+         * <p>Aggregated request count of the project</p>
          * @type {CloudFunctionProjectRequestCountData || null}
          */
         this.Data = null;
@@ -6159,7 +6261,7 @@ class ModifyZoneCustomDomainEnvRequest extends  AbstractModel {
         this.ProjectId = null;
 
         /**
-         * <p>Domain name.</p>
+         * <p>Domain name</p>
          * @type {string || null}
          */
         this.Domain = null;
@@ -6231,7 +6333,7 @@ class DescribeTimingL7StatusCategoryDataResponse extends  AbstractModel {
 }
 
 /**
- * Custom domain name under the site
+ * Custom domain names under the site
  * @class
  */
 class ZoneDomain extends  AbstractModel {
@@ -6245,7 +6347,7 @@ class ZoneDomain extends  AbstractModel {
         this.Type = null;
 
         /**
-         * <p>Domain name.</p>
+         * <p>Domain name</p>
          * @type {string || null}
          */
         this.Domain = null;
@@ -6281,7 +6383,7 @@ class ZoneDomain extends  AbstractModel {
         this.Cname = null;
 
         /**
-         * <p>Primary domain name.</p>
+         * <p>Main domain name</p>
          * @type {string || null}
          */
         this.MainDomain = null;
@@ -6380,6 +6482,34 @@ class ZoneDomain extends  AbstractModel {
 }
 
 /**
+ * ModifyDomainHttpConfig response structure.
+ * @class
+ */
+class ModifyDomainHttpConfigResponse extends  AbstractModel {
+    constructor(){
+        super();
+
+        /**
+         * The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+         * @type {string || null}
+         */
+        this.RequestId = null;
+
+    }
+
+    /**
+     * @private
+     */
+    deserialize(params) {
+        if (!params) {
+            return;
+        }
+        this.RequestId = 'RequestId' in params ? params.RequestId : null;
+
+    }
+}
+
+/**
  * ExecuteDatabaseStatement response structure.
  * @class
  */
@@ -6388,13 +6518,13 @@ class ExecuteDatabaseStatementResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>ID of the platform-managed PostgreSQL database.</p>
+         * <p>ID of the platform-hosted PostgreSQL database.</p>
          * @type {string || null}
          */
         this.DatabaseId = null;
 
         /**
-         * <p>Actual execution scope. ADMIN is returned.</p>
+         * <p>Actual execution scope. The value ADMIN is returned.</p>
          * @type {string || null}
          */
         this.Scope = null;
@@ -6418,7 +6548,7 @@ class ExecuteDatabaseStatementResponse extends  AbstractModel {
         this.Rows = null;
 
         /**
-         * <p>Indicates whether the results of the last statement are truncated.</p>
+         * <p>Whether the result of the last statement is truncated.</p>
          * @type {boolean || null}
          */
         this.Truncated = null;
@@ -6457,7 +6587,7 @@ class ExecuteDatabaseStatementResponse extends  AbstractModel {
 }
 
 /**
- * Time series data point of cloud function and Agent error rate
+ * Time series points of cloud function and Agent error rates
  * @class
  */
 class CloudFunctionErrorRatePoint extends  AbstractModel {
@@ -6465,13 +6595,13 @@ class CloudFunctionErrorRatePoint extends  AbstractModel {
         super();
 
         /**
-         * <p>Bucket start UTC millisecond timestamp</p>
+         * <p>Bucket start time, UTC timestamp in milliseconds</p>
          * @type {number || null}
          */
         this.Ts = null;
 
         /**
-         * <p>Number of error requests</p>
+         * <p>Number of failed requests</p>
          * @type {number || null}
          */
         this.ErrorCount = null;
@@ -6555,7 +6685,7 @@ class DeleteEventSubscriptionsRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>List of subscription IDs to delete. Each ID is a numeric string. You can specify up to 100 IDs</p>
+         * <p>List of subscription IDs to delete. Each item is a numeric string. A maximum of 100 items is allowed.</p>
          * @type {Array.<string> || null}
          */
         this.SubscriptionIds = null;
@@ -6618,7 +6748,7 @@ class DescribeKVRecordRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+         * <p>KV namespace ID under the site. It must contain at least one non-whitespace character.</p>
          * @type {string || null}
          */
         this.NamespaceId = null;
@@ -6660,7 +6790,7 @@ class DescribeDatabasesResponse extends  AbstractModel {
         this.Databases = null;
 
         /**
-         * <p>Total number of filtered entries, ignoring pagination</p>
+         * <p>Total number of filtered records, ignoring pagination</p>
          * @type {number || null}
          */
         this.TotalCount = null;
@@ -6738,7 +6868,7 @@ class RotateDatabaseCredentialRequest extends  AbstractModel {
 }
 
 /**
- * Forced HTTPS redirection
+ * Forced HTTPS redirect
  * @class
  */
 class ForceRedirectConfig extends  AbstractModel {
@@ -6746,13 +6876,13 @@ class ForceRedirectConfig extends  AbstractModel {
         super();
 
         /**
-         * <p>on or off</p>
+         * on or off
          * @type {string || null}
          */
         this.Switch = null;
 
         /**
-         * <p>301,302,307,308</p>
+         * 301,302,307,308
          * @type {number || null}
          */
         this.RedirectStatusCode = null;
@@ -6801,7 +6931,7 @@ class ModifyProjectEnvsResponse extends  AbstractModel {
 }
 
 /**
- * Environment variables returned in the project list, only keys and values
+ * Environment variables returned in the project list, containing only keys and values.
  * @class
  */
 class ProjectEnvVar extends  AbstractModel {
@@ -6844,7 +6974,7 @@ class DescribeDatabaseBindingsResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Binding list.</p>
+         * <p>Binding list</p>
          * @type {Array.<DatabaseBinding> || null}
          */
         this.Bindings = null;
@@ -6886,7 +7016,7 @@ class DescribeDatabaseBindingsResponse extends  AbstractModel {
 }
 
 /**
- * List filter criteria of a project. The Values of the same condition are connected with each other by OR.
+ * Filter conditions for the project list. Values within the same condition are ORed.
  * @class
  */
 class ProjectFilter extends  AbstractModel {
@@ -6894,7 +7024,7 @@ class ProjectFilter extends  AbstractModel {
         super();
 
         /**
-         * <p>Filter field. ProjectId, Name, Status, Provider</p>
+         * <p>Filter field. Valid values: ProjectId, Name, Status, and Provider.</p>
          * @type {string || null}
          */
         this.Name = null;
@@ -6970,7 +7100,7 @@ class BindDatabaseRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. Only READY databases can be bound.</p>
+         * <p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p><p>Database ID. Only databases in the READY state can be bound.</p>
          * @type {string || null}
          */
         this.DatabaseId = null;
@@ -6982,7 +7112,7 @@ class BindDatabaseRequest extends  AbstractModel {
         this.ProjectId = null;
 
         /**
-         * <p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project. Default value: MY_PG.</p><p>Environment variable prefix. Default value: MY_PG. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within a project.</p>
+         * <p>Environment variable prefix. It must start with a letter and contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project. Default value: MY_PG.</p><p>Environment variable prefix. Default value: MY_PG. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within a project.</p>
          * @type {string || null}
          */
         this.Alias = null;
@@ -7005,7 +7135,7 @@ class BindDatabaseRequest extends  AbstractModel {
 }
 
 /**
- * Domain name ownership verification info
+ * Domain ownership verification information
  * @class
  */
 class OwnershipVerification extends  AbstractModel {
@@ -7070,19 +7200,19 @@ class CloudFunctionMetricsData extends  AbstractModel {
         super();
 
         /**
-         * <p>Aggregation granularity: 5min, hour, and day</p>
+         * <p>Aggregation granularity: 5min, hour, and day.</p>
          * @type {string || null}
          */
         this.Interval = null;
 
         /**
-         * <p>Site region: mainland or intl</p>
+         * <p>Site region: mainland or intl.</p>
          * @type {string || null}
          */
         this.Site = null;
 
         /**
-         * <p>Project type echo: cloud_function or agent. If not passed, the value is null</p>
+         * <p>Project type echo: cloud_function or agent. If not passed, the value is null.</p>
          * @type {string || null}
          */
         this.ProjectType = null;
@@ -7094,13 +7224,13 @@ class CloudFunctionMetricsData extends  AbstractModel {
         this.Scope = null;
 
         /**
-         * <p>Aligned query start UTC millisecond timestamp</p>
+         * <p>Aligned query start UTC timestamp in milliseconds</p>
          * @type {number || null}
          */
         this.StartTime = null;
 
         /**
-         * <p>Aligned query end UTC millisecond timestamp</p>
+         * <p>Aligned query end UTC timestamp in milliseconds</p>
          * @type {number || null}
          */
         this.EndTime = null;
@@ -7156,7 +7286,7 @@ class ExecuteDatabaseStatementRequest extends  AbstractModel {
         this.DatabaseId = null;
 
         /**
-         * <p>Only ADMIN is supported. The lowercase admin is compatible for backward compatibility.</p>
+         * <p>Only ADMIN is supported. The historical lowercase admin is also compatible.</p>
          * @type {string || null}
          */
         this.Scope = null;
@@ -7174,7 +7304,7 @@ class ExecuteDatabaseStatementRequest extends  AbstractModel {
         this.Parameters = null;
 
         /**
-         * <p>Workspace ID. It must belong to the current account.</p>
+         * <p>Workspace ID, which must belong to the current account.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
@@ -7212,19 +7342,19 @@ class DescribeZoneL7AnalysisDataRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>Start time in ISO 8601 format with a time zone, for example, 2026-12-08T15:00:00+08:00. The maximum span is 32 days.</p>
+         * <p>Start time in ISO 8601 format with time zone, for example, 2026-12-08T15:00:00+08:00. The maximum span is 32 days.</p>
          * @type {string || null}
          */
         this.StartTime = null;
 
         /**
-         * <p>End time in ISO 8601 format with a time zone</p>
+         * <p>End time in ISO 8601 format with time zone</p>
          * @type {string || null}
          */
         this.EndTime = null;
 
         /**
-         * <p>Time granularity: min, 5min, hour, and day</p>
+         * <p>Time granularity: min, 5min, hour, day</p>
          * @type {string || null}
          */
         this.Interval = null;
@@ -7262,7 +7392,7 @@ class Regions extends  AbstractModel {
         super();
 
         /**
-         * <p>Chinese mainland</p>
+         * <p>Chinese mainland region</p>
          * @type {Array.<string> || null}
          */
         this.Mainland = null;
@@ -7303,19 +7433,19 @@ class DescribeProjectsRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>Page number offset, starting from 0. The backend skips Offset * Limit entries</p>
+         * <p>Page offset, starting from 0. The backend skips Offset * Limit records.</p>
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * <p>Number of items per page. Maximum value: 100.</p>
+         * <p>Number of entries per page. Maximum value: 100.</p>
          * @type {number || null}
          */
         this.Limit = null;
 
         /**
-         * <p>Filter criteria. Name parameter values: ProjectId, Name, Status, Provider</p>
+         * <p>Filter conditions. Valid values of Name: ProjectId, Name, Status, and Provider.</p>
          * @type {Array.<ProjectFilter> || null}
          */
         this.Filters = null;
@@ -7327,19 +7457,19 @@ class DescribeProjectsRequest extends  AbstractModel {
         this.ProjectIds = null;
 
         /**
-         * <p>Sorting field. CreatedOn, ModifiedOn. Default: CreatedOn</p>
+         * <p>Sorting field. Valid values: CreatedOn and ModifiedOn. Default value: CreatedOn.</p>
          * @type {string || null}
          */
         this.OrderBy = null;
 
         /**
-         * <p>Sorting order. Asc, Desc, ASC, DESC. Default: DESC</p>
+         * <p>Sorting order. Valid values: Asc, Desc, ASC, and DESC. Default value: DESC.</p>
          * @type {string || null}
          */
         this.OrderType = null;
 
         /**
-         * <p>Source. Only return the Upload project on drop</p>
+         * <p>Source. Only Upload projects are returned when the value is drop.</p>
          * @type {string || null}
          */
         this.Source = null;
@@ -7389,31 +7519,31 @@ class DescribeKVNamespacesRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character</p>
+         * <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Exact filter for namespace ID. It must contain at least one non-whitespace character</p>
+         * <p>Exact match filter for namespace ID. It must contain at least one non-whitespace character.</p>
          * @type {string || null}
          */
         this.NamespaceId = null;
 
         /**
-         * <p>Exact match filter by name. LIKE fuzzy match is not supported. It must contain 1–63 ASCII letters, digits, underscores, or hyphens</p>
+         * <p>Exact match filter by name. Fuzzy match with LIKE is not supported. The value must be 1–63 ASCII letters, digits, underscores, or hyphens.</p>
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * <p>Offset from which to start returning rows (starting from 0, not a page number). Only non-negative safe integers are accepted. Default: 0</p>
+         * <p>Offset from which to start returning rows (starting from 0, not a page number). Only non-negative safe integers are accepted. Default value: 0.</p>
          * @type {number || null}
          */
         this.Offset = null;
 
         /**
-         * <p>Maximum number of rows to return per page. The value must be an integer from 1 to 100. Default: 20</p>
+         * <p>Maximum number of rows to return per page. The value must be an integer from 1 to 100. Default value: 20.</p>
          * @type {number || null}
          */
         this.Limit = null;
@@ -7445,13 +7575,13 @@ class CreateDatabaseRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+         * <p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Database name, 1–31 characters, starting with a lowercase letter, containing only lowercase letters, digits, or underscores, and not a reserved word.</p><p>Database name. Maximum length: 31. It must match ^[a-z][a-z0-9_]{0,30}$ and cannot be a reserved word.</p>
+         * <p>Database name. It must be 1–31 characters long, start with a lowercase letter, and contain only lowercase letters, digits, or underscores. Reserved words are not allowed.</p><p>Database name. It can contain up to 31 characters and must match ^[a-z][a-z0-9_]{0,30}$. Reserved words are not allowed.</p>
          * @type {string || null}
          */
         this.Name = null;
@@ -7469,13 +7599,13 @@ class CreateDatabaseRequest extends  AbstractModel {
         this.ProjectId = null;
 
         /**
-         * <p>Binding alias. It takes effect only when ProjectId is specified. It defaults to Name and must be unique within the same project.</p><p>It takes effect only when ProjectId is also passed in. Default value: Name. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within the same project.</p>
+         * <p>Binding alias. It takes effect only when ProjectId is specified. Default value: Name. It must be unique within the same project.</p><p>It takes effect only when ProjectId is also specified. Default value: Name. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within the same project.</p>
          * @type {string || null}
          */
         this.Alias = null;
 
         /**
-         * <p>Display name. Maximum length: 128. It defaults to Name.</p><p>Display name. Maximum length: 128. It defaults to Name.</p>
+         * <p>Display name. It can contain up to 128 characters. Default value: Name.</p><p>Display name. It can contain up to 128 characters. Default value: Name.</p>
          * @type {string || null}
          */
         this.DisplayName = null;
@@ -7500,7 +7630,7 @@ class CreateDatabaseRequest extends  AbstractModel {
 }
 
 /**
- * Grouped time series curve (such as status code category or execution status)
+ * Grouped time series curves (such as status code categories or execution statuses)
  * @class
  */
 class GroupedTypeValueItem extends  AbstractModel {
@@ -7508,19 +7638,19 @@ class GroupedTypeValueItem extends  AbstractModel {
         super();
 
         /**
-         * <p>Group identifier, such as 1XX–5XX or total/ok/exception</p>
+         * <p>Group identifier, such as 1XX–5XX or total/ok/exception.</p>
          * @type {string || null}
          */
         this.Type = null;
 
         /**
-         * <p>Curve legend name</p>
+         * <p>Legend name of the curve.</p>
          * @type {string || null}
          */
         this.Legend = null;
 
         /**
-         * <p>List of metric time series in this group</p>
+         * <p>List of metric time series in this group.</p>
          * @type {Array.<MetricTypeValue> || null}
          */
         this.TypeValue = null;
@@ -7592,7 +7722,7 @@ class DescribeProjectsResponse extends  AbstractModel {
         this.TotalCount = null;
 
         /**
-         * <p>Project list</p>
+         * <p>List of projects.</p>
          * @type {Array.<Project> || null}
          */
         this.Projects = null;
@@ -7677,19 +7807,19 @@ class Database extends  AbstractModel {
         this.DatabaseId = null;
 
         /**
-         * <p>Database name</p>
+         * <p>Database name.</p>
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * <p>Display name</p>
+         * <p>Display name.</p>
          * @type {string || null}
          */
         this.DisplayName = null;
 
         /**
-         * <p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+         * <p>Plan derived by site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
          * @type {string || null}
          */
         this.Plan = null;
@@ -7701,7 +7831,7 @@ class Database extends  AbstractModel {
         this.Region = null;
 
         /**
-         * <p>Site to which the database belongs</p>
+         * <p>Site to which the database belongs.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
@@ -7713,7 +7843,7 @@ class Database extends  AbstractModel {
         this.Status = null;
 
         /**
-         * <p>Failure code. Empty when the operation succeeds.</p>
+         * <p>Failure code. Empty if the operation succeeds.</p>
          * @type {string || null}
          */
         this.FailureCode = null;
@@ -7725,19 +7855,19 @@ class Database extends  AbstractModel {
         this.StorageOverLimit = null;
 
         /**
-         * <p>Data API hostname. This parameter is not returned if the region is unknown.</p>
+         * <p>Data API hostname. Not returned if the region is unknown.</p>
          * @type {string || null}
          */
         this.DataApiHost = null;
 
         /**
-         * <p>Data API URL, in the format of https://{DataApiHost}/rest/v1. This parameter is not returned if the region is unknown.</p>
+         * <p>Data API URL, in the format of https://{DataApiHost}/rest/v1. Not returned if the region is unknown.</p>
          * @type {string || null}
          */
         this.DataApiUrl = null;
 
         /**
-         * <p>Public Data API key, starting with pk_. This parameter is not returned if it is not available in the ledger. The sk_ key is issued only in RevealDatabaseCredential.</p>
+         * <p>Public Data API key, starting with pk_. Not returned if it is not in the ledger. The sk_ key is only issued in RevealDatabaseCredential.</p>
          * @type {string || null}
          */
         this.PublishableKey = null;
@@ -7836,19 +7966,19 @@ class Deployment extends  AbstractModel {
         this.Status = null;
 
         /**
-         * <p>Original status before deployment removal</p>
+         * <p>Original status of the deployment before removal</p>
          * @type {string || null}
          */
         this.OriginalStatus = null;
 
         /**
-         * <p>Build exit code. 0 indicates success</p>
+         * <p>Build exit code. 0 indicates success.</p>
          * @type {number || null}
          */
         this.Code = null;
 
         /**
-         * <p>Build duration, in milliseconds.</p>
+         * <p>Build duration in milliseconds.</p>
          * @type {string || null}
          */
         this.BuildCost = null;
@@ -7860,61 +7990,61 @@ class Deployment extends  AbstractModel {
         this.ViaMeta = null;
 
         /**
-         * <p>Environment slug</p>
+         * <p>Environment slug.</p>
          * @type {string || null}
          */
         this.Env = null;
 
         /**
-         * <p>Branch</p>
+         * <p>Branch.</p>
          * @type {string || null}
          */
         this.RepoBranch = null;
 
         /**
-         * <p>Submit hash</p>
+         * <p>Commit hash.</p>
          * @type {string || null}
          */
         this.RepoCommitHash = null;
 
         /**
-         * <p>Commit description</p>
+         * <p>Commit message.</p>
          * @type {string || null}
          */
         this.RepoCommitMsg = null;
 
         /**
-         * <p>Access address of this deployment</p>
+         * <p>Access URL of this deployment.</p>
          * @type {string || null}
          */
         this.PreviewUrl = null;
 
         /**
-         * <p>Default domain address of the project</p>
+         * <p>Default domain URL of the project.</p>
          * @type {string || null}
          */
         this.ProjectUrl = null;
 
         /**
-         * <p>Whether it is the current production version</p>
+         * <p>Indicates whether it is the current production version.</p>
          * @type {boolean || null}
          */
         this.UsedInProd = null;
 
         /**
-         * <p>Address of a cover</p>
+         * <p>Cover URL.</p>
          * @type {string || null}
          */
         this.CoverUrl = null;
 
         /**
-         * <p>Routing configuration, JSON string</p>
+         * <p>Route configuration, a JSON string.</p>
          * @type {string || null}
          */
         this.MetaData = null;
 
         /**
-         * <p>Repository address used for this deployment</p>
+         * <p>Repository URL used for this deployment.</p>
          * @type {string || null}
          */
         this.DplRepoUrl = null;
@@ -7964,7 +8094,7 @@ class Deployment extends  AbstractModel {
 }
 
 /**
- * Analysis query filter conditions
+ * Analysis query filter conditions.
  * @class
  */
 class AnalysisFilter extends  AbstractModel {
@@ -7972,19 +8102,19 @@ class AnalysisFilter extends  AbstractModel {
         super();
 
         /**
-         * <p>Filter field name, such as domain, host, and functionName</p>
+         * <p>Filter field name, such as domain, host, and functionName.</p>
          * @type {string || null}
          */
         this.Key = null;
 
         /**
-         * <p>Operator: equals, notEquals, include, notInclude, startWith, notStartWith, endWith, notEndWith</p>
+         * <p>Operator: equals, notEquals, include, notInclude, startWith, notStartWith, endWith, notEndWith.</p>
          * @type {string || null}
          */
         this.Operator = null;
 
         /**
-         * <p>List of filter values</p>
+         * <p>List of filter values.</p>
          * @type {Array.<string> || null}
          */
         this.Value = null;
@@ -8014,25 +8144,25 @@ class HstsConfig extends  AbstractModel {
         super();
 
         /**
-         * <p>on or off</p>
+         * on or off
          * @type {string || null}
          */
         this.Switch = null;
 
         /**
-         * <p>Valid period in seconds.</p>
+         * Validity period, in seconds
          * @type {number || null}
          */
         this.MaxAge = null;
 
         /**
-         * <p>on or off</p>
+         * on or off
          * @type {string || null}
          */
         this.IncludeSubDomains = null;
 
         /**
-         * <p>on or off</p>
+         * on or off
          * @type {string || null}
          */
         this.Preload = null;
@@ -8055,7 +8185,7 @@ class HstsConfig extends  AbstractModel {
 }
 
 /**
- * KV namespace metadata
+ * KV namespace metadata.
  * @class
  */
 class KVNamespaceItem extends  AbstractModel {
@@ -8063,13 +8193,13 @@ class KVNamespaceItem extends  AbstractModel {
         super();
 
         /**
-         * <p>Namespace ID</p>
+         * <p>Namespace ID.</p>
          * @type {string || null}
          */
         this.NamespaceId = null;
 
         /**
-         * <p>Namespace name</p>
+         * <p>Namespace name.</p>
          * @type {string || null}
          */
         this.Name = null;
@@ -8098,19 +8228,19 @@ class DescribeDeploymentLogRequest extends  AbstractModel {
         super();
 
         /**
-         * <p>Makers site ID</p>
+         * <p>Makers site ID.</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Project ID</p>
+         * <p>Project ID.</p>
          * @type {string || null}
          */
         this.ProjectId = null;
 
         /**
-         * <p>Deployment ID</p>
+         * <p>Deployment ID.</p>
          * @type {string || null}
          */
         this.DeploymentId = null;
@@ -8158,13 +8288,13 @@ class CreateDatabaseResponse extends  AbstractModel {
         this.DisplayName = null;
 
         /**
-         * <p>Active plan. Quotas are calculated based on this plan.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+         * <p>Active plan based on which the quota is calculated.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
          * @type {string || null}
          */
         this.Plan = null;
 
         /**
-         * <p>Region where the database resides, not the region for common request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+         * <p>Region where the database resides, not the region for public request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the public parameter Region.</p>
          * @type {string || null}
          */
         this.Region = null;
@@ -8182,13 +8312,13 @@ class CreateDatabaseResponse extends  AbstractModel {
         this.Status = null;
 
         /**
-         * <p>Error code for database creation failure, for example, ProvisionFailed. It is null on success.</p><p>Error code. It is null on success</p>
+         * <p>Error code for database creation failure, for example, ProvisionFailed. It is null when the operation succeeds.</p><p>Error code. It is empty when the operation succeeds</p>
          * @type {string || null}
          */
         this.FailureCode = null;
 
         /**
-         * <p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the read fails.</p><p>It is true when the storage quota is reached and the database is set to read-only. It is false when the query fails.</p>
+         * <p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the read fails.</p><p>It is true when the storage reaches the quota and the database has been set to read-only. It is false when the query fails.</p>
          * @type {boolean || null}
          */
         this.StorageOverLimit = null;
@@ -8212,13 +8342,13 @@ class CreateDatabaseResponse extends  AbstractModel {
         this.PublishableKey = null;
 
         /**
-         * <p>Creation time.</p><p>Creation time in ISO 8601 format</p>
+         * <p>Creation time.</p><p>Creation time, in ISO 8601 format.</p>
          * @type {string || null}
          */
         this.CreatedOn = null;
 
         /**
-         * <p>Last modification time.</p><p>Last modification time in ISO 8601 format</p>
+         * <p>Last modification time.</p><p>Last modification time, in ISO 8601 format.</p>
          * @type {string || null}
          */
         this.ModifiedOn = null;
@@ -8266,19 +8396,19 @@ class BlobStoragePoint extends  AbstractModel {
         super();
 
         /**
-         * <p>Snapshot time</p>
+         * <p>Snapshot time.</p>
          * @type {string || null}
          */
         this.SnapshotTime = null;
 
         /**
-         * <p>Total storage size (in bytes)</p>
+         * <p>Total storage size, in bytes.</p>
          * @type {number || null}
          */
         this.TotalSizeBytes = null;
 
         /**
-         * <p>Total number of objects</p>
+         * <p>Total number of objects.</p>
          * @type {number || null}
          */
         this.ObjectCount = null;
@@ -8314,7 +8444,7 @@ class DescribeZoneCustomDomainsResponse extends  AbstractModel {
         this.TotalCount = null;
 
         /**
-         * <p>Domain name list.</p>
+         * <p>Domain list.</p>
          * @type {Array.<ZoneDomain> || null}
          */
         this.PagesDomains = null;
@@ -8462,7 +8592,7 @@ class ModifyZoneCustomDomainEnvResponse extends  AbstractModel {
         this.Domain = null;
 
         /**
-         * <p>Environment slug after toggling</p>
+         * <p>slug of the environment after switching.</p>
          * @type {string || null}
          */
         this.Env = null;
@@ -8498,13 +8628,13 @@ class DescribeKVKeysResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>List of matched key names, excluding values. If no key is matched, an empty array is returned.</p>
+         * <p>List of matched key names, excluding values. An empty array is returned if no key matches.</p>
          * @type {Array.<string> || null}
          */
         this.Keys = null;
 
         /**
-         * <p>If there is a next page, pass this value as the Cursor for the next request. If this is the last page, this parameter is an empty string.</p>
+         * <p>If there is a next page, pass this value as the Cursor for the next request. It is an empty string on the last page.</p>
          * @type {string || null}
          */
         this.NextCursor = null;
@@ -8532,7 +8662,7 @@ class DescribeKVKeysResponse extends  AbstractModel {
 }
 
 /**
- * Filtering conditions for the database list.
+ * Database list filter criteria
  * @class
  */
 class DatabaseFilter extends  AbstractModel {
@@ -8540,7 +8670,7 @@ class DatabaseFilter extends  AbstractModel {
         super();
 
         /**
-         * <p>Database name prefix match, with LIKE wildcards escaped. Maximum length: 64.</p>
+         * <p>Database name prefix match. LIKE wildcards are escaped. Maximum length: 64.</p>
          * @type {string || null}
          */
         this.Name = null;
@@ -8595,7 +8725,7 @@ class DescribeBlobStatsRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>Aggregation granularity: 5min, 1hour, or 1day</p>
+         * <p>Aggregation granularity. Valid values: 5min, 1hour, and 1day.</p>
          * @type {string || null}
          */
         this.Granularity = null;
@@ -8700,7 +8830,7 @@ class MiddlewareScript extends  AbstractModel {
 }
 
 /**
- * Response body of cloud function and Agent request count aggregated by project
+ * Response body of cloud function and Agent request counts aggregated by project
  * @class
  */
 class CloudFunctionProjectRequestCountData extends  AbstractModel {
@@ -8708,31 +8838,31 @@ class CloudFunctionProjectRequestCountData extends  AbstractModel {
         super();
 
         /**
-         * <p>Site region: mainland or intl</p>
+         * <p>Site region. Valid values: mainland and intl.</p>
          * @type {string || null}
          */
         this.Site = null;
 
         /**
-         * <p>Query scope</p>
+         * <p>Query scope.</p>
          * @type {CloudFunctionProjectRequestCountScope || null}
          */
         this.Scope = null;
 
         /**
-         * <p>Aligned query start UTC millisecond timestamp</p>
+         * <p>Aligned query start UTC timestamp in milliseconds.</p>
          * @type {number || null}
          */
         this.StartTime = null;
 
         /**
-         * <p>Aligned query end UTC millisecond timestamp</p>
+         * <p>Aligned query end UTC timestamp in milliseconds.</p>
          * @type {number || null}
          */
         this.EndTime = null;
 
         /**
-         * <p>List of projects sorted by request count in descending order, up to 1,000 entries</p>
+         * <p>List of projects sorted by request count in descending order, with a maximum of 1,000 entries.</p>
          * @type {Array.<CloudFunctionProjectRequestCountItem> || null}
          */
         this.Items = null;
@@ -8777,37 +8907,37 @@ class RevealDatabaseCredentialResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+         * <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
          * @type {string || null}
          */
         this.DatabaseId = null;
 
         /**
-         * <p>Fixed to authenticator.</p><p>Fixed authenticator.</p>
+         * <p>Fixed value: authenticator.</p><p>Fixed value: authenticator</p>
          * @type {string || null}
          */
         this.Scope = null;
 
         /**
-         * <p>Public key of the Data API, starting with pk_. If it does not exist, this parameter is not returned.</p><p>Starts with pk_. If it does not exist in the ledger, this parameter is not returned.</p>
+         * <p>Public key of Data API, starting with pk_. This field is not returned if it does not exist.</p><p>Starts with pk_. This field is not returned if it does not exist in the ledger.</p>
          * @type {string || null}
          */
         this.PublishableKey = null;
 
         /**
-         * <p>Used only on the server, starting with sk_. If it does not exist, this parameter is not returned.</p><p>Starts with sk_. Can only be placed on the server. If it does not exist in the ledger, this parameter is not returned.</p>
+         * <p>Used only on the server side, starting with sk_. This field is not returned if it does not exist.</p><p>Starts with sk_. It can only be stored on the server side. This field is not returned if it does not exist in the ledger.</p>
          * @type {string || null}
          */
         this.SecretKey = null;
 
         /**
-         * <p>Hostname of the Data API. If it is unavailable, this parameter is not returned.</p><p>Hostname of the Data API.</p>
+         * <p>Hostname of Data API. This field is not returned if it is unavailable.</p><p>Hostname of Data API</p>
          * @type {string || null}
          */
         this.DataApiHost = null;
 
         /**
-         * <p>Address of the Data API. If it is unavailable, this parameter is not returned.</p><p>https://{DataApiHost}/rest/v1</p>
+         * <p>Data API URL. This field is not returned if it is unavailable.</p><p>https://{DataApiHost}/rest/v1</p>
          * @type {string || null}
          */
         this.DataApiUrl = null;
@@ -8853,25 +8983,25 @@ class DescribeTimingFunctionRequestCountDataRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>Start time in ISO 8601 format with timezone</p>
+         * <p>Start time in ISO 8601 format with time zone.</p>
          * @type {string || null}
          */
         this.StartTime = null;
 
         /**
-         * <p>End time in ISO 8601 format with timezone</p>
+         * <p>End time in ISO 8601 format with time zone.</p>
          * @type {string || null}
          */
         this.EndTime = null;
 
         /**
-         * <p>Time granularity: min, 5min, hour, day</p>
+         * <p>Time granularity: min, 5min, hour, and day.</p>
          * @type {string || null}
          */
         this.Interval = null;
 
         /**
-         * <p>Statistical region: global, mainland, overseas</p>
+         * <p>Statistical region: global, mainland, and overseas.</p>
          * @type {string || null}
          */
         this.Area = null;
@@ -8974,25 +9104,25 @@ class EnvironmentVariableInput extends  AbstractModel {
         super();
 
         /**
-         * <p>Environment variable ID. Only used by ModifyEnvironment: Passing the ID of an existing variable modifies the variable by ID (the Key can be changed). CreateEnvironment ignores this field</p>
+         * <p>Environment variable ID. Only used by ModifyEnvironment: Pass in the ID of an existing variable to modify it by ID (Key can be changed); CreateEnvironment ignores this field.</p>
          * @type {number || null}
          */
         this.Id = null;
 
         /**
-         * <p>Variable name, up to 255 characters, and must be unique within the same request</p>
+         * <p>Variable name, up to 255 characters, must be unique within the same request.</p>
          * @type {string || null}
          */
         this.Key = null;
 
         /**
-         * <p>Variable value, up to 1,000 characters</p>
+         * <p>Variable value, up to 1000 characters.</p>
          * @type {string || null}
          */
         this.Value = null;
 
         /**
-         * <p>Remarks, up to 255 characters</p>
+         * <p>Remarks, up to 255 characters.</p>
          * @type {string || null}
          */
         this.Comment = null;
@@ -9035,7 +9165,7 @@ class DescribeZoneCustomDomainsRequest extends  AbstractModel {
         this.ProjectId = null;
 
         /**
-         * <p>Only query these domain names. If not passed, return the domain name under the project.</p>
+         * <p>Only query these domains. If not specified, all domains under the project are returned.</p>
          * @type {Array.<CustomDomainInput> || null}
          */
         this.CustomDomains = null;
@@ -9085,7 +9215,7 @@ class DescribeProjectEnvsRequest extends  AbstractModel {
         this.ProjectId = null;
 
         /**
-         * <p>Only return the variables of the environment slug</p>
+         * <p>Only return variables for this environment slug.</p>
          * @type {string || null}
          */
         this.Env = null;
@@ -9139,7 +9269,7 @@ class DescribeAgentMetricsByZoneResponse extends  AbstractModel {
         this.Projects = null;
 
         /**
-         * <p>Whether the APM single-return limit is reached</p>
+         * <p>Indicates whether the APM single-return limit is reached</p>
          * @type {boolean || null}
          */
         this.HitLimit = null;
@@ -9202,19 +9332,19 @@ class DescribeDatabaseDetailResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>ID of the platform-hosted PostgreSQL database.</p><p>ID of the platform-hosted PostgreSQL database. It consists of "makers-" plus 8 lowercase letters or digits.</p>
+         * <p>ID of the platform-hosted PostgreSQL database.</p><p>ID of the platform-hosted PostgreSQL database, in the format of "makers-" plus 8 lowercase letters or digits</p>
          * @type {string || null}
          */
         this.DatabaseId = null;
 
         /**
-         * <p>Database name.</p><p>Database name.</p>
+         * <p>Database name.</p><p>Database name</p>
          * @type {string || null}
          */
         this.Name = null;
 
         /**
-         * <p>Display name of the database.</p><p>Display name.</p>
+         * <p>Display name of the database.</p><p>Display name</p>
          * @type {string || null}
          */
         this.DisplayName = null;
@@ -9226,31 +9356,31 @@ class DescribeDatabaseDetailResponse extends  AbstractModel {
         this.Plan = null;
 
         /**
-         * <p>Region where the database resides, not the region for common request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+         * <p>Region where the database resides, not the region for public request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the public parameter Region.</p>
          * @type {string || null}
          */
         this.Region = null;
 
         /**
-         * <p>Workspace to which the database belongs.</p><p>Site to which the database belongs.</p>
+         * <p>Workspace to which the database belongs.</p><p>Site to which the database belongs</p>
          * @type {string || null}
          */
         this.ZoneId = null;
 
         /**
-         * <p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p>
+         * <p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED</p>
          * @type {string || null}
          */
         this.Status = null;
 
         /**
-         * <p>Failure code for database creation, for example, ProvisionFailed. It is null when the creation succeeds.</p><p>Failure code. It is empty when the operation succeeds.</p>
+         * <p>Error code for database creation failure, for example, ProvisionFailed. It is null when the creation succeeds.</p><p>Error code. It is empty when the creation succeeds</p>
          * @type {string || null}
          */
         this.FailureCode = null;
 
         /**
-         * <p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the query fails.</p><p>It is true when the storage reaches the quota and the database is set to read-only. It is false when the query fails.</p>
+         * <p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the query fails.</p><p>It is true when the storage reaches the quota and the database has been set to read-only. It is false when the query fails.</p>
          * @type {boolean || null}
          */
         this.StorageOverLimit = null;
@@ -9262,7 +9392,7 @@ class DescribeDatabaseDetailResponse extends  AbstractModel {
         this.DataApiHost = null;
 
         /**
-         * <p>Data API URL. It is not returned when unavailable.</p><p>Data API URL, https://{DataApiHost}/rest/v1. It is not returned when the region is unknown.</p>
+         * <p>Data API URL. It is not returned when unavailable.</p><p>Data API URL, in the format of https://{DataApiHost}/rest/v1. It is not returned when the region is unknown.</p>
          * @type {string || null}
          */
         this.DataApiUrl = null;
@@ -9274,19 +9404,19 @@ class DescribeDatabaseDetailResponse extends  AbstractModel {
         this.PublishableKey = null;
 
         /**
-         * <p>Creation time.</p><p>Creation time in ISO 8601 format.</p>
+         * <p>Creation time.</p><p>Creation time, in ISO 8601 format</p>
          * @type {string || null}
          */
         this.CreatedOn = null;
 
         /**
-         * <p>Last modification time.</p><p>Last modification time in ISO 8601 format.</p>
+         * <p>Last modification time.</p><p>Last modification time, in ISO 8601 format</p>
          * @type {string || null}
          */
         this.ModifiedOn = null;
 
         /**
-         * <p>Actual disk usage of the database in bytes. It is returned only when the database is READY and the usage is read. The default value is not equal to 0.</p>
+         * <p>Actual disk usage of the database, in bytes. It is returned only when the database is READY and the usage is read. The default value is not 0.</p>
          * @type {number || null}
          */
         this.StorageUsedBytes = null;
@@ -9391,19 +9521,19 @@ class DescribeTimingL7StatusCategoryDataRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>Start time in ISO 8601 format with a time zone</p>
+         * <p>Start time, in ISO 8601 format with time zone</p>
          * @type {string || null}
          */
         this.StartTime = null;
 
         /**
-         * <p>End time in ISO 8601 format with a time zone</p>
+         * <p>End time, in ISO 8601 format with time zone</p>
          * @type {string || null}
          */
         this.EndTime = null;
 
         /**
-         * <p>Time granularity: min, 5min, hour, and day</p>
+         * <p>Time granularity: min, 5min, hour, day</p>
          * @type {string || null}
          */
         this.Interval = null;
@@ -9415,13 +9545,13 @@ class DescribeTimingL7StatusCategoryDataRequest extends  AbstractModel {
         this.Filters = null;
 
         /**
-         * <p>Statistical region: global, mainland, and overseas</p>
+         * <p>Statistical region: global, mainland, overseas</p>
          * @type {string || null}
          */
         this.Area = null;
 
         /**
-         * <p>Project ID, used to filter by a single project</p>
+         * <p>Project ID, filter by a single project</p>
          * @type {string || null}
          */
         this.ProjectId = null;
@@ -9433,7 +9563,7 @@ class DescribeTimingL7StatusCategoryDataRequest extends  AbstractModel {
         this.Env = null;
 
         /**
-         * <p>List of specified domain names (takes precedence over automatic domain lookup by ProjectId)</p>
+         * <p>Specified list of domain names (takes precedence over automatic domain lookup by ProjectId)</p>
          * @type {Array.<string> || null}
          */
         this.Hosts = null;
@@ -9505,19 +9635,19 @@ class UnbindDatabaseResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID.</p>
+         * <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID</p>
          * @type {string || null}
          */
         this.BindingId = null;
 
         /**
-         * <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+         * <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
          * @type {string || null}
          */
         this.DatabaseId = null;
 
         /**
-         * <p>Project ID.</p><p>Project ID.</p>
+         * <p>Project ID.</p><p>Project ID</p>
          * @type {string || null}
          */
         this.ProjectId = null;
@@ -9554,13 +9684,13 @@ class CreateZoneCustomDomainResponse extends  AbstractModel {
         super();
 
         /**
-         * <p>Domain name.</p>
+         * <p>Domain name</p>
          * @type {string || null}
          */
         this.Domain = null;
 
         /**
-         * <p>Domain configuration ID</p>
+         * <p>Domain name configuration ID</p>
          * @type {string || null}
          */
         this.Id = null;
@@ -9588,7 +9718,7 @@ class CreateZoneCustomDomainResponse extends  AbstractModel {
 }
 
 /**
- * Environment variables. If Env is omitted or an empty array, it indicates global. When writing, it is expanded to all current environments of the project.
+ * Environment variable. If Env is omitted or an empty array, it indicates global, and when written, it expands to all current environments of the project.
  * @class
  */
 class EnvVar extends  AbstractModel {
@@ -9596,13 +9726,13 @@ class EnvVar extends  AbstractModel {
         super();
 
         /**
-         * <p>Variable name, up to 255 characters.</p>
+         * <p>Variable name, up to 255 characters</p>
          * @type {string || null}
          */
         this.Key = null;
 
         /**
-         * <p>Variable value, up to 1000 characters.</p>
+         * <p>Variable value, up to 1000 characters</p>
          * @type {string || null}
          */
         this.Value = null;
@@ -9614,13 +9744,13 @@ class EnvVar extends  AbstractModel {
         this.Id = null;
 
         /**
-         * <p>Remarks, up to 255 characters.</p>
+         * <p>Remarks, up to 255 characters</p>
          * @type {string || null}
          */
         this.Comment = null;
 
         /**
-         * <p>slug of the effective environment, such as Production and Preview. Environments of multiple rows with the same Key cannot overlap.</p>
+         * <p>slug of the environment where the variable takes effect, such as Production and Preview. Environments of multiple lines with the same Key cannot overlap.</p>
          * @type {Array.<string> || null}
          */
         this.Env = null;
@@ -9693,37 +9823,37 @@ class CreateEventSubscriptionsRequest extends  AbstractModel {
         this.ZoneId = null;
 
         /**
-         * <p>List of subscribed event types. At least 1 event type is required. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain SSL certificate issued)</p>
+         * <p>List of subscribed event types, at least 1. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain SSL certificate issued)</p>
          * @type {Array.<string> || null}
          */
         this.EventTypes = null;
 
         /**
-         * <p>Notification method. Valid values: webhook (Webhook push) and internal (in-app message)</p>
+         * <p>Notification method. Valid values: webhook (Webhook push) and internal (internal message)</p>
          * @type {string || null}
          */
         this.NotificationType = null;
 
         /**
-         * <p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If not specified, all projects under the site are subscribed (including projects created later)</p>
+         * <p>List of subscribed project IDs, with a length of 6 to 64 for each ID. If not passed, all projects under the site are subscribed (including projects created later)</p>
          * @type {Array.<string> || null}
          */
         this.ProjectIds = null;
 
         /**
-         * <p>Webhook push URL. It must start with http:// or https:// and can contain up to 500 characters. This parameter is required when NotificationType is webhook</p>
+         * <p>Webhook push URL. It must start with http:// or https:// and can contain up to 500 characters. Required when NotificationType is webhook.</p>
          * @type {string || null}
          */
         this.TargetUrl = null;
 
         /**
-         * <p>Webhook authentication Token, 8 to 128 characters in length. It is carried during push for the receiver to verify the source. If not specified, it is automatically generated and returned in the output parameters</p>
+         * <p>Webhook authentication Token, with a length of 8 to 128. It is carried during push for the receiver to verify the source. If not passed, it is automatically generated and returned in the output parameters.</p>
          * @type {string || null}
          */
         this.WebhookToken = null;
 
         /**
-         * <p>Whether to enable the subscription. Default value: true</p>
+         * <p>Whether to enable the subscription. Default value: true.</p>
          * @type {boolean || null}
          */
         this.IsActive = null;
@@ -9821,6 +9951,7 @@ module.exports = {
     CreateProjectRequest: CreateProjectRequest,
     TenantTokenData: TenantTokenData,
     DescribeDeploymentLogResponse: DescribeDeploymentLogResponse,
+    ModifyDomainHttpConfigRequest: ModifyDomainHttpConfigRequest,
     ProjectDeployment: ProjectDeployment,
     CosCredentials: CosCredentials,
     CloudFunctionMetricsSeries: CloudFunctionMetricsSeries,
@@ -9899,6 +10030,7 @@ module.exports = {
     ModifyZoneCustomDomainEnvRequest: ModifyZoneCustomDomainEnvRequest,
     DescribeTimingL7StatusCategoryDataResponse: DescribeTimingL7StatusCategoryDataResponse,
     ZoneDomain: ZoneDomain,
+    ModifyDomainHttpConfigResponse: ModifyDomainHttpConfigResponse,
     ExecuteDatabaseStatementResponse: ExecuteDatabaseStatementResponse,
     CloudFunctionErrorRatePoint: CloudFunctionErrorRatePoint,
     CancelDeploymentResponse: CancelDeploymentResponse,

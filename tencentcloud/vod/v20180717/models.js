@@ -46005,7 +46005,7 @@ class AigcVideoRedrawOutputConfig extends  AbstractModel {
 }
 
 /**
- * Transcode task input parameter type
+ * Transcoding task input parameter type
  * @class
  */
 class TranscodeTaskInput extends  AbstractModel {
@@ -46025,7 +46025,7 @@ class TranscodeTaskInput extends  AbstractModel {
         this.WatermarkSet = null;
 
         /**
-         * <p>Traceable watermark.</p>
+         * <p>Source tracing watermark.</p>
          * @type {TraceWatermarkInput || null}
          */
         this.TraceWatermark = null;
@@ -46043,19 +46043,19 @@ class TranscodeTaskInput extends  AbstractModel {
         this.BlindWatermark = null;
 
         /**
-         * <p>Mosaic list. Up to 10 images are supported.</p>
+         * <p>Mosaic list. Up to 10 mosaics are supported.</p>
          * @type {Array.<MosaicInput> || null}
          */
         this.MosaicSet = null;
 
         /**
-         * <p>Opening and ending content list. Up to 10 supported.</p>
+         * <p>Opening and ending credits list. Up to 10 opening and ending credits are supported.</p>
          * @type {Array.<HeadTailTaskInput> || null}
          */
         this.HeadTailSet = null;
 
         /**
-         * <p>Start time offset of the transcoded video, in seconds.</p><li>If not specified or set to 0, the transcoded video starts from the start position of the original video;</li><li>If the value is greater than 0 (assuming n), the transcoded video starts from the nth second of the original video;</li><li>If the value is less than 0 (assuming -n), the transcoded video starts from the position n seconds before the end of the original video.</li>
+         * <p>Start time offset of the transcoded video, in seconds.</p><li>If not specified or set to 0, the transcoded video starts from the beginning of the original video.</li><li>If the value is greater than 0 (assuming n), the transcoded video starts from the nth second of the original video.</li><li>If the value is less than 0 (assuming -n), the transcoded video starts from n seconds before the end of the original video.</li>
          * @type {number || null}
          */
         this.StartTimeOffset = null;
@@ -46073,14 +46073,13 @@ class TranscodeTaskInput extends  AbstractModel {
         this.OverrideParameter = null;
 
         /**
-         * <p>Subtitle suppression information list. Up to 2 supported.</p>
+         * <p>Subtitle burn-in list. Up to 2 subtitles are supported.</p>
          * @type {Array.<SubtitleInfoInput> || null}
          */
         this.SubtitleInfoSet = null;
 
         /**
-         * <p>The save path of the output file.</p>
-<p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a>.</p>
+         * <p>Save path of the output file. The following variable names can be used:</p><ul><li><code>{inputName}</code>: Source object file name without extension</li><li><code>{inputFormat}</code>: Source object file extension without <code>.</code></li><li><code>{format}</code>: Output file extension without <code>.</code></li><li><code>{definition}</code>: ID of the processing template used by this subtask</li><li><code>{inputFileId}</code>: FileId of the source media asset</li></ul><p>Requires OutputAsIndependentMedia=ON<br>Needs to be used with the <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a> application</p>
          * @type {string || null}
          */
         this.OutputObjectPath = null;
@@ -52839,7 +52838,7 @@ class CreateComplexAdaptiveDynamicStreamingTaskResponse extends  AbstractModel {
 }
 
 /**
- * Input parameter type for video to adaptive bitrate stream
+ * Input parameter type for adaptive bitrate streaming of a video.
  * @class
  */
 class AdaptiveDynamicStreamingTaskInput extends  AbstractModel {
@@ -52859,7 +52858,7 @@ class AdaptiveDynamicStreamingTaskInput extends  AbstractModel {
         this.WatermarkSet = null;
 
         /**
-         * <p>Traceable watermark.</p>
+         * <p>Traceability watermark.</p>
          * @type {TraceWatermarkInput || null}
          */
         this.TraceWatermark = null;
@@ -52877,26 +52876,25 @@ class AdaptiveDynamicStreamingTaskInput extends  AbstractModel {
         this.BlindWatermark = null;
 
         /**
-         * <p>External subtitle list. The element is Subtitle ID. Supports multiple subtitles, up to 16.</p>
+         * <p>External subtitle list, whose elements are subtitle IDs. Up to 16 subtitles are supported.</p>
          * @type {Array.<string> || null}
          */
         this.SubtitleSet = null;
 
         /**
-         * <p>Subtitle suppression information list. Up to 2 supported.</p>
+         * <p>Subtitle burn-in list. Up to 2 subtitles are supported.</p>
          * @type {Array.<SubtitleInfoInput> || null}
          */
         this.SubtitleInfoSet = null;
 
         /**
-         * <p>Third-party DRM encryption information. It is not currently supported to initiate tasks using third-party DRM information via task flow.</p>
+         * <p>Third-party DRM encryption information. Currently, initiating tasks with third-party DRM information through task flows is not supported.</p>
          * @type {ThirdPartyDrmInfo || null}
          */
         this.DrmInfo = null;
 
         /**
-         * <p>The save path of the output file.</p>
-<p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a>.</p>
+         * <p>Save path of the output file. The following variable names can be used:</p><ul><li><code>{inputName}</code>: Source object file name without extension</li><li><code>{inputFormat}</code>: Source object file extension without <code>.</code></li><li><code>{format}</code>: Output file extension without <code>.</code></li><li><code>{definition}</code>: ID of the processing template used by this subtask</li><li><code>{inputFileId}</code>: FileId of the source media asset</li></ul><p>Requires OutputAsIndependentMedia=ON<br>Needs to be used with the <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a> application</p>
          * @type {string || null}
          */
         this.OutputObjectPath = null;

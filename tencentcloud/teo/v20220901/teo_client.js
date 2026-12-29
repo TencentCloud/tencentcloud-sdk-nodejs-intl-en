@@ -248,6 +248,7 @@ const ModifySharedCNAMERequest = models.ModifySharedCNAMERequest;
 const DefaultServerCertInfo = models.DefaultServerCertInfo;
 const RuleEngineItem = models.RuleEngineItem;
 const ModifySecurityAPIServiceResponse = models.ModifySecurityAPIServiceResponse;
+const DescribeInferenceServiceInstancesRequest = models.DescribeInferenceServiceInstancesRequest;
 const OCSPStaplingParameters = models.OCSPStaplingParameters;
 const CreateL4ProxyRulesRequest = models.CreateL4ProxyRulesRequest;
 const DescribeDDoSAttackTopDataResponse = models.DescribeDDoSAttackTopDataResponse;
@@ -494,6 +495,7 @@ const CreateFunctionReplicaResponse = models.CreateFunctionReplicaResponse;
 const CheckCnameStatusResponse = models.CheckCnameStatusResponse;
 const ImportZoneConfigResponse = models.ImportZoneConfigResponse;
 const ModifyWebSecurityTemplateRequest = models.ModifyWebSecurityTemplateRequest;
+const InferenceServiceInstance = models.InferenceServiceInstance;
 const DescribeWebSecurityTemplateRequest = models.DescribeWebSecurityTemplateRequest;
 const ClientAttestationRule = models.ClientAttestationRule;
 const CustomEndpoint = models.CustomEndpoint;
@@ -675,6 +677,7 @@ const IPRegionInfo = models.IPRegionInfo;
 const CustomGroupReference = models.CustomGroupReference;
 const DeleteLogStoreRequest = models.DeleteLogStoreRequest;
 const DestroyPlanResponse = models.DestroyPlanResponse;
+const DescribeInferenceServiceInstancesResponse = models.DescribeInferenceServiceInstancesResponse;
 const CreateSecurityAPIResourceRequest = models.CreateSecurityAPIResourceRequest;
 const TLSConfigParameters = models.TLSConfigParameters;
 const QueryCondition = models.QueryCondition;
@@ -1125,6 +1128,17 @@ For details on purging cache tasks, see [Purge Cache](https://www.tencentcloud.c
     ModifyZone(req, cb) {
         let resp = new ModifyZoneResponse();
         this.request("ModifyZone", req, resp, cb);
+    }
+
+    /**
+     * This API is used to modify an edge function. It supports modifying the function content and description. The function will take effect immediately after modification and redeployment.
+     * @param {ModifyFunctionRequest} req
+     * @param {function(string, ModifyFunctionResponse):void} cb
+     * @public
+     */
+    ModifyFunction(req, cb) {
+        let resp = new ModifyFunctionResponse();
+        this.request("ModifyFunction", req, resp, cb);
     }
 
     /**
@@ -2532,14 +2546,14 @@ Only one log store can be created under the same `ZoneId` and the same `LogType`
     }
 
     /**
-     * This API is used to modify an edge function. It supports modifying the function content and description. The function will take effect immediately after modification and redeployment.
-     * @param {ModifyFunctionRequest} req
-     * @param {function(string, ModifyFunctionResponse):void} cb
+     * This API is used to query the layer 4 proxy instance list.
+     * @param {DescribeL4ProxyRequest} req
+     * @param {function(string, DescribeL4ProxyResponse):void} cb
      * @public
      */
-    ModifyFunction(req, cb) {
-        let resp = new ModifyFunctionResponse();
-        this.request("ModifyFunction", req, resp, cb);
+    DescribeL4Proxy(req, cb) {
+        let resp = new DescribeL4ProxyResponse();
+        this.request("DescribeL4Proxy", req, resp, cb);
     }
 
     /**
@@ -3746,14 +3760,14 @@ This feature is only supported in the enterprise plan and is currently in beta t
     }
 
     /**
-     * This API is used to query the layer 4 proxy instance list.
-     * @param {DescribeL4ProxyRequest} req
-     * @param {function(string, DescribeL4ProxyResponse):void} cb
+     * This API is used to query the instance list of a specified inference service. It is commonly used to view the deployed instances of an inference service and their running status.
+     * @param {DescribeInferenceServiceInstancesRequest} req
+     * @param {function(string, DescribeInferenceServiceInstancesResponse):void} cb
      * @public
      */
-    DescribeL4Proxy(req, cb) {
-        let resp = new DescribeL4ProxyResponse();
-        this.request("DescribeL4Proxy", req, resp, cb);
+    DescribeInferenceServiceInstances(req, cb) {
+        let resp = new DescribeInferenceServiceInstancesResponse();
+        this.request("DescribeInferenceServiceInstances", req, resp, cb);
     }
 
     /**

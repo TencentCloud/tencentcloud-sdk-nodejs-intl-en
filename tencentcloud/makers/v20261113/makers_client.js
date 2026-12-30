@@ -31,6 +31,7 @@ const DescribePlatformMiddlewareResponse = models.DescribePlatformMiddlewareResp
 const DescribeZoneL7AnalysisDataResponse = models.DescribeZoneL7AnalysisDataResponse;
 const BindKVNamespaceToProjectRequest = models.BindKVNamespaceToProjectRequest;
 const DescribeTimingFunctionAnalysisDataResponse = models.DescribeTimingFunctionAnalysisDataResponse;
+const DescribePlatformMiddlewareKvBindsRequest = models.DescribePlatformMiddlewareKvBindsRequest;
 const DescribeAgentMetricsByZoneRequest = models.DescribeAgentMetricsByZoneRequest;
 const DescribeProjectDatabasesResponse = models.DescribeProjectDatabasesResponse;
 const DescribeTimingFunctionAnalysisDataRequest = models.DescribeTimingFunctionAnalysisDataRequest;
@@ -48,6 +49,7 @@ const DnsVerification = models.DnsVerification;
 const PutKVRecordRequest = models.PutKVRecordRequest;
 const EventSubscription = models.EventSubscription;
 const DeleteTokensRequest = models.DeleteTokensRequest;
+const PlatformMiddlewareKvBindItem = models.PlatformMiddlewareKvBindItem;
 const CreateEnvironmentResponse = models.CreateEnvironmentResponse;
 const CreateZoneCustomDomainRequest = models.CreateZoneCustomDomainRequest;
 const DeleteKVNamespaceResponse = models.DeleteKVNamespaceResponse;
@@ -72,6 +74,8 @@ const L7AnalysisDataItem = models.L7AnalysisDataItem;
 const AgentMetricPoint = models.AgentMetricPoint;
 const DeleteEventSubscriptionsResponse = models.DeleteEventSubscriptionsResponse;
 const ModifyPlatformMiddlewareRequest = models.ModifyPlatformMiddlewareRequest;
+const ModifyZoneCustomDomainEnvResponse = models.ModifyZoneCustomDomainEnvResponse;
+const ModifyPlatformMiddlewareEnvsResponse = models.ModifyPlatformMiddlewareEnvsResponse;
 const CreateKVNamespaceResponse = models.CreateKVNamespaceResponse;
 const DescribeDatabaseQuotaRequest = models.DescribeDatabaseQuotaRequest;
 const CloudFunctionStatusCodePoint = models.CloudFunctionStatusCodePoint;
@@ -89,6 +93,7 @@ const ModifyDatabaseBindingRequest = models.ModifyDatabaseBindingRequest;
 const DescribeDatabaseObjectsRequest = models.DescribeDatabaseObjectsRequest;
 const MetricTypeValue = models.MetricTypeValue;
 const BlockProjectResponse = models.BlockProjectResponse;
+const ModifyPlatformMiddlewareKvBindsRequest = models.ModifyPlatformMiddlewareKvBindsRequest;
 const BlobTimeSeriesItem = models.BlobTimeSeriesItem;
 const CloudFunctionMetricsScope = models.CloudFunctionMetricsScope;
 const FileVerification = models.FileVerification;
@@ -102,24 +107,27 @@ const DatabaseTable = models.DatabaseTable;
 const CloudFunctionMemDurationPoint = models.CloudFunctionMemDurationPoint;
 const ModifyEventSubscriptionsResponse = models.ModifyEventSubscriptionsResponse;
 const DescribePlatformMiddlewareRequest = models.DescribePlatformMiddlewareRequest;
-const RevertDeploymentResponse = models.RevertDeploymentResponse;
+const ModifyPlatformMiddlewareKvBindsResponse = models.ModifyPlatformMiddlewareKvBindsResponse;
 const CreateEnvironmentRequest = models.CreateEnvironmentRequest;
 const CreateTenantTokenResponse = models.CreateTenantTokenResponse;
 const DescribeDatabaseDetailRequest = models.DescribeDatabaseDetailRequest;
 const DescribeCloudFunctionMetricsResponse = models.DescribeCloudFunctionMetricsResponse;
+const PlatformMiddlewareEnvItem = models.PlatformMiddlewareEnvItem;
 const DescribePlatformMiddlewareTokenResponse = models.DescribePlatformMiddlewareTokenResponse;
 const CloudFunctionRequestCountPoint = models.CloudFunctionRequestCountPoint;
 const ModifyPlatformMiddlewareResponse = models.ModifyPlatformMiddlewareResponse;
 const DescribeDeploymentsRequest = models.DescribeDeploymentsRequest;
+const DescribePlatformMiddlewareEnvsResponse = models.DescribePlatformMiddlewareEnvsResponse;
 const Environment = models.Environment;
 const AgentZoneProjectMetric = models.AgentZoneProjectMetric;
-const ModifyEnvironmentRequest = models.ModifyEnvironmentRequest;
+const DescribePlatformMiddlewareEnvsRequest = models.DescribePlatformMiddlewareEnvsRequest;
 const DeleteEnvironmentResponse = models.DeleteEnvironmentResponse;
 const DescribeDatabaseObjectsResponse = models.DescribeDatabaseObjectsResponse;
 const CloudFunctionMaxAvgPoint = models.CloudFunctionMaxAvgPoint;
 const BlockProjectRequest = models.BlockProjectRequest;
 const DescribeKVBindingsRequest = models.DescribeKVBindingsRequest;
 const DatabaseBinding = models.DatabaseBinding;
+const PlatformMiddlewareKvBind = models.PlatformMiddlewareKvBind;
 const CancelDeploymentRequest = models.CancelDeploymentRequest;
 const CloudFunctionPathTopItem = models.CloudFunctionPathTopItem;
 const ModifyProjectEnvsRequest = models.ModifyProjectEnvsRequest;
@@ -129,6 +137,7 @@ const NsVerification = models.NsVerification;
 const DescribeBlobStatsResponse = models.DescribeBlobStatsResponse;
 const ModifyDatabaseBindingResponse = models.ModifyDatabaseBindingResponse;
 const DeleteProjectCustomDomainsResponse = models.DeleteProjectCustomDomainsResponse;
+const ModifyPlatformMiddlewareEnvsRequest = models.ModifyPlatformMiddlewareEnvsRequest;
 const CreateDeploymentResponse = models.CreateDeploymentResponse;
 const CreateDeploymentRequest = models.CreateDeploymentRequest;
 const DeleteDatabaseRequest = models.DeleteDatabaseRequest;
@@ -168,6 +177,7 @@ const BindKVNamespaceToProjectResponse = models.BindKVNamespaceToProjectResponse
 const DescribeProjectsResponse = models.DescribeProjectsResponse;
 const DeleteTokensResponse = models.DeleteTokensResponse;
 const Database = models.Database;
+const RevertDeploymentResponse = models.RevertDeploymentResponse;
 const ModifyProjectResponse = models.ModifyProjectResponse;
 const Deployment = models.Deployment;
 const AnalysisFilter = models.AnalysisFilter;
@@ -178,7 +188,7 @@ const CreateDatabaseResponse = models.CreateDatabaseResponse;
 const BlobStoragePoint = models.BlobStoragePoint;
 const DescribeZoneCustomDomainsResponse = models.DescribeZoneCustomDomainsResponse;
 const ModifyProjectRequest = models.ModifyProjectRequest;
-const ModifyZoneCustomDomainEnvResponse = models.ModifyZoneCustomDomainEnvResponse;
+const ModifyEnvironmentRequest = models.ModifyEnvironmentRequest;
 const DescribeKVKeysResponse = models.DescribeKVKeysResponse;
 const DatabaseFilter = models.DatabaseFilter;
 const DescribeBlobStatsRequest = models.DescribeBlobStatsRequest;
@@ -194,6 +204,7 @@ const DescribeAgentMetricsByZoneResponse = models.DescribeAgentMetricsByZoneResp
 const DescribeDatabaseDetailResponse = models.DescribeDatabaseDetailResponse;
 const DescribeEventSubscriptionsResponse = models.DescribeEventSubscriptionsResponse;
 const DescribeTimingL7StatusCategoryDataRequest = models.DescribeTimingL7StatusCategoryDataRequest;
+const DescribePlatformMiddlewareKvBindsResponse = models.DescribePlatformMiddlewareKvBindsResponse;
 const ModifyEnvironmentResponse = models.ModifyEnvironmentResponse;
 const UnbindDatabaseResponse = models.UnbindDatabaseResponse;
 const CreateZoneCustomDomainResponse = models.CreateZoneCustomDomainResponse;
@@ -310,6 +321,17 @@ class MakersClient extends AbstractClient {
     DescribeKVKeys(req, cb) {
         let resp = new DescribeKVKeysResponse();
         this.request("DescribeKVKeys", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the list of environment variables of the platform request middleware in a specified workspace (site), in reverse chronological order by creation time. For encrypted variables, the Value is always returned as an empty string. Environment variables are injected into the env of fetch(request, env, ctx), with a maximum of 64 variables.
+     * @param {DescribePlatformMiddlewareEnvsRequest} req
+     * @param {function(string, DescribePlatformMiddlewareEnvsResponse):void} cb
+     * @public
+     */
+    DescribePlatformMiddlewareEnvs(req, cb) {
+        let resp = new DescribePlatformMiddlewareEnvsResponse();
+        this.request("DescribePlatformMiddlewareEnvs", req, resp, cb);
     }
 
     /**
@@ -464,6 +486,17 @@ class MakersClient extends AbstractClient {
     CreateKVNamespace(req, cb) {
         let resp = new CreateKVNamespaceResponse();
         this.request("CreateKVNamespace", req, resp, cb);
+    }
+
+    /**
+     * This API is used to query the KV namespace binding list of the platform request middleware in a specified workspace (site). The bound variable names are injected into the runtime as global variables with the js_binding prefix for middleware scripts to call KV methods. The NamespaceId is the OeKvNsId used in other KV APIs.
+     * @param {DescribePlatformMiddlewareKvBindsRequest} req
+     * @param {function(string, DescribePlatformMiddlewareKvBindsResponse):void} cb
+     * @public
+     */
+    DescribePlatformMiddlewareKvBinds(req, cb) {
+        let resp = new DescribePlatformMiddlewareKvBindsResponse();
+        this.request("DescribePlatformMiddlewareKvBinds", req, resp, cb);
     }
 
     /**
@@ -881,6 +914,17 @@ Otherwise, this API reports an error.
     }
 
     /**
+     * This API is used to fully overwrite the environment variables of the platform request middleware for the site based on the complete target list, with a maximum of 64 items. Variables that are not passed in will be deleted. After a successful save, if the middleware has been published, the original text will be re-read from COS and the js_mod will be recompiled and delivered, without refreshing the wildcard domain. On success, the same Envs structure as the query API is returned.
+     * @param {ModifyPlatformMiddlewareEnvsRequest} req
+     * @param {function(string, ModifyPlatformMiddlewareEnvsResponse):void} cb
+     * @public
+     */
+    ModifyPlatformMiddlewareEnvs(req, cb) {
+        let resp = new ModifyPlatformMiddlewareEnvsResponse();
+        this.request("ModifyPlatformMiddlewareEnvs", req, resp, cb);
+    }
+
+    /**
      * This API is used to list the libraries bound to a project in descending order by binding time. Deleted libraries are not displayed.
      * @param {DescribeProjectDatabasesRequest} req
      * @param {function(string, DescribeProjectDatabasesResponse):void} cb
@@ -933,6 +977,17 @@ Otherwise, this API reports an error.
     DescribeTimingFunctionAnalysisData(req, cb) {
         let resp = new DescribeTimingFunctionAnalysisDataResponse();
         this.request("DescribeTimingFunctionAnalysisData", req, resp, cb);
+    }
+
+    /**
+     * This API is used to fully overwrite the KV bindings of the platform request middleware for the site based on the complete target list, and refresh all platform wildcard domains of the site. Pass an empty array to clear all bindings. A namespace can be bound only once in the same site, and variable names cannot be duplicated.
+     * @param {ModifyPlatformMiddlewareKvBindsRequest} req
+     * @param {function(string, ModifyPlatformMiddlewareKvBindsResponse):void} cb
+     * @public
+     */
+    ModifyPlatformMiddlewareKvBinds(req, cb) {
+        let resp = new ModifyPlatformMiddlewareKvBindsResponse();
+        this.request("ModifyPlatformMiddlewareKvBinds", req, resp, cb);
     }
 
 
